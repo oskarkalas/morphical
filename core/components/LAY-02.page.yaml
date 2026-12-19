@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: LAY-02
+name: Page
+kind: component
+version: 0.1.0
+phase: "1"
+status: draft
+summary: The content of one page, a PageHeader with the title, breadcrumbs, actions and tabs followed by the page's sections in a vertical stack, optionally taking focus on its title after navigation.
+description: >
+  What goes into the main content of an AppShell (LAY-01) for one route: a PageHeader (NAV-20) built from the title,
+  description, breadcrumbs, actions and tabs props, then the content, usually Sections (LAY-03) or Cards, in a vertical
+  Stack (PRI-02) with the page spacing. After a client-side navigation the new page can move focus to its title with
+  focusOnMount, so keyboard and screen reader users start at the new page instead of a stale position. Page sets no
+  width or landmark of its own; the shell's main content does.
+rationale: >
+  A single-page app changes pages without the browser's page load, so the start of the new page must be announced and
+  focused deliberately; one page component ties the header, the spacing and that focus rule together.
+
+dependsOn:
+  - NAV-20   # PageHeader – title, breadcrumbs, actions, tabs
+  - PRI-02   # Stack – vertical layout
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-02
+    description: Column of the header and the content.
+  header:
+    role: container
+    composes: NAV-20
+    description: The PageHeader from the title, description, breadcrumbs, actions and tabs props.
+    change: fixed
+    rationale: The page title is the level 1 heading and the focus target after navigation (PageHeader focusOnMount).
+  content:
+    role: slot
+    description: The page's sections in a vertical stack.
+
+props:
+  title:
+    type: string
+    required: true
+    description: The page title (PageHeader title, the level 1 heading).
+    change: fixed
+    rationale: The title names the page and is where focus goes after navigation.
+  description:
+    type: string
+    default: null
+  breadcrumbs:
+    type: node
+    default: null
+  actions:
+    type: node
+    default: null
+  tabs:
+    type: node
+    default: null
+  children:
+    type: node
+    required: true
+    description: The page content, usually Sections (LAY-03) or Cards.
+  spacing:
+    type: enum
+    values: [md, lg]
+    default: lg
+    description: Space between the header and the content and between content blocks (space.stack.*).
+  focusOnMount:
+    type: boolean
+    default: false
+    description: >
+      Moves focus to the title when the page mounts (passed to the PageHeader). Set it for pages reached by
+      client-side navigation, not for the first page load (the browser starts at the top there).
+    change: fixed
+    rationale: Where focus lands after navigation is part of the accessibility contract.
+
+variants:
+  axes: [spacing]
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.$spacing}"
+      width: fill
+    content:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.$spacing}"
+      width: fill
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The page adds no landmark (the shell's main is the landmark). With focusOnMount the title receives focus
+    programmatically when the page mounts, so a screen reader reads the new page's title; the title is not a tab stop
+    and shows no focus ring for this programmatic focus. Reading order is the header, then the content.
+
+invariants:
+  - id: header-first
+    rule: The PageHeader comes first and its title is the level 1 heading; the content follows in reading and focus order.
+  - id: focus-on-mount
+    rule: With focusOnMount focus moves to the PageHeader's title when the page mounts; without it focus does not move.
+  - id: title-not-tab-stop
+    rule: The title never becomes a tab stop; Tab from it goes on into the content.
+  - id: spacing
+    rule: The header and the content blocks are separated by space.stack at the chosen spacing.
+
+mustNot:
+  - Move focus on the first page load or on every re-render; only when the page mounts with focusOnMount.
+  - Add a second level 1 heading or a main landmark inside the page.
+  - Set a maximum width or page margins; the shell's Container does.
+  - Build the header by hand instead of the title, breadcrumbs, actions and tabs props.
+
+fixture:
+  description: Two Sections "Overview" and "Members" with a link "Invite" in the first one, and an element before the page that holds focus.
+  parts:
+    sections: The two Sections.
+    invite: The link Invite inside the first Section.
+    trail: Breadcrumbs with Home (href /) and Projects (current page).
+    before: Focusable element before the page, focused before the render.
+
+platforms:
+  react:
+    notes: Passes focusOnMount to PageHeader, which focuses its h1 (tabIndex -1) on mount.
+  angular:
+    notes: Passes focusOnMount to PageHeader.
+  react-native:
+    notes: Passes focusOnMount to PageHeader.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "@AccessibilityFocusState on the title, set in .onAppear when focusOnMount" }
+  compose:
+    implementation:
+      - { library: Compose, api: "FocusRequester / semantics on the title, requested in LaunchedEffect(Unit) when focusOnMount" }
+  figma:
+    componentSetName: Page
+    textProps: [title, description]
+    unsupportedProps: [breadcrumbs, actions, tabs, children, focusOnMount]
+
+conformance:
+  - id: structure
+    title: The header comes first with the level 1 title and the content follows.
+    covers: [header-first]
+    given: { title: Projects, breadcrumbs: trail, children: sections }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: present, target: header, value: true }
+      - { expect: geometry, target: header, relation: above, of: content }
+      - { do: tab }
+      - { do: tab }
+      - { expect: focused, target: invite }
+
+  - id: no-focus-by-default
+    title: Without focusOnMount focus stays where it was.
+    covers: [focus-on-mount]
+    given: { title: Projects, children: sections }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: focus, target: before }
+      - { do: render }
+      - { expect: focused, target: before }
+
+  - id: focus-on-mount
+    title: With focusOnMount focus leaves the previous element for the title, and Tab goes on into the content.
+    covers: [focus-on-mount, title-not-tab-stop]
+    given: { title: Projects, children: sections, focusOnMount: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: focus, target: before }
+      - { do: render }
+      - { expect: focused, target: before, value: false }
+      - { do: tab }
+      - { expect: focused, target: invite }
+
+  - id: tokens
+    title: The default spacing between the header and the content (also applies to Figma).
+    covers: [spacing]
+    given: { title: Projects, children: sections }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.stack.lg}" }
+      - { expect: style, target: content, property: gap, value: "{space.stack.lg}" }

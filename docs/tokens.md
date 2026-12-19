@@ -114,6 +114,9 @@ Overview of groups (seed `default`, 387 tokens in each mode):
 | `size.tooltip.maxWidth` | maximum tooltip width (320 px), independent of density |
 | `size.menu.minWidth` | minimum width of a Menu panel (180 px, OVL-04), independent of density |
 | `size.drawer.sm / md / lg` | width of a side Drawer (320, 400, 560 px, OVL-09); on a narrower display the panel takes the window width |
+| `size.topBar.height` | height of the TopBar row (64 px, NAV-01) |
+| `size.sideNav.width` | width of a permanent SideNav column (256 px, NAV-02) |
+| `size.bottomNav.height` | height of the BottomNav row (80 px, NAV-04), without the system bottom safe area |
 | `size.toast.width` | width of a Toast (360 px, FBK-03); on a narrower display the toast takes the window width |
 | `size.arrow.sm / md .width / .height` | overlay arrow: triangle base and height (sm 8 × 4, md 12 × 6 px) |
 | `size.dot.sm / md / lg` | status dot diameter (6, 8, 10 px), StatusIndicator, independent of density |

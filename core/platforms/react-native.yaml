@@ -58,6 +58,10 @@ semantics:
     article: article
     navigation: navigation
     region: region
+    banner: banner   # the role prop value; native screen readers have no landmarks and read the content in order
+    main: main
+    complementary: complementary
+    contentInfo: contentinfo
     none: [none, presentation, text]
   states:
     disabled: disabled

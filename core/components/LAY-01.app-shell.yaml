@@ -1,0 +1,416 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: LAY-01
+name: AppShell
+kind: component
+version: 0.1.0
+phase: "1"
+status: draft
+summary: The frame of an app, a header, a side navigation that becomes a drawer on narrow windows, the main content, an optional aside and footer, and a skip link to the content.
+description: >
+  Places the parts every screen of an app shares: the header (a TopBar, NAV-01) at the top, the sidebar (a SideNav,
+  NAV-02) at the start, the main content in a Container (PRI-09), an optional aside at the end and an optional footer.
+  From the navBreakpoint size class up (MediaQuery, BHV-23) the sidebar is a permanent column; below it the sidebar
+  moves into a modal Drawer (OVL-09) from the start edge, and the shell turns on the TopBar's menu button, which
+  opens the drawer and carries its expanded state. Activating a destination in the drawer closes it. The header and
+  the sidebar stay in view while the content scrolls. On a narrow window the aside follows the main content. The main
+  content is the main landmark and the target of a SkipLink (NAV-16) that is the first stop of the page on the web.
+  The content of one page is a Page (LAY-02); a bottom bar for phone apps is BottomNav (NAV-04), placed by the app in
+  the footer slot.
+rationale: >
+  Landmarks, the skip link and the switch from a sidebar to a drawer are the same in every app and easy to get half
+  right (a hidden sidebar left in the focus order, a menu button that does not report its state); the shell fixes
+  them once so products only fill in the slots.
+
+dependsOn:
+  - NAV-01   # TopBar – header, menu button contract
+  - NAV-02   # SideNav – sidebar
+  - PRI-09   # Container – main content width
+  - OVL-09   # Drawer – sidebar on narrow windows
+  - NAV-16   # SkipLink – bypass to the main content
+  - BHV-23   # MediaQuery – size class
+  - BHV-02   # ControllableState – navOpen
+  - FND-01   # Color
+  - FND-10   # Z-index – header and sidebar on the sticky layer
+  - FND-11   # Breakpoints
+
+anatomy:
+  root:
+    role: container
+    description: Column as tall as the window at least, the header above the body and the footer.
+  skipLink:
+    role: control
+    composes: NAV-16
+    description: Skip link to the main content, the first stop of the page. Web only (SkipLink has no native counterpart).
+    change: fixed
+    rationale: Bypassing the header and the navigation is WCAG 2.4.1.
+  header:
+    role: slot
+    description: The TopBar, pinned to the top edge while the content scrolls.
+    presentWhen: { header: { not: null } }
+  body:
+    role: container
+    description: Row of the sidebar, the main content and the aside; a column on a narrow window.
+  sidebar:
+    parent: body
+    role: slot
+    description: The SideNav as a permanent column at the start, in view while the content scrolls.
+    presentWhen: { sidebar: { not: null }, $state: navInline }
+  main:
+    parent: body
+    role: container
+    composes: PRI-09
+    description: The main content in a Container of contentWidth; the main landmark and the skip link's target.
+    change: fixed
+    rationale: The main landmark and the skip target are how keyboard and screen reader users reach the content.
+  aside:
+    parent: body
+    role: slot
+    description: Complementary content (help, details of the selection), at the end on a wide window and after the main content on a narrow one.
+    presentWhen: { aside: { not: null } }
+  footer:
+    role: slot
+    description: The footer at the end of the page, or a BottomNav on a phone.
+    presentWhen: { footer: { not: null } }
+  navDrawer:
+    parent: none
+    role: container
+    composes: OVL-09
+    description: Modal Drawer from the start edge holding the SideNav while the window is below navBreakpoint, titled navLabel.
+    presentWhen: { sidebar: { not: null }, $state: navCollapsed }
+
+props:
+  children:
+    type: node
+    required: true
+    description: The main content (usually a Page, LAY-02).
+  header:
+    type: node
+    default: null
+    description: The TopBar (NAV-01).
+  sidebar:
+    type: node
+    default: null
+    description: The SideNav (NAV-02).
+  aside:
+    type: node
+    default: null
+  asideLabel:
+    type: string
+    default: null
+    description: Accessible name of the aside when the page has more than one complementary area.
+  footer:
+    type: node
+    default: null
+  navBreakpoint:
+    type: enum
+    values: [medium, expanded, large]
+    default: expanded
+    description: From this window size class up the sidebar is a permanent column; below it the sidebar is a drawer.
+  navOpen:
+    type: boolean
+    description: The navigation drawer is open (only below navBreakpoint).
+    controllable: { defaultProp: defaultNavOpen, changeEvent: onNavOpenChange }
+    change: fixed
+    rationale: The open state drives the menu button's expanded state and the drawer together.
+  defaultNavOpen:
+    type: boolean
+    default: false
+  navLabel:
+    type: string
+    default: Navigation
+    description: Title and accessible name of the navigation drawer (localized by the app).
+  contentWidth:
+    type: enum
+    values: [sm, md, lg, xl]
+    default: xl
+    description: Maximum width of the main content (Container size, layout.container.*).
+  skipLinkLabel:
+    type: string
+    default: null
+    description: Text of the skip link. Without it SkipLink's localized "Skip to main content".
+
+events:
+  onNavOpenChange:
+    description: The navigation drawer opened or closed (the menu button, Escape, the overlay, the close button, a destination activated in the drawer, or the window growing past navBreakpoint).
+    payload: { open: boolean }
+    change: fixed
+
+states:
+  navInline:
+    from: LAY-01
+    priority: 10
+    description: The window is at navBreakpoint or wider; the sidebar is a permanent column.
+  navCollapsed:
+    from: LAY-01
+    priority: 11
+    description: The window is narrower than navBreakpoint; the sidebar lives in the navigation drawer.
+  navOpen:
+    from: BHV-02
+    priority: 20
+    description: The navigation drawer is open.
+
+behaviors:
+  - id: BHV-23
+    config: { scope: window }
+    description: The window size class against navBreakpoint decides navInline or navCollapsed; updates on resize and rotation.
+  - id: BHV-02
+    description: navOpen / defaultNavOpen / onNavOpenChange. The drawer closes (onNavOpenChange false) when the window grows past navBreakpoint.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+    body:
+      direction: horizontal
+      align: stretch
+      width: fill
+      height: fill
+    main:
+      width: fill
+      paddingY: "{space.inset.lg}"
+    aside:
+      direction: vertical
+      align: stretch
+      paddingY: "{space.inset.lg}"
+      paddingX: "{space.inset.md}"
+  states:
+    navCollapsed:
+      body:
+        direction: vertical
+      aside:
+        paddingY: "{space.inset.md}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Starts with the skip link, then the header, the sidebar, the main content, the aside and the footer.
+    - keys: [Enter]
+      action: On the skip link, moves focus to the main content.
+    - keys: [Escape]
+      action: Closes the open navigation drawer and returns focus to the menu button (Drawer contract).
+  notes: >
+    The shell adds the landmarks around its slots: the main content is the main landmark, the aside the complementary
+    landmark (named by asideLabel when set), the footer the content info landmark; the TopBar is the banner and the
+    SideNav the navigation landmark themselves. While the sidebar is in the closed drawer it is out of the tree, so it
+    is neither focused nor read. The menu button of the TopBar carries expanded from navOpen. On iOS and Android there
+    are no landmarks and no skip link; the order of the parts carries the structure.
+
+invariants:
+  - id: landmarks
+    rule: The main content is the main landmark, the aside the complementary landmark and the footer the content info landmark.
+  - id: responsive-sidebar
+    rule: At navBreakpoint and wider the sidebar is a permanent column at the start and no menu button is shown; narrower, the sidebar is out of the tree until the drawer opens.
+  - id: live-switch
+    rule: Crossing navBreakpoint moves the sidebar between the column and the drawer without a reload; an open drawer closes when the window grows past it.
+  - id: menu-button-wired
+    rule: Below navBreakpoint the TopBar in the header shows its menu button, which opens the drawer and carries expanded from navOpen.
+  - id: drawer-contract
+    rule: The navigation drawer is a modal Drawer from the start edge titled navLabel; Escape closes it and focus returns to the menu button.
+  - id: close-on-navigate
+    rule: Activating a destination in the drawer closes the drawer.
+    rationale: The user chose where to go; leaving the drawer over the new page hides it.
+  - id: skip-link
+    rule: On the web the first stop is the skip link and activating it moves focus to the main content.
+  - id: pinned-frame
+    rule: The header and the permanent sidebar stay in view while the main content scrolls.
+  - id: aside-order
+    rule: The aside follows the main content, at its end on a wide window and below it on a narrow one.
+  - id: unique-nav-names
+    rule: The TopBar navigation and the SideNav have different accessible names when both are present.
+    verifiedBy: review
+
+mustNot:
+  - Hide the sidebar with styling only while it stays focusable on a narrow window.
+  - Show the menu button while the sidebar is a permanent column.
+  - Decide the layout by device type instead of the window size class.
+  - Put the main content outside the main landmark or add a second main landmark.
+  - Leave the drawer open after a destination in it was activated.
+  - Place page titles or page actions in the shell; they belong in the Page's PageHeader.
+
+fixture:
+  description: >
+    A TopBar with the brand link "Acme"; a SideNav with Home (key home, current) and Projects (projects); main content
+    with a heading "Dashboard", text taller than three window heights and a link "More" at its end; an aside with the
+    text "Help"; a footer with the text "Acme Inc.". Opening and closing the drawer waits 1000 ms.
+  parts:
+    topBar: The TopBar (the banner).
+    menuButton: The TopBar's menu button.
+    sideNav: The SideNav.
+    sideHome: The NavItem Home of the SideNav.
+    sideProjects: The NavItem Projects of the SideNav.
+    content: The main content.
+    contentEnd: The link More at the end of the content.
+    helpPanel: The aside content.
+    pageFooter: The footer content.
+
+platforms:
+  react:
+    notes: >
+      main element with id and tabIndex -1 (the skip target), aside, footer with role contentinfo. Header and sidebar
+      position sticky on the sticky layer. A context gives the TopBar menu, menuExpanded and onMenuPress and lets the
+      SideNav close the drawer after onNavigate.
+  angular:
+    notes: An injection token carries the menu button contract to the TopBar and the close request from the SideNav; main, aside and footer elements.
+  react-native:
+    notes: No landmarks or skip link (excluded); the size class from useWindowDimensions. The drawer is the Drawer (OVL-09); safe area insets are applied around the header and the footer.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "NavigationSplitView (sidebar column; on compact width it collapses into a stack) or HStack + Drawer by the size class" }
+    notes: No landmarks or skip link on iOS.
+  compose:
+    implementation:
+      - { library: Compose, api: "Scaffold-like layout: PermanentNavigationDrawer / ModalNavigationDrawer by window size class" }
+    notes: No landmarks or skip link on Android.
+  figma:
+    componentSetName: AppShell
+    unsupportedProps: [children, header, sidebar, aside, footer, navOpen, defaultNavOpen, navLabel, skipLinkLabel, asideLabel, contentWidth]
+    notes: Frames per size class (wide with the sidebar, narrow with the menu button); the slots are placeholders.
+
+conformance:
+  - id: landmarks-wide
+    title: On a wide window the sidebar is a column, the main, aside and footer are landmarks and no menu button is shown.
+    covers: [landmarks, responsive-sidebar]
+    given: { children: content, header: topBar, sidebar: sideNav, aside: helpPanel, footer: pageFooter }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: role, target: main, value: main }
+      - { expect: role, target: aside, value: complementary }
+      - { expect: role, target: footer, value: contentInfo }
+      - { expect: role, target: topBar, value: banner }
+      - { expect: state, name: navInline, active: true }
+      - { expect: present, target: sidebar, value: true }
+      - { expect: present, target: menuButton, value: false }
+      - { expect: geometry, target: sidebar, relation: before, of: main }
+      - { expect: geometry, target: main, relation: before, of: aside }
+
+  - id: narrow-collapsed
+    title: On a narrow window the sidebar is out of the tree and the TopBar shows a collapsed menu button.
+    covers: [responsive-sidebar, menu-button-wired]
+    given: { children: content, header: topBar, sidebar: sideNav }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: state, name: navCollapsed, active: true }
+      - { expect: present, target: sideHome, value: false }
+      - { expect: present, target: menuButton, value: true }
+      - { expect: attribute, target: menuButton, name: expanded, value: false }
+
+  - id: open-drawer
+    title: The menu button opens the navigation drawer and a destination in it closes it.
+    covers: [menu-button-wired, drawer-contract, close-on-navigate]
+    given: { children: content, header: topBar, sidebar: sideNav }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: press, target: menuButton }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onNavOpenChange, times: 1, with: { open: true } }
+      - { expect: role, target: navDrawer, value: dialog }
+      - { expect: accessibleName, target: navDrawer, value: Navigation }
+      - { expect: attribute, target: menuButton, name: expanded, value: true }
+      - { expect: present, target: sideProjects, value: true }
+      - { do: press, target: sideProjects }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onNavOpenChange, times: 2, with: { open: false } }
+      - { expect: present, target: sideProjects, value: false }
+      - { expect: attribute, target: menuButton, name: expanded, value: false }
+
+  - id: escape-restores-focus
+    title: Escape closes the drawer and returns focus to the menu button.
+    covers: [drawer-contract]
+    given: { children: content, header: topBar, sidebar: sideNav }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: press, target: menuButton }
+      - { do: wait, ms: 1000 }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: navDrawer, value: false }
+      - { expect: focused, target: menuButton }
+
+  - id: live-switch
+    title: Crossing the breakpoint moves the sidebar between the column and the drawer and closes an open drawer.
+    covers: [live-switch, responsive-sidebar]
+    given: { children: content, header: topBar, sidebar: sideNav, defaultNavOpen: true }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: navDrawer, value: true }
+      - { do: resize, width: wide }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onNavOpenChange, times: 1, with: { open: false } }
+      - { expect: present, target: navDrawer, value: false }
+      - { expect: present, target: sidebar, value: true }
+      - { expect: present, target: menuButton, value: false }
+
+  - id: breakpoint-prop
+    title: With navBreakpoint medium the sidebar is a column on a medium window.
+    covers: [responsive-sidebar]
+    given: { children: content, header: topBar, sidebar: sideNav, navBreakpoint: medium }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: medium }
+      - { do: render }
+      - { expect: present, target: sidebar, value: true }
+      - { expect: present, target: menuButton, value: false }
+
+  - id: skip-link
+    title: The skip link is the first stop and moves focus to the main content.
+    covers: [skip-link]
+    given: { children: content, header: topBar, sidebar: sideNav }
+    platforms: { exclude: [figma, react-native, swiftui, compose], reason: SkipLink is web only. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: skipLink }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: main }
+
+  - id: pinned-frame
+    title: The header and the sidebar stay in view when the end of the content is scrolled into view.
+    covers: [pinned-frame]
+    given: { children: content, header: topBar, sidebar: sideNav }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: scroll, target: contentEnd, to: intoView }
+      - { expect: visible, target: topBar, value: true }
+      - { expect: visible, target: sideHome, value: true }
+
+  - id: aside-below
+    title: On a narrow window the aside follows the main content below it.
+    covers: [aside-order]
+    given: { children: content, aside: helpPanel }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: geometry, target: aside, relation: below, of: main }
+
+  - id: tokens
+    title: The shell has the default surface and the main content fills the body (also applies to Figma).
+    given: { children: content }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.default}" }
+      - { expect: style, target: main, property: width, value: fill }

@@ -47,6 +47,10 @@ semantics:
     article: article
     navigation: navigation
     region: region
+    banner: banner
+    main: main
+    complementary: complementary
+    contentInfo: contentinfo
     none: generic
   states:
     busy: aria-busy

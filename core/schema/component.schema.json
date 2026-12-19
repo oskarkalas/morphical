@@ -632,6 +632,10 @@
         "article",
         "navigation",
         "region",
+        "banner",
+        "main",
+        "complementary",
+        "contentInfo",
         "none"
       ]
     },

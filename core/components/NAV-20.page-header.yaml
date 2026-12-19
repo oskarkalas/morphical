@@ -1,0 +1,290 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-20
+name: PageHeader
+kind: component
+version: 0.1.0
+phase: "1"
+status: draft
+summary: The top of a page, breadcrumbs above the page title (the level 1 heading), an optional description, page actions at the end of the title row and optional tabs below.
+description: >
+  Introduces one page: where it sits (Breadcrumbs, NAV-06), what it is (the title, a Heading at level 1, TYP-02, and
+  an optional description), what can be done with it (page actions, a ButtonGroup, ACT-03, at the end of the title
+  row) and its views (Tabs, NAV-05, along the bottom). Breadcrumbs, actions and tabs are slots for those components.
+  On a narrow window the actions wrap below the title. It has no surface or landmark of its own: it sits in the main
+  content of an AppShell (LAY-01) at the top of a Page (LAY-02). The app's top bar is TopBar (NAV-01); a titled part
+  inside a page is Section (LAY-03).
+rationale: >
+  Every page starts the same way, with one level 1 heading people navigate by and the path and actions in fixed
+  places; one header component keeps that outline and order on every screen of every product.
+
+dependsOn:
+  - TYP-02   # Heading – the page title
+  - NAV-06   # Breadcrumbs – slot above the title
+  - NAV-05   # Tabs – slot below
+  - ACT-03   # ButtonGroup – page actions
+  - TYP-01   # Text – description
+  - PRI-02   # Stack – layout
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-02
+    description: Column of the breadcrumbs, the title row and the tabs.
+  breadcrumbs:
+    role: slot
+    description: Breadcrumbs (NAV-06) above the title.
+    presentWhen: { breadcrumbs: { not: null } }
+  titleRow:
+    role: container
+    description: Row with the heading group at the start and the actions at the end; wraps on a narrow window.
+  headingGroup:
+    parent: titleRow
+    role: container
+    description: Column with the title and the description.
+  title:
+    parent: headingGroup
+    role: text
+    composes: TYP-02
+    description: The page title, a level 1 heading.
+    change: fixed
+    rationale: The page title is the one level 1 heading of the page outline.
+  description:
+    parent: headingGroup
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null } }
+  actions:
+    parent: titleRow
+    role: slot
+    description: Page actions, a ButtonGroup (ACT-03) with the primary action last.
+    presentWhen: { actions: { not: null } }
+  tabs:
+    role: slot
+    description: Tabs (NAV-05) that switch the page's views, along the bottom of the header.
+    presentWhen: { tabs: { not: null } }
+
+props:
+  title:
+    type: string
+    required: true
+    description: The page title, visible and the level 1 heading.
+    change: fixed
+    rationale: The title names the page for everyone; a page without it has no outline root.
+  description:
+    type: string
+    default: null
+    description: One sentence about the page below the title.
+  breadcrumbs:
+    type: node
+    default: null
+  actions:
+    type: node
+    default: null
+  tabs:
+    type: node
+    default: null
+  focusOnMount:
+    type: boolean
+    default: false
+    description: >
+      Moves focus to the title when the header mounts, for pages reached by client-side navigation (Page, LAY-02,
+      passes it through). Not for the first page load.
+    change: fixed
+    rationale: Where focus lands after navigation is part of the accessibility contract.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+    titleRow:
+      direction: horizontal
+      align: start
+      justify: between
+      wrap: wrap
+      gap: "{space.inline.lg}"
+      width: fill
+    headingGroup:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+    title:
+      typography: "{typography.heading.xl}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+    actions:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  attributes:
+    - name: level
+      value: 1
+      target: title
+  notes: >
+    PageHeader adds no landmark; the title is the page's level 1 heading, so heading navigation starts there. Reading
+    and focus order: breadcrumbs, title, description, actions, tabs. The description is plain text, not part of the
+    heading. The app may also use the title for the window or document title. With focusOnMount the title receives
+    focus programmatically when the header mounts, so a screen reader reads the new page's title; the title is not a
+    tab stop and shows no focus ring for this programmatic focus.
+
+invariants:
+  - id: level-one-title
+    rule: The title is a heading at level 1 with the title text.
+  - id: order
+    rule: Breadcrumbs, the title, the description, the actions and the tabs follow in this order in reading and focus order.
+  - id: actions-at-end
+    rule: The actions sit at the end of the title row on a wide window and wrap below the title on a narrow one.
+  - id: optional-parts
+    rule: Breadcrumbs, description, actions and tabs are absent unless set.
+  - id: tokens
+    rule: The title uses typography.heading.xl, the description the muted body text and the parts are spaced by space.stack.sm.
+  - id: focus-on-mount
+    rule: With focusOnMount the title is focused when the header mounts; without it focus does not move.
+  - id: title-not-tab-stop
+    rule: The title never becomes a tab stop, even when it can receive focus programmatically.
+  - id: one-per-page
+    rule: A page has one PageHeader and no other level 1 heading.
+    verifiedBy: review
+
+mustNot:
+  - Use another heading level for the title or a second level 1 heading on the page.
+  - Put app-wide navigation or the user's menu into the header; those are TopBar (NAV-01).
+  - Draw a surface, border or shadow around the header.
+  - Put the breadcrumbs below the title or the tabs above it.
+  - Put more than one primary action into the actions.
+  - Move focus on every re-render; only when the header mounts with focusOnMount.
+
+fixture:
+  description: Breadcrumbs Home › Projects (the current page), a ButtonGroup with Export and New project, and Tabs Overview and Activity.
+  parts:
+    trail: Breadcrumbs with Home (href /) and Projects (current page).
+    trailHome: The link Home in the breadcrumbs.
+    buttons: ButtonGroup with Button "Export" (neutral, outline) and Button "New project" (primary).
+    exportButton: The Button Export.
+    viewTabs: Tabs with Overview (selected) and Activity.
+    overviewTab: The tab Overview.
+    before: Focusable element before the header, focused before the render.
+
+platforms:
+  react:
+    element: header
+    notes: A div (or a header element without the banner role inside main); the title is h1. With focusOnMount the h1 gets tabIndex -1 and focus() in an effect on mount; :focus-visible keeps the ring off.
+  angular:
+    notes: Host element as the column; the title is h1. afterNextRender focuses it (tabindex -1) when focusOnMount.
+  react-native:
+    notes: View; the title Text has role header. AccessibilityInfo.setAccessibilityFocus on it after mount when focusOnMount.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack with the Heading (.accessibilityAddTraits(.isHeader)), the actions in a ViewThatFits / HStack" }
+    notes: In a NavigationStack the app may show the title as .navigationTitle instead; the header then keeps breadcrumbs, description, actions and tabs.
+  compose:
+    implementation:
+      - { library: Compose, api: "Column with FlowRow for the title row; title Text with semantics { heading() }" }
+  figma:
+    componentSetName: PageHeader
+    textProps: [title, description]
+    unsupportedProps: [breadcrumbs, actions, tabs, focusOnMount]
+    notes: Variants with and without breadcrumbs and tabs as slots.
+
+conformance:
+  - id: title
+    title: The title is a level 1 heading and the optional parts are absent.
+    covers: [level-one-title, optional-parts]
+    given: { title: Projects }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: title, value: heading }
+      - { expect: attribute, target: title, name: level, value: 1 }
+      - { expect: accessibleName, target: title, value: Projects }
+      - { expect: present, target: breadcrumbs, value: false }
+      - { expect: present, target: description, value: false }
+      - { expect: present, target: actions, value: false }
+      - { expect: present, target: tabs, value: false }
+
+  - id: all-parts-order
+    title: With every part the focus moves from the breadcrumbs to the actions and then to the tabs.
+    covers: [order]
+    given: { title: Projects, description: All projects of the team., breadcrumbs: trail, actions: buttons, tabs: viewTabs }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: description, value: true }
+      - { do: tab }
+      - { expect: focused, target: trailHome }
+      - { do: tab }
+      - { expect: focused, target: exportButton }
+      - { do: tab }
+      - { do: tab }
+      - { expect: focused, target: overviewTab }
+
+  - id: no-focus-by-default
+    title: Without focusOnMount focus stays where it was.
+    covers: [focus-on-mount]
+    given: { title: Projects }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: focus, target: before }
+      - { do: render }
+      - { expect: focused, target: before }
+
+  - id: focus-on-mount
+    title: With focusOnMount the title is focused after mount but is not a tab stop.
+    covers: [focus-on-mount, title-not-tab-stop]
+    given: { title: Projects, actions: buttons, focusOnMount: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: focused, target: title }
+      - { do: tab }
+      - { expect: focused, target: exportButton }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: exportButton }
+
+  - id: layout-wide
+    title: On a wide window the breadcrumbs are above the title, the actions at the end of its row and the tabs below.
+    covers: [order, actions-at-end]
+    given: { title: Projects, breadcrumbs: trail, actions: buttons, tabs: viewTabs }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: breadcrumbs, relation: above, of: title }
+      - { expect: geometry, target: headingGroup, relation: before, of: actions }
+      - { expect: geometry, target: titleRow, relation: above, of: tabs }
+
+  - id: layout-narrow
+    title: On a narrow window the actions wrap below the title.
+    covers: [actions-at-end]
+    given: { title: Projects and their long descriptive title, actions: buttons }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: geometry, target: headingGroup, relation: above, of: actions }
+
+  - id: tokens
+    title: The title size, the muted description and the spacing (also applies to Figma).
+    covers: [tokens]
+    given: { title: Projects, description: All projects of the team. }
+    steps:
+      - { do: render }
+      - { expect: style, target: title, property: typography, value: "{typography.heading.xl}" }
+      - { expect: style, target: description, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, property: gap, value: "{space.stack.sm}" }

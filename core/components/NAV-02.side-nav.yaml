@@ -1,0 +1,346 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-02
+name: SideNav
+kind: component
+version: 0.1.0
+phase: "1"
+status: draft
+summary: The app's side navigation, a navigation landmark with a vertical list of NavItems, labelled groups and collapsible groups, an optional header and footer.
+description: >
+  The column of destinations at the start edge of an app. Items are NavItems (NAV-10) with orientation vertical; items
+  have a key, a label, an address and optionally an icon, a count and disabled. Items can be gathered into groups with
+  a label: a plain group shows its label above its items ("Workspace"), a collapsible group is a Collapsible (DAT-14)
+  whose trigger is the label and whose content is its items ("Settings" with Profile and Billing). Groups do not nest
+  further in this version. The parent says which key is current; the item with that key carries the current state and
+  a collapsible group that holds it starts open. The header (logo, workspace switcher) and footer (the user, help)
+  stay at the top and bottom while the list scrolls. Below the shell's breakpoint an AppShell (LAY-01) shows the same
+  SideNav inside a drawer. An icon-only rail is NavigationRail (NAV-03, phase 2); in-page sections are Tabs (NAV-05).
+rationale: >
+  Side navigation is how people find their way around an app; one component fixes the landmark, the list structure,
+  the current item and how groups open, so every product's sidebar reads and moves the same.
+
+dependsOn:
+  - NAV-10   # NavItem – the items
+  - DAT-14   # Collapsible – collapsible groups
+  - PRI-07   # Divider – end edge
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.sideNav.width
+
+anatomy:
+  root:
+    role: container
+    description: The navigation landmark, a row of the column and the divider at its end edge, as tall as its parent.
+    change: fixed
+    rationale: The side navigation is a navigation landmark named by label.
+  column:
+    role: container
+    description: Column with the header, the list and the footer at the side navigation width.
+  divider:
+    role: decoration
+    composes: PRI-07
+    description: Decorative vertical subtle line along the end edge.
+  header:
+    parent: column
+    role: slot
+    description: Content above the list (logo, workspace switcher); stays in place while the list scrolls.
+    presentWhen: { header: { not: null } }
+  list:
+    parent: column
+    role: container
+    description: List of the top-level items and groups; scrolls when taller than the column.
+    change: fixed
+    rationale: The list tells screen reader users how many destinations there are.
+  item:
+    parent: list
+    role: control
+    composes: NAV-10
+    repeat: true
+    description: A top-level destination, a NavItem with orientation vertical in its own list item.
+  group:
+    parent: list
+    role: container
+    repeat: true
+    description: A list item that holds a group, its label or toggle and its list of items.
+  groupLabel:
+    parent: group
+    role: text
+    repeat: true
+    description: Label of a plain group above its items. Names the group's list.
+  groupToggle:
+    parent: group
+    role: control
+    composes: DAT-14
+    repeat: true
+    description: Collapsible of a collapsible group; its trigger shows the label and its content is the group's list.
+    change: fixed
+    rationale: A collapsible group keeps the Collapsible contract (a button with the expanded state).
+  groupList:
+    parent: group
+    role: container
+    repeat: true
+    description: List of the group's items, named by the group label.
+  groupItem:
+    parent: groupList
+    role: control
+    composes: NAV-10
+    repeat: true
+    description: A destination inside a group, a NavItem with orientation vertical.
+  footer:
+    parent: column
+    role: slot
+    description: Content below the list (the user, help, settings); stays in place while the list scrolls.
+    presentWhen: { footer: { not: null } }
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Items and groups in order. An item has a key, a label, href and optionally icon, count and disabled. A group has
+      a key, a label, optionally collapsible and defaultOpen, and its items.
+  current:
+    type: string
+    default: null
+    description: Key of the item where the user is. The parent (router) decides it; SideNav never moves it itself.
+    change: fixed
+    rationale: The current state is part of the navigation accessibility contract.
+  label:
+    type: string
+    default: Main
+    description: Accessible name of the navigation landmark (localized by the app). Must differ from other navigation landmarks on the screen.
+  header:
+    type: node
+    default: null
+  footer:
+    type: node
+    default: null
+
+events:
+  onNavigate:
+    description: An item was activated. Navigation to its href happens as with Link (the router may take it over); the parent then moves current.
+    payload: { key: key }
+    change: fixed
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: stretch
+      height: fill
+      background: "{color.bg.subtle}"
+    column:
+      direction: vertical
+      align: stretch
+      width: "{size.sideNav.width}"
+      height: fill
+      gap: "{space.stack.sm}"
+      paddingX: "{space.inset.sm}"
+      paddingY: "{space.inset.md}"
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      height: fill
+    group:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+    groupLabel:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.control.md.paddingX}"
+      paddingY: "{space.2}"
+    groupList:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+
+a11y:
+  role: navigation
+  accessibleName:
+    required: false   # label defaults to the localized "Main", like Breadcrumbs
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the header, the items and group toggles in order, and the footer. Items of a closed group are not stops.
+    - keys: [Enter]
+      action: Follows the focused item (NavItem contract).
+    - keys: [Enter, Space]
+      action: Opens or closes the focused group toggle (Collapsible contract).
+  notes: >
+    The root is a navigation landmark named by label. Top-level items and groups are a list; each group's items are a
+    nested list named by the group label, so a screen reader announces "Settings, list, 2 items". The current item
+    carries the current state (NavItem). A collapsible group's toggle carries expanded; its closed items are not in the
+    focus order. The divider is decorative.
+
+invariants:
+  - id: landmark-and-list
+    rule: The root is a navigation landmark named by label and the items are a list of NavItem links.
+  - id: one-current
+    rule: Only the item whose key equals current carries the current state; no item carries it without current.
+  - id: parent-decides-current
+    rule: Activating an item fires onNavigate with its key and never moves current inside SideNav.
+    rationale: Only the router knows where the user ended up.
+  - id: groups
+    rule: A group's items are a list named by the group label; a plain group shows the label above its items.
+  - id: collapsible-group
+    rule: A collapsible group is a Collapsible whose trigger shows the label; its items are reachable only while it is open.
+  - id: current-group-open
+    rule: A collapsible group that holds the current item starts open.
+    rationale: The current destination must be visible when the page loads.
+  - id: vertical-items
+    rule: Every item is a NavItem with orientation vertical that fills the width of the column.
+  - id: surface-tokens
+    rule: The column has the size.sideNav.width width and the subtle background, with a divider at the end edge.
+
+mustNot:
+  - Move current from inside after a press; the parent decides it.
+  - Nest groups inside groups in this version.
+  - Render icon-only items to save space; a narrow rail is NavigationRail (NAV-03).
+  - Put actions that do not navigate into the list; they go into the header or footer as Buttons.
+  - Name two navigation landmarks on one screen the same.
+
+fixture:
+  description: >
+    Items Home (key home, href /) and Projects (projects, /projects, count 3); a plain group Workspace (workspace) with
+    Members (members, /members); a collapsible group Settings (settings) with Profile (profile, /settings/profile) and
+    Billing (billing, /settings/billing). Links do not leave the test page. Opening and closing a group waits 1000 ms.
+  parts:
+    items: The items and groups above.
+    home: The NavItem Home.
+    projects: The NavItem Projects.
+    members: The NavItem Members.
+    workspaceList: The list of the group Workspace.
+    settingsToggle: The trigger of the collapsible group Settings.
+    profile: The NavItem Profile.
+    billing: The NavItem Billing.
+
+platforms:
+  react:
+    element: nav
+    notes: nav with aria-label, ul/li lists; a group list is a ul with aria-labelledby to its label (or the trigger). Items are NavItem with orientation vertical and current from the current key.
+  angular:
+    notes: Items and groups are directives on the project's elements with fixed selectors ([mfSideNavItem], [mfSideNavGroup]), found in the projected DOM like Tabs.
+  react-native:
+    notes: View with role navigation; lists as Views with role list. The column scrolls in a ScrollView between the header and the footer.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "List with .listStyle(.sidebar), Section for plain groups, DisclosureGroup for collapsible groups" }
+    notes: No navigation landmark on iOS (profile). On iPad the column usually sits in NavigationSplitView.
+  compose:
+    implementation:
+      - { library: Compose, api: "Column with NavItems in a LazyColumn; collapsible groups through Collapsible (DAT-14)" }
+    notes: No navigation landmark on Android (profile).
+  figma:
+    componentSetName: SideNav
+    unsupportedProps: [children, current, label, header, footer]
+    notes: One component with sample items, a plain group and an open collapsible group; header and footer are slots.
+
+conformance:
+  - id: landmark
+    title: The side navigation is a navigation landmark with a list of links.
+    covers: [landmark-and-list]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: navigation }
+      - { expect: accessibleName, value: Main }
+      - { expect: role, target: list, value: list }
+      - { expect: role, target: home, value: link }
+      - { expect: accessibleName, target: projects, value: Projects 3 }
+      - { expect: attribute, target: home, name: current, value: false }
+
+  - id: current
+    title: The item with the current key carries the current state.
+    covers: [one-current]
+    given: { children: items, current: projects }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: projects, name: current, value: true }
+      - { expect: attribute, target: home, name: current, value: false }
+      - { do: setProps, props: { current: home } }
+      - { expect: attribute, target: home, name: current, value: true }
+      - { expect: attribute, target: projects, name: current, value: false }
+
+  - id: navigate
+    title: Activating an item fires onNavigate with its key and does not move current.
+    covers: [parent-decides-current]
+    given: { children: items, current: projects }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: home }
+      - { expect: event, name: onNavigate, times: 1, with: { key: home } }
+      - { expect: attribute, target: home, name: current, value: false }
+      - { expect: attribute, target: projects, name: current, value: true }
+
+  - id: plain-group
+    title: A plain group's items are a list named by its label.
+    covers: [groups]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: workspaceList, value: list }
+      - { expect: accessibleName, target: workspaceList, value: Workspace }
+      - { expect: present, target: members, value: true }
+      - { do: press, target: members }
+      - { expect: event, name: onNavigate, times: 1, with: { key: members } }
+
+  - id: collapsible-group
+    title: A collapsible group opens on its trigger and shows its items.
+    covers: [collapsible-group]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: settingsToggle, value: button }
+      - { expect: accessibleName, target: settingsToggle, value: Settings }
+      - { expect: attribute, target: settingsToggle, name: expanded, value: false }
+      - { expect: present, target: profile, value: false }
+      - { do: press, target: settingsToggle }
+      - { do: wait, ms: 1000 }
+      - { expect: attribute, target: settingsToggle, name: expanded, value: true }
+      - { expect: present, target: profile, value: true }
+      - { do: press, target: billing }
+      - { expect: event, name: onNavigate, times: 1, with: { key: billing } }
+
+  - id: current-group-open
+    title: A collapsible group holding the current item starts open.
+    covers: [current-group-open, one-current]
+    given: { children: items, current: billing }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: settingsToggle, name: expanded, value: true }
+      - { expect: attribute, target: billing, name: current, value: true }
+
+  - id: closed-group-skipped
+    title: Tab skips the items of a closed group.
+    covers: [collapsible-group]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: settingsToggle }
+      - { do: tab }
+      - { expect: focused, target: profile, value: false }
+
+  - id: tokens
+    title: The column has the side navigation width and the subtle surface, items fill its width (also applies to Figma).
+    covers: [surface-tokens, vertical-items]
+    given: { children: items, current: home }
+    steps:
+      - { do: render }
+      - { expect: style, target: column, property: width, value: "{size.sideNav.width}" }
+      - { expect: style, property: background, value: "{color.bg.subtle}" }
+      - { expect: present, target: divider, value: true }
+      - { expect: style, target: home, property: width, value: fill }
+      - { expect: style, target: home, property: background, value: "{color.intent.primary.soft.bg}" }

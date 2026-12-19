@@ -1,0 +1,348 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-04
+name: BottomNav
+kind: component
+version: 0.1.0
+phase: "1"
+status: draft
+summary: Bottom navigation for narrow windows, a navigation landmark with three to five destinations, each an icon above a label, the current one marked by a pill behind its icon.
+description: >
+  The row of top-level destinations at the bottom of a mobile app (Home, Search, Inbox, Profile). Each item is a link
+  (TYP-05) with an icon (PRI-15) above its label and an optional count as a Badge (DAT-03) on the icon's corner; items
+  share the width evenly. The parent says which key is current; that item carries the current state and shows a pill
+  behind its icon besides the color change. Labels are always visible. The bar sits above the system's bottom safe
+  area. On wider windows the same destinations belong in a SideNav (NAV-02) or a NavigationRail (NAV-03, phase 2);
+  switching views inside one screen is Tabs (NAV-05) or SegmentedControl (SEL-10).
+rationale: >
+  The bottom bar is the main way around a phone app; fixed rules for its landmark, item count, visible labels and the
+  current marker keep it usable with one thumb and with a screen reader on every platform.
+
+dependsOn:
+  - TYP-05   # Link – each item
+  - PRI-15   # Icon – item icon
+  - DAT-03   # Badge – count on the icon
+  - PRI-07   # Divider – top edge
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.bottomNav.height
+  - FND-05   # Radius
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The navigation landmark at the bottom edge, the divider above the list, with its own surface.
+    change: fixed
+    rationale: The bar is a navigation landmark named by label.
+  divider:
+    role: decoration
+    composes: PRI-07
+    description: Decorative subtle line along the top edge.
+  list:
+    role: container
+    description: Row of the items at the bottom navigation height; the items share its width evenly.
+    change: fixed
+    rationale: The list tells screen reader users how many destinations there are.
+  item:
+    parent: list
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: A destination, a link with the icon above the label.
+    change: fixed
+    rationale: Each item is a link that carries the current state.
+  iconWrap:
+    parent: item
+    role: container
+    repeat: true
+    description: Pill around the icon; filled for the current item.
+  icon:
+    parent: iconWrap
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+    description: The item's icon. Decorative, the label carries the meaning.
+  badge:
+    parent: iconWrap
+    role: text
+    composes: DAT-03
+    repeat: true
+    description: Count at the top end corner of the icon, read as part of the item's name. Only for items with a count.
+  label:
+    parent: item
+    role: text
+    repeat: true
+    description: The destination name below the icon, always visible.
+    change: fixed
+    rationale: Icon-only destinations are guesswork; the label is also the accessible name.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The items in order, three to five. An item has a key, a label, href, an icon and optionally count and disabled.
+  current:
+    type: string
+    default: null
+    description: Key of the item where the user is. The parent (router) decides it; BottomNav never moves it itself.
+    change: fixed
+    rationale: The current state is part of the navigation accessibility contract.
+  label:
+    type: string
+    default: Main
+    description: Accessible name of the navigation landmark (localized by the app).
+
+events:
+  onNavigate:
+    description: An item was activated. Navigation to its href happens as with Link (the router may take it over); the parent then moves current.
+    payload: { key: key }
+    change: fixed
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  current:
+    from: NAV-04
+    priority: 30
+    description: The item's key equals current.
+    change: fixed
+  disabled:
+    from: PRI-12
+    priority: 40
+    suppresses: [hover, pressed, focusVisible]
+    description: The item is disabled; it stays visible, cannot be activated and drops out of the tab order.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+      background: "{color.bg.default}"
+    list:
+      direction: horizontal
+      align: stretch
+      justify: between
+      width: fill
+      height: "{size.bottomNav.height}"
+    item:
+      direction: vertical
+      align: center
+      justify: center
+      gap: "{space.1}"
+      width: fill
+      foreground: "{color.fg.muted}"
+      typography: "{typography.label.sm}"
+      textDecoration: none
+      transition: "{motion.transition.fast}"
+    iconWrap:
+      paddingX: "{space.4}"
+      paddingY: "{space.1}"
+      radius: "{radius.full}"
+      background: "{color.intent.neutral.ghost.bg}"
+    icon:
+      iconSize: "{size.icon.md}"
+  states:
+    hover:
+      item:
+        foreground: "{color.fg.default}"
+    pressed:
+      iconWrap:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focusVisible:
+      item:
+        focusRing: "{focus.ring.default}"
+    current:
+      item:
+        foreground: "{color.fg.default}"
+      iconWrap:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    disabled:
+      item:
+        opacity: "{opacity.disabled}"
+
+behaviors:
+  - id: BHV-01
+    description: Press, hover and focus of each item through Link (Pressable).
+
+a11y:
+  role: navigation
+  accessibleName:
+    required: false   # label defaults to the localized "Main"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the enabled items in order.
+    - keys: [Enter]
+      action: Follows the focused item (Link contract). Space does not activate a link.
+  attributes:
+    - name: current
+      value: true
+      target: item
+      when: { $state: current }
+    - name: disabled
+      value: true
+      target: item
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The root is a navigation landmark named by label and the items are a list of links. Each item is named by its
+    label followed by the badge text ("Inbox 3"); the icon is decorative. The current item carries the current state,
+    shown by the filled pill besides color. On iOS and Android the bar is read as a row of links (no landmark); the
+    system tab bar conventions (selected trait) come from the profile.
+
+invariants:
+  - id: landmark-and-list
+    rule: The root is a navigation landmark named by label and the items are a list of links.
+  - id: item-name
+    rule: Each item is named by its label, followed by the badge text when it has a count; the icon is not part of the name.
+  - id: one-current
+    rule: Only the item whose key equals current carries the current state.
+  - id: current-not-color-only
+    rule: The current item's icon sits in a filled pill, so the state is never told by color alone.
+  - id: parent-decides-current
+    rule: Activating an item fires onNavigate with its key and never moves current inside BottomNav.
+  - id: disabled-item
+    rule: A disabled item stays visible, does not fire onNavigate and is skipped by Tab.
+  - id: labels-visible
+    rule: Every item shows its label below its icon.
+  - id: even-width
+    rule: The items share the width of the bar evenly and the bar has the size.bottomNav.height height above the bottom safe area.
+  - id: item-count
+    rule: The bar holds three to five items.
+    verifiedBy: review
+
+mustNot:
+  - Hide labels or show them only on the current item.
+  - Put more than five or fewer than three destinations into the bar; more belong in a SideNav or a More screen.
+  - Use the bar for actions (compose, filter); those are Buttons or a floating action.
+  - Move current from inside after a press; the parent decides it.
+  - Let the bar sit under the system home indicator or gesture area.
+
+fixture:
+  description: >
+    Items Home (key home, href /, icon info), Search (search, /search, icon search), Inbox (inbox, /inbox, icon inbox,
+    count 3) and Files (files, /files, icon file, disabled). Links do not leave the test page.
+  parts:
+    items: The four items.
+    home: The item Home.
+    search: The item Search.
+    inbox: The item Inbox.
+    files: The item Files.
+
+platforms:
+  react:
+    element: nav
+    notes: nav with aria-label, ul/li of links; the current link aria-current="page"; a disabled item aria-disabled without href. Bottom padding env(safe-area-inset-bottom).
+  angular:
+    notes: Items are directives on the project's elements with a fixed selector ([mfBottomNavItem]), found in the projected DOM like Tabs.
+  react-native:
+    notes: View with role navigation; items are Pressables with role link and accessibilityState selected for current (profile). Bottom inset from the safe area.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack of Buttons with .accessibilityAddTraits([.isLink]) and .isSelected for current; .safeAreaInset(edge: .bottom)" }
+    notes: A system TabView owns its own screens; BottomNav is the plain bar for apps that route themselves.
+  compose:
+    implementation:
+      - { library: Compose, api: "Row of items with Modifier.selectable / semantics { selected = current }; WindowInsets.navigationBars padding" }
+  figma:
+    componentSetName: BottomNav
+    unsupportedProps: [children, current, label]
+    notes: One component with four sample items, the first current; an Item component with state current.
+
+conformance:
+  - id: landmark
+    title: The bar is a navigation landmark with a list of links named by their labels.
+    covers: [landmark-and-list, item-name, labels-visible]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: navigation }
+      - { expect: accessibleName, value: Main }
+      - { expect: role, target: list, value: list }
+      - { expect: role, target: home, value: link }
+      - { expect: accessibleName, target: home, value: Home }
+      - { expect: accessibleName, target: inbox, value: Inbox 3 }
+
+  - id: current
+    title: The item with the current key carries the current state.
+    covers: [one-current, current-not-color-only]
+    given: { children: items, current: search }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: search, name: current, value: true }
+      - { expect: attribute, target: home, name: current, value: false }
+      - { expect: state, target: search, name: current, active: true }
+
+  - id: navigate
+    title: Activating an item fires onNavigate with its key and does not move current.
+    covers: [parent-decides-current]
+    given: { children: items, current: home }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: inbox }
+      - { expect: event, name: onNavigate, times: 1, with: { key: inbox } }
+      - { expect: attribute, target: inbox, name: current, value: false }
+      - { do: setProps, props: { current: inbox } }
+      - { expect: attribute, target: inbox, name: current, value: true }
+
+  - id: disabled-item
+    title: A disabled item does not navigate.
+    covers: [disabled-item]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: files, name: disabled, value: true }
+      - { do: press, target: files }
+      - { expect: event, name: onNavigate, times: 0 }
+
+  - id: disabled-skipped
+    title: Tab skips a disabled item.
+    covers: [disabled-item]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: inbox }
+      - { do: tab }
+      - { expect: focused, target: files, value: false }
+
+  - id: even-width
+    title: The items sit side by side in one row.
+    covers: [even-width]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: geometry, target: home, relation: before, of: search }
+      - { expect: geometry, target: search, relation: before, of: inbox }
+
+  - id: tokens
+    title: The bar height, the default surface and the current pill (also applies to Figma).
+    covers: [even-width, current-not-color-only]
+    given: { children: items, current: home }
+    steps:
+      - { do: render }
+      - { expect: style, target: list, property: height, value: "{size.bottomNav.height}" }
+      - { expect: style, property: background, value: "{color.bg.default}" }
+      - { expect: style, target: home, property: width, value: fill }
+      - { expect: present, target: divider, value: true }

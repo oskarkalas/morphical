@@ -13,6 +13,15 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- Specs for D10: NAV-01 TopBar, NAV-02 SideNav, NAV-04 BottomNav, NAV-20 PageHeader, LAY-01 AppShell and LAY-02
+  Page, all with guardrails (◐ in the catalog). AppShell switches the SideNav between a permanent column and a modal
+  Drawer at navBreakpoint (MediaQuery) and drives the TopBar's menu button (expanded from navOpen); a destination
+  activated in the drawer closes it. PageHeader takes focus on its level 1 title with focusOnMount after client-side
+  navigation; Page passes it through. Catalog dependencies refined: SideNav uses Collapsible (not Accordion) for its
+  groups, BottomNav its own stacked item (Link, Icon, Badge) instead of NavItem, AppShell adds Drawer, SkipLink and
+  MediaQuery; the frame edges are Dividers.
+- Abstract landmark roles `banner`, `main`, `complementary` and `contentInfo`, translated in every code profile (iOS
+  and Android: none); tokens `size.topBar.height`, `size.sideNav.width`, `size.bottomNav.height`; icon `menu`.
 - D9 on React, Angular and React Native: Calendar, DateField and DatePicker (☑ in the catalog; React 617,
   Angular 619, React Native 413 passed and 199 untestable). Dates are ISO strings with UTC date math; first day of the
   week from Intl week info (a region table where the engine has none). DatePicker on React Native uses the datePicker

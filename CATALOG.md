@@ -204,10 +204,10 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| NAV-01 | TopBar / AppBar | App top bar (logo, navigation, actions, user) | PRI-02, ACT-02 | 1 | ☐ |
-| NAV-02 | SideNav / Sidebar | Side navigation, collapsible, sections, nesting | NAV-10, DAT-13 | 1 | ☐ |
+| NAV-01 | TopBar / AppBar | App top bar (logo, navigation, actions, user) | PRI-02, ACT-02, PRI-07 | 1 | ◐ |
+| NAV-02 | SideNav / Sidebar | Side navigation, sections, collapsible groups | NAV-10, DAT-14, PRI-07 | 1 | ◐ |
 | NAV-03 | NavigationRail | Narrow side rail with icons (tablet/desktop) | NAV-10, OVL-02 | 2 | ☐ |
-| NAV-04 | BottomNav / TabBar | Bottom navigation (mobile) | NAV-10, DAT-03 | 1 | ☐ |
+| NAV-04 | BottomNav / TabBar | Bottom navigation (mobile) | TYP-05, PRI-15, DAT-03, PRI-07 | 1 | ◐ |
 | NAV-05 | Tabs | Tabs (line/enclosed/pill), lazy panels (overflow via BHV-20 in phase 2) | BHV-07, BHV-09, PRI-12 | MVP | ☑ |
 | NAV-06 | Breadcrumbs | Breadcrumbs with collapsing | TYP-05, OVL-04, ACT-02, PRI-15 | 1 | ☑ |
 | NAV-07 | Pagination | Pagination (numbers, prev/next, page size) | ACT-01, SEL-05 | 1 | ◐ |
@@ -223,7 +223,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | NAV-17 | CommandPalette | Global command search (⌘K) | OVL-07, SEL-09, BHV-15 | 2 | ☐ |
 | NAV-18 | BackButton | Back that respects platform conventions | ACT-01 | 1 | ◐ |
 | NAV-19 | LinkList / FooterNav | Grouped links (footer, sitemap) | TYP-05, TYP-09 | 2 | ☐ |
-| NAV-20 | PageHeader | Page title, breadcrumbs, description, actions, tabs | TYP-02, NAV-06, NAV-05, ACT-03 | 1 | ☐ |
+| NAV-20 | PageHeader | Page title, breadcrumbs, description, actions, tabs | TYP-02, NAV-06, NAV-05, ACT-03 | 1 | ◐ |
 
 ## 9. Overlays (OVL)
 
@@ -336,8 +336,8 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| LAY-01 | AppShell | App shell: header, sidebar, main, aside, footer | NAV-01, NAV-02, PRI-09 | 1 | ☐ |
-| LAY-02 | Page | Page content with PageHeader and sections | NAV-20, PRI-02 | 1 | ☐ |
+| LAY-01 | AppShell | App shell: header, sidebar, main, aside, footer | NAV-01, NAV-02, PRI-09, OVL-09, NAV-16, BHV-23 | 1 | ◐ |
+| LAY-02 | Page | Page content with PageHeader and sections | NAV-20, PRI-02 | 1 | ◐ |
 | LAY-03 | Section | Section with title, description and actions | TYP-02, PRI-02 | 1 | ◐ |
 | LAY-04 | SplitView / ResizablePanels | Split panels with resizable size | BHV-18 | 2 | ☐ |
 | LAY-05 | MasterDetail | List + detail (responsive stack on mobile) | LAY-04, DAT-07 | 2 | ☐ |

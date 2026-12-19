@@ -54,6 +54,10 @@ semantics:
     article: { na: "iOS has no article role, the content is a regular container." }
     navigation: { na: "iOS has no navigation landmark; the items are links or buttons in a regular container." }
     region: { na: "iOS has no region landmark; the heading of the section carries the structure (rotor by headings)." }
+    banner: { na: "iOS has no banner landmark; the top bar is read in order before the content." }
+    main: { na: "iOS has no main landmark; the screen content is the main content." }
+    complementary: { na: "iOS has no complementary landmark; the aside is read in order after the main content." }
+    contentInfo: { na: "iOS has no content info landmark; the footer is read in order at the end." }
     none: [other, staticText]
   states:
     disabled: isEnabled

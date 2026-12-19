@@ -243,6 +243,14 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 80, md: 100, lg: 140 } }
 
+  # App frame (D10): TopBar height (NAV-01), the width of a permanent SideNav (NAV-02) and the BottomNav height
+  # (NAV-04, without the system safe area inset). Independent of density.
+  - type: dimension
+    set:
+      size.topBar.height: { fn: grid, units: 16 }
+      size.sideNav.width: { fn: grid, units: 64 }
+      size.bottomNav.height: { fn: grid, units: 20 }
+
   # Width of a Toast (FBK-03) in the ToastProvider region (SYS-05). On a narrower display the toast takes the window width.
   - type: dimension
     set:

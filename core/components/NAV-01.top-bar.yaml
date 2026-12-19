@@ -1,0 +1,288 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-01
+name: TopBar
+kind: component
+version: 0.1.0
+phase: "1"
+status: draft
+summary: The app's top bar, a banner landmark with the brand at the start, optional main navigation and actions at the end, and a menu button for a collapsed side navigation.
+description: >
+  The row at the top of every screen of an app: the brand (Logo, MED-12, or the app name) at the start, an optional
+  set of NavItems (NAV-10) in a navigation landmark, and actions at the end (IconButtons, a search field, the user's
+  avatar menu). With menu set it starts with an IconButton (ACT-02) with the icon menu that opens a side navigation
+  hidden on narrow windows; the bar only reports the press and shows the expanded state it is given, the shell owns the
+  drawer. Inside an AppShell (LAY-01) the shell supplies menu, menuExpanded and onMenuPress while its side navigation
+  is a drawer. The bar has its own surface and a bottom border; pinning it while the content scrolls is the shell's
+  job. A page title with breadcrumbs and page actions is PageHeader (NAV-20).
+rationale: >
+  The top of an app is a landmark people return to on every screen; fixing its order (menu, brand, navigation,
+  actions), its landmark and the menu button contract keeps it predictable whichever product builds it.
+
+dependsOn:
+  - PRI-02   # Stack – the row and its groups
+  - ACT-02   # IconButton – the menu button
+  - PRI-07   # Divider – bottom edge
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.topBar.height
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-02
+    description: The bar across the full width with its own surface, the row above a divider at its bottom edge.
+    change: fixed
+    rationale: The bar is the banner landmark of the app.
+  row:
+    role: container
+    description: The row of the parts at the top bar height.
+  divider:
+    role: decoration
+    composes: PRI-07
+    description: Decorative subtle line along the bottom edge of the bar.
+  menuButton:
+    parent: row
+    role: control
+    composes: ACT-02
+    description: IconButton with the icon menu (ghost, neutral), first in the row, named by menuLabel.
+    presentWhen: { menu: true }
+    change: fixed
+    rationale: The button reports whether the navigation it controls is open.
+  brand:
+    parent: row
+    role: slot
+    description: The app's logo or name, usually a link to the home page.
+    presentWhen: { brand: { not: null } }
+  nav:
+    parent: row
+    role: container
+    description: Navigation landmark around the main destinations (NavItems in a row), after the brand.
+    presentWhen: { nav: { not: null } }
+  actions:
+    parent: row
+    role: slot
+    description: Actions at the end of the row (IconButtons, search, the user's menu).
+    presentWhen: { actions: { not: null } }
+
+props:
+  brand:
+    type: node
+    default: null
+    description: Logo (MED-12) or the app name, usually a link home.
+  nav:
+    type: node
+    default: null
+    description: The main destinations, NavItems (NAV-10) with orientation horizontal. One of them may be current.
+  navLabel:
+    type: string
+    default: Main
+    description: Accessible name of the navigation landmark (localized by the app). Must differ from other navigation landmarks on the screen.
+  actions:
+    type: node
+    default: null
+  menu:
+    type: boolean
+    default: false
+    description: Shows the menu button that opens a hidden side navigation. An AppShell sets it while its side navigation is a drawer.
+  menuExpanded:
+    type: boolean
+    default: false
+    description: The navigation the menu button controls is open. The owner of that navigation sets it; the bar never sets it itself.
+    change: fixed
+    rationale: The expanded state is part of the menu button contract.
+  menuLabel:
+    type: string
+    default: Open navigation
+    description: Accessible name of the menu button (localized by the app).
+
+events:
+  onMenuPress:
+    description: The menu button was pressed. The owner of the navigation opens or closes it and updates menuExpanded.
+    payload: { pointerType: pointerType }
+    change: fixed
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+    row:
+      direction: horizontal
+      align: center
+      justify: start
+      gap: "{space.inline.md}"
+      width: fill
+      height: "{size.topBar.height}"
+      paddingX: "{space.inset.md}"
+    brand:
+      direction: horizontal
+      align: center
+    nav:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+      width: fill
+    actions:
+      direction: horizontal
+      align: center
+      justify: end
+      gap: "{space.inline.sm}"
+
+a11y:
+  role: banner
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the menu button, the brand link, the navigation items and the actions in this order.
+  attributes:
+    - name: expanded
+      value: $menuExpanded
+      target: menuButton
+  notes: >
+    The bar is the banner landmark of the app (one per screen). The navigation inside is a navigation landmark named by
+    navLabel, so it can be told apart from a side navigation. The menu button is named by menuLabel and carries the
+    expanded state of the navigation it opens. Reading and focus order follow the visual order: menu, brand,
+    navigation, actions. The bottom border is a top edge only for a sighted user; no semantics depend on it.
+
+invariants:
+  - id: banner-landmark
+    rule: The root is the banner landmark.
+  - id: nav-landmark
+    rule: When nav is set, the destinations sit in a navigation landmark named by navLabel.
+  - id: order
+    rule: The menu button, the brand, the navigation and the actions follow in this order in reading and focus order, the actions at the end of the row.
+  - id: menu-button
+    rule: With menu set the first control is an IconButton named by menuLabel that carries the expanded state from menuExpanded and fires onMenuPress on a press; without menu it is absent.
+  - id: owner-decides-expanded
+    rule: Pressing the menu button never changes menuExpanded inside the bar; the owner of the navigation sets it.
+    rationale: Only the owner knows whether the navigation really opened (a drawer, a shell, a router).
+  - id: surface-tokens
+    rule: The row has the size.topBar.height height, the bar the default background and a subtle divider along its bottom edge.
+  - id: one-banner
+    rule: A screen has at most one TopBar.
+    verifiedBy: review
+
+mustNot:
+  - Open or close a drawer inside the bar; it only reports the menu press.
+  - Put the page title or page actions into the bar; those are PageHeader (NAV-20).
+  - Reorder the parts or move the actions before the navigation.
+  - Name two navigation landmarks on one screen the same.
+  - Hide destinations behind the menu button while the window is wide enough to show them.
+
+fixture:
+  description: >
+    A brand link "Acme" (href /), two NavItems Projects (current) and Reports in a row, an IconButton "Notifications"
+    as the action and a focusable element after the bar.
+  parts:
+    logo: Link "Acme" to /.
+    navItems: NavItems Projects (current, href /projects) and Reports (href /reports), orientation horizontal.
+    projects: The NavItem Projects.
+    notifications: IconButton with the icon info named "Notifications".
+    after: Focusable element after the bar.
+
+platforms:
+  react:
+    element: header
+    notes: header with role="banner" (a header inside main or a section is not a banner by itself); the nav part is a nav element with aria-label. The menu button has aria-expanded. Reads an optional AppShell context for menu, menuExpanded and onMenuPress.
+  angular:
+    notes: Host with role banner; the nav part is a nav element with aria-label. Injects an optional AppShell token for the menu button contract.
+  react-native:
+    notes: View with role banner (no landmark on mobile, read in order); the safe area top inset is added above the bar by the shell or the app.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack in the toolbar area, or .toolbar items (.topBarLeading brand, .topBarTrailing actions)" }
+    notes: No banner landmark on iOS; the menu button reports expanded through .accessibilityValue.
+  compose:
+    implementation:
+      - { library: Material 3, api: "TopAppBar layout (navigationIcon = menu button, title = brand, actions)" }
+    notes: No banner landmark on Android; the menu button carries the expanded state through semantics stateDescription.
+  figma:
+    componentSetName: TopBar
+    unsupportedProps: [brand, nav, actions, navLabel, menuLabel, menuExpanded]
+    notes: Variants by menu; brand, nav and actions are slots (instance swap of a placeholder).
+
+conformance:
+  - id: banner
+    title: The bar is the banner landmark with its parts in order and no menu button by default.
+    covers: [banner-landmark, nav-landmark]
+    given: { brand: logo, nav: navItems, actions: notifications }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: banner }
+      - { expect: role, target: nav, value: navigation }
+      - { expect: accessibleName, target: nav, value: Main }
+      - { expect: present, target: menuButton, value: false }
+      - { expect: attribute, target: projects, name: current, value: true }
+
+  - id: focus-order
+    title: Tab moves through the brand, the navigation and the actions in order.
+    covers: [order]
+    given: { brand: logo, nav: navItems, actions: notifications, menu: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: menuButton }
+      - { do: tab }
+      - { expect: focused, target: logo }
+      - { do: tab }
+      - { expect: focused, target: projects }
+      - { do: tab }
+      - { do: tab }
+      - { expect: focused, target: notifications }
+
+  - id: layout
+    title: The navigation follows the brand and the actions sit at the end.
+    covers: [order]
+    given: { brand: logo, nav: navItems, actions: notifications }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: brand, relation: before, of: nav }
+      - { expect: geometry, target: nav, relation: before, of: actions }
+
+  - id: menu-button
+    title: The menu button is named, reports collapsed navigation and fires onMenuPress.
+    covers: [menu-button, owner-decides-expanded]
+    given: { brand: logo, menu: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: menuButton, value: button }
+      - { expect: accessibleName, target: menuButton, value: Open navigation }
+      - { expect: attribute, target: menuButton, name: expanded, value: false }
+      - { do: press, target: menuButton }
+      - { expect: event, name: onMenuPress, times: 1 }
+      - { expect: attribute, target: menuButton, name: expanded, value: false }
+      - { do: setProps, props: { menuExpanded: true } }
+      - { expect: attribute, target: menuButton, name: expanded, value: true }
+
+  - id: custom-labels
+    title: The app's labels name the navigation and the menu button.
+    covers: [nav-landmark, menu-button]
+    given: { nav: navItems, navLabel: Product, menu: true, menuLabel: Show sections }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: nav, value: Product }
+      - { expect: accessibleName, target: menuButton, value: Show sections }
+
+  - id: tokens
+    title: The bar has the top bar height, the default surface and a divider at the bottom (also applies to Figma).
+    covers: [surface-tokens]
+    given: { brand: logo }
+    steps:
+      - { do: render }
+      - { expect: style, target: row, property: height, value: "{size.topBar.height}" }
+      - { expect: style, property: background, value: "{color.bg.default}" }
+      - { expect: style, target: row, property: paddingX, value: "{space.inset.md}" }
+      - { expect: present, target: divider, value: true }
