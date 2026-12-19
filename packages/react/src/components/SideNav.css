@@ -1,0 +1,29 @@
+/* @morphical-generated NAV-02 SideNav 0.1.0 inputs:4a24a1c3e0fcf3ab output:7d04f1dd62adb98e */
+/* Lists without markers; the header and footer keep their size while the list scrolls between them; every item fills
+   the width of the column. */
+@layer mf-base {
+  .mf-SideNav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* Positioned list items, so a fill width resolves against the item's own slot of the column. */
+  .mf-SideNav li {
+    position: relative;
+  }
+  .mf-SideNav .mf-SideNav__column {
+    min-block-size: 0;
+  }
+  .mf-SideNav .mf-SideNav__header,
+  .mf-SideNav .mf-SideNav__footer {
+    flex-shrink: 0;
+  }
+  .mf-SideNav .mf-SideNav__list {
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+  .mf-SideNav .mf-SideNav__item,
+  .mf-SideNav .mf-SideNav__groupItem {
+    inline-size: 100%;
+  }
+}

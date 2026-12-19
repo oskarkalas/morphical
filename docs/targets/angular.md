@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(104 components after session D9, 619 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(110 components after session D10, 659 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -403,6 +403,41 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   with the field; the calendar is `mf-calendar-part` with `mf-Calendar mf-DatePicker__calendar` in Popover's markup.
   The `datePicker` adapter (a test implementation is the fixture's static `adapters`) replaces the popover. Icon has
   `calendar`. The fixtures mark the days and segments by their accessible name after render.
+- **TopBar (NAV-01):** a `header` with role banner; the menu button is `mf-close-button-part` (icon menu, IconButton's
+  ghost neutral data attributes) with aria-expanded from menuExpanded; a press only emits `menuPress`. The brand, nav
+  (a `nav` named by navLabel) and actions parts exist only with content (`mfPresent`); the actions keep the end of the
+  row with `margin-inline-start: auto`. The menu contract of an owner comes through `topBarMenuScope` (`domScope`):
+  inside an AppShell the shell's menu, expanded state and press replace the inputs (`ownValues`). Icon has `menu`.
+- **SideNav (NAV-02), BottomNav (NAV-04):** items are the app's list items with fixed selectors: `li[mfSideNavItem]`
+  (key, `href`, `icon`, `count`, `disabled`; the content is the label), `li[mfSideNavGroup]` (key, `label`,
+  `collapsible`, `defaultOpen`) and `li[mfBottomNavItem]` (key, `href`, `icon`, `count`, `disabled`). An item draws its
+  link inside the list item: SideNav's NavItem's markup with orientation vertical (states and data attributes from
+  NavItem's contract through `resolveContract`), BottomNav's the item with the iconWrap pill, icon, badge and label,
+  named by label then badge through `aria-labelledby` (the badge comes first in the DOM). A group holds its items in the
+  app's own inner `ul` (an `li` cannot be written directly inside an `li` in an Angular template: the parser closes the
+  first one), which the group marks as the groupList part and names by its label or trigger after every render. A
+  collapsible group is Collapsible's markup on `presence()`; it starts open when it holds the current item (latched once
+  its SideNav is known). Items and groups find their nav through `domScope` (items of a closed group are out of the
+  document, so they read it through their group, reached by DI because both are declared in the same template). The
+  list items are `position: relative` (the fill width probe resolves against them). SideNav fires the bubbling DOM event
+  `SIDE_NAV_NAVIGATE_EVENT` (`mfsidenavnavigate`) on its root after `navigate`.
+- **PageHeader (NAV-20), Page (LAY-02):** the markup is the internal component `mf-page-header-part`
+  (`MfPageHeaderPart` in `PageHeader.ts`); PageHeader and Page re-project their `[mfBreadcrumbs]`, `[mfActions]`,
+  `[mfTabs]` content into it with `ngProjectAs`. The title is an h1 with Heading's markup (size xl, aria-level 1); with
+  focusOnMount it has tabindex -1 and gets focus in `afterNextRender` (once, on mount). The generated `inline-size: 100%`
+  of the heading group would always wrap the actions to a second line in the wrapping title row, so PageHeader's own CSS
+  makes it `flex: 1 1 auto` (it grows into the space the actions leave and takes the whole row once they wrap); the
+  title row is `position: relative` for the fill probe.
+- **AppShell (LAY-01):** SkipLink's markup with the part class `mf-AppShell__skipLink` on the link (the focus target),
+  the header pinned (`position: sticky`, sticky layer), the body (`position: relative`) with the sidebar column (sticky
+  below the measured header height, `--mf-app-shell-header-size`), `main` with Container's markup (id, tabindex -1, the
+  skip target), `aside` (complementary) and `footer` (contentinfo). The size class is `windowSizeClass()`; nothing opens
+  before the first measurement. The navigation drawer is Drawer's markup and behaviors (modal, start edge, title
+  navLabel). The sidebar content is one template shown in one place at a time (column or drawer); to learn whether
+  projected `[mfSidebar]` content exists, it is first rendered into a hidden holder that is taken out of the document
+  after render. The shell provides `topBarMenuScope` on its host and closes the drawer on the SideNav's
+  `mfsidenavnavigate` event, which bubbles from the drawer's layer (DI and a DOM scope lookup from the shell do not reach
+  a SideNav that is the app's content inside a portal).
 - **Checkbox (SEL-01):** `checked` is an interaction state from ControllableState, merged with the pointer states into
   `interaction` by an `effect`.
 
@@ -434,6 +469,9 @@ only mounting differs:
   `children` (or projected named content) with `setProps` fails with an error (none does today).
 - `unmountComponent` (the `unmount` step of a scenario) destroys the component under test and its projected content
   views, the fixture stays; `unmount` then cleans up the rest.
+- A scenario with steps before `render` (resize, focus on a scene element) mounts with `{ deferred: true }`: the scene and
+  the fixture are rendered without the component, and `render()` (the render step) creates it (as on React).
+- `expectFocused(…, false)` passes when the target is not in the tree (the items of a closed group).
 - `unmount` destroys the component, the fixture views, the fixture and the scene and resets `TestBed`.
 
 **Fixture** (`src/fixtures/<Name>.fixture.ts`, default export): a standalone component. Each spec fixture part is an
@@ -510,6 +548,14 @@ empty probe has nothing to fit).
 - Targets inside another component's template (a toast's root and close button) cannot carry `data-fixture` from the
   fixture with every `hostAttributes` idiom: the ToastProvider fixture marks them by their title after render; the
   OverlayProvider fixture uses its own content elements inside the Dialog and Popover as `dialogPanel` and `popoverPanel`.
+- Angular's template parser implicitly closes an open `li` when another `li` starts inside it (HTML's optional end tag
+  rule), so nested list items need their own `ul` in between (SideNav groups).
+- A template reference variable named like an input (`#title` next to a `title` input) shadows the input in the
+  template: "This expression is not callable".
+- A fixture element before the component that a scenario focuses before render (`before`) has tabindex -1, otherwise the
+  first Tab lands on it.
+- Parts drawn inside composed components that move between places (a TopBar's menu button, a SideNav in the drawer's
+  layer) are marked by the fixture with a `MutationObserver` on the document (AppShell, SideNav, BottomNav fixtures).
 - `hidden-but-present` (PRI-14) passes even with `display: none`, because the name is computed from the DOM;
   `reachable-by-tab` is the scenario that catches it (same on React).
 

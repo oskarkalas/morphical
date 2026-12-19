@@ -190,6 +190,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/angular/src/components/AppShell.css": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "a4e40b5fdb80351e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/angular/src/components/AppShell.ts": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "79c532c15e64c519",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/angular/src/components/AspectRatio.css": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -261,6 +279,24 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/angular/src/components/BottomNav.css": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "a479917a496dfa72",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/angular/src/components/BottomNav.ts": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "f2667c22ddadcbda",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/components/Box.ts": {
       "id": "PRI-01",
@@ -753,18 +789,18 @@
       "version": "0.3.0",
       "inputs": "47ba15022b3da8fe",
       "output": "6e6e8c010cc1079b",
-      "model": null,
+      "model": "claude-opus-5-5",
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/components/Icon.ts": {
       "id": "PRI-15",
       "version": "0.3.0",
       "inputs": "47ba15022b3da8fe",
-      "output": "58d14644640d6b54",
-      "model": null,
+      "output": "50ebb35962c50a70",
+      "model": "claude-opus-5-5",
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/components/IconButton.ts": {
       "id": "ACT-02",
@@ -1027,6 +1063,33 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/angular/src/components/Page.ts": {
+      "id": "LAY-02",
+      "version": "0.1.0",
+      "inputs": "5799e6836ea34f6e",
+      "output": "bf956529be94626f",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/angular/src/components/PageHeader.css": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "dac33dd48e181fc9",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/angular/src/components/PageHeader.ts": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "28377bc2860be5ae",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/angular/src/components/Pagination.css": {
       "id": "NAV-07",
       "version": "0.1.0",
@@ -1242,6 +1305,24 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/SideNav.css": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "7ecef44ceecb6b1c",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/angular/src/components/SideNav.ts": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "5a4bce63fb2fce59",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/components/Skeleton.css": {
       "id": "FBK-09",
@@ -1621,6 +1702,24 @@
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/TopBar.css": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "e1dfa9424ed70a85",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/angular/src/components/TopBar.ts": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "19944ab964f6e712",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/angular/src/components/Transition.css": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -1693,6 +1792,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/angular/src/fixtures/AppShell.fixture.ts": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "9aeaa224869fa522",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/angular/src/fixtures/AspectRatio.fixture.ts": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -1728,6 +1836,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/angular/src/fixtures/BottomNav.fixture.ts": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "7347b05248641cfc",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/fixtures/Breadcrumbs.fixture.ts": {
       "id": "NAV-06",
@@ -1986,9 +2103,9 @@
       "version": "0.3.0",
       "inputs": "47ba15022b3da8fe",
       "output": "ff71b1ee83b8580a",
-      "model": null,
+      "model": "claude-opus-5-5",
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/fixtures/IconButton.fixture.ts": {
       "id": "ACT-02",
@@ -2143,6 +2260,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/angular/src/fixtures/Page.fixture.ts": {
+      "id": "LAY-02",
+      "version": "0.1.0",
+      "inputs": "5799e6836ea34f6e",
+      "output": "016e3385a9574898",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/angular/src/fixtures/PageHeader.fixture.ts": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "1cb0cfee2c7e9db9",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/angular/src/fixtures/Pagination.fixture.ts": {
       "id": "NAV-07",
       "version": "0.1.0",
@@ -2259,6 +2394,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/SideNav.fixture.ts": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "a5b5138a6db435dd",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/fixtures/Skeleton.fixture.ts": {
       "id": "FBK-09",
@@ -2421,6 +2565,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/TopBar.fixture.ts": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "2803d4daa4aead7b",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/angular/src/fixtures/Transition.fixture.ts": {
       "id": "PRI-17",
@@ -3529,6 +3682,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react-native/src/components/AppShell.tsx": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "963bbd452f9829e2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react-native/src/components/AspectRatio.tsx": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -3573,6 +3735,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react-native/src/components/BottomNav.tsx": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "dbc587ee8d675d46",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react-native/src/components/Box.tsx": {
       "id": "PRI-01",
@@ -4069,6 +4240,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react-native/src/components/Page.tsx": {
+      "id": "LAY-02",
+      "version": "0.1.0",
+      "inputs": "5799e6836ea34f6e",
+      "output": "bee7139665b385f0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react-native/src/components/PageHeader.tsx": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "f0e8c9cff02fa44e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react-native/src/components/Pagination.tsx": {
       "id": "NAV-07",
       "version": "0.1.0",
@@ -4194,6 +4383,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/react-native.md",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/SideNav.tsx": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "0ad44bca3c8d906f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react-native/src/components/Skeleton.tsx": {
       "id": "FBK-09",
@@ -4411,6 +4609,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/TopBar.tsx": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "90c2f5158ba7012d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react-native/src/components/Transition.tsx": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -4465,6 +4672,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react-native/src/fixtures/AppShell.fixture.tsx": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "59e3e386ef37d4a0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react-native/src/fixtures/AspectRatio.fixture.tsx": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -4500,6 +4716,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react-native/src/fixtures/BottomNav.fixture.tsx": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "e3cbe90098ebd004",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react-native/src/fixtures/Breadcrumbs.fixture.tsx": {
       "id": "NAV-06",
@@ -4915,6 +5140,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react-native/src/fixtures/Page.fixture.tsx": {
+      "id": "LAY-02",
+      "version": "0.1.0",
+      "inputs": "5799e6836ea34f6e",
+      "output": "dc6102949387014d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react-native/src/fixtures/PageHeader.fixture.tsx": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "f953beb34a79ee44",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react-native/src/fixtures/Pagination.fixture.tsx": {
       "id": "NAV-07",
       "version": "0.1.0",
@@ -5031,6 +5274,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/react-native.md",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/fixtures/SideNav.fixture.tsx": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "58a77d00cd7eefd9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react-native/src/fixtures/Skeleton.fixture.tsx": {
       "id": "FBK-09",
@@ -5184,6 +5436,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/fixtures/TopBar.fixture.tsx": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "840039f1d5bdc3f0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react-native/src/fixtures/Transition.fixture.tsx": {
       "id": "PRI-17",
@@ -5392,6 +5653,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/components/AppShell.css": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "beee547c5c2205a0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react/src/components/AppShell.tsx": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "1113efc0c69c1e33",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react/src/components/AspectRatio.css": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -5472,6 +5751,24 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/components/BottomNav.css": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "bdf0f30a3730f069",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react/src/components/BottomNav.tsx": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "b95158c7e6f22541",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react/src/components/Box.tsx": {
       "id": "PRI-01",
@@ -6256,6 +6553,33 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/components/Page.tsx": {
+      "id": "LAY-02",
+      "version": "0.1.0",
+      "inputs": "5799e6836ea34f6e",
+      "output": "08718e48381a654c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react/src/components/PageHeader.css": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "a978abea7770b01c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react/src/components/PageHeader.tsx": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "dd50a216798e9a69",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react/src/components/Pagination.css": {
       "id": "NAV-07",
       "version": "0.1.0",
@@ -6454,6 +6778,24 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/SideNav.css": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "7d04f1dd62adb98e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react/src/components/SideNav.tsx": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "23376bdbc40c02da",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react/src/components/Skeleton.css": {
       "id": "FBK-09",
       "version": "0.1.0",
@@ -6477,18 +6819,18 @@
       "version": "0.1.0",
       "inputs": "96d90c3ff1cb6ca0",
       "output": "8bb4e6fc401abca6",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react/src/components/SkipLink.tsx": {
       "id": "NAV-16",
       "version": "0.1.0",
       "inputs": "96d90c3ff1cb6ca0",
-      "output": "e30f1cd06a8d257e",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "output": "3891fa7dee40f617",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react/src/components/Slider.css": {
       "id": "SEL-13",
@@ -6832,6 +7174,24 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/TopBar.css": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "8f1ede9d1b3ea3ec",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react/src/components/TopBar.tsx": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "0805252ad34de01a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react/src/components/Transition.css": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -6904,6 +7264,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/fixtures/AppShell.fixture.tsx": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "4c351f7e776b275d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react/src/fixtures/AspectRatio.fixture.tsx": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -6939,6 +7308,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/fixtures/BottomNav.fixture.tsx": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "27a688d8eadacdc3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react/src/fixtures/Breadcrumbs.fixture.tsx": {
       "id": "NAV-06",
@@ -7354,6 +7732,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/fixtures/Page.fixture.tsx": {
+      "id": "LAY-02",
+      "version": "0.1.0",
+      "inputs": "5799e6836ea34f6e",
+      "output": "e424f5390be08117",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
+    "packages/react/src/fixtures/PageHeader.fixture.tsx": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "5a8c2fd502a2b4dd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react/src/fixtures/Pagination.fixture.tsx": {
       "id": "NAV-07",
       "version": "0.1.0",
@@ -7471,6 +7867,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/fixtures/SideNav.fixture.tsx": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "8933edaca3bf98e8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
+    },
     "packages/react/src/fixtures/Skeleton.fixture.tsx": {
       "id": "FBK-09",
       "version": "0.1.0",
@@ -7485,9 +7890,9 @@
       "version": "0.1.0",
       "inputs": "96d90c3ff1cb6ca0",
       "output": "694be73730fd203c",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react/src/fixtures/Slider.fixture.tsx": {
       "id": "SEL-13",
@@ -7632,6 +8037,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/TopBar.fixture.tsx": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "f940af615835a043",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-19"
     },
     "packages/react/src/fixtures/Transition.fixture.tsx": {
       "id": "PRI-17",
@@ -8293,6 +8707,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "543391b"
+    "morphical": "cdfa0f1"
   }
 }

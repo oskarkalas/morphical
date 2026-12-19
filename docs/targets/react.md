@@ -232,6 +232,24 @@ the logic. It is LLM output with a header and hash.
   the DateField frame and the calendar IconButton, passed to DateField through `renderField`, so the label and the
   messages stay outside the row; the button triggers a Popover (`triggerProps={}`, attributes through `buttonProps`)
   whose initial focus is the calendar's tab stop, or calls the `datePicker` adapter instead.
+- **App frame (D10):** TopBar is a `header` with an explicit `role="banner"`, the nav part a `nav` named by
+  `navLabel`, the menu button an IconButton with `aria-expanded` through `buttonProps`. SideNav and BottomNav are `nav`
+  elements with `ul`/`li` lists; their items are `SideNavItem` / `SideNavGroup` (`listProps` to the group's list,
+  `toggleProps` to a collapsible group's trigger) and `BottomNavItem` elements. A SideNav group list is named by
+  `aria-labelledby` (the plain label or the Collapsible trigger through `triggerId`); a collapsible group holding the
+  current key starts open (`defaultOpen`). BottomNav items are links written with `useLink` like NavItem; the badge sits
+  on the icon before the label, so a counted item gets `aria-label` "label count". Their list items are positioned,
+  so a fill width resolves against the item's slot. PageHeader is a `div` (a `header` outside `main` would be a
+  banner); its heading group is `flex: 1 1 max-content`, so it grows into the space the actions leave and takes its own
+  line when they do not fit; with `focusOnMount` an effect gives the h1 `tabindex -1` and focuses it once (no ring on
+  `:focus`). AppShell supplies the TopBar menu contract through `TopBarMenuContext` (exported by TopBar) and closes the
+  drawer through `SideNavNavigatedContext` (exported by SideNav, provided only around the drawer's content); both
+  components read them optionally. The sidebar renders only from `navBreakpoint` up (window size class); below it the
+  same node goes into a modal start Drawer titled `navLabel`, and growing past the breakpoint closes an open drawer (a
+  transition from collapsed, not on mount). The header and the sidebar are sticky on the sticky layer; the sidebar sits
+  below the header's measured height (`--mf-app-shell-header-size`). `main` has an id and `tabindex -1` (SkipLink
+  target; SkipLink takes `linkClassName`, so the AppShell part class is on the focusable link), the aside an explicit
+  `role="complementary"`, the footer `role="contentinfo"`.
 - **Icons:** abstract name → lucide through a map in `Icon.tsx` (`close` → X, `alertCircle` → CircleExclamationPoint,
   `alertTriangle`, `checkCircle`), others PascalCase.
 - **Fill in a scenario:** a `width` or `height` `fill` check compares with an absolutely positioned probe, which sizes against the
@@ -264,6 +282,12 @@ Parts the component renders itself (Calendar days, DateField segments) cannot ca
 them in `names` (part → accessible name, or several names when the scenario's locale changes it), and the harness finds
 the first element with that name (elements with a role, a label, form controls and table cells), in the scene first,
 then in the document.
+
+**Steps before `render`** (a `resize`, a `focus` on a scene element) run before the component mounts: the
+generator passes `{ deferred: true }` to `mount`, which renders the scene without the component, and the `render`
+step becomes `h.render()`. A scene element focused before the render that must not be a tab stop has `tabindex -1`
+(PageHeader's and Page's `before`). `focused: false` on a target that is not in the tree passes (the items of a closed
+group).
 
 The test page must not navigate away: for the duration of the test, the harness cancels navigation through the Navigation API (`navigate`).
 The component still sees an uncanceled `click` on the link.

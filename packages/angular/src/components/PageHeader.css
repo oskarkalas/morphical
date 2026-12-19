@@ -1,0 +1,26 @@
+/* @morphical-generated NAV-20 PageHeader 0.1.0 inputs:97dcb1fb6ad0380d output:dac33dd48e181fc9 */
+/* The heading group takes the space of the title row the actions leave: it grows from the width of its text, so the
+   actions stay at the end of the row while both fit, and once they do not the group takes the full row (the actions wrap
+   below it) and its text wraps inside it. The title row is the positioned box the group fills. The title shows no focus
+   ring for the programmatic focus of focusOnMount; the description has no paragraph margins. */
+@layer mf-base {
+  .mf-PageHeader .mf-PageHeader__titleRow {
+    position: relative;
+  }
+  .mf-PageHeader .mf-PageHeader__headingGroup {
+    flex: 1 1 auto;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+  .mf-PageHeader .mf-PageHeader__title {
+    overflow-wrap: anywhere;
+    outline: none;
+  }
+  .mf-PageHeader .mf-PageHeader__description {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-PageHeader .mf-PageHeader__actions {
+    flex-shrink: 0;
+  }
+}

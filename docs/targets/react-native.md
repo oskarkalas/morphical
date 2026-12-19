@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 104 components (34 MVP plus phase 1 up to session D9), 381 scenarios full, 32 partial, 6 N/A and 194 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 110 components (34 MVP plus phase 1 up to session D10), 400 scenarios full, 33 partial, 7 N/A and 215 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -216,6 +216,37 @@ in the order of `formatToParts`. DatePicker (DTM-05) puts the calendar IconButto
 `mfEnd`) as a Popover trigger; IconButton passes `aria-expanded` from a cloning Popover to its pressable. With the app's
 `datePicker` adapter (its system picker module; the package has no native date picker dependency) the button calls the
 adapter instead of opening the Popover and accepts only an ISO answer; a Promise answer is awaited.
+
+**D10.** The app frame. TopBar (NAV-01) is a View with the `banner` role (the landmark roles banner, main,
+complementary and contentinfo are role prop values; iOS and Android have no landmarks and read in order), its navigation
+a View with the `navigation` role named by navLabel; the menu button is a ghost IconButton with the icon `menu` carrying
+`aria-expanded`. SideNav (NAV-02) and BottomNav (NAV-04) take markers (`SideNavItem`, `SideNavGroup`, `BottomNavItem`,
+keyed by `id`); SideNav renders vertical NavItems in `listitem` Views, a plain group's list is named by `aria-label`
+(iOS has no labelledby), a collapsible group is a Collapsible that starts open when it holds the current key; the list
+scrolls in a ScrollView between the header and the footer. BottomNav items are its own link Pressables (Link's role,
+the bar's tokens) whose testID tag comes from the marker; the icon and the badge are hidden, the name is label plus
+count. Composition with AppShell (LAY-01) goes through two contexts exported by the lower components:
+`TopBarMenuContext` (menu, menuExpanded, onMenuPress) and `SideNavContext` (onNavigated, which closes the drawer); both
+components work standalone without them. AppShell takes the size class from `useMediaQuery` (useWindowDimensions against
+the breakpoint tokens): inline the sidebar is a column, collapsed it lives in a modal start Drawer titled navLabel that
+is unmounted while closed, and growing past navBreakpoint closes an open drawer. The main content (a `main` View around
+a Container) and, while collapsed, the aside scroll in a ScrollView between the pinned header and footer; SkipLink is
+rendered but draws only on React Native for Web. **Safe area:** React Native core has no safe area API and the package
+adds no native dependency, so `runtime.ts` has `MorphicalSafeAreaContext` (default all 0) that the app fills once from
+its own module (`value={useSafeAreaInsets()}` with react-native-safe-area-context). AppShell pads the top inset above
+the header, the bottom inset below the footer (or at the end of the scroll content), the side insets on the root, and
+provides all 0 to its subtree; a standalone BottomNav pads the bottom inset itself. PageHeader (NAV-20) wraps its Heading
+(level 1, which React Native cannot express) in one accessible View with the heading role named by the title, not a
+keyboard stop (`focusable={false}`, `tabIndex={-1}`); focusOnMount calls `AccessibilityInfo.setAccessibilityFocus` on it
+once in a mount effect. Page (LAY-02) passes focusOnMount through.
+
+Fixture parts that a composed component renders (the TopBar's menu button inside AppShell, NavItems inside SideNav, a
+Button in a ButtonGroup) are listed in the fixture's `names`. Among elements with that name the harness prefers an
+accessibility element (`accessible`, not a Text), then an element with its own label, then the first in tree order: a
+container that is not an accessibility element (a `listitem`, a Collapsible's group) only appears named by the text
+inside it. Of the D10 scenarios almost all AppShell ones (resize, scroll), the Tab order and focus ones of PageHeader
+and Page and the geometry ones are untestable in Node; the AppShell narrow, drawer, live-switch and breakpoint flows and
+focusOnMount (with `findNodeHandle` mocked) were checked once by a throwaway test driving `Dimensions.set`.
 
 The harness models the covering Modal: `press` on an element outside the top open Modal presses its `mfBackdrop`
 instead, or nothing when it has none.

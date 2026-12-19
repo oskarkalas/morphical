@@ -1,0 +1,24 @@
+/* @morphical-generated NAV-20 PageHeader 0.1.0 inputs:97dcb1fb6ad0380d output:a978abea7770b01c */
+/* The heading group starts at its content width and grows into the space the actions leave; when the row cannot hold
+   both it wraps onto its own line at the full width and its text wraps inside. The title row is positioned, so a fill
+   width resolves against the row. The title focused programmatically (focusOnMount) shows no focus ring. */
+@layer mf-base {
+  .mf-PageHeader .mf-PageHeader__titleRow {
+    position: relative;
+  }
+  .mf-PageHeader .mf-PageHeader__headingGroup {
+    flex: 1 1 max-content;
+    inline-size: auto;
+    overflow-wrap: anywhere;
+  }
+  .mf-PageHeader .mf-PageHeader__title,
+  .mf-PageHeader .mf-PageHeader__description {
+    margin: 0;
+  }
+  .mf-PageHeader .mf-PageHeader__title:focus {
+    outline: none;
+  }
+  .mf-PageHeader .mf-PageHeader__actions {
+    flex-shrink: 0;
+  }
+}

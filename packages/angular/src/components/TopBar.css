@@ -1,0 +1,19 @@
+/* @morphical-generated NAV-01 TopBar 0.1.0 inputs:e235747c2084b8f9 output:e1dfa9424ed70a85 */
+/* The actions sit at the end of the row even without a navigation; the parts keep their size, the navigation takes the
+   rest. The header element has no margins of its own. */
+@layer mf-base {
+  .mf-TopBar {
+    margin: 0;
+  }
+  .mf-TopBar .mf-TopBar__menuButton,
+  .mf-TopBar .mf-TopBar__brand {
+    flex-shrink: 0;
+  }
+  .mf-TopBar .mf-TopBar__nav {
+    min-inline-size: 0;
+  }
+  .mf-TopBar .mf-TopBar__actions {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+}

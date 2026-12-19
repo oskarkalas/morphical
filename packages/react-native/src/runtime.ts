@@ -60,6 +60,17 @@ export { MORPHICAL_TOKENS };
 export const ForegroundContext = createContext<string | undefined>(undefined);
 export const useForeground = () => useContext(ForegroundContext);
 
+/**
+ * Safe area insets of the window (status bar, notch, home indicator), in points. React Native core has no safe area API
+ * (SafeAreaView is deprecated and iOS only), and the package adds no native dependency: the app provides the insets once
+ * near its root from its own module, e.g. `<MorphicalSafeAreaContext.Provider value={useSafeAreaInsets()}>` with
+ * react-native-safe-area-context. Without a provider every inset is 0. A component that pads an edge for its subtree
+ * (AppShell around its header and footer) provides that edge as 0 inside, so a nested bar (BottomNav) does not add it again.
+ */
+export interface SafeAreaInsets { top: number; right: number; bottom: number; left: number }
+export const MorphicalSafeAreaContext = createContext<SafeAreaInsets>({ top: 0, right: 0, bottom: 0, left: 0 });
+export const useMorphicalSafeArea = () => useContext(MorphicalSafeAreaContext);
+
 // --- states -------------------------------------------------------------------
 
 type Scalar = string | number | boolean | null;

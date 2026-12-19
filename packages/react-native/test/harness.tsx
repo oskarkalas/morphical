@@ -128,11 +128,19 @@ export async function mount(
   // A part is found by its testID, or by mfPart when the element carries an item's own identity (inspect tag).
   const byPart = (id: string) => r.container.queryAll((e) => e.props.mfPart === id);
   // A fixture part the component renders itself (a calendar day, a date segment) is the element named by fixture.names.
+  // A screen reader names an element by its own label or, for an accessible element, by its content; a container that is
+  // not an accessibility element (a list item, a collapsible's group around its trigger) only appears named by the text
+  // inside it. So among the matches an accessibility element (accessible, not a Text) wins, then an element with its own
+  // label (a labelled list), then the first match in tree order.
   const byName = (part: string): TestInstance | null => {
     const name = c.fixture?.names?.[part];
     if (!name) return null;
     const norm = (s?: string) => (s ?? '').replace(/\s+/g, ' ').trim();
-    return r.container.queryAll((e) => typeof e.type === 'string' && (e.props.role || e.props.accessibilityRole || e.props.accessible) && norm(computeAccessibleName(e)) === name)[0] ?? null;
+    const matches = r.container.queryAll((e) => typeof e.type === 'string' && (e.props.role || e.props.accessibilityRole || e.props.accessible) && norm(computeAccessibleName(e)) === name);
+    const labelled = (e: TestInstance) =>
+      e.props['aria-label'] || e.props.accessibilityLabel || e.props['aria-labelledby'] || e.props.accessibilityLabelledBy;
+    const rank = (e: TestInstance) => (e.props.accessible === true && e.type !== 'Text' ? 0 : labelled(e) ? 1 : 2);
+    return matches.reduce<TestInstance | null>((best, e) => (best === null || rank(e) < rank(best) ? e : best), null);
   };
   const find = (t: Target): TestInstance | null =>
     screen.queryAllByTestId(idOf(c, t), ALL)[0] ?? (t && 'fixture' in t ? byName(t.fixture) : byPart(idOf(c, t))[0]) ?? null;

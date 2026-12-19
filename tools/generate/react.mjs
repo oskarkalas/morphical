@@ -441,7 +441,14 @@ export function componentTests(spec, hasFixture, stats = emptyStats(), results =
   s += `\nconst component = { Component: ${N}, classes: ${lc}Classes, events: ${lc}Events, parents: ${lc}Parents${hasFixture ? ', fixture' : ''} };\n\n`;
   s += `describe(${JSON.stringify(`${spec.id} ${N}`)}, () => {\n`;
   for (const sc of spec.conformance ?? []) {
-    const r = buildScenario(PLATFORM(), spec, sc, (st) => { const c = stepCode(spec, st); return typeof c === 'string' ? { code: c } : c ?? {}; });
+    // Steps before render (resize, focus on a scene element) run before the component mounts: the scene is rendered
+    // without it and the render step mounts it.
+    const deferred = (sc.steps ?? []).findIndex((st) => st.do === 'render') > 0;
+    const r = buildScenario(PLATFORM(), spec, sc, (st) => {
+      if (deferred && st.do === 'render') return { code: 'await h.render();' };
+      const c = stepCode(spec, st);
+      return typeof c === 'string' ? { code: c } : c ?? {};
+    });
     stats[r.status]++;
     results.push({ id: sc.id, status: r.status, reason: r.reason, notes: r.steps.filter((x) => x.note).map((x) => `${LABEL[x.status]}: ${x.note}`) });
     if ((sc.platforms?.exclude ?? []).includes('react')) continue;
@@ -451,7 +458,8 @@ export function componentTests(spec, hasFixture, stats = emptyStats(), results =
     }
     const steps = r.steps.map((x) => (x.code ? x.code : `// ${LABEL[x.status]}: ${x.note}`));
     s += `  test(${JSON.stringify(`${sc.id}: ${sc.title}`)}, async () => {\n`;
-    s += `    const h = await mount(component, ${JSON.stringify(sc.given ?? {})}${sc.adapters ? `, ${JSON.stringify({ [spec.name]: sc.adapters })}` : ''});\n`;
+    const mountArgs = [JSON.stringify(sc.given ?? {}), ...(sc.adapters || deferred ? [JSON.stringify(sc.adapters ? { [spec.name]: sc.adapters } : {})] : []), ...(deferred ? ['{ deferred: true }'] : [])];
+    s += `    const h = await mount(component, ${mountArgs.join(', ')});\n`;
     s += steps.map((l) => `    ${l}`).join('\n') + '\n';
     s += `    h.structure();\n    await h.unmount();\n  });\n`;
   }

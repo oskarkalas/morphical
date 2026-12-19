@@ -77,3 +77,8 @@ inline custom property.
 Parts a component renders itself (calendar days, date segments) are found by accessible name: list them in the
 fixture's `names`, not `parts`. Moving focus inside a key handler fires the old element's `blur` synchronously, before
 React re-renders: state its handler reads must come from refs. Calendar dates are computed and formatted in UTC.
+
+A composer that owns another component's control (AppShell and the TopBar menu button, the SideNav in its drawer)
+hands the contract down through a context the composed component exports and reads optionally, so the component
+still works standalone. A focus target reached by script only (a page title with focusOnMount, the skip target) gets
+`tabindex -1`, never a tab stop. Scenario steps before `render` run before the component mounts.

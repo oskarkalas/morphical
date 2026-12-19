@@ -41,7 +41,7 @@ anatomy:
   skipLink:
     role: control
     composes: NAV-16
-    description: Skip link to the main content, the first stop of the page. Web only (SkipLink has no native counterpart).
+    description: Skip link to the main content, the first stop of the page; the part is the focusable link inside SkipLink's visually hidden wrapper. Web only (SkipLink has no native counterpart).
     change: fixed
     rationale: Bypassing the header and the navigation is WCAG 2.4.1.
   header:
@@ -260,7 +260,7 @@ platforms:
       position sticky on the sticky layer. A context gives the TopBar menu, menuExpanded and onMenuPress and lets the
       SideNav close the drawer after onNavigate.
   angular:
-    notes: An injection token carries the menu button contract to the TopBar and the close request from the SideNav; main, aside and footer elements.
+    notes: A DOM scope (domScope) carries the menu button contract to the TopBar, which is app content declared elsewhere where DI does not reach; the SideNav in the portalled drawer asks the shell to close through a bubbling navigate DOM event. main, aside and footer elements.
   react-native:
     notes: No landmarks or skip link (excluded); the size class from useWindowDimensions. The drawer is the Drawer (OVL-09); safe area insets are applied around the header and the footer.
   swiftui:

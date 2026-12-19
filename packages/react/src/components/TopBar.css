@@ -1,0 +1,16 @@
+/* @morphical-generated NAV-01 TopBar 0.1.0 inputs:e235747c2084b8f9 output:8f1ede9d1b3ea3ec */
+/* The actions sit at the end of the row even without a navigation that fills it; the menu button and the brand keep
+   their size while the navigation shrinks. */
+@layer mf-base {
+  .mf-TopBar .mf-TopBar__actions {
+    margin-inline-start: auto;
+    flex-shrink: 0;
+  }
+  .mf-TopBar .mf-TopBar__brand,
+  .mf-TopBar .mf-TopBar__menuButton {
+    flex-shrink: 0;
+  }
+  .mf-TopBar .mf-TopBar__nav {
+    min-inline-size: 0;
+  }
+}

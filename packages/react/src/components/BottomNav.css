@@ -1,0 +1,42 @@
+/* @morphical-generated NAV-04 BottomNav 0.1.0 inputs:c7326ac6a926127c output:bdf0f30a3730f069 */
+/* The bar keeps clear of the bottom safe area. List items share the width evenly and are positioned (the badge sits on
+   the icon's top end corner; a fill width resolves against the item's own slot). */
+@layer mf-base {
+  .mf-BottomNav {
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+  }
+  .mf-BottomNav .mf-BottomNav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-BottomNav .mf-BottomNav__list > li {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-BottomNav .mf-BottomNav__item {
+    box-sizing: border-box;
+    min-block-size: var(--mf-size-target-min);
+    cursor: pointer;
+  }
+  .mf-BottomNav .mf-BottomNav__item[aria-disabled='true'] {
+    cursor: default;
+  }
+  .mf-BottomNav .mf-BottomNav__iconWrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mf-BottomNav .mf-BottomNav__badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    translate: 25% -25%;
+  }
+  [dir='rtl'] .mf-BottomNav .mf-BottomNav__badge {
+    translate: -25% -25%;
+  }
+}

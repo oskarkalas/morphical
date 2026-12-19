@@ -1,0 +1,42 @@
+/* @morphical-generated NAV-04 BottomNav 0.1.0 inputs:c7326ac6a926127c output:a479917a496dfa72 */
+/* The bar sits above the system's bottom safe area. The list items share the row evenly and are the positioned box
+   their link fills; the badge sits on the top end corner of the icon. */
+@layer mf-reset {
+  .mf-BottomNav .mf-BottomNav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-BottomNav .mf-BottomNav__item {
+    outline: none;
+    cursor: pointer;
+  }
+}
+@layer mf-base {
+  .mf-BottomNav {
+    padding-block-end: env(safe-area-inset-bottom, 0);
+  }
+  .mf-BottomNav .mf-BottomNav__list > li {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-BottomNav .mf-BottomNav__item {
+    box-sizing: border-box;
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-BottomNav .mf-BottomNav__iconWrap {
+    position: relative;
+    display: inline-flex;
+  }
+  .mf-BottomNav .mf-BottomNav__badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    translate: 50% -25%;
+  }
+  .mf-BottomNav .mf-BottomNav__item[data-state~="disabled"] {
+    cursor: default;
+  }
+}

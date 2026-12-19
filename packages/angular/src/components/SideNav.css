@@ -1,0 +1,31 @@
+/* @morphical-generated NAV-02 SideNav 0.1.0 inputs:4a24a1c3e0fcf3ab output:7ecef44ceecb6b1c */
+/* Lists without bullets; each list item holds one item or group and is the positioned box its item fills. The column
+   keeps its width, the list takes the height the header and footer leave and scrolls. */
+@layer mf-reset {
+  .mf-SideNav .mf-SideNav__list,
+  .mf-SideNav .mf-SideNav__groupList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+@layer mf-base {
+  .mf-SideNav .mf-SideNav__column {
+    flex-shrink: 0;
+  }
+  .mf-SideNav .mf-SideNav__list {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+  .mf-SideNav .mf-SideNav__list > li,
+  .mf-SideNav .mf-SideNav__groupList > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mf-SideNav .mf-SideNav__groupToggle .mf-Collapsible__trigger {
+    inline-size: 100%;
+  }
+}

@@ -75,14 +75,21 @@ function testAdapters(fixtureAdapters: AdapterImplementations | undefined, wante
   }))]));
 }
 
-export async function mount(c: ComponentUnderTest, given: Record<string, unknown>, adapters: Record<string, string[]> = {}) {
+export async function mount(
+  c: ComponentUnderTest,
+  given: Record<string, unknown>,
+  adapters: Record<string, string[]> = {},
+  options: { deferred?: boolean } = {},
+) {
   const adapterMap = testAdapters(c.fixture?.adapters, adapters);
   const events = Object.fromEntries(c.events.map((e) => [e, vi.fn()]));
   const fromFixture = (v: unknown) => (typeof v === 'string' && c.fixture?.parts && v in c.fixture.parts ? c.fixture.parts[v] : testSource(v));
   let props: Record<string, unknown> = Object.fromEntries(Object.entries(given).map(([k, v]) => [k, fromFixture(v)]));
   const Scene = c.fixture?.Scene ?? (({ children }: { children: ReactNode }) => <>{children}</>);
   // unmount step: the component leaves the tree, the scene stays (overlays and their layers must disappear with it).
-  let mounted = true;
+  // deferred: the scenario has steps before render (resize, focus on a scene element); the scene is rendered without the
+  // component and the render step mounts it.
+  let mounted = !options.deferred;
   const ui = () => (
     <div data-theme="light" data-testid="mf-scene" style={{ padding: 48 }}>
       {/* Default focus point: blur returns focus here, so the next Tab enters the scene from the start. */}
@@ -246,6 +253,11 @@ export async function mount(c: ComponentUnderTest, given: Record<string, unknown
       await screen.rerender(ui());
       await settle();
     },
+    async render() {
+      mounted = true;
+      await screen.rerender(ui());
+      await settle();
+    },
     async unmountComponent() {
       mounted = false;
       await screen.rerender(ui());
@@ -329,7 +341,8 @@ export async function mount(c: ComponentUnderTest, given: Record<string, unknown
     },
     async expectFocused(t: Target, value: boolean) {
       await settle();
-      await expect.poll(() => document.activeElement === el(t)).toBe(value);
+      // An element that is not in the tree is not focused (the items of a closed group).
+      await expect.poll(() => (value ? document.activeElement === el(t) : document.activeElement === find(t) && find(t) !== null)).toBe(value);
     },
     async expectAttribute(t: Target, name: string, value: unknown) {
       const expected = value === null ? null : String(value);

@@ -119,6 +119,11 @@ The value can also be `$prop` (e.g. `align: $align`): the value of the enum prop
 - actions: `render`, `unmount`, `setProps`, `press`, `longPress`, `pointerDown`, `pointerUp`, `pointerLeave`, `pointerCancel`, `pressOutside`, `keyDown`, `type`, `focus`, `blur`, `tab`, `hover`, `unhover`, `wait`, `scroll` (`target` + `to`: `intoView`, `outOfView`, `nearTop`, `nearBottom`, `nearStart`, `nearEnd`), `resize` (`width`: `narrow` 360 px, `medium` 768 px, `wide` 1280 px), `drop` and `chooseFiles` (`target` + `files`, see Files in scenarios); optionally `pointer` (input type) and `modifiers` (`shift`, `ctrl` = the platform's primary modifier, `alt`, `meta`)
 - expectations: `event` (optionally `with` = payload), `attribute` (abstract state, see Accessibility semantics), `role` (abstract role), `accessibleName`, `focused`, `state` (`active` for a boolean state, otherwise `value`; optionally `target` = item), `present` (is in the tree), `visible` (is visible), `announced`, `style`, `geometry` (`relation` to `of`: `inside`, `above`, `below`, `before`, `after`, `sameWidth`, `centeredOn`; `of` is a part, a scene part or `viewport`)
 
+Steps before `render` set up the scene and the window before the component mounts: a `resize` picks the window width
+the component first measures, a `focus` on a scene part puts focus there before mount (so a scenario can check that
+mounting moves focus, PageHeader `focusOnMount`, NAV-20, or leaves it alone). Such a scene part must not be a Tab stop
+itself (`tabindex -1` on the web). `{ expect: focused, value: false }` also holds when the target is not in the tree.
+
 `target` is the name of an anatomy part (default `root`), or of a test scene part (`fixture`) when the scenario needs elements outside the component: a child for Slot or surrounding elements for VisuallyHidden. A `node` prop in `given` then refers to a scene part (`children: child`). Scenarios with `expect: style` can also be verified in Figma. Runtime scenarios exclude Figma through `platforms.exclude`.
 
 **External resources in scenarios.** A component that loads content by address (Image, PRI-16; Avatar, DAT-01) gets

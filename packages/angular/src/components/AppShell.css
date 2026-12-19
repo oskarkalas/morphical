@@ -1,0 +1,39 @@
+/* @morphical-generated LAY-01 AppShell 0.1.0 inputs:25644c3ccd792283 output:a4e40b5fdb80351e */
+/* The shell is at least as tall as the window. The header is pinned to the top on the sticky layer; the permanent sidebar
+   keeps its width and is pinned below the header (its measured height), as tall as the rest of the window. The body is
+   the positioned box the main content fills; the main content takes the width the sidebar and the aside leave and shows
+   no focus ring for the skip link's programmatic focus. */
+@layer mf-base {
+  .mf-AppShell {
+    min-block-size: 100dvh;
+  }
+  .mf-AppShell .mf-AppShell__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--mf-layer-sticky);
+  }
+  .mf-AppShell .mf-AppShell__body {
+    position: relative;
+    flex: 1 0 auto;
+  }
+  .mf-AppShell .mf-AppShell__sidebar {
+    display: flex;
+    flex: none;
+    align-self: flex-start;
+    position: sticky;
+    inset-block-start: var(--mf-app-shell-header-size, 0px);
+    block-size: calc(100dvh - var(--mf-app-shell-header-size, 0px));
+    z-index: var(--mf-layer-raised);
+  }
+  .mf-AppShell .mf-AppShell__main {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    outline: none;
+  }
+  .mf-AppShell .mf-AppShell__aside {
+    flex: none;
+  }
+  .mf-AppShell .mf-AppShell__footer {
+    display: block;
+  }
+}

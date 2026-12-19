@@ -46,13 +46,13 @@ Work in the dependency order printed by `check .` (layers), so dependencies alre
 4. Behavior: reuse `src/behaviors/` (interactions, controllable state, presence, portal, positioning, dismissable layer,
    focus scope, roving focus, typeahead, collection, scroll lock, live announcer, clipboard, media query, i18n, form
    validation), hand-written with signals, no CDK; numbers and dates go through `Intl` directly, not Angular's locale
-   pipes. A value a component gives its subtree (LocaleProvider's locale, Form's validation) goes through `domScope`
+   pipes. A value a component gives its subtree (LocaleProvider's locale, Form's validation, AppShell's menu contract for the TopBar) goes through `domScope`
    from the runtime, not DI: projected content keeps the injector of the place it was declared. Durations are tokens
    read with `getComputedStyle` (`--mf-motion-hold-<timeout>`), never milliseconds in the code. Behaviors take element getters and read them after render. A `list` prop is a
    `readonly` array in the contract (`selectedKeys`, `value`, `pageSizeOptions`), never a joined string. Repeated items
    (tabs, options, group items, steps) are the project's elements with a fixed attribute selector (`[mfTab]`,
    `[mfOption]`, `li[mfStep]`, `[mfMenuItem]`, `[mfBreadcrumb]`, `[mfAccordionItem]`, `li[mfItemListItem]`,
-   `th[mfColumn]` / `tr[mfRow]` / `[mfCell]`; a fixed selector must not repeat another component's item selector), registered in a module-level `WeakMap` and found in the projected DOM. ErrorBoundary
+   `th[mfColumn]` / `tr[mfRow]` / `[mfCell]`, `li[mfSideNavItem]` / `li[mfSideNavGroup]`, `li[mfBottomNavItem]`; a fixed selector must not repeat another component's item selector), registered in a module-level `WeakMap` and found in the projected DOM. ErrorBoundary
    guards an `<ng-template mfGuarded>` it renders itself (projected content renders outside its control). A fixture that
    needs another Morphical component creates it by class (`NgComponentOutlet`, `createComponent`), not by selector. Accessibility follows the manifest's roles and states translated by
    `morphical/platforms/angular.yaml` (ARIA).

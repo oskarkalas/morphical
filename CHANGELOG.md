@@ -13,6 +13,16 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- D10 on React, Angular and React Native: TopBar, SideNav, BottomNav, PageHeader, AppShell and Page (☑ in the
+  catalog, with MediaQuery BHV-23). AppShell provides the TopBar's menu button contract and lets the SideNav close the
+  drawer after a destination, through contexts on React and React Native and a DOM scope plus a bubbling navigate
+  event on Angular; both bars work standalone. Angular items are the app's own list items (`li[mfSideNavItem]`,
+  `li[mfSideNavGroup]`, `li[mfBottomNavItem]`). React Native gets `MorphicalSafeAreaContext` for the app's safe area
+  insets (no native dependency). React 659/659, Angular 661/661 (idioms green), React Native 433 passed and 220
+  untestable; check and verify OK.
+- Scenario steps before `render` run before the component mounts (React and Angular generators and harnesses), so a
+  scenario can set focus or the window width first; `{ expect: focused, value: false }` holds for a target that is not
+  in the tree. The React Native harness prefers the accessible control when several elements match a fixture name.
 - Specs for D10: NAV-01 TopBar, NAV-02 SideNav, NAV-04 BottomNav, NAV-20 PageHeader, LAY-01 AppShell and LAY-02
   Page, all with guardrails (◐ in the catalog). AppShell switches the SideNav between a permanent column and a modal
   Drawer at navBreakpoint (MediaQuery) and drives the TopBar's menu button (expanded from navOpen); a destination

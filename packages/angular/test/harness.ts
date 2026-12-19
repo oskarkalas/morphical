@@ -125,7 +125,12 @@ function testAdapters(fixtureAdapters: AdapterImplementations | undefined, wante
   }))]));
 }
 
-export async function mount(c: ComponentUnderTest, given: Record<string, unknown>, adapters: Record<string, string[]> = {}) {
+export async function mount(
+  c: ComponentUnderTest,
+  given: Record<string, unknown>,
+  adapters: Record<string, string[]> = {},
+  options: { deferred?: boolean } = {},
+) {
   // Test isolation: the pointer from the previous test must not stay over the new scene.
   await userEvent.hover(document.body, { position: { x: 1, y: 1 }, force: true });
   TestBed.resetTestingModule();
@@ -183,12 +188,9 @@ export async function mount(c: ComponentUnderTest, given: Record<string, unknown
   for (const k of Object.keys(given)) {
     if (k !== 'children' && projected(k) && !selectors.includes(c.slots![k])) throw new Error(`${k}: the component template has no <ng-content select="${c.slots![k]}" />.`);
   }
-  const projectableNodes = selectors.map((s) => {
-    if (s === '*') return 'children' in given ? content(given.children) : [];
-    const k = Object.keys(c.slots ?? {}).find((x) => c.slots![x] === s);
-    return k && projected(k) && k in given ? content(given[k]) : [];
-  });
-  const ref = createComponent(c.Component, { environmentInjector, projectableNodes });
+  const events = Object.fromEntries(c.events.map((e) => [e, vi.fn()]));
+  let ref!: ComponentRef<unknown>;
+  let subscriptions: { unsubscribe(): void }[] = [];
   const setInputs = (values: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(values)) {
       if (projected(k)) continue;
@@ -196,22 +198,34 @@ export async function mount(c: ComponentUnderTest, given: Record<string, unknown
       ref.setInput(k, fromFixture(v));
     }
   };
-  setInputs(given);
-  const events = Object.fromEntries(c.events.map((e) => [e, vi.fn()]));
-  const subscriptions = c.events.map((e) => {
-    // A model() output emits the bare value; the scenario expects the spec payload ({ checked: true }). The model signal
-    // itself is the output (<prop>Change is its alias in templates, not a property of the instance). The model is named by
-    // the output without Change (selectedKeysChange → selectedKeys), not by the payload key ({ keys }).
-    const key = c.models?.[e];
-    const instance = ref.instance as Record<string, OutputRef<unknown>>;
-    const out = instance[c.outputs[e]] ?? (key ? instance[c.outputs[e].replace(/Change$/, '')] : undefined);
-    if (!out?.subscribe) throw new Error(`Output ${c.outputs[e]} (event ${e}) is missing on the component.`);
-    return out.subscribe((payload) => events[e](key ? { [key]: payload } : payload));
-  });
-  anchor.parentNode!.insertBefore(ref.location.nativeElement, anchor);
-  appRef.attachView(ref.hostView);
-  ref.changeDetectorRef.detectChanges();
-  await appRef.whenStable();
+  // deferred: the scenario has steps before render (resize, focus on a scene element); the scene is rendered without the
+  // component and the render step creates it.
+  let created = false;
+  const create = async () => {
+    created = true;
+    const projectableNodes = selectors.map((s) => {
+      if (s === '*') return 'children' in given ? content(given.children) : [];
+      const k = Object.keys(c.slots ?? {}).find((x) => c.slots![x] === s);
+      return k && projected(k) && k in given ? content(given[k]) : [];
+    });
+    ref = createComponent(c.Component, { environmentInjector, projectableNodes });
+    setInputs(given);
+    subscriptions = c.events.map((e) => {
+      // A model() output emits the bare value; the scenario expects the spec payload ({ checked: true }). The model signal
+      // itself is the output (<prop>Change is its alias in templates, not a property of the instance). The model is named by
+      // the output without Change (selectedKeysChange → selectedKeys), not by the payload key ({ keys }).
+      const key = c.models?.[e];
+      const instance = ref.instance as Record<string, OutputRef<unknown>>;
+      const out = instance[c.outputs[e]] ?? (key ? instance[c.outputs[e].replace(/Change$/, '')] : undefined);
+      if (!out?.subscribe) throw new Error(`Output ${c.outputs[e]} (event ${e}) is missing on the component.`);
+      return out.subscribe((payload) => events[e](key ? { [key]: payload } : payload));
+    });
+    anchor.parentNode!.insertBefore(ref.location.nativeElement, anchor);
+    appRef.attachView(ref.hostView);
+    ref.changeDetectorRef.detectChanges();
+    await appRef.whenStable();
+  };
+  if (!options.deferred) await create();
 
   // The test page must not navigate away (link, form submission). The Navigation API cancels navigation only after all
   // event handlers, so the component sees an uncanceled click and the default link behavior happens only in appearance.
@@ -436,7 +450,8 @@ export async function mount(c: ComponentUnderTest, given: Record<string, unknown
     },
     async expectFocused(t: Target, value: boolean) {
       await settle();
-      await expect.poll(() => document.activeElement === el(t)).toBe(value);
+      // An element that is not in the tree is not focused (the items of a closed group).
+      await expect.poll(() => (value ? document.activeElement === el(t) : document.activeElement === find(t) && find(t) !== null)).toBe(value);
     },
     async expectAttribute(t: Target, name: string, value: unknown) {
       const expected = value === null ? null : String(value);
@@ -562,8 +577,13 @@ export async function mount(c: ComponentUnderTest, given: Record<string, unknown
     },
     // The component under test leaves the scene (the fixture stays), as when the app stops rendering it: its projected
     // content goes with it. The final unmount still cleans up the rest.
+    async render() {
+      if (created) throw new Error('render: the component is already mounted.');
+      await create();
+      await settle();
+    },
     async unmountComponent() {
-      if (componentDestroyed) return;
+      if (componentDestroyed || !created) return;
       componentDestroyed = true;
       subscriptions.forEach((s) => s.unsubscribe());
       ref.destroy();
@@ -574,7 +594,7 @@ export async function mount(c: ComponentUnderTest, given: Record<string, unknown
       await page.viewport(1280, 800);
       window.scrollTo(0, 0);
       nav.removeEventListener('navigate', blockNavigation);
-      if (!componentDestroyed) {
+      if (!componentDestroyed && created) {
         subscriptions.forEach((s) => s.unsubscribe());
         ref.destroy();
         views.forEach((v) => v.destroy());

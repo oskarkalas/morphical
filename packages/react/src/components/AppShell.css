@@ -1,0 +1,40 @@
+/* @morphical-generated LAY-01 AppShell 0.1.0 inputs:25644c3ccd792283 output:beee547c5c2205a0 */
+/* The frame is at least as tall as the window and the body takes the rest below the header. The header and the
+   permanent sidebar stick on the sticky layer while the page scrolls; the sidebar sits below the header (its measured
+   height) and is as tall as the window below it. The body is positioned, so a fill width resolves against it. The main
+   element is a programmatic focus target only (the skip link), so it shows no focus ring. */
+@layer mf-base {
+  .mf-AppShell {
+    min-block-size: 100dvh;
+  }
+  .mf-AppShell .mf-AppShell__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--mf-layer-sticky);
+  }
+  .mf-AppShell .mf-AppShell__body {
+    position: relative;
+    flex: 1 0 auto;
+    block-size: auto;
+  }
+  .mf-AppShell .mf-AppShell__sidebar {
+    position: sticky;
+    inset-block-start: var(--mf-app-shell-header-size, 0px);
+    z-index: var(--mf-layer-sticky);
+    align-self: flex-start;
+    flex-shrink: 0;
+    display: flex;
+    block-size: calc(100dvh - var(--mf-app-shell-header-size, 0px));
+  }
+  .mf-AppShell .mf-AppShell__main {
+    box-sizing: border-box;
+    min-inline-size: 0;
+  }
+  .mf-AppShell .mf-AppShell__main:focus {
+    outline: none;
+  }
+  .mf-AppShell .mf-AppShell__aside {
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+}
