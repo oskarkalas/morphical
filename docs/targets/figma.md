@@ -27,6 +27,12 @@ instances in later groups would point to deleted components. After regenerating 
 run as well. Phase 1 components go into new groups appended after the MVP ones (6 onward), so building them leaves
 groups 1–5 and their instances untouched.
 
+**Reference library:** a private Figma design file of the maintainers (not linked from the repository), built from
+scratch with the scripts above in order (2026-12-19): the Cover page, the Components page with one section per group
+(Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
+Form inputs) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+styles, the group scripts create the Components page and their sections.
+
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
 (by name), creates missing ones, and component bindings stay. Groups are rebuilt only when a spec, a builder
 or the runtime layer changes. Check after an update: the number of sets and of bindings to nonexistent variables (0).
@@ -64,9 +70,12 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   A composed component without a Figma builder yet (Badge in NavItem) is drawn from the part's own tokens; one whose
   set lies in an earlier group but whose spec is not in the script (TextField's field frame in NumberInput, FormField's
   column in FileUpload) gets that spec's tokens bound by the builder.
-- **iconSize on a composed control:** `iconSize` on a part that is an instance of another component (NumberInput's
-  IconButton step buttons) binds the size of the instance's `icon` layer, as CSS passes the size down to the icon; the
-  scenario check and the reverse import read it from that layer too (the instance's own width stays the control size).
+- **iconSize on a composed control:** Figma does not let an instance override the size of a layer inside it (binding
+  or resizing the icon layer of an IconButton instance is silently ignored, also after an instance swap). A part that
+  composes a control and sets its own `iconSize` (NumberInput's step buttons) is therefore drawn as a frame from the
+  composed spec's tokens with an icon layer named `icon`, and the builder binds that layer's size (`h.bindSize`). The
+  scenario check and the reverse import read `iconSize` of a frame part from its `icon` layer (the frame's own width
+  stays the control size).
 
 ## Mapping
 
@@ -128,3 +137,8 @@ diff marks it, a set without differences is only listed as "built from an older 
   is therefore positioned after rotation by `absoluteBoundingBox` (`mfArrow`).
 - A root with HUG and a child with FILL collapses to zero width. `mfHugFill` gives it the fixed width `previewWidth` (default 320).
 - `clientStorage` and `setPluginData` do not work in MCP.
+- Swapping a nested instance through an INSTANCE_SWAP property renames the layer to the new component (`icon` becomes
+  `Icon/plus`), and the size of a layer inside an instance cannot be overridden (see iconSize on a composed control).
+- A paint bound to a color variable takes its opacity from the variable's alpha (a transparent token = opacity 0), except
+  when it replaces the fill of an instance whose variant already had a fill: it then stays opaque (a ghost Button drawn
+  black). `mfFill` sets the opacity from the resolved value (`resolveForConsumer`).

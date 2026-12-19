@@ -311,7 +311,7 @@ A1 added the target and the layout and text primitives (Box, Stack, Inline, Cent
 brought it to 28 components with the first behaviors (Interactions, ControllableState, Presence: 118 scenarios, no debt);
 A3 adds Tooltip, IconButton, CloseButton, Collapsible, Tabs and Popover with Portal, Positioning, DismissableLayer,
 FocusScope and RovingFocus, then Listbox, Overlay, Alert, Dialog and Select with Typeahead, CollectionSelection and
-ScrollLock: the MVP is complete on Angular. Session D4 (2026-12-22) brought the three active targets to 72 components: React 72/72 components with 380 scenarios full, Angular 72/72 with 380 full, React Native 72/72 with 231 full, 15 partial, 2 N/A and 132 untestable in Node. Session D5 (2026-12-15) brought them to 83 components: React 83/83 with 453 scenarios full, Angular 83/83 with 453 full, React Native 83/83 with 287 full, 18 partial, 2 N/A and 142 untestable in Node; the D5 Figma builders are ready and go into the library in D11 with D2–D4. Session D6 (2026-12-16) brought them to 89 components with forms, files and localization (Form, NumberInput, FileUpload, FormattedNumber, FormattedDate, LocaleProvider; behaviors FormValidation and I18n): React 89/89 with 492 scenarios full, Angular 89/89 with 492 full, React Native 89/89 with 310 full, 20 partial, 6 N/A and 152 untestable in Node; the Figma builders for NumberInput and FileUpload are a new group 8. Session D7 (2026-12-17) brought them to 97 components with menus and overlays (Menu, MenuButton, Breadcrumbs, AlertDialog, Drawer, Toast, ToastProvider, OverlayProvider), session D8 (2026-12-17) to 101 (Combobox, Accordion, ItemList, Table) and session D9 (2026-12-17) to 104 with dates (Calendar, DateField, DatePicker) and session D10 (2026-12-19) to 110 with the app frame (TopBar, SideNav, BottomNav, PageHeader, AppShell, Page): React 110/110 with 659 scenarios full, Angular 110/110 with 659 full, React Native 110/110 with 400 full, 33 partial, 7 N/A and 215 untestable in Node (SkipLink is web only; AppShell's resize, scroll and keyboard scenarios need a device). The Figma builders for D7–D10 are pending (D11); a hand-built D10 preview exists in the GardenHut test library. SwiftUI and Compose are paused at 39 components (44 deferred to the S block, plus Listbox, Select, Tabs and the collection behavior stale after the list prop type); the table below lists their deferred rows as such. Still open: whether the web profile splits into a platform (web semantics, shared by React and
+ScrollLock: the MVP is complete on Angular. Session D4 (2026-12-22) brought the three active targets to 72 components: React 72/72 components with 380 scenarios full, Angular 72/72 with 380 full, React Native 72/72 with 231 full, 15 partial, 2 N/A and 132 untestable in Node. Session D5 (2026-12-15) brought them to 83 components: React 83/83 with 453 scenarios full, Angular 83/83 with 453 full, React Native 83/83 with 287 full, 18 partial, 2 N/A and 142 untestable in Node; the D5 Figma builders are ready and go into the library in D11 with D2–D4. Session D6 (2026-12-16) brought them to 89 components with forms, files and localization (Form, NumberInput, FileUpload, FormattedNumber, FormattedDate, LocaleProvider; behaviors FormValidation and I18n): React 89/89 with 492 scenarios full, Angular 89/89 with 492 full, React Native 89/89 with 310 full, 20 partial, 6 N/A and 152 untestable in Node; the Figma builders for NumberInput and FileUpload are a new group 8. Session D7 (2026-12-17) brought them to 97 components with menus and overlays (Menu, MenuButton, Breadcrumbs, AlertDialog, Drawer, Toast, ToastProvider, OverlayProvider), session D8 (2026-12-17) to 101 (Combobox, Accordion, ItemList, Table) and session D9 (2026-12-17) to 104 with dates (Calendar, DateField, DatePicker) and session D10 (2026-12-19) to 110 with the app frame (TopBar, SideNav, BottomNav, PageHeader, AppShell, Page): React 110/110 with 659 scenarios full, Angular 110/110 with 659 full, React Native 110/110 with 400 full, 33 partial, 7 N/A and 215 untestable in Node (SkipLink is web only; AppShell's resize, scroll and keyboard scenarios need a device). The Figma library was rebuilt from scratch in a new file in D11 (groups 1–8, with the D5 and D6 builders); builders for D2–D4 and D7–D10 are pending. SwiftUI and Compose are paused at 39 components (44 deferred to the S block, plus Listbox, Select, Tabs and the collection behavior stale after the list prop type); the table below lists their deferred rows as such. Still open: whether the web profile splits into a platform (web semantics, shared by React and
 Angular) and stacks, instead of two profiles with the same semantics.
 
 ## Status
@@ -393,23 +393,23 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | DAT-05 RemovableChip | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 3/6 (3 untest.) | planned (D11) |
 | PRI-11 ScrollArea | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | planned (D11) |
 | PRI-18 Show | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 0/4 (4 untest.) | planned (D11) |
-| ACT-10 CopyButton | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | builder ready (push in D11) |
-| FBK-02 Banner | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 5/5 | builder ready (push in D11) |
-| FBK-11 EmptyState | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 7/7 (1 partial) | builder ready (push in D11) |
-| FBK-12 ErrorState | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 6/7 (1 partial, 1 untest.) | builder ready (push in D11) |
+| ACT-10 CopyButton | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | ✓ 1/1 |
+| FBK-02 Banner | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 5/5 | ✓ 1/1 |
+| FBK-11 EmptyState | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 7/7 (1 partial) | ✓ 3/3 |
+| FBK-12 ErrorState | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 6/7 (1 partial, 1 untest.) | ✓ 1/1 |
 | SYS-03 ErrorBoundary | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 6/6 | – (no appearance) |
-| NAV-16 SkipLink | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | – (web only) | builder ready (push in D11) |
-| NAV-18 BackButton | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | builder ready (push in D11) |
-| NAV-10 NavItem | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 6/9 (3 untest.) | builder ready (push in D11) |
-| NAV-08 Stepper | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (1 untest.) | builder ready (push in D11) |
-| NAV-07 Pagination | ✓ 11/11 | ✓ 11/11 | deferred (paused) | deferred (paused) | ✓ 10/11 (1 untest.) | builder ready (push in D11) |
-| LAY-03 Section | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 partial, 1 untest.) | builder ready (push in D11) |
+| NAV-16 SkipLink | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | – (web only) | ✓ 1/1 |
+| NAV-18 BackButton | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | ✓ 1/1 |
+| NAV-10 NavItem | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 6/9 (3 untest.) | ✓ 2/2 |
+| NAV-08 Stepper | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (1 untest.) | ✓ 2/2 |
+| NAV-07 Pagination | ✓ 11/11 | ✓ 11/11 | deferred (paused) | deferred (paused) | ✓ 10/11 (1 untest.) | ✓ 1/1 |
+| LAY-03 Section | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 partial, 1 untest.) | ✓ 1/1 |
 | TYP-13 FormattedNumber | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 6/6 | – (text layer) |
 | TYP-14 FormattedDate | ✓ 3/3 | ✓ 3/3 | deferred (paused) | deferred (paused) | ✓ 3/3 | – (text layer) |
 | SYS-02 LocaleProvider | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 3/4 (1 untest.) | – (no appearance) |
 | FRM-01 Form | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 4/7 (2 partial, 3 untest.) | – (composed in layouts) |
-| FRM-10 NumberInput | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 3/9 (6 untest.) | builder ready (push in D11) |
-| FRM-22 FileUpload | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 6/10 (4 N/A) | builder ready (push in D11) |
+| FRM-10 NumberInput | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 3/9 (6 untest.) | ✓ 1/1 |
+| FRM-22 FileUpload | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 6/10 (4 N/A) | ✓ 1/1 |
 | OVL-04 Menu | ✓ 15/15 | ✓ 15/15 | deferred (paused) | deferred (paused) | ✓ 9/15 (2 partial, 6 untest.) | pending (D11) |
 | ACT-07 MenuButton | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (2 partial, 1 untest.) | pending (D11) |
 | NAV-06 Breadcrumbs | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 6/6 | pending (D11) |
@@ -432,5 +432,8 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | LAY-01 AppShell | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 1/10 (1 N/A, 8 untest.) | pending (D11) |
 | LAY-02 Page | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | pending (D11) |
 
-Figma: all five groups are rebuilt from the current spec versions (2026-12-09, in the order 1 → 5). All scenarios passed
-and the part tree check (`structure`) is empty for all sets. PRI-10 `padding` is neither an axis nor a property, the scenario is skipped (see [review-mvp.md](review-mvp.md)).
+Figma: the library was built from scratch in a new file from the current spec versions (2026-12-19, tokens, cover and
+groups 1 → 8): 35 component sets (plus the Tabs and Listbox composites, 23 icons and `_Slot`), 0 bindings to
+nonexistent variables. Of the 44 scenarios usable in Figma, 43 passed and none failed; the part tree check (`structure`)
+is empty for all sets. Skipped: PRI-15 `tone` is neither an axis nor a property (an instance color override).
+The D2–D4 and D7–D10 components have no Figma builders yet (planned in D11, groups 9 onward).

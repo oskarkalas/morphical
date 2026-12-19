@@ -3443,10 +3443,10 @@
       "id": "FRM-10",
       "version": "0.1.0",
       "inputs": "3d7e56dd4f7bb712",
-      "output": "2ceab8474110ea58",
+      "output": "b748a4373f322a6e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-19"
     },
     "packages/figma/components/Overlay.js": {
       "id": "OVL-06",
@@ -8707,6 +8707,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "cdfa0f1"
+    "morphical": "d178ea1"
   }
 }

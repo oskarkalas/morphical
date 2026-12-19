@@ -127,8 +127,12 @@ function mfVariants(spec, builder) {
 const ALIGN = { start: 'MIN', center: 'CENTER', end: 'MAX', baseline: 'BASELINE', stretch: 'MIN', between: 'SPACE_BETWEEN' };
 
 function mfFill(node, v) {
-  if (mfIsTok(v)) node.fills = [mfSolid(mfTok(v))];
-  else node.fills = [];
+  if (!mfIsTok(v)) { node.fills = []; return; }
+  node.fills = [mfSolid(mfTok(v))];
+  // Figma takes the paint opacity from the variable's alpha, except when it replaces the fill of an instance whose
+  // variant already had one (a ghost Button page in Pagination stays opaque black): set it from the resolved value.
+  const a = (mfVar(mfTok(v)).resolveForConsumer(node).value || {}).a;
+  if (typeof a === 'number' && Math.abs(node.fills[0].opacity - a) > 0.001) node.fills = [{ ...node.fills[0], opacity: a }];
 }
 
 function mfSize(node, axis, v) {
@@ -211,7 +215,7 @@ function mfRecolor(node, color) {
   }
 }
 
-/** The icon layer of a composed control instance (its part named icon), or null. */
+/** The icon layer of a composed control drawn as a frame (its layer named icon), or null. */
 const mfIconOf = (node) => ('findOne' in node ? node.findOne((n) => n.type === 'INSTANCE' && n.name === 'icon') : null);
 
 /** Size bound to a token (iconSize). */
@@ -260,9 +264,6 @@ function mfHelper(spec, builder, variant, refs) {
     if (node.type === 'INSTANCE' && (role === 'icon' || role === 'indicator')) {
       mfBindSize(node, st.iconSize);
       if (inh.fg && (mfIsTok(st.foreground) || !opts.keepColor)) mfRecolor(node, inh.fg);
-    } else if (node.type === 'INSTANCE' && st.iconSize) {
-      // iconSize on a composed control (an IconButton step button): the size of its icon, as CSS passes it down.
-      mfBindSize(mfIconOf(node), st.iconSize);
     }
     const pr = opts && opts.presence !== undefined ? opts.presence : presence(part);
     if (pr && typeof pr === 'object') {
@@ -549,9 +550,9 @@ function mfRead(node, prop) {
       const a = t && Object.keys(MF_TEXT_ALIGN).find((k) => MF_TEXT_ALIGN[k] === t.textAlignHorizontal);
       return a || 'none';
     }
-    // An icon instance carries its own size; a composed control (a step button, its own width bound to the control
-    // size) the size of its icon layer.
-    case 'iconSize': { const ic = (node.type === 'INSTANCE' && mfIconOf(node)) || node; return tok(mfBound(ic, 'width')); }
+    // An icon instance carries its own size; a composed control drawn as a frame (a step button, its own width bound
+    // to the control size) the size of its icon layer.
+    case 'iconSize': { const ic = (node.type === 'FRAME' && mfIconOf(node)) || node; return tok(mfBound(ic, 'width')); }
     case 'maxWidth': return tok(mfBound(node, 'maxWidth'));
     case 'opacity': return tok(mfBound(node, 'opacity'));
     case 'typography': { if (node.type !== 'TEXT' && 'findAllWithCriteria' in node) node = node.findAllWithCriteria({ types: ['TEXT'] })[0] || node; const s = node.type === 'TEXT' && node.textStyleId ? Object.values(MF.text).find((x) => x.id === node.textStyleId) : null; return s ? '{typography.' + s.name.replace(/\//g, '.') + '}' : 'none'; }
@@ -716,7 +717,7 @@ function mfReadFull(node, prop) {
     case 'paddingY': return auto && node.paddingTop ? 'raw:' + mfNum(node.paddingTop) : 'none';
     case 'gap': return auto && node.itemSpacing && node.children.length > 1 ? 'raw:' + mfNum(node.itemSpacing) : 'none';
     case 'maxWidth': return node.maxWidth ? 'raw:' + mfNum(node.maxWidth) : 'none';
-    case 'iconSize': { const ic = node.type === 'INSTANCE' ? mfIconOf(node) || node : null; return ic ? 'raw:' + mfNum(ic.width) : 'none'; }
+    case 'iconSize': { const ic = node.type === 'INSTANCE' ? mfIconOf(node) || node : node.type === 'FRAME' ? mfIconOf(node) : null; return ic ? 'raw:' + mfNum(ic.width) : 'none'; }
     case 'opacity': return node.opacity < 1 ? 'raw:' + mfNum(node.opacity * 100) : 'none';
     case 'typography': { const t = node.type === 'TEXT' ? node : 'findAllWithCriteria' in node ? node.findAllWithCriteria({ types: ['TEXT'] })[0] : null; return t && typeof t.fontSize === 'number' ? 'raw:' + t.fontName.family + ' ' + t.fontName.style + ' ' + mfNum(t.fontSize) : 'none'; }
     default: return v; // width/height without binding: fixed size from content, not compared
