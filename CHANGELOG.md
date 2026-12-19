@@ -17,7 +17,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   Page, all with guardrails (◐ in the catalog). AppShell switches the SideNav between a permanent column and a modal
   Drawer at navBreakpoint (MediaQuery) and drives the TopBar's menu button (expanded from navOpen); a destination
   activated in the drawer closes it. PageHeader takes focus on its level 1 title with focusOnMount after client-side
-  navigation; Page passes it through. Catalog dependencies refined: SideNav uses Collapsible (not Accordion) for its
+  navigation; Page passes it through. PageHeader's heading group fills the space the actions leave, so the title and
+  description wrap on a narrow window (found in the Figma preview). Catalog dependencies refined: SideNav uses Collapsible (not Accordion) for its
   groups, BottomNav its own stacked item (Link, Icon, Badge) instead of NavItem, AppShell adds Drawer, SkipLink and
   MediaQuery; the frame edges are Dividers.
 - Abstract landmark roles `banner`, `main`, `complementary` and `contentInfo`, translated in every code profile (iOS

@@ -44,7 +44,10 @@ anatomy:
   headingGroup:
     parent: titleRow
     role: container
-    description: Column with the title and the description.
+    description: >
+      Column with the title and the description. It takes the space of the title row the actions leave; when the row
+      cannot hold both, it takes the full width and the actions wrap below it. The title and the description wrap
+      inside it, never past the window edge.
   title:
     parent: headingGroup
     role: text
@@ -114,6 +117,7 @@ visual:
       direction: vertical
       align: stretch
       gap: "{space.1}"
+      width: fill
     title:
       typography: "{typography.heading.xl}"
       foreground: "{color.fg.default}"
@@ -149,6 +153,9 @@ invariants:
     rule: Breadcrumbs, the title, the description, the actions and the tabs follow in this order in reading and focus order.
   - id: actions-at-end
     rule: The actions sit at the end of the title row on a wide window and wrap below the title on a narrow one.
+  - id: text-wraps
+    rule: The heading group fills the space the actions leave (the full width once they wrap), so the title and the description wrap inside the window instead of overflowing it.
+    rationale: Found in the Figma preview, where a hugging group pushed the description past a 360 px window.
   - id: optional-parts
     rule: Breadcrumbs, description, actions and tabs are absent unless set.
   - id: tokens
@@ -270,21 +277,24 @@ conformance:
       - { expect: geometry, target: titleRow, relation: above, of: tabs }
 
   - id: layout-narrow
-    title: On a narrow window the actions wrap below the title.
-    covers: [actions-at-end]
-    given: { title: Projects and their long descriptive title, actions: buttons }
+    title: On a narrow window the actions wrap below the title and the description wraps inside the window.
+    covers: [actions-at-end, text-wraps]
+    given: { title: Projects and their long descriptive title, description: "Everything growing in your garden, with what needs care today and this week.", actions: buttons }
     platforms: { exclude: [figma], reason: Runtime layout. }
     steps:
       - { do: resize, width: narrow }
       - { do: render }
       - { expect: geometry, target: headingGroup, relation: above, of: actions }
+      - { expect: geometry, target: headingGroup, relation: inside, of: viewport }
+      - { expect: geometry, target: description, relation: inside, of: viewport }
 
   - id: tokens
     title: The title size, the muted description and the spacing (also applies to Figma).
-    covers: [tokens]
+    covers: [tokens, text-wraps]
     given: { title: Projects, description: All projects of the team. }
     steps:
       - { do: render }
+      - { expect: style, target: headingGroup, property: width, value: fill }
       - { expect: style, target: title, property: typography, value: "{typography.heading.xl}" }
       - { expect: style, target: description, property: foreground, value: "{color.fg.muted}" }
       - { expect: style, property: gap, value: "{space.stack.sm}" }
