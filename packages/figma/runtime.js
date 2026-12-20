@@ -322,9 +322,11 @@ function mfHelper(spec, builder, variant, refs) {
         for (const [k, v] of Object.entries(variantProps)) if (defs[k] && defs[k].type === 'VARIANT' && defs[k].variantOptions.includes(String(v))) vp[k] = String(v);
         if (Object.keys(vp).length) inst.setProperties(vp);
       }
-      // Other instance properties (BOOLEAN, TEXT) by name without #id.
+      // Other instance properties (BOOLEAN, TEXT) by name without #id. A prop the composing spec does not define
+      // (undefined, e.g. Label's required in SearchInput) keeps the instance's default: Figma rejects undefined.
       const extra = {};
       for (const [k, v] of Object.entries(opts.props || {})) {
+        if (v === undefined) continue;
         const key = Object.keys(inst.componentProperties).find((x) => x.split('#')[0] === k);
         if (key) extra[key] = v;
       }
@@ -558,6 +560,7 @@ function mfRead(node, prop) {
     case 'typography': { if (node.type !== 'TEXT' && 'findAllWithCriteria' in node) node = node.findAllWithCriteria({ types: ['TEXT'] })[0] || node; const s = node.type === 'TEXT' && node.textStyleId ? Object.values(MF.text).find((x) => x.id === node.textStyleId) : null; return s ? '{typography.' + s.name.replace(/\//g, '.') + '}' : 'none'; }
     case 'shadow': { const s = node.effectStyleId ? Object.values(MF.effect).find((x) => x.id === node.effectStyleId) : null; return s ? '{' + s.name.replace(/\//g, '.') + '}' : 'none'; }
     case 'direction': return node.layoutMode === 'VERTICAL' ? 'vertical' : node.layoutMode === 'HORIZONTAL' ? 'horizontal' : 'none';
+    case 'justify': return 'layoutMode' in node && node.layoutMode !== 'NONE' ? { MIN: 'start', CENTER: 'center', MAX: 'end', SPACE_BETWEEN: 'between' }[node.primaryAxisAlignItems] : 'none';
     default: return null; // no counterpart in Figma (transition, focusRing in the default state…)
   }
 }
@@ -575,8 +578,9 @@ function mfVerify(spec, builder, set, axes, variants) {
       else if (spec.states[s] && spec.states[s].from && given[s] === true) state = s;
     }
     // A prop affecting the appearance outside axes, properties and default value cannot be set in Figma: the scenario is skipped.
-    // Props without effect on the appearance (accessible name, href) are ignored.
-    const free = Object.keys(given).filter((k) => !axes.includes(k) && spec.props[k] && mfAffects(spec, k) && !(spec.figma.textProps || []).includes(k) && !(spec.figma.instanceSwapProps || []).includes(k) && !(spec.figma.booleanProps || []).includes(k) && spec.props[k].type !== 'node' && given[k] !== mfDefaults(spec)[k] && !(spec.figma.stateAxis || []).some((s) => s === k || (spec.states[s] && spec.states[s].when && k in spec.states[s].when)));
+    // Props without effect on the appearance (accessible name, href) are ignored, and so are unsupportedProps (the
+    // library shows their representative look, e.g. Image's picture for any src).
+    const free = Object.keys(given).filter((k) => !axes.includes(k) && spec.props[k] && mfAffects(spec, k) && !mfUnsupported(spec, k) &&!(spec.figma.textProps || []).includes(k) && !(spec.figma.instanceSwapProps || []).includes(k) && !(spec.figma.booleanProps || []).includes(k) && spec.props[k].type !== 'node' && given[k] !== mfDefaults(spec)[k] && !(spec.figma.stateAxis || []).some((s) => s === k || (spec.states[s] && spec.states[s].when && k in spec.states[s].when)));
     if (free.length) { results.push({ id: sc.id, ok: true, skipped: 'prop ' + free.join(', ') + ' is neither a variant axis nor a property' }); continue; }
     const v = variants.find((x) => x.state === state && axes.every((a) => x.axes[a] === (a in given ? given[a] : mfDefaults(spec)[a] ?? (builder.preview || {})[a])));
     const comp = set.type === 'COMPONENT_SET' ? set.children.find((c) => c.name === (v && v.name)) : set;
@@ -586,7 +590,10 @@ function mfVerify(spec, builder, set, axes, variants) {
     for (const st of sc.steps) {
       if (st.expect !== 'style' && st.expect !== 'present') continue;
       const target = st.target || 'root';
-      const node = target === 'root' || target === builder.rootPart ? comp : comp.findOne((n) => n.name === target);
+      // A set of a repeated part (rootPart) with a composite: root is the composite (SegmentedControl's track), the
+      // repeated part is the variant.
+      const node = target === 'root' && builder.rootPart && builder.composite && MF.sets[builder.composite.name] ? MF.sets[builder.composite.name]
+        : target === 'root' || target === builder.rootPart ? comp : comp.findOne((n) => n.name === target);
       if (st.expect === 'present') {
         checked++;
         // A part behind a BOOLEAN property (show <prop>) is present in the variant: the toggle in the instance shows it.

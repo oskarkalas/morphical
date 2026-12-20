@@ -15,6 +15,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 - The Figma reference library is rebuilt from scratch in a new file: tokens, cover and groups 1–8, 35 component sets,
   44 scenarios (43 passed, 1 skipped); groups 6–8 (D5, D6) are now in the library.
+- Figma builders for the D2–D4 components in groups 9–14 (Text and status, Media and toggles, Chips and selection,
+  Groups and text area, Field variants, Search and slider): 28 component sets (plus the SegmentedControl and RadioGroup
+  composites), 37 scenarios (36 passed, 1 skipped: ProgressBar `value` is a preview value, not an axis).
+  The verifier reads `justify`, skips `figma.unsupportedProps` (Badge `count`, Image `src`) and reads a repeated part's set with a composite
+  (SegmentedControl's track); builders may list their own `axes`. Show, Sticky, ScrollArea and Truncate get no builder
+  (no look of their own). ☑ in the catalog for the D2–D6 components verified in Figma and for those four.
 - D10 on React, Angular and React Native: TopBar, SideNav, BottomNav, PageHeader, AppShell and Page (☑ in the
   catalog, with MediaQuery BHV-23). AppShell provides the TopBar's menu button contract and lets the SideNav close the
   drawer after a destination, through contexts on React and React Native and a DOM scope plus a bubbling navigate
@@ -152,6 +158,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Fixed
 
+- Figma runtime: an instance property the composing spec does not define (`undefined`, Label's `required` in
+  SearchInput) keeps the instance's default instead of failing `setProperties`.
 - Figma: a transparent token bound to an instance's fill keeps the variable's alpha (`mfFill` sets the paint
   opacity from the resolved value); Pagination drew its other pages as solid squares, which no scenario caught.
 - Figma: NumberInput's step buttons are frames from IconButton's ghost tokens with their own `icon` layer, because

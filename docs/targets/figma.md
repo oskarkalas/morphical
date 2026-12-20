@@ -20,9 +20,16 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `6-states-layout.js` | FBK-02, FBK-11, FBK-12, LAY-03 |
 | `7-navigation.js` | ACT-10, NAV-18, NAV-16, NAV-10, NAV-08, NAV-07 |
 | `8-form-inputs.js` | FRM-10, FRM-22 |
+| `9-text-status.js` | TYP-06, TYP-07, TYP-09, DAT-08, DAT-03, FBK-14, FBK-05, FBK-09, MED-12 |
+| `10-media-toggles.js` | PRI-16, DAT-01, ACT-03, ACT-04, ACT-05 |
+| `11-chips-selection.js` | SEL-04, SEL-11, DAT-04, DAT-05, SEL-10 |
+| `12-groups.js` | FRM-05, SEL-02, SEL-03, FRM-08 |
+| `13-field-variants.js` | SEL-06, FRM-07, FRM-09 |
+| `14-search-slider.js` | FRM-11, SEL-13 |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
-from earlier ones (icons, Label, CloseButton, Option). Rebuilding a group deletes and recreates its components, so
+from earlier ones (icons, Label, CloseButton, Option, Button, Checkbox, IconButton, Spinner; within a group, ToggleButton
+before ToggleGroup and Tag before RemovableChip). Rebuilding a group deletes and recreates its components, so
 instances in later groups would point to deleted components. After regenerating group N, all groups after it are
 run as well. Phase 1 components go into new groups appended after the MVP ones (6 onward), so building them leaves
 groups 1–5 and their instances untouched.
@@ -30,7 +37,8 @@ groups 1–5 and their instances untouched.
 **Reference library:** a private Figma design file of the maintainers (not linked from the repository), built from
 scratch with the scripts above in order (2026-12-19): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
-Form inputs) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
+slider) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -70,6 +78,18 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   A composed component without a Figma builder yet (Badge in NavItem) is drawn from the part's own tokens; one whose
   set lies in an earlier group but whose spec is not in the script (TextField's field frame in NumberInput, FormField's
   column in FileUpload) gets that spec's tokens bound by the builder.
+- **Axes beyond the spec:** a builder may list `axes` itself when a scenario needs a prop the spec does not make an
+  axis (CheckboxGroup `orientation`, PasswordInput `strength`); otherwise the scenario would be skipped.
+- **A repeated part with a composite:** for a set of a repeated part (`rootPart`) with a `composite`, a scenario step
+  on `root` is read from the composite (SegmentedControl's track), steps on the repeated part from the set's variant
+  (`verifyState`). The composite places its instances under a part name without style (`item`) and renames them, so
+  the repeated part's own style (Segment's `background: none`) does not override the instance's state fill.
+- **Instance properties from the composing spec:** `h.instance(…, { props })` skips a property whose value is
+  `undefined` (a prop the composing spec does not define, Label's `required` in SearchInput), so the instance keeps its
+  default; Figma's `setProperties` rejects `undefined`.
+- **No builder:** components without their own look get none: PRI-18 Show (not a component, designers place content per
+  frame width), LAY-06 Sticky and PRI-11 ScrollArea (a frame with Fix position when scrolling, or Clip content and
+  prototype scrolling), TYP-11 Truncate (a text layer with Truncate text).
 - **iconSize on a composed control:** Figma does not let an instance override the size of a layer inside it (binding
   or resizing the icon layer of an IconButton instance is silently ignored, also after an instance swap). A part that
   composes a control and sets its own `iconSize` (NumberInput's step buttons) is therefore drawn as a frame from the
@@ -93,7 +113,9 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
 
 After assembly, `mfVerify` goes through scenarios with `style` and `present` expectations. It finds the variant by `given` (axes, state from `when`
 or a behavior state, e.g. `checked: true` → `state=checked`) and reads the bound variables and styles back as `{token}`.
-A scenario is skipped only when `given` contains a prop that changes appearance and is not an axis, a state or a component property.
+A scenario is skipped only when `given` contains a prop that changes appearance and is not an axis, a state, a component
+property or one of `figma.unsupportedProps` (those have no Figma counterpart; the library shows their representative
+look, e.g. Image's picture for any `src`). `justify` is read from the primary axis alignment of an auto layout frame.
 A part hidden behind a BOOLEAN property counts as present when the scenario expects `true`.
 `textAlign` is read from the first text layer of the part (`textAlignHorizontal`; a container passes it down to its
 text layers like the foreground). `fill` is read from FILL in auto layout, from an absolute layer stretched by its

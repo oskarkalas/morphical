@@ -75,14 +75,14 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | PRI-08 | AspectRatio | Keeps an aspect ratio | PRI-01 | 1 | ☑ |
 | PRI-09 | Container | Max width + page margins | FND-12 | 1 | ☑ |
 | PRI-10 | Surface / Paper | Surface with background, border and elevation | PRI-01, FND-01, FND-03, FND-05, FND-06, FND-07 | MVP | ☑ |
-| PRI-11 | ScrollArea | Styleable scroll area | PRI-01 | 1 | ◐ |
+| PRI-11 | ScrollArea | Styleable scroll area | PRI-01 | 1 | ☑ |
 | PRI-12 | Pressable | Unstyled interactive element | BHV-01 | MVP | ☑ |
 | PRI-13 | Slot | Composition: passes props to the child (asChild) | – | MVP | ☑ |
 | PRI-14 | VisuallyHidden | Visually hidden, available to screen readers | – | MVP | ☑ |
 | PRI-15 | Icon | Renders an icon from the set, size, color, a11y label | FND-01, FND-04, FND-13 | MVP | ☑ |
-| PRI-16 | Image | Image with fallback, lazy loading, object-fit | PRI-08 | 1 | ◐ |
+| PRI-16 | Image | Image with fallback, lazy loading, object-fit | PRI-08 | 1 | ☑ |
 | PRI-17 | Transition | Declarative transition (fade, scale, slide, collapse) | BHV-10, FND-09 | MVP | ☑ |
-| PRI-18 | Show / Hide (responsive) | Display by breakpoint | BHV-23 | 1 | ◐ |
+| PRI-18 | Show / Hide (responsive) | Display by breakpoint | BHV-23 | 1 | ☑ |
 
 ## 3. Typography and content (TYP)
 
@@ -93,12 +93,12 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | TYP-03 | Paragraph | Paragraph with reading line height | TYP-01 | 1 | ☑ |
 | TYP-04 | Label | Label (also outside forms) | TYP-01, FND-01, FND-02 | MVP | ☑ |
 | TYP-05 | Link | Link (internal/external), states, external link icon | TYP-01, PRI-12, PRI-14, PRI-15, FND-01, FND-02, FND-04, FND-16 | MVP | ☑ |
-| TYP-06 | Code | Inline code | TYP-01 | 1 | ◐ |
-| TYP-07 | Kbd | Key / shortcut | TYP-01 | 1 | ◐ |
+| TYP-06 | Code | Inline code | TYP-01 | 1 | ☑ |
+| TYP-07 | Kbd | Key / shortcut | TYP-01 | 1 | ☑ |
 | TYP-08 | Blockquote | Quote with author | TYP-01 | 2 | ☐ |
-| TYP-09 | List | Bulleted/numbered list | TYP-01 | 1 | ◐ |
+| TYP-09 | List | Bulleted/numbered list | TYP-01 | 1 | ☑ |
 | TYP-10 | Mark / Highlight | Highlighting part of a text (e.g. a search match) | TYP-01 | 2 | ☐ |
-| TYP-11 | Truncate / LineClamp | Clamping to N lines with "more" | TYP-01 | 1 | ◐ |
+| TYP-11 | Truncate / LineClamp | Clamping to N lines with "more" | TYP-01 | 1 | ☑ |
 | TYP-12 | Prose / RichText | Styling arbitrary HTML/Markdown content | TYP-01–10 | 2 | ☐ |
 | TYP-13 | FormattedNumber | Localized number, currency, percent, units | BHV-14 | 1 | ☑ |
 | TYP-14 | FormattedDate | Localized date/time | BHV-14 | 1 | ☑ |
@@ -112,14 +112,14 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 |---|---|---|---|---|---|
 | ACT-01 | Button | Primary action; intent/emphasis/size variants, loading, icons | PRI-12, PRI-15, FBK-08 | MVP | ☑ |
 | ACT-02 | IconButton | Icon-only button, required a11y label | ACT-01, PRI-15, OVL-02, FND-04, FND-05 | MVP | ☑ |
-| ACT-03 | ButtonGroup | Grouped buttons (attached/separate) | ACT-01 | 1 | ◐ |
-| ACT-04 | ToggleButton | Button with an on/off state | ACT-01, BHV-02, PRI-15 | 1 | ◐ |
-| ACT-05 | ToggleGroup | Group of toggle buttons (single/multi) | ACT-04, BHV-07, BHV-09 | 1 | ◐ |
+| ACT-03 | ButtonGroup | Grouped buttons (attached/separate) | ACT-01 | 1 | ☑ |
+| ACT-04 | ToggleButton | Button with an on/off state | ACT-01, BHV-02, PRI-15 | 1 | ☑ |
+| ACT-05 | ToggleGroup | Group of toggle buttons (single/multi) | ACT-04, BHV-07, BHV-09 | 1 | ☑ |
 | ACT-06 | SplitButton | Main action + menu of alternatives | ACT-01, OVL-04 | 2 | ☐ |
 | ACT-07 | MenuButton | Button that opens a menu | ACT-01, OVL-04 | 1 | ☑ |
 | ACT-08 | FAB | Floating action button (+ expandable variant) | ACT-01 | 2 | ☐ |
 | ACT-09 | CloseButton | Standardized close button | ACT-02 | MVP | ☑ |
-| ACT-10 | CopyButton | Copies a value with confirmation | ACT-02, BHV-22, OVL-02 | 1 | ◐ |
+| ACT-10 | CopyButton | Copies a value with confirmation | ACT-02, BHV-22, OVL-02 | 1 | ☑ |
 | ACT-11 | Toolbar | Toolbar with roving focus and overflow | ACT-*, BHV-07, BHV-20 | 2 | ☐ |
 | ACT-12 | ActionBar | Contextual action bar (e.g. during bulk selection) | ACT-11 | 2 | ☐ |
 | ACT-13 | ShareButton | Sharing (native share sheet / fallback menu) | ACT-01, OVL-04 | 3 | ☐ |
@@ -133,13 +133,13 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FRM-02 | FormField | Field wrapper: label, description, error, required, accessible linking | TYP-04, FRM-03, FRM-04, FND-03 | MVP | ☑ |
 | FRM-03 | HelperText | Helper text below a field | TYP-01, FND-01, FND-02 | MVP | ☑ |
 | FRM-04 | ErrorMessage | Field error message | TYP-01, PRI-15, FND-01, FND-02, FND-03, FND-04 | MVP | ☑ |
-| FRM-05 | Fieldset | Group of fields with a legend | TYP-04, FRM-03, FRM-04 | 1 | ◐ |
+| FRM-05 | Fieldset | Group of fields with a legend | TYP-04, FRM-03, FRM-04 | 1 | ☑ |
 | FRM-06 | TextField / Input | Single-line text input | FRM-02, BHV-01, BHV-02, PRI-15, FND-01, FND-02, FND-03, FND-04, FND-05, FND-06, FND-08, FND-09, FND-16 | MVP | ☑ |
-| FRM-07 | InputGroup | Input with prefix/suffix/addons (icon, button, text) | FRM-06, ACT-02 | 1 | ◐ |
-| FRM-08 | TextArea | Multi-line input, auto-resize, character counter | FRM-02, BHV-01, BHV-02 | 1 | ◐ |
-| FRM-09 | PasswordInput | Password with show/hide, password strength | FRM-07, ACT-02 | 1 | ◐ |
-| FRM-10 | NumberInput | Number with stepping, min/max, format | FRM-07, TYP-13, ACT-02 | 1 | ◐ |
-| FRM-11 | SearchInput | Search field with clear and loading | FRM-07, FBK-08, ACT-02, PRI-15 | 1 | ◐ |
+| FRM-07 | InputGroup | Input with prefix/suffix/addons (icon, button, text) | FRM-06, ACT-02 | 1 | ☑ |
+| FRM-08 | TextArea | Multi-line input, auto-resize, character counter | FRM-02, BHV-01, BHV-02 | 1 | ☑ |
+| FRM-09 | PasswordInput | Password with show/hide, password strength | FRM-07, ACT-02 | 1 | ☑ |
+| FRM-10 | NumberInput | Number with stepping, min/max, format | FRM-07, TYP-13, ACT-02 | 1 | ☑ |
+| FRM-11 | SearchInput | Search field with clear and loading | FRM-07, FBK-08, ACT-02, PRI-15 | 1 | ☑ |
 | FRM-12 | PinInput / OTP | Per-character code, paste from clipboard, auto-fill | FRM-06 | 2 | ☐ |
 | FRM-13 | MaskedInput | Masked input (IBAN, postal code, card) | FRM-06 | 2 | ☐ |
 | FRM-14 | PhoneInput | Phone with country code selection | FRM-07, SEL-05 | 2 | ☐ |
@@ -150,7 +150,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FRM-19 | RichTextEditor | WYSIWYG editor with a toolbar | ACT-11, TYP-12 | 3 | ☐ |
 | FRM-20 | MarkdownEditor | Markdown editor with preview | FRM-08, TYP-17, NAV-05 | 3 | ☐ |
 | FRM-21 | CodeEditor | Code editor (highlighting, line numbers) | DAT-17 | 3 | ☐ |
-| FRM-22 | FileUpload / Dropzone | File upload, dragging files from the computer (native file drop), validation; file list with progress (FBK-05) as a minor version | FRM-02, ACT-01 | 1 | ◐ |
+| FRM-22 | FileUpload / Dropzone | File upload, dragging files from the computer (native file drop), validation; file list with progress (FBK-05) as a minor version | FRM-02, ACT-01 | 1 | ☑ |
 | FRM-23 | ImageUpload / AvatarUpload | Image upload with preview (cropping from phase 3 via MED-11) | FRM-22 | 2 | ☐ |
 | FRM-24 | SignaturePad | Signature drawing | PRI-01 | 3 | ☐ |
 | FRM-25 | AddressInput | Structured address with autocomplete | FRM-06, SEL-09 | 3 | ☐ |
@@ -160,18 +160,18 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
 | SEL-01 | Checkbox | Checkbox incl. indeterminate | PRI-12, BHV-02, PRI-15, FND-01, FND-02, FND-03, FND-04, FND-05, FND-06, FND-08, FND-09, FND-16 | MVP | ☑ |
-| SEL-02 | CheckboxGroup | Group of checkboxes with a label and validation | SEL-01, FRM-05 | 1 | ◐ |
-| SEL-03 | Radio / RadioGroup | Single option selection | PRI-12, BHV-07, BHV-02, FRM-05 | 1 | ◐ |
-| SEL-04 | Switch | On/off switch | PRI-12, BHV-02 | 1 | ◐ |
+| SEL-02 | CheckboxGroup | Group of checkboxes with a label and validation | SEL-01, FRM-05 | 1 | ☑ |
+| SEL-03 | Radio / RadioGroup | Single option selection | PRI-12, BHV-07, BHV-02, FRM-05 | 1 | ☑ |
+| SEL-04 | Switch | On/off switch | PRI-12, BHV-02 | 1 | ☑ |
 | SEL-05 | Select | Selection from a dropdown list (custom) | FRM-02, OVL-01, SEL-08, PRI-12, PRI-15, BHV-08, FND-01, FND-02, FND-03, FND-04, FND-05, FND-06, FND-08, FND-16 | MVP | ☑ |
-| SEL-06 | NativeSelect | Platform native select | FRM-02, BHV-01, BHV-02, PRI-15 | 1 | ◐ |
+| SEL-06 | NativeSelect | Platform native select | FRM-02, BHV-01, BHV-02, PRI-15 | 1 | ☑ |
 | SEL-07 | MultiSelect | Multiple value selection, shown as tags | SEL-05, DAT-05 | 2 | ☐ |
 | SEL-08 | Listbox | List of selectable items (basis for Select/Combobox) | BHV-01, BHV-07, BHV-08, BHV-09, FND-01, FND-02, FND-03, FND-04, FND-05, FND-08, FND-16 | MVP | ☑ |
 | SEL-09 | Combobox / Autocomplete | Input with filtered suggestions, async data | FRM-06, OVL-01, SEL-08 | 1 | ☑ |
-| SEL-10 | SegmentedControl | Switching between several options | ACT-05 | 1 | ◐ |
-| SEL-11 | FilterChip / Chip (filter/choice) | Selectable chip for filters | PRI-12, BHV-02, PRI-15 | 1 | ◐ |
+| SEL-10 | SegmentedControl | Switching between several options | ACT-05 | 1 | ☑ |
+| SEL-11 | FilterChip / Chip (filter/choice) | Selectable chip for filters | PRI-12, BHV-02, PRI-15 | 1 | ☑ |
 | SEL-12 | ChoiceCard | Card as radio/checkbox (plans, options) | DAT-06, SEL-01, SEL-03 | 2 | ☐ |
-| SEL-13 | Slider | Value selection with a slider | BHV-01, BHV-02, TYP-04 | 1 | ◐ |
+| SEL-13 | Slider | Value selection with a slider | BHV-01, BHV-02, TYP-04 | 1 | ☑ |
 | SEL-14 | RangeSlider | Range selection with two thumbs | SEL-13 | 2 | ☐ |
 | SEL-15 | Rating | Star rating (also read-only, halves) | PRI-15, BHV-07 | 2 | ☐ |
 | SEL-16 | TreeSelect | Selection from a hierarchy | SEL-05, DAT-12 | 3 | ☐ |
@@ -210,18 +210,18 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | NAV-04 | BottomNav / TabBar | Bottom navigation (mobile) | TYP-05, PRI-15, DAT-03, PRI-07 | 1 | ☑ |
 | NAV-05 | Tabs | Tabs (line/enclosed/pill), lazy panels (overflow via BHV-20 in phase 2) | BHV-07, BHV-09, PRI-12 | MVP | ☑ |
 | NAV-06 | Breadcrumbs | Breadcrumbs with collapsing | TYP-05, OVL-04, ACT-02, PRI-15 | 1 | ☑ |
-| NAV-07 | Pagination | Pagination (numbers, prev/next, page size) | ACT-01, SEL-05 | 1 | ◐ |
-| NAV-08 | Stepper | Process steps (horizontal/vertical, step state) | PRI-15, TYP-01, PRI-14 | 1 | ◐ |
+| NAV-07 | Pagination | Pagination (numbers, prev/next, page size) | ACT-01, SEL-05 | 1 | ☑ |
+| NAV-08 | Stepper | Process steps (horizontal/vertical, step state) | PRI-15, TYP-01, PRI-14 | 1 | ☑ |
 | NAV-09 | Wizard | Multi-step form with navigation and step validation | NAV-08, FRM-01, ACT-01 | 2 | ☐ |
-| NAV-10 | NavItem / NavLink | Navigation item with active state, icon, badge | TYP-05, PRI-15, DAT-03 | 1 | ◐ |
+| NAV-10 | NavItem / NavLink | Navigation item with active state, icon, badge | TYP-05, PRI-15, DAT-03 | 1 | ☑ |
 | NAV-11 | NavigationMenu | Horizontal menu with dropdown panels | NAV-10, OVL-01 | 2 | ☐ |
 | NAV-12 | MegaMenu | Large dropdown panel with multiple columns | NAV-11, PRI-04 | 3 | ☐ |
 | NAV-13 | Menubar | Desktop menu bar (File, Edit…) | OVL-04, BHV-07 | 3 | ☐ |
 | NAV-14 | TableOfContents | Page table of contents with active section highlighting | NAV-15, TYP-05 | 2 | ☐ |
 | NAV-15 | ScrollSpy / Anchor | Tracking the active section on scroll | – | 2 | ☐ |
-| NAV-16 | SkipLink | "Skip to content" link | TYP-05, PRI-14 | 1 | ◐ |
+| NAV-16 | SkipLink | "Skip to content" link | TYP-05, PRI-14 | 1 | ☑ |
 | NAV-17 | CommandPalette | Global command search (⌘K) | OVL-07, SEL-09, BHV-15 | 2 | ☐ |
-| NAV-18 | BackButton | Back that respects platform conventions | ACT-01 | 1 | ◐ |
+| NAV-18 | BackButton | Back that respects platform conventions | ACT-01 | 1 | ☑ |
 | NAV-19 | LinkList / FooterNav | Grouped links (footer, sitemap) | TYP-05, TYP-09 | 2 | ☐ |
 | NAV-20 | PageHeader | Page title, breadcrumbs, description, actions, tabs | TYP-02, NAV-06, NAV-05, ACT-03 | 1 | ☑ |
 
@@ -249,19 +249,19 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
 | FBK-01 | Alert / Callout | Inline message (info/success/warning/danger), action, dismiss | PRI-10, PRI-15, ACT-09, TYP-01, FND-01, FND-02, FND-03, FND-05, FND-06 | MVP | ☑ |
-| FBK-02 | Banner | Page-wide announcement bar | FBK-01 | 1 | ◐ |
+| FBK-02 | Banner | Page-wide announcement bar | FBK-01 | 1 | ☑ |
 | FBK-03 | Toast | Temporary notification, queue, position, action, pause on hover | BHV-03, BHV-12, BHV-10, ACT-09 | 1 | ☑ |
 | FBK-04 | Snackbar | Mobile toast variant with a single action | FBK-03 | 2 | ☐ |
-| FBK-05 | ProgressBar | Linear progress (determinate/indeterminate) | FND-01 | 1 | ◐ |
+| FBK-05 | ProgressBar | Linear progress (determinate/indeterminate) | FND-01 | 1 | ☑ |
 | FBK-06 | ProgressCircle | Circular progress with value | FND-01 | 2 | ☐ |
 | FBK-07 | Meter | Gauge for a value in a range (quota, password strength) | FBK-05 | 2 | ☐ |
 | FBK-08 | Spinner | Loading indicator | FND-04, FND-09 | MVP | ☑ |
-| FBK-09 | Skeleton | Content shape placeholder while loading | FND-09 | 1 | ◐ |
+| FBK-09 | Skeleton | Content shape placeholder while loading | FND-09 | 1 | ☑ |
 | FBK-10 | LoadingOverlay | Overlay of an area while loading | OVL-06, FBK-08 | 2 | ☐ |
-| FBK-11 | EmptyState | Empty state: `media` slot (default icon, illustration from phase 2), text and action | TYP-02, ACT-01, PRI-15 | 1 | ◐ |
-| FBK-12 | ErrorState | Error state with retry | FBK-11 | 1 | ◐ |
+| FBK-11 | EmptyState | Empty state: `media` slot (default icon, illustration from phase 2), text and action | TYP-02, ACT-01, PRI-15 | 1 | ☑ |
+| FBK-12 | ErrorState | Error state with retry | FBK-11 | 1 | ☑ |
 | FBK-13 | ResultPage | Operation result (success/failure/403/404/500) | FBK-11 | 2 | ☐ |
-| FBK-14 | StatusIndicator / Dot | Colored status dot (online, error, running) | FND-01, PRI-14 | 1 | ◐ |
+| FBK-14 | StatusIndicator / Dot | Colored status dot (online, error, running) | FND-01, PRI-14 | 1 | ☑ |
 | FBK-15 | NotificationCenter | Notification panel/list, unread, actions | OVL-01, DAT-10, DAT-03 | 3 | ☐ |
 | FBK-16 | OfflineIndicator | Connection loss warning | FBK-02 | 3 | ☐ |
 | FBK-17 | InlineConfirmation | Short in-place action confirmation ("Saved ✓") | BHV-12, PRI-17 | 2 | ☐ |
@@ -270,14 +270,14 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| DAT-01 | Avatar | User image/initials/icon, status | PRI-16, FBK-14 | 1 | ◐ |
+| DAT-01 | Avatar | User image/initials/icon, status | PRI-16, FBK-14 | 1 | ☑ |
 | DAT-02 | AvatarGroup | Avatar group with "+N" | DAT-01, BHV-20 | 2 | ☐ |
-| DAT-03 | Badge | Counter / small indicator on an element | TYP-01 | 1 | ◐ |
-| DAT-04 | Tag / Label | Category/status label (colors, icon) | TYP-01, PRI-15 | 1 | ◐ |
-| DAT-05 | RemovableChip / Chip (removable) | Removable label (tags, filters) | DAT-04, ACT-09 | 1 | ◐ |
+| DAT-03 | Badge | Counter / small indicator on an element | TYP-01 | 1 | ☑ |
+| DAT-04 | Tag / Label | Category/status label (colors, icon) | TYP-01, PRI-15 | 1 | ☑ |
+| DAT-05 | RemovableChip / Chip (removable) | Removable label (tags, filters) | DAT-04, ACT-09 | 1 | ☑ |
 | DAT-06 | Card | Card: media, header, body, footer, interactive variant | PRI-10, PRI-12, TYP-01, TYP-02, FND-01, FND-03, FND-05, FND-07, FND-16 | MVP | ☑ |
 | DAT-07 | ItemList | List of rows (ListItem) with leading/trailing slots, interactive items | PRI-02, PRI-07, PRI-12, TYP-01 | 1 | ☑ |
-| DAT-08 | DescriptionList / KeyValue | Key–value pairs | TYP-01 | 1 | ◐ |
+| DAT-08 | DescriptionList / KeyValue | Key–value pairs | TYP-01 | 1 | ☑ |
 | DAT-09 | Stat / KPI | Metric with trend and comparison | TYP-13, PRI-15, VIZ-08 | 2 | ☐ |
 | DAT-10 | Feed / ActivityItem | Activity item (who, what, when) | DAT-01, TYP-15 | 2 | ☐ |
 | DAT-11 | Timeline | Event timeline | PRI-02, PRI-15, TYP-14 | 2 | ☐ |
@@ -330,7 +330,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | MED-09 | Animation (Lottie) | Vector animation that respects reduced-motion | FND-09 | 3 | ☐ |
 | MED-10 | Figure | Image with a caption | PRI-16, TYP-01 | 2 | ☐ |
 | MED-11 | ImageCropper | Image crop and zoom | SEL-13, BHV-24 | 3 | ☐ |
-| MED-12 | Logo | Brand logo in variants (full, symbol, mono) | – | 1 | ◐ |
+| MED-12 | Logo | Brand logo in variants (full, symbol, mono) | – | 1 | ☑ |
 
 ## 14. App layout (LAY)
 
@@ -338,10 +338,10 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 |---|---|---|---|---|---|
 | LAY-01 | AppShell | App shell: header, sidebar, main, aside, footer | NAV-01, NAV-02, PRI-09, OVL-09, NAV-16, BHV-23 | 1 | ☑ |
 | LAY-02 | Page | Page content with PageHeader and sections | NAV-20, PRI-02 | 1 | ☑ |
-| LAY-03 | Section | Section with title, description and actions | TYP-02, PRI-02 | 1 | ◐ |
+| LAY-03 | Section | Section with title, description and actions | TYP-02, PRI-02 | 1 | ☑ |
 | LAY-04 | SplitView / ResizablePanels | Split panels with resizable size | BHV-18 | 2 | ☐ |
 | LAY-05 | MasterDetail | List + detail (responsive stack on mobile) | LAY-04, DAT-07 | 2 | ☐ |
-| LAY-06 | Sticky | Sticky element (header, action bar) | – | 1 | ◐ |
+| LAY-06 | Sticky | Sticky element (header, action bar) | – | 1 | ☑ |
 | LAY-07 | Masonry | Masonry grid of varying heights | PRI-04 | 3 | ☐ |
 | LAY-08 | Footer | App/website footer | NAV-19, PRI-09 | 2 | ☐ |
 | LAY-09 | Dashboard grid | Widget grid (optionally rearrangeable) | PRI-04, BHV-17, BHV-18 | 3 | ☐ |

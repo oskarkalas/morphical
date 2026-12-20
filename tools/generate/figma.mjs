@@ -370,6 +370,13 @@ export const FIGMA_GROUPS = [
   { file: '6-states-layout', section: 'States and layout', ids: ['FBK-02', 'FBK-11', 'FBK-12', 'LAY-03'] },
   { file: '7-navigation', section: 'Navigation and actions', ids: ['ACT-10', 'NAV-18', 'NAV-16', 'NAV-10', 'NAV-08', 'NAV-07'] },
   { file: '8-form-inputs', section: 'Form inputs', ids: ['FRM-10', 'FRM-22'] },
+  // D2–D4 components. Sets instanced by later ones come first (ToggleButton before ToggleGroup, Tag before RemovableChip).
+  { file: '9-text-status', section: 'Text and status', ids: ['TYP-06', 'TYP-07', 'TYP-09', 'DAT-08', 'DAT-03', 'FBK-14', 'FBK-05', 'FBK-09', 'MED-12'] },
+  { file: '10-media-toggles', section: 'Media and toggles', ids: ['PRI-16', 'DAT-01', 'ACT-03', 'ACT-04', 'ACT-05'] },
+  { file: '11-chips-selection', section: 'Chips and selection', ids: ['SEL-04', 'SEL-11', 'DAT-04', 'DAT-05', 'SEL-10'] },
+  { file: '12-groups', section: 'Groups and text area', ids: ['FRM-05', 'SEL-02', 'SEL-03', 'FRM-08'] },
+  { file: '13-field-variants', section: 'Field variants', ids: ['SEL-06', 'FRM-07', 'FRM-09'] },
+  { file: '14-search-slider', section: 'Search and slider', ids: ['FRM-11', 'SEL-13'] },
 ];
 
 
