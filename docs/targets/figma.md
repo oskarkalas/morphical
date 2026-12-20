@@ -27,6 +27,11 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `13-field-variants.js` | SEL-06, FRM-07, FRM-09 |
 | `14-search-slider.js` | FRM-11, SEL-13 |
 | `15-menus-trails.js` | NAV-06, ACT-07 |
+| `16-overlays-notices.js` | OVL-04, OVL-08, OVL-09, FBK-03 |
+| `17-data-lists.js` | DAT-13, DAT-07, DAT-15, SEL-09 |
+| `18-dates.js` | DTM-01, DTM-03, DTM-05 |
+| `19-app-bars.js` | NAV-01, NAV-02, NAV-04 |
+| `20-app-pages.js` | NAV-20, LAY-02, LAY-01 |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
 from earlier ones (icons, Label, CloseButton, Option, Button, Checkbox, IconButton, Spinner; within a group, ToggleButton
@@ -39,7 +44,7 @@ groups 1–5 and their instances untouched.
 scratch with the scripts above in order (2026-12-19): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -93,7 +98,28 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   an icon that is already the default (MenuButton's chevronDown); a swapped icon needs its color set again.
 - **No builder:** components without their own look get none: PRI-18 Show (not a component, designers place content per
   frame width), LAY-06 Sticky and PRI-11 ScrollArea (a frame with Fix position when scrolling, or Clip content and
-  prototype scrolling), TYP-11 Truncate (a text layer with Truncate text).
+  prototype scrolling), TYP-11 Truncate (a text layer with Truncate text). By their specs also FRM-01 Form (composed
+  from fields), TYP-13 FormattedNumber and TYP-14 FormattedDate (text layers), SYS-02 LocaleProvider, SYS-03
+  ErrorBoundary (its fallback is ErrorState), SYS-05 ToastProvider (a frame of stacked Toast instances) and SYS-06
+  OverlayProvider.
+- **Fixture names in a composite:** for a set of a repeated part with a composite, a scenario target that is not in
+  the variant (Calendar's `day16`) is looked up in the composite, so the composite names its instances after the
+  fixture (`day1` … `day31`).
+- **A fill over a Button instance renders black:** replacing an instance's fill with a paint bound to a variable keeps
+  the binding but draws the paint's fallback color (black). Copy the variant's own paint instead
+  (`confirm.fills = confirm.mainComponent.fills` in AlertDialog), or avoid overriding the fill.
+- **A swapped slot keeps its size:** swapping a slot instance (`_Slot`, Popover's `content`) for a larger component
+  keeps the slot's width, and resizing the swapped layer is ignored. To place a real component in an overlay from an
+  earlier group, draw the panel as a frame from that spec's tokens and instance the component inside it (DatePicker,
+  Combobox).
+- **Nested instances after a swap:** a swap renames the layer; find the nested instance by its component properties
+  (the one with an `icon` property), not by name. `isExposedInstance` cannot be set from a builder (the node is not
+  inside a component yet when `build()` runs), so a composed control's labels are text overrides on the instance.
+- **Children of a hidden instance cannot be found:** `findOne` and `findAll` return nothing inside an instance that is
+  hidden (behind a BOOLEAN toggle). Show it while working on it, then restore its visibility (TopBar's menu button).
+- **No boolean or builder state axes:** a boolean prop cannot be a variant axis and a builder cannot add a state axis,
+  so TopBar `menu` and PageHeader's slots are BOOLEAN toggles, BottomNav builds its own "BottomNav Item" set with the
+  item states, and AppShell's narrow size class is a composite ("AppShell narrow") next to the wide component.
 - **iconSize on a composed control:** Figma does not let an instance override the size of a layer inside it (binding
   or resizing the icon layer of an IconButton instance is silently ignored, also after an instance swap). A part that
   composes a control and sets its own `iconSize` (NumberInput's step buttons) is therefore drawn as a frame from the

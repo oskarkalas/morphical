@@ -3232,6 +3232,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/figma/components/Accordion.js": {
+      "id": "DAT-13",
+      "version": "0.1.0",
+      "inputs": "da3043178e0338c1",
+      "output": "d7ab564eb7e53200",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/Alert.js": {
       "id": "FBK-01",
       "version": "0.3.0",
@@ -3240,6 +3249,24 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/AlertDialog.js": {
+      "id": "OVL-08",
+      "version": "0.1.0",
+      "inputs": "a3e47c36555cb594",
+      "output": "3a64bf6eee289589",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
+    "packages/figma/components/AppShell.js": {
+      "id": "LAY-01",
+      "version": "0.1.0",
+      "inputs": "25644c3ccd792283",
+      "output": "eb8e85bad590bd56",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
     },
     "packages/figma/components/Avatar.js": {
       "id": "DAT-01",
@@ -3277,6 +3304,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/figma/components/BottomNav.js": {
+      "id": "NAV-04",
+      "version": "0.1.0",
+      "inputs": "c7326ac6a926127c",
+      "output": "1efae609fc8112f6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/Breadcrumbs.js": {
       "id": "NAV-06",
       "version": "0.1.0",
@@ -3303,6 +3339,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/figma/components/Calendar.js": {
+      "id": "DTM-01",
+      "version": "0.1.0",
+      "inputs": "020d5b658948e3ec",
+      "output": "19ceb20c9bbffafb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
     },
     "packages/figma/components/Card.js": {
       "id": "DAT-06",
@@ -3340,6 +3385,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/figma/components/Combobox.js": {
+      "id": "SEL-09",
+      "version": "0.1.0",
+      "inputs": "3aab6278ff18a009",
+      "output": "03e3173567e502fc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/CopyButton.js": {
       "id": "ACT-10",
       "version": "0.2.0",
@@ -3348,6 +3402,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/figma/components/DateField.js": {
+      "id": "DTM-03",
+      "version": "0.1.0",
+      "inputs": "8aba20815c3ac9fe",
+      "output": "ffb91df1be3e8ce3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
+    "packages/figma/components/DatePicker.js": {
+      "id": "DTM-05",
+      "version": "0.1.0",
+      "inputs": "f90cecda80c9c821",
+      "output": "4f11b3c8e610a98d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
     },
     "packages/figma/components/DescriptionList.js": {
       "id": "DAT-08",
@@ -3375,6 +3447,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/Drawer.js": {
+      "id": "OVL-09",
+      "version": "0.1.0",
+      "inputs": "c414e210e7df9112",
+      "output": "be731d94808b2f8d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
     },
     "packages/figma/components/EmptyState.js": {
       "id": "FBK-11",
@@ -3502,6 +3583,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/ItemList.js": {
+      "id": "DAT-07",
+      "version": "0.1.0",
+      "inputs": "bd1c5cb77b0a8ae3",
+      "output": "d20cf2a74d4dba2c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/Kbd.js": {
       "id": "TYP-07",
       "version": "0.1.0",
@@ -3556,6 +3646,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/Menu.js": {
+      "id": "OVL-04",
+      "version": "0.1.0",
+      "inputs": "47f767e88f170d05",
+      "output": "669811c259c9dfbb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/MenuButton.js": {
       "id": "ACT-07",
       "version": "0.1.0",
@@ -3600,6 +3699,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/Page.js": {
+      "id": "LAY-02",
+      "version": "0.1.0",
+      "inputs": "5799e6836ea34f6e",
+      "output": "80b978f8b92893d5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
+    "packages/figma/components/PageHeader.js": {
+      "id": "NAV-20",
+      "version": "0.1.0",
+      "inputs": "97dcb1fb6ad0380d",
+      "output": "994429585b67f5d7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
     },
     "packages/figma/components/Pagination.js": {
       "id": "NAV-07",
@@ -3691,6 +3808,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/figma/components/SideNav.js": {
+      "id": "NAV-02",
+      "version": "0.1.0",
+      "inputs": "4a24a1c3e0fcf3ab",
+      "output": "21cb4882a05531c2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/Skeleton.js": {
       "id": "FBK-09",
       "version": "0.1.0",
@@ -3763,6 +3889,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/Table.js": {
+      "id": "DAT-15",
+      "version": "0.1.0",
+      "inputs": "587bdf480ec62366",
+      "output": "9d9622bc46b7ac1e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/Tabs.js": {
       "id": "NAV-05",
       "version": "0.2.0",
@@ -3799,6 +3934,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/figma/components/Toast.js": {
+      "id": "FBK-03",
+      "version": "0.1.0",
+      "inputs": "5c89209642aa9514",
+      "output": "404bd99245e8f3d5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/ToggleButton.js": {
       "id": "ACT-04",
       "version": "0.1.0",
@@ -3825,6 +3969,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/TopBar.js": {
+      "id": "NAV-01",
+      "version": "0.1.0",
+      "inputs": "e235747c2084b8f9",
+      "output": "dd3a046fd664e6e6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
     },
     "packages/react-native/src/behaviors/clipboard.ts": {
       "id": "BHV-22",
@@ -8977,6 +9130,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "45c9bbc"
+    "morphical": "0709cd4"
   }
 }

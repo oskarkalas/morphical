@@ -379,6 +379,12 @@ export const FIGMA_GROUPS = [
   { file: '14-search-slider', section: 'Search and slider', ids: ['FRM-11', 'SEL-13'] },
   // D7 components.
   { file: '15-menus-trails', section: 'Menus and trails', ids: ['NAV-06', 'ACT-07'] },
+  // D7–D10 components. AppShell instances Drawer (group 16) and the bars and PageHeader built before it in group 19.
+  { file: '16-overlays-notices', section: 'Overlays and notices', ids: ['OVL-04', 'OVL-08', 'OVL-09', 'FBK-03'] },
+  { file: '17-data-lists', section: 'Data and lists', ids: ['DAT-13', 'DAT-07', 'DAT-15', 'SEL-09'] },
+  { file: '18-dates', section: 'Dates', ids: ['DTM-01', 'DTM-03', 'DTM-05'] },
+  { file: '19-app-bars', section: 'App bars', ids: ['NAV-01', 'NAV-02', 'NAV-04'] },
+  { file: '20-app-pages', section: 'App pages', ids: ['NAV-20', 'LAY-02', 'LAY-01'] },
 ];
 
 

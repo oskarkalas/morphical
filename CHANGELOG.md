@@ -24,6 +24,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Figma builders for Breadcrumbs (trail of Link instances, chevron separators, the collapsed state as the
   "show overflow" property with an ellipsis IconButton) and MenuButton (a Button instance with chevronDown, 36
   variants) in group 15 (Menus and trails), 2/2 scenarios.
+- Figma builders for D7–D10 in groups 16–20 (Overlays and notices, Data and lists, Dates, App bars, App pages):
+  Menu (MenuItem set and Menu composite), AlertDialog, Drawer, Toast, Accordion, ItemList (ListItem set), Table,
+  Combobox, Calendar (Day set and Calendar composite), DateField, DatePicker, TopBar, SideNav, BottomNav (with a
+  BottomNav Item set), PageHeader, Page and AppShell (wide, plus an "AppShell narrow" composite); 17/17 scenarios. The
+  library now covers every component with a look of its own; Form, the providers, ErrorBoundary and the formatters
+  have no set by their specs.
+- Figma verifier: reads `minWidth`, and looks up a scenario target missing in a repeated part's variant in its
+  composite (Calendar's `day16`).
 - D10 on React, Angular and React Native: TopBar, SideNav, BottomNav, PageHeader, AppShell and Page (☑ in the
   catalog, with MediaQuery BHV-23). AppShell provides the TopBar's menu button contract and lets the SideNav close the
   drawer after a destination, through contexts on React and React Native and a DOM scope plus a bubbling navigate

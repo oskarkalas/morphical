@@ -556,6 +556,7 @@ function mfRead(node, prop) {
     // to the control size) the size of its icon layer.
     case 'iconSize': { const ic = (node.type === 'FRAME' && mfIconOf(node)) || node; return tok(mfBound(ic, 'width')); }
     case 'maxWidth': return tok(mfBound(node, 'maxWidth'));
+    case 'minWidth': return tok(mfBound(node, 'minWidth'));
     case 'opacity': return tok(mfBound(node, 'opacity'));
     case 'typography': { if (node.type !== 'TEXT' && 'findAllWithCriteria' in node) node = node.findAllWithCriteria({ types: ['TEXT'] })[0] || node; const s = node.type === 'TEXT' && node.textStyleId ? Object.values(MF.text).find((x) => x.id === node.textStyleId) : null; return s ? '{typography.' + s.name.replace(/\//g, '.') + '}' : 'none'; }
     case 'shadow': { const s = node.effectStyleId ? Object.values(MF.effect).find((x) => x.id === node.effectStyleId) : null; return s ? '{' + s.name.replace(/\//g, '.') + '}' : 'none'; }
@@ -591,9 +592,11 @@ function mfVerify(spec, builder, set, axes, variants) {
       if (st.expect !== 'style' && st.expect !== 'present') continue;
       const target = st.target || 'root';
       // A set of a repeated part (rootPart) with a composite: root is the composite (SegmentedControl's track), the
-      // repeated part is the variant.
+      // repeated part is the variant; another target missing in the variant (a fixture name such as Calendar's day16)
+      // is looked up in the composite.
       const node = target === 'root' && builder.rootPart && builder.composite && MF.sets[builder.composite.name] ? MF.sets[builder.composite.name]
-        : target === 'root' || target === builder.rootPart ? comp : comp.findOne((n) => n.name === target);
+        : target === 'root' || target === builder.rootPart ? comp
+        : comp.findOne((n) => n.name === target) || (builder.rootPart && builder.composite && MF.sets[builder.composite.name] ? MF.sets[builder.composite.name].findOne((n) => n.name === target) : null);
       if (st.expect === 'present') {
         checked++;
         // A part behind a BOOLEAN property (show <prop>) is present in the variant: the toggle in the instance shows it.
