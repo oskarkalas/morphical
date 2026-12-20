@@ -11,6 +11,11 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Changed
+
+- The Figma reference library is public to view (`docs/targets/figma.md` links it, view only), and morphical.io shows
+  static previews of every component set on the component pages.
+
 ## [0.4.0] - 2026-12-20
 
 Phase 1 of the catalog: 110 components (38 new since 0.3.2) on React, Angular and React Native with no conformance

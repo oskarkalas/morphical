@@ -40,8 +40,11 @@ instances in later groups would point to deleted components. After regenerating 
 run as well. Phase 1 components go into new groups appended after the MVP ones (6 onward), so building them leaves
 groups 1–5 and their instances untouched.
 
-**Reference library:** a private Figma design file of the maintainers (not linked from the repository), built from
-scratch with the scripts above in order (2026-12-19): the Cover page, the Components page with one section per group
+**Reference library:** the maintainers' Figma design file "Morphical Library", public to view
+([link](https://www.figma.com/design/bhmHSjhD5yerN2VVh03oqD/Morphical-Library), view only: nobody outside the
+maintainers can edit it, so the reverse import below stays a review of the maintainers' own changes). Static previews of
+every component set are on the component pages of morphical.io (exported after each rebuild, see `docs/site.md` in
+the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
 slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
