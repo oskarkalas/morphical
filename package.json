@@ -1,6 +1,6 @@
 {
   "name": "morphical",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Context for AI-generated UI components: platform-agnostic component manifests with guardrails, design tokens and conformance kits, and a CLI that brings them into your project.",
   "license": "Apache-2.0",
   "author": "Oskar Kalaš <developer@morphical.io>",

@@ -11,6 +11,16 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-20
+
+Phase 1 of the catalog: 110 components (38 new since 0.3.2) on React, Angular and React Native with no conformance
+debt, and the Figma reference library covering every component with a look of its own (83 components).
+
+**Schema additions (`specVersion` and `CONTRACT_VERSION` unchanged):** prop type `list` with `items`, the `textAlign`
+keyword, new abstract roles and states (menus, tables, landmarks, `current`), adapter result `files` and the scenario
+steps `drop` and `chooseFiles`. Existing manifests stay valid. Listbox `selectedKeys`, CheckboxGroup and ToggleGroup
+`value` are now `list` props: projects regenerate those components after `npx morphical upgrade`.
+
 ### Added
 
 - The Figma reference library is rebuilt from scratch in a new file: tokens, cover and groups 1–8, 35 component sets,
@@ -1079,7 +1089,8 @@ private history before it.
 - `TODO.md`: BHV-04, BHV-10 and PRI-12 in state ◐. The BHV-04 item renamed to "Positioning / Floating" to match the name in the spec (`78dd653`).
 - `docs/component-spec.md`: fixed a sentence about schemas (behaviors now have their own schema). The hardcoded MVP layer order replaced with a reference to `npm run validate` (`78dd653`).
 
-[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/oskarkalas/morphical/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/oskarkalas/morphical/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/oskarkalas/morphical/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/oskarkalas/morphical/compare/v0.2.0...v0.3.0

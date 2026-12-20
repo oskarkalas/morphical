@@ -65,7 +65,7 @@ Package version rules (while Morphical is `0.x`, a minor version may break compa
 A schema (`specVersion`) or contract (`CONTRACT_VERSION`) change always bumps at least the minor version and is called
 out at the top of the release notes, because it makes generated code in projects stale.
 
-Projects pin a release: `npm i -D github:oskarkalas/morphical#v0.3.2`. Upgrading = moving the tag, then
+Projects pin a release: `npm i -D github:oskarkalas/morphical#v0.4.0`. Upgrading = moving the tag, then
 `npx morphical upgrade`.
 
 ### Release checklist (maintainers)
