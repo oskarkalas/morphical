@@ -3277,6 +3277,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/figma/components/Breadcrumbs.js": {
+      "id": "NAV-06",
+      "version": "0.1.0",
+      "inputs": "1f7629d1fc4e8f55",
+      "output": "cd06aaef080320e9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
+    },
     "packages/figma/components/Button.js": {
       "id": "ACT-01",
       "version": "0.2.0",
@@ -3546,6 +3555,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/figma/components/MenuButton.js": {
+      "id": "ACT-07",
+      "version": "0.1.0",
+      "inputs": "8a425315d03623de",
+      "output": "fbfa015852134175",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-20"
     },
     "packages/figma/components/NativeSelect.js": {
       "id": "SEL-06",
@@ -8959,6 +8977,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "3146689"
+    "morphical": "45c9bbc"
   }
 }

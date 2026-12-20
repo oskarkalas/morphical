@@ -377,6 +377,8 @@ export const FIGMA_GROUPS = [
   { file: '12-groups', section: 'Groups and text area', ids: ['FRM-05', 'SEL-02', 'SEL-03', 'FRM-08'] },
   { file: '13-field-variants', section: 'Field variants', ids: ['SEL-06', 'FRM-07', 'FRM-09'] },
   { file: '14-search-slider', section: 'Search and slider', ids: ['FRM-11', 'SEL-13'] },
+  // D7 components.
+  { file: '15-menus-trails', section: 'Menus and trails', ids: ['NAV-06', 'ACT-07'] },
 ];
 
 

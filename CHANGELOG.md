@@ -21,6 +21,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   The verifier reads `justify`, skips `figma.unsupportedProps` (Badge `count`, Image `src`) and reads a repeated part's set with a composite
   (SegmentedControl's track); builders may list their own `axes`. Show, Sticky, ScrollArea and Truncate get no builder
   (no look of their own). ☑ in the catalog for the D2–D6 components verified in Figma and for those four.
+- Figma builders for Breadcrumbs (trail of Link instances, chevron separators, the collapsed state as the
+  "show overflow" property with an ellipsis IconButton) and MenuButton (a Button instance with chevronDown, 36
+  variants) in group 15 (Menus and trails), 2/2 scenarios.
 - D10 on React, Angular and React Native: TopBar, SideNav, BottomNav, PageHeader, AppShell and Page (☑ in the
   catalog, with MediaQuery BHV-23). AppShell provides the TopBar's menu button contract and lets the SideNav close the
   drawer after a destination, through contexts on React and React Native and a DOM scope plus a bubbling navigate

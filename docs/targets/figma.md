@@ -26,6 +26,7 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `12-groups.js` | FRM-05, SEL-02, SEL-03, FRM-08 |
 | `13-field-variants.js` | SEL-06, FRM-07, FRM-09 |
 | `14-search-slider.js` | FRM-11, SEL-13 |
+| `15-menus-trails.js` | NAV-06, ACT-07 |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
 from earlier ones (icons, Label, CloseButton, Option, Button, Checkbox, IconButton, Spinner; within a group, ToggleButton
@@ -38,7 +39,7 @@ groups 1–5 and their instances untouched.
 scratch with the scripts above in order (2026-12-19): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -87,6 +88,9 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
 - **Instance properties from the composing spec:** `h.instance(…, { props })` skips a property whose value is
   `undefined` (a prop the composing spec does not define, Label's `required` in SearchInput), so the instance keeps its
   default; Figma's `setProperties` rejects `undefined`.
+- **Swapping an icon drops its recolor:** setting an INSTANCE_SWAP property of a composed instance (Button's
+  `trailingIcon`), even to the icon it already shows, resets the icon's color to the icon component's own. Only turn on
+  an icon that is already the default (MenuButton's chevronDown); a swapped icon needs its color set again.
 - **No builder:** components without their own look get none: PRI-18 Show (not a component, designers place content per
   frame width), LAY-06 Sticky and PRI-11 ScrollArea (a frame with Fix position when scrolling, or Clip content and
   prototype scrolling), TYP-11 Truncate (a text layer with Truncate text).
