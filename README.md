@@ -92,7 +92,7 @@ translates it to the web, iOS or Android.
   | React Native (iOS, Android) | Jest, React Native Testing Library | 110, 400 full, 33 partial, 7 N/A, 215 untestable without a device |
   | SwiftUI (iOS 18+), paused | XCUITest on the simulator | 38, 94 full, 13 partial, the rest N/A per the iOS profile |
   | Compose (Android), paused | Robolectric on the JVM | 39, 169 full, 15 partial, 2 N/A |
-  | Figma | visual scenario checks | 24 components, 28/28 |
+  | Figma | visual scenario checks | 83 components (all with a look of their own), 98/100, 2 skipped |
 
 - The full catalog (322 items in phases MVP to 3) is in [`CATALOG.md`](CATALOG.md).
 - The reference implementations in `packages/` prove the context is sufficient. They are not published as packages.

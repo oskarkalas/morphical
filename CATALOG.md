@@ -481,4 +481,4 @@ of Icon (PRI-15), with the adapters for the whole app in one place (`MorphicalAd
     - [x] React: generator of CSS, contracts and tests from scenarios; PRI-12, PRI-15, FBK-08, ACT-01 pass (21/21)
     - [ ] React: the remaining 30 MVP components (translation of `scroll`, `resize`, `geometry`, `announced`)
     - [ ] SwiftUI: components and translation of scenarios to XCUITest
-    - [x] Figma: variables and component sets (24 components, `build/figma/`, see `docs/targets.md`)
+    - [x] Figma: variables and component sets (24 MVP components, 83 since D11, `build/figma/`, see `docs/targets.md`)

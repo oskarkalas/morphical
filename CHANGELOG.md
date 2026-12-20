@@ -32,6 +32,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   have no set by their specs.
 - Figma verifier: reads `minWidth`, and looks up a scenario target missing in a repeated part's variant in its
   composite (Calendar's `day16`).
+- Docs: Figma status after D11 in `README.md`, `README.cs.md`, `docs/targets.md` (Figma column of the status table and
+  the library paragraph: 83 components, 98/100 scenarios, 2 skipped), `CATALOG.md` and `docs/generation-flow.md`.
 - D10 on React, Angular and React Native: TopBar, SideNav, BottomNav, PageHeader, AppShell and Page (☑ in the
   catalog, with MediaQuery BHV-23). AppShell provides the TopBar's menu button contract and lets the SideNav close the
   drawer after a destination, through contexts on React and React Native and a DOM scope plus a bubbling navigate

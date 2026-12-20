@@ -209,7 +209,7 @@ What this looks like concretely (files, component contract, style mapping, scena
 
 ### Rollout order
 
-1. MVP: spec → Figma (role 2), done for 24 components with their own appearance. Figma as input for the seed (role 1) can be used right away.
+1. MVP: spec → Figma (role 2), done for the 24 MVP components with their own appearance, and since D11 for all 83 components with one. Figma as input for the seed (role 1) can be used right away.
 2. Figma → project (role 3): comparison scripts and review diff (`npm run figma:import`); token changes are written
    to `overrides` in the seed after approval, component changes to the spec. Procedure in [targets/figma.md](targets/figma.md) (Reverse import).
 

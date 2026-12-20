@@ -311,7 +311,7 @@ A1 added the target and the layout and text primitives (Box, Stack, Inline, Cent
 brought it to 28 components with the first behaviors (Interactions, ControllableState, Presence: 118 scenarios, no debt);
 A3 adds Tooltip, IconButton, CloseButton, Collapsible, Tabs and Popover with Portal, Positioning, DismissableLayer,
 FocusScope and RovingFocus, then Listbox, Overlay, Alert, Dialog and Select with Typeahead, CollectionSelection and
-ScrollLock: the MVP is complete on Angular. Session D4 (2026-12-22) brought the three active targets to 72 components: React 72/72 components with 380 scenarios full, Angular 72/72 with 380 full, React Native 72/72 with 231 full, 15 partial, 2 N/A and 132 untestable in Node. Session D5 (2026-12-15) brought them to 83 components: React 83/83 with 453 scenarios full, Angular 83/83 with 453 full, React Native 83/83 with 287 full, 18 partial, 2 N/A and 142 untestable in Node; the D5 Figma builders are ready and go into the library in D11 with D2–D4. Session D6 (2026-12-16) brought them to 89 components with forms, files and localization (Form, NumberInput, FileUpload, FormattedNumber, FormattedDate, LocaleProvider; behaviors FormValidation and I18n): React 89/89 with 492 scenarios full, Angular 89/89 with 492 full, React Native 89/89 with 310 full, 20 partial, 6 N/A and 152 untestable in Node; the Figma builders for NumberInput and FileUpload are a new group 8. Session D7 (2026-12-17) brought them to 97 components with menus and overlays (Menu, MenuButton, Breadcrumbs, AlertDialog, Drawer, Toast, ToastProvider, OverlayProvider), session D8 (2026-12-17) to 101 (Combobox, Accordion, ItemList, Table) and session D9 (2026-12-17) to 104 with dates (Calendar, DateField, DatePicker) and session D10 (2026-12-19) to 110 with the app frame (TopBar, SideNav, BottomNav, PageHeader, AppShell, Page): React 110/110 with 659 scenarios full, Angular 110/110 with 659 full, React Native 110/110 with 400 full, 33 partial, 7 N/A and 215 untestable in Node (SkipLink is web only; AppShell's resize, scroll and keyboard scenarios need a device). The Figma library was rebuilt from scratch in a new file in D11 (groups 1–8, with the D5 and D6 builders); builders for D2–D4 and D7–D10 are pending. SwiftUI and Compose are paused at 39 components (44 deferred to the S block, plus Listbox, Select, Tabs and the collection behavior stale after the list prop type); the table below lists their deferred rows as such. Still open: whether the web profile splits into a platform (web semantics, shared by React and
+ScrollLock: the MVP is complete on Angular. Session D4 (2026-12-22) brought the three active targets to 72 components: React 72/72 components with 380 scenarios full, Angular 72/72 with 380 full, React Native 72/72 with 231 full, 15 partial, 2 N/A and 132 untestable in Node. Session D5 (2026-12-15) brought them to 83 components: React 83/83 with 453 scenarios full, Angular 83/83 with 453 full, React Native 83/83 with 287 full, 18 partial, 2 N/A and 142 untestable in Node; the D5 Figma builders are ready and go into the library in D11 with D2–D4. Session D6 (2026-12-16) brought them to 89 components with forms, files and localization (Form, NumberInput, FileUpload, FormattedNumber, FormattedDate, LocaleProvider; behaviors FormValidation and I18n): React 89/89 with 492 scenarios full, Angular 89/89 with 492 full, React Native 89/89 with 310 full, 20 partial, 6 N/A and 152 untestable in Node; the Figma builders for NumberInput and FileUpload are a new group 8. Session D7 (2026-12-17) brought them to 97 components with menus and overlays (Menu, MenuButton, Breadcrumbs, AlertDialog, Drawer, Toast, ToastProvider, OverlayProvider), session D8 (2026-12-17) to 101 (Combobox, Accordion, ItemList, Table) and session D9 (2026-12-17) to 104 with dates (Calendar, DateField, DatePicker) and session D10 (2026-12-19) to 110 with the app frame (TopBar, SideNav, BottomNav, PageHeader, AppShell, Page): React 110/110 with 659 scenarios full, Angular 110/110 with 659 full, React Native 110/110 with 400 full, 33 partial, 7 N/A and 215 untestable in Node (SkipLink is web only; AppShell's resize, scroll and keyboard scenarios need a device). The Figma library was rebuilt from scratch in a new file in D11 and covers every component with a look of its own (groups 1–20, 83 components). SwiftUI and Compose are paused at 39 components (44 deferred to the S block, plus Listbox, Select, Tabs and the collection behavior stale after the list prop type); the table below lists their deferred rows as such. Still open: whether the web profile splits into a platform (web semantics, shared by React and
 Angular) and stacks, instead of two profiles with the same semantics.
 
 ## Status
@@ -358,41 +358,41 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | PRI-05 Center | ✓ 5/5 | ✓ 5/5 | ✓ 4/5 (1 N/A) | ✓ 5/5 | ✓ 4/5 (1 untest.) | – (auto layout) |
 | PRI-06 Spacer | ✓ 3/3 | ✓ 3/3 | ✓ 1/3 (1 N/A, 1 untest.) | ✓ 3/3 | ✓ 2/3 (1 untest.) | – (auto layout) |
 | TYP-03 Paragraph | ✓ 4/4 | ✓ 4/4 | ✓ 3/4 (1 N/A) | ✓ 4/4 | ✓ 3/4 (1 untest.) | – (text styles) |
-| TYP-06 Code | ✓ 3/3 | ✓ 3/3 | ✓ 2/3 (1 N/A) | ✓ 3/3 | ✓ 2/3 (1 untest.) | planned (D11) |
-| TYP-07 Kbd | ✓ 4/4 | ✓ 4/4 | ✓ 3/4 (1 N/A) | ✓ 4/4 | ✓ 3/4 (1 untest.) | planned (D11) |
+| TYP-06 Code | ✓ 3/3 | ✓ 3/3 | ✓ 2/3 (1 N/A) | ✓ 3/3 | ✓ 2/3 (1 untest.) | ✓ 1/1 |
+| TYP-07 Kbd | ✓ 4/4 | ✓ 4/4 | ✓ 3/4 (1 N/A) | ✓ 4/4 | ✓ 3/4 (1 untest.) | ✓ 1/1 |
 | PRI-09 Container | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 3/5 (2 untest.) | – (auto layout) |
 | PRI-04 Grid | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | – (auto layout) |
-| LAY-06 Sticky | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 2/4 (2 untest.) | planned (D11) |
-| TYP-09 List | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | planned (D11) |
-| TYP-11 Truncate | ✓ 3/3 | ✓ 3/3 | deferred (paused) | deferred (paused) | ✓ 2/3 (1 untest.) | planned (D11) |
-| DAT-08 DescriptionList | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | planned (D11) |
-| DAT-03 Badge | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | planned (D11) |
-| FBK-14 StatusIndicator | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 3/4 (1 untest.) | planned (D11) |
-| FBK-05 ProgressBar | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | planned (D11) |
-| FBK-09 Skeleton | ✓ 3/3 | ✓ 3/3 | deferred (paused) | deferred (paused) | ✓ 2/3 (1 untest.) | planned (D11) |
-| MED-12 Logo | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | planned (D11) |
+| LAY-06 Sticky | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 2/4 (2 untest.) | – (no appearance) |
+| TYP-09 List | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | ✓ 1/1 |
+| TYP-11 Truncate | ✓ 3/3 | ✓ 3/3 | deferred (paused) | deferred (paused) | ✓ 2/3 (1 untest.) | – (text layer) |
+| DAT-08 DescriptionList | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | ✓ 1/1 |
+| DAT-03 Badge | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | ✓ 1/1 |
+| FBK-14 StatusIndicator | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 3/4 (1 untest.) | ✓ 1/1 |
+| FBK-05 ProgressBar | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | ✓ 0/1 (1 skipped: `value` is a preview value) |
+| FBK-09 Skeleton | ✓ 3/3 | ✓ 3/3 | deferred (paused) | deferred (paused) | ✓ 2/3 (1 untest.) | ✓ 2/2 |
+| MED-12 Logo | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | ✓ 1/1 |
 | PRI-08 AspectRatio | ✓ 3/3 | ✓ 3/3 | deferred (paused) | deferred (paused) | ✓ 1/3 (2 untest.) | – (auto layout) |
-| PRI-16 Image | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 8/9 (1 partial, 1 untest.) | planned (D11) |
-| DAT-01 Avatar | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 8/9 (1 partial, 1 untest.) | planned (D11) |
-| ACT-03 ButtonGroup | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 2/5 (3 untest.) | planned (D11) |
-| ACT-04 ToggleButton | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 untest.) | planned (D11) |
-| SEL-04 Switch | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | planned (D11) |
-| SEL-11 FilterChip | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 untest.) | planned (D11) |
-| DAT-04 Tag | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 3/4 (1 untest.) | planned (D11) |
-| FRM-05 Fieldset | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 4/6 (2 untest.) | planned (D11) |
-| FRM-08 TextArea | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 3/9 (6 untest.) | planned (D11) |
-| SEL-06 NativeSelect | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 3/5 (1 partial, 1 untest., 1 N/A) | planned (D11) |
-| SEL-02 CheckboxGroup | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (1 partial, 2 untest.) | planned (D11) |
-| SEL-03 RadioGroup | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 5/9 (4 untest.) | planned (D11) |
-| ACT-05 ToggleGroup | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 6/9 (3 untest.) | planned (D11) |
-| SEL-10 SegmentedControl | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | planned (D11) |
-| FRM-07 InputGroup | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 2/6 (4 untest.) | planned (D11) |
-| FRM-09 PasswordInput | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | planned (D11) |
-| FRM-11 SearchInput | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 4/7 (1 partial, 3 untest.) | planned (D11) |
-| SEL-13 Slider | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 2/7 (5 untest.) | planned (D11) |
-| DAT-05 RemovableChip | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 3/6 (3 untest.) | planned (D11) |
-| PRI-11 ScrollArea | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | planned (D11) |
-| PRI-18 Show | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 0/4 (4 untest.) | planned (D11) |
+| PRI-16 Image | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 8/9 (1 partial, 1 untest.) | ✓ 1/1 |
+| DAT-01 Avatar | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 8/9 (1 partial, 1 untest.) | ✓ 2/2 |
+| ACT-03 ButtonGroup | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 2/5 (3 untest.) | ✓ 1/1 |
+| ACT-04 ToggleButton | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 untest.) | ✓ 2/2 |
+| SEL-04 Switch | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | ✓ 2/2 |
+| SEL-11 FilterChip | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 untest.) | ✓ 2/2 |
+| DAT-04 Tag | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 3/4 (1 untest.) | ✓ 2/2 |
+| FRM-05 Fieldset | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 4/6 (2 untest.) | ✓ 1/1 |
+| FRM-08 TextArea | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 3/9 (6 untest.) | ✓ 2/2 |
+| SEL-06 NativeSelect | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 3/5 (1 partial, 1 untest., 1 N/A) | ✓ 1/1 |
+| SEL-02 CheckboxGroup | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (1 partial, 2 untest.) | ✓ 2/2 |
+| SEL-03 RadioGroup | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 5/9 (4 untest.) | ✓ 1/1 (Radio + RadioGroup) |
+| ACT-05 ToggleGroup | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 6/9 (3 untest.) | ✓ 1/1 |
+| SEL-10 SegmentedControl | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 4/5 (1 untest.) | ✓ 1/1 (Segment + SegmentedControl) |
+| FRM-07 InputGroup | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 2/6 (4 untest.) | ✓ 1/1 |
+| FRM-09 PasswordInput | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | ✓ 2/2 |
+| FRM-11 SearchInput | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 4/7 (1 partial, 3 untest.) | ✓ 1/1 |
+| SEL-13 Slider | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 2/7 (5 untest.) | ✓ 1/1 |
+| DAT-05 RemovableChip | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 3/6 (3 untest.) | ✓ 1/1 |
+| PRI-11 ScrollArea | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | – (no appearance) |
+| PRI-18 Show | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 0/4 (4 untest.) | – (no appearance) |
 | ACT-10 CopyButton | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | ✓ 1/1 |
 | FBK-02 Banner | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 5/5 | ✓ 1/1 |
 | FBK-11 EmptyState | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 7/7 (1 partial) | ✓ 3/3 |
@@ -410,30 +410,32 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | FRM-01 Form | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 4/7 (2 partial, 3 untest.) | – (composed in layouts) |
 | FRM-10 NumberInput | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 3/9 (6 untest.) | ✓ 1/1 |
 | FRM-22 FileUpload | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 6/10 (4 N/A) | ✓ 1/1 |
-| OVL-04 Menu | ✓ 15/15 | ✓ 15/15 | deferred (paused) | deferred (paused) | ✓ 9/15 (2 partial, 6 untest.) | pending (D11) |
-| ACT-07 MenuButton | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (2 partial, 1 untest.) | pending (D11) |
-| NAV-06 Breadcrumbs | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 6/6 | pending (D11) |
-| OVL-08 AlertDialog | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 5/8 (1 partial, 3 untest.) | pending (D11) |
-| OVL-09 Drawer | ✓ 11/11 | ✓ 11/11 | deferred (paused) | deferred (paused) | ✓ 3/11 (1 partial, 8 untest.) | pending (D11) |
-| FBK-03 Toast | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 7/9 (2 untest.) | pending (D11) |
-| SYS-05 ToastProvider | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 4/6 (2 untest.) | pending (D11) |
+| OVL-04 Menu | ✓ 15/15 | ✓ 15/15 | deferred (paused) | deferred (paused) | ✓ 9/15 (2 partial, 6 untest.) | ✓ 1/1 (MenuItem + Menu) |
+| ACT-07 MenuButton | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (2 partial, 1 untest.) | ✓ 1/1 |
+| NAV-06 Breadcrumbs | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 6/6 | ✓ 1/1 |
+| OVL-08 AlertDialog | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 5/8 (1 partial, 3 untest.) | ✓ 1/1 |
+| OVL-09 Drawer | ✓ 11/11 | ✓ 11/11 | deferred (paused) | deferred (paused) | ✓ 3/11 (1 partial, 8 untest.) | ✓ 1/1 |
+| FBK-03 Toast | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 7/9 (2 untest.) | ✓ 1/1 |
+| SYS-05 ToastProvider | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 4/6 (2 untest.) | – (frame of Toast instances) |
 | SYS-06 OverlayProvider | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 3/4 (1 untest.) | – (no appearance) |
-| SEL-09 Combobox | ✓ 12/12 | ✓ 12/12 | deferred (paused) | deferred (paused) | ✓ 5/12 (7 untest.) | pending (D11) |
-| DAT-13 Accordion | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 7/9 (2 partial, 2 untest.) | pending (D11) |
-| DAT-07 ItemList | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 7/8 (1 untest.) | pending (D11) |
-| DAT-15 Table | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | pending (D11) |
-| DTM-01 Calendar | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 7/9 (2 untest.) | pending (D11) |
-| DTM-03 DateField | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 3/7 (2 partial, 4 untest.) | pending (D11) |
-| DTM-05 DatePicker | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 6/7 (2 partial, 1 untest.) | pending (D11) |
-| NAV-01 TopBar | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 4/6 (2 untest.) | pending (D11) |
-| NAV-02 SideNav | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 7/8 (1 untest.) | pending (D11) |
-| NAV-04 BottomNav | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 untest.) | pending (D11) |
-| NAV-20 PageHeader | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 2/7 (1 partial, 5 untest.) | pending (D11) |
-| LAY-01 AppShell | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 1/10 (1 N/A, 8 untest.) | pending (D11) |
-| LAY-02 Page | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | pending (D11) |
+| SEL-09 Combobox | ✓ 12/12 | ✓ 12/12 | deferred (paused) | deferred (paused) | ✓ 5/12 (7 untest.) | ✓ 1/1 |
+| DAT-13 Accordion | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 7/9 (2 partial, 2 untest.) | ✓ 1/1 |
+| DAT-07 ItemList | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 7/8 (1 untest.) | ✓ 1/1 (ListItem + ItemList) |
+| DAT-15 Table | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 6/8 (2 untest.) | ✓ 1/1 |
+| DTM-01 Calendar | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 7/9 (2 untest.) | ✓ 1/1 (Day + Calendar) |
+| DTM-03 DateField | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 3/7 (2 partial, 4 untest.) | ✓ 1/1 |
+| DTM-05 DatePicker | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 6/7 (2 partial, 1 untest.) | ✓ 1/1 |
+| NAV-01 TopBar | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 4/6 (2 untest.) | ✓ 1/1 |
+| NAV-02 SideNav | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 7/8 (1 untest.) | ✓ 1/1 |
+| NAV-04 BottomNav | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 untest.) | ✓ 1/1 (Item set + BottomNav) |
+| NAV-20 PageHeader | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 2/7 (1 partial, 5 untest.) | ✓ 1/1 |
+| LAY-01 AppShell | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 1/10 (1 N/A, 8 untest.) | ✓ 1/1 (wide + narrow) |
+| LAY-02 Page | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 1/4 (3 untest.) | ✓ 1/1 |
 
-Figma: the library was built from scratch in a new file from the current spec versions (2026-12-19, tokens, cover and
-groups 1 → 8): 35 component sets (plus the Tabs and Listbox composites, 23 icons and `_Slot`), 0 bindings to
-nonexistent variables. Of the 44 scenarios usable in Figma, 43 passed and none failed; the part tree check (`structure`)
-is empty for all sets. Skipped: PRI-15 `tone` is neither an axis nor a property (an instance color override).
-The D2–D4 and D7–D10 components have no Figma builders yet (planned in D11, groups 9 onward).
+Figma: the library was built from scratch in a new file from the current spec versions (2026-12-19 and 2026-12-20,
+tokens, cover and groups 1 → 20): 83 components in component sets (plus composites such as Tabs, Listbox, RadioGroup,
+SegmentedControl, Menu, ItemList, Calendar and the narrow AppShell, 23 icons and `_Slot`), 0 bindings to nonexistent
+variables. Of the 100 scenarios usable in Figma, 98 passed and none failed; the part tree check (`structure`) is empty
+for all sets. Skipped: PRI-15 `tone` is neither an axis nor a property (an instance color override) and FBK-05
+`value` (the library shows the preview value 40 %). Components without a look of their own have no set (Show, Sticky,
+ScrollArea, Truncate, Form, the formatters and the providers; see [targets/figma.md](targets/figma.md)).
