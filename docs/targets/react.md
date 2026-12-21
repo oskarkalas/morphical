@@ -253,7 +253,32 @@ the logic. It is LLM output with a header and hash.
 - **Icons:** abstract name → lucide through a map in `Icon.tsx` (`close` → X, `alertCircle` → CircleExclamationPoint,
   `alertTriangle`, `checkCircle`), others PascalCase.
 - **Fill in a scenario:** a `width` or `height` `fill` check compares with an absolutely positioned probe, which sizes against the
-  nearest positioned ancestor. A fixture that tests fill gives its scene `position: relative` and a fixed size (Center).
+  nearest positioned ancestor. When the target's parent is not positioned, the probe sits in an absolute holder of the
+  parent's content-box size, so `fill` resolves against the same box as the target in flow (Sparkline `fullWidth`
+  needs no fixture). A fixture that tests fill against a definite area gives its scene `position: relative` and a fixed
+  size (Center).
+- **Fill height in a flex row:** the generator writes `height: fill` as `block-size: 100%`, which resolves to nothing
+  inside a flex row of auto height (the Blockquote rule came out 0 px tall). Such a part stretches with the row in the
+  component's own CSS (`align-self: stretch; block-size: auto`).
+- **Text, progress and data (E1):** Blockquote is a `figure` (margin 0) with the decorative rule span, a `blockquote`
+  for the quote and a `figcaption` for the attribution (the source a `cite`), outside the quotation. Mark without query
+  is a `mark`; with query a `span` of plain runs and `mark` matches, found with `indexOf` (literal) on text lowercased
+  per code point with `toLocaleLowerCase(locale)` and an index map back to the original (lowercasing may change the
+  length). RelativeTime is a `time` with `dateTime`, text from `Intl.RelativeTimeFormat`; its clock (`now` plus the
+  real time elapsed since mount) ticks in whole seconds, so an instant exactly a unit away keeps its count for its first
+  second instead of truncating at once; one timeout to the next multiple of the unit or the next unit threshold (at
+  most a day). The absolute date is a `hidden` span referenced by `aria-describedby` and the `title` of an inner span:
+  a `title` on the time element itself would become its accessible name. ProgressCircle and Meter use react-aria's
+  `useProgressBar` / `useMeter` (which clamp `aria-valuenow` themselves; the components clamp too, for the fill).
+  ProgressCircle's track is the root's border; the arc is the fill element laid over the root's border box (inset by
+  the stroke) with its intent-colored border cut by `mask-image: conic-gradient(…)`, which starts at the top, runs
+  clockwise and does not mirror in right-to-left; the sweep is a registered custom property, so it transitions. Meter
+  computes the region with the HTML meter algorithm (`meterRegion`) and passes it as the interaction states. Sparkline
+  is an SVG (`role="img"`, `aria-label` of label and summary) with a 100 × 100 viewBox, `preserveAspectRatio="none"`
+  and `vector-effect: non-scaling-stroke` on the line; its own CSS paints the parts (`stroke`, `fill`) from the same
+  tokens the generated CSS writes as border and background, pads line plots by half a stroke, and mirrors the drawing
+  with `:dir(rtl)`. Values outside a given range are held at its edge. Figure is a `figure` with `role="group"` and
+  `aria-labelledby` to its `figcaption`, the picture an Image with the part class.
 - **Deviations from platform hints:** Checkbox has the `checkbox` role and focus on the root (spec contract and scenarios), not a native
   `input` in a `label`. For forms it submits a hidden field `name=value`. A trigger part that is a `button` inside the component
   (Collapsible) has a native appearance reset in the component's own CSS, the generator resets only the root.
@@ -326,8 +351,9 @@ viewport and page scroll are restored.
 The accessible name of an element with no name of its own whose role reads its content (`generic`, `listitem`, `term`,
 `definition`, `paragraph`) is the text of its accessible descendants, as a screen reader reads it. `centeredOn` compares
 centers on the axis on which target and `of` do not overlap; a target inside `of` (a Container in the viewport) is
-compared horizontally. A spec whose `fill` width is checked has a positioned fixture area, so the style probe resolves
-`fill` against the same box (Center, Container, Skeleton). Count props (Grid `columns`, Truncate `lines`) have no visual
+compared horizontally. A spec whose `fill` width is checked against a definite area has a positioned fixture area
+(Center, Container, Skeleton); otherwise the style probe resolves `fill` against the content box of the target's
+parent. Count props (Grid `columns`, Truncate `lines`) have no visual
 property: the component passes them to its own CSS as an inline custom property (`--mf-grid-columns`).
 Named test sources in `given` (`test-image-ok`, `test-image-missing`) are resolved by the harness to a local data URL
 (a 4 × 3 PNG, and one that fails to decode). Named test files (`test-file-text` notes.txt, `test-file-image` photo.png,

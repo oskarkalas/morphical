@@ -1,0 +1,10 @@
+/* @morphical-generated MED-10 Figure 0.1.0 inputs:960bd921b4e2c6b1 output:dfb8eb36874e75b7 */
+/* The native figure margin is removed; the caption wraps and is never truncated. */
+@layer mf-variants {
+  .mf-Figure {
+    margin: 0;
+  }
+  .mf-Figure .mf-Figure__caption {
+    overflow-wrap: anywhere;
+  }
+}

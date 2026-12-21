@@ -1,0 +1,11 @@
+/* @morphical-generated FBK-07 Meter 0.1.0 inputs:4478c119f3f71e4e output:ca0f907038c7f508 */
+/* Implementation supplement (D1): the track clips the fill (its length is an inline percentage of the value). */
+@layer mf-variants {
+  .mf-Meter {
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .mf-Meter .mf-Meter__fill {
+    display: block;
+  }
+}

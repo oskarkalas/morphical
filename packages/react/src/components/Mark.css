@@ -1,0 +1,16 @@
+/* @morphical-generated TYP-10 Mark 0.1.0 inputs:0b7d331adb5cb3f8 output:1b1e03ed5e663fdf */
+/* The mark element inherits the surrounding typography; only the generated highlight applies. Forced colors use the
+   system highlight pair. */
+@layer mf-reset {
+  .mf-Mark,
+  .mf-Mark .mf-Mark__match {
+    font: inherit;
+  }
+}
+@media (forced-colors: active) {
+  .mf-Mark:not([data-query]),
+  .mf-Mark .mf-Mark__match {
+    background-color: Mark;
+    color: MarkText;
+  }
+}

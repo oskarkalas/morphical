@@ -5,14 +5,14 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 110 components (34 MVP plus phase 1 up to session D10), 400 scenarios full, 33 partial, 7 N/A and 215 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 117 components (34 MVP, phase 1 and phase 2 up to session E1), 437 scenarios full, 33 partial, 7 N/A and 223 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
 ## Package
 
 `packages/react-native` (`@morphical/react-native`, private, not a workspace of the root package: it has its own
-`package-lock.json`). Peer dependencies `react`, `react-native` and `react-native-svg` (icons and the spinner). Tests run
+`package-lock.json`). Peer dependencies `react`, `react-native` and `react-native-svg` (icons, the spinner, the progress ring and the sparkline). Tests run
 in Node through Jest and the `@react-native/jest-preset`, with React Native Testing Library 14 (`test-renderer`):
 no device, simulator or emulator. Setup: `npm ci --prefix packages/react-native`, then `npm run test:react-native`
 (generates with `--strict` first).
@@ -248,6 +248,24 @@ inside it. Of the D10 scenarios almost all AppShell ones (resize, scroll), the T
 and Page and the geometry ones are untestable in Node; the AppShell narrow, drawer, live-switch and breakpoint flows and
 focusOnMount (with `findNodeHandle` mocked) were checked once by a throwaway test driving `Dimensions.set`.
 
+**E1.** Text and indicators. Blockquote (TYP-08) is a row of the rule (a hidden View, start side by the flex direction)
+and a body with the quote Text and the attribution row; React Native has no quotation role, so the quote is a plain Text
+and the attribution stays outside it. Mark (TYP-10) is one Text: without query it carries the highlight, with query the
+matches are nested Texts with the highlight inside the unstyled root, so the whole text stays one accessibility element.
+Matching lowercases text and query character by character with `toLocaleLowerCase(locale)` and maps offsets back to the
+original (a character that lowercasing expands, İ outside Turkish, never splits a match); the query is never a pattern.
+RelativeTime (TYP-15) formats with `Intl.RelativeTimeFormat`; its clock starts at `now` (or the device clock) and advances
+in whole seconds, so a value exactly some days away reads as that many days during the first second (rounding toward zero
+on a millisecond clock would read one less). One timeout to the next change, paused in the background (`AppState`); the
+absolute date is the `accessibilityHint`. ProgressCircle (FBK-06) is a View whose round border is the track, with the arc
+a `react-native-svg` Circle (dash = value share of the circumference, rotated to start at the top) over the border.
+Meter (FBK-07) is ProgressBar's track and fill with the `progressbar` role (the profile's mapping of `meter`),
+`accessibilityValue` with min, max, now and `text` (valueText), and the region state from the HTML meter algorithm.
+Sparkline (VIZ-08) is a View with the `img` role named by label and summary (numbers through `formatNumber`); its parts
+are hidden View layers (an SVG inside for the line and the area, a plain View per bar). Figure (MED-10) is a `group` View
+named by the caption (`accessibilityLabel`, `aria-labelledby` to the caption's `nativeID`); it is not an accessibility
+element, so the Image inside keeps its own name.
+
 The harness models the covering Modal: `press` on an element outside the top open Modal presses its `mfBackdrop`
 instead, or nothing when it has none.
 
@@ -315,3 +333,8 @@ so these scenarios count as passed for ☑ but are not verified. They are the ga
 - Pressability holds `pressed` for at least 130 ms after release; the harness waits 150 ms after a press phase.
 - Pressability measures the press area on grant; without layout the region would be empty and a move outside would be
   ignored, so the harness answers `measure` with a fixed region.
+- `react-native-svg` elements drop props they do not know (testID passes, `mfStates` and `mfTokens` do not), so a part
+  drawn in SVG carries its report on a View layer around its own `Svg` (Sparkline, ProgressCircle), not on the `Path`.
+- Hermes ships `Intl.NumberFormat`, `DateTimeFormat` and `Collator`; `Intl.RelativeTimeFormat` only in newer engines.
+  An app on an older one installs the `@formatjs/intl-relativetimeformat` polyfill (the package adds no dependency);
+  without it RelativeTime falls back to the absolute date as its text. Jest runs in Node, which has it.

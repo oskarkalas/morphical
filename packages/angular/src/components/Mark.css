@@ -1,0 +1,11 @@
+/* @morphical-generated TYP-10 Mark 0.1.0 inputs:0b7d331adb5cb3f8 output:ece673038f263112 */
+/* In forced colors mode the highlight uses the system highlight colors. Mark sets no font of its own. */
+@layer mf-variants {
+  @media (forced-colors: active) {
+    .mf-Mark:not([data-query]),
+    .mf-Mark .mf-Mark__match {
+      background-color: Mark;
+      color: MarkText;
+    }
+  }
+}

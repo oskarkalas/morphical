@@ -1,0 +1,18 @@
+/* @morphical-generated TYP-08 Blockquote 0.1.0 inputs:3de1251d91873c17 output:75ea45462330ca6a */
+/* The native figure, blockquote and figcaption margins are removed and cite is not italic (the source keeps its
+   typography token); the rule stays on the start side because the row follows the text direction. */
+@layer mf-variants {
+  .mf-Blockquote,
+  .mf-Blockquote .mf-Blockquote__quote {
+    margin: 0;
+  }
+  .mf-Blockquote .mf-Blockquote__rule {
+    flex: none;
+  }
+  .mf-Blockquote .mf-Blockquote__body {
+    min-inline-size: 0;
+  }
+  .mf-Blockquote .mf-Blockquote__source {
+    font-style: normal;
+  }
+}

@@ -1,0 +1,37 @@
+/* @morphical-generated FBK-06 ProgressCircle 0.1.0 inputs:f52e10390315974f output:4410fc5a5d76d894 */
+/* Implementation supplement (D1): the root's border is the track; the fill lies exactly over it (the same diameter and
+   stroke) and a conic mask from the top, clockwise, keeps the arc of the value (an inline custom property, 0 to 100).
+   The mask only uses alpha. A value change moves the arc in a short transition, without it under reduced motion. */
+@property --mf-progress-circle-value {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@layer mf-variants {
+  .mf-ProgressCircle {
+    position: relative;
+    box-sizing: border-box;
+  }
+  .mf-ProgressCircle .mf-ProgressCircle__fill {
+    position: absolute;
+    box-sizing: border-box;
+    border-radius: var(--mf-radius-full);
+    -webkit-mask: conic-gradient(from 0deg, currentColor calc(var(--mf-progress-circle-value) * 1%), transparent 0);
+    mask: conic-gradient(from 0deg, currentColor calc(var(--mf-progress-circle-value) * 1%), transparent 0);
+    transition: --mf-progress-circle-value var(--mf-motion-duration-fast) ease-out;
+  }
+  .mf-ProgressCircle[data-size="sm"] .mf-ProgressCircle__fill {
+    inset: calc(-1 * var(--mf-size-progress-circle-sm-stroke));
+  }
+  .mf-ProgressCircle[data-size="md"] .mf-ProgressCircle__fill {
+    inset: calc(-1 * var(--mf-size-progress-circle-md-stroke));
+  }
+  .mf-ProgressCircle[data-size="lg"] .mf-ProgressCircle__fill {
+    inset: calc(-1 * var(--mf-size-progress-circle-lg-stroke));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mf-ProgressCircle .mf-ProgressCircle__fill {
+      transition: none;
+    }
+  }
+}

@@ -385,6 +385,8 @@ export const FIGMA_GROUPS = [
   { file: '18-dates', section: 'Dates', ids: ['DTM-01', 'DTM-03', 'DTM-05'] },
   { file: '19-app-bars', section: 'App bars', ids: ['NAV-01', 'NAV-02', 'NAV-04'] },
   { file: '20-app-pages', section: 'App pages', ids: ['NAV-20', 'LAY-02', 'LAY-01'] },
+  // E1 components. Figure instances Image (group 10).
+  { file: '21-quotes-meters', section: 'Quotes, meters and figures', ids: ['TYP-08', 'TYP-10', 'FBK-06', 'FBK-07', 'VIZ-08', 'MED-10'] },
 ];
 
 

@@ -1,0 +1,21 @@
+/* @morphical-generated TYP-08 Blockquote 0.1.0 inputs:3de1251d91873c17 output:6ce50968be18d8f1 */
+/* Native margins of figure and blockquote off; cite is not italic, the source has its own typography. */
+@layer mf-reset {
+  .mf-Blockquote,
+  .mf-Blockquote .mf-Blockquote__quote {
+    margin: 0;
+  }
+  .mf-Blockquote .mf-Blockquote__source {
+    font-style: normal;
+  }
+}
+@layer mf-base {
+  /* fill height: a percentage height in a flex row of auto height resolves to nothing, so the rule stretches with
+     the row instead (as tall as the body). */
+  .mf-Blockquote .mf-Blockquote__rule {
+    display: block;
+    flex-shrink: 0;
+    align-self: stretch;
+    block-size: auto;
+  }
+}

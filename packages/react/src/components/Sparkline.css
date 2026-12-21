@@ -1,0 +1,31 @@
+/* @morphical-generated VIZ-08 Sparkline 0.1.0 inputs:1493723c70c5b803 output:68cc03e6435c1309 */
+/* SVG paint for the parts: the line stroke and the area and bar fills from the same tokens as the generated border
+   and background. Line and area plots keep half a stroke of padding, so the stroke stays inside the box. The series
+   mirrors in a right-to-left layout. */
+.mf-Sparkline {
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow: visible;
+}
+.mf-Sparkline:not([data-type="bar"]) {
+  padding: calc(var(--mf-border-width-thick) / 2);
+}
+.mf-Sparkline .mf-Sparkline__line {
+  fill: none;
+  stroke: var(--mf-color-data-viz-categorical-1);
+  stroke-width: var(--mf-border-width-thick);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mf-Sparkline .mf-Sparkline__area {
+  fill: var(--mf-color-data-viz-sequential-2);
+}
+.mf-Sparkline .mf-Sparkline__bar {
+  fill: var(--mf-color-data-viz-categorical-1);
+}
+.mf-Sparkline:dir(rtl) > g {
+  transform-box: view-box;
+  transform-origin: center;
+  transform: scaleX(-1);
+}

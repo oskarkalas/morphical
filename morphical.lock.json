@@ -280,6 +280,24 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/angular/src/components/Blockquote.css": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "75ea45462330ca6a",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/Blockquote.ts": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "f187c327dc059ab8",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
     "packages/angular/src/components/BottomNav.css": {
       "id": "NAV-04",
       "version": "0.1.0",
@@ -649,6 +667,24 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/Figure.css": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "dfb8eb36874e75b7",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/Figure.ts": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "a5be854c58d4dae5",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
     "packages/angular/src/components/FileUpload.ts": {
       "id": "FRM-22",
       "version": "0.1.0",
@@ -964,6 +1000,24 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/Mark.css": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "ece673038f263112",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/Mark.ts": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "62a00ee778c7045a",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
+    },
     "packages/angular/src/components/Menu.css": {
       "id": "OVL-04",
       "version": "0.1.0",
@@ -990,6 +1044,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-17"
+    },
+    "packages/angular/src/components/Meter.css": {
+      "id": "FBK-07",
+      "version": "0.1.0",
+      "inputs": "4478c119f3f71e4e",
+      "output": "ca0f907038c7f508",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/Meter.ts": {
+      "id": "FBK-07",
+      "version": "0.1.0",
+      "inputs": "4478c119f3f71e4e",
+      "output": "69535598b0f25793",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
     },
     "packages/angular/src/components/NativeSelect.css": {
       "id": "SEL-06",
@@ -1180,6 +1252,24 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/ProgressCircle.css": {
+      "id": "FBK-06",
+      "version": "0.1.0",
+      "inputs": "f52e10390315974f",
+      "output": "4410fc5a5d76d894",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/ProgressCircle.ts": {
+      "id": "FBK-06",
+      "version": "0.1.0",
+      "inputs": "f52e10390315974f",
+      "output": "6d15f42eea12f368",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
     "packages/angular/src/components/RadioGroup.css": {
       "id": "SEL-03",
       "version": "0.1.0",
@@ -1197,6 +1287,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/RelativeTime.ts": {
+      "id": "TYP-15",
+      "version": "0.1.0",
+      "inputs": "940d726e866f6a80",
+      "output": "e21907f13ce4e159",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
     },
     "packages/angular/src/components/RemovableChip.css": {
       "id": "DAT-05",
@@ -1404,6 +1503,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/Sparkline.css": {
+      "id": "VIZ-08",
+      "version": "0.1.0",
+      "inputs": "1493723c70c5b803",
+      "output": "45c669ac3bcfc80d",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/Sparkline.ts": {
+      "id": "VIZ-08",
+      "version": "0.1.0",
+      "inputs": "1493723c70c5b803",
+      "output": "ac7da7f023227883",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
     },
     "packages/angular/src/components/Spinner.css": {
       "id": "FBK-08",
@@ -1837,6 +1954,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/angular/src/fixtures/Blockquote.fixture.ts": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "3ce4a4a674ebee6d",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
     "packages/angular/src/fixtures/BottomNav.fixture.ts": {
       "id": "NAV-04",
       "version": "0.1.0",
@@ -2026,6 +2152,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/Figure.fixture.ts": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "f5cd77d8db4afce8",
+      "model": "claude-opus-5-5",
+      "via": "morphical-angular",
+      "stamped": "2026-12-21"
+    },
     "packages/angular/src/fixtures/FileUpload.fixture.ts": {
       "id": "FRM-22",
       "version": "0.1.0",
@@ -2205,6 +2340,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/Mark.fixture.ts": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "691d025474874974",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
     },
     "packages/angular/src/fixtures/Menu.fixture.ts": {
       "id": "OVL-04",
@@ -3304,6 +3448,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/figma/components/Blockquote.js": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "8d0c80809778abb4",
+      "model": "claude-opus-5-5",
+      "via": "figma-builders",
+      "stamped": "2026-12-21"
+    },
     "packages/figma/components/BottomNav.js": {
       "id": "NAV-04",
       "version": "0.1.0",
@@ -3493,6 +3646,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/Figure.js": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "c04ef1e00ff0da50",
+      "model": "claude-opus-5-5",
+      "via": "figma-builders",
+      "stamped": "2026-12-21"
+    },
     "packages/figma/components/FileUpload.js": {
       "id": "FRM-22",
       "version": "0.1.0",
@@ -3646,6 +3808,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/Mark.js": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "78c31eb6b5687741",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
+    },
     "packages/figma/components/Menu.js": {
       "id": "OVL-04",
       "version": "0.1.0",
@@ -3663,6 +3834,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-20"
+    },
+    "packages/figma/components/Meter.js": {
+      "id": "FBK-07",
+      "version": "0.1.0",
+      "inputs": "4478c119f3f71e4e",
+      "output": "a42089e7ccaafc12",
+      "model": "claude-opus-5-5",
+      "via": "figma-builders",
+      "stamped": "2026-12-21"
     },
     "packages/figma/components/NativeSelect.js": {
       "id": "SEL-06",
@@ -3754,6 +3934,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/ProgressCircle.js": {
+      "id": "FBK-06",
+      "version": "0.1.0",
+      "inputs": "f52e10390315974f",
+      "output": "5966f0ebcf0c8bfa",
+      "model": "claude-opus-5-5",
+      "via": "figma-builders",
+      "stamped": "2026-12-21"
+    },
     "packages/figma/components/RadioGroup.js": {
       "id": "SEL-03",
       "version": "0.1.0",
@@ -3843,6 +4032,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/figma/components/Sparkline.js": {
+      "id": "VIZ-08",
+      "version": "0.1.0",
+      "inputs": "1493723c70c5b803",
+      "output": "6fa6c84988224d9a",
+      "model": "claude-opus-5-5",
+      "via": "figma-builders",
+      "stamped": "2026-12-21"
     },
     "packages/figma/components/Spinner.js": {
       "id": "FBK-08",
@@ -4159,6 +4357,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/react-native/src/components/Blockquote.tsx": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "564b3fe82ecb02f3",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react-native",
+      "stamped": "2026-12-21"
+    },
     "packages/react-native/src/components/BottomNav.tsx": {
       "id": "NAV-04",
       "version": "0.1.0",
@@ -4384,6 +4591,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/Figure.tsx": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "5c725efe13c747b3",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react-native",
+      "stamped": "2026-12-21"
+    },
     "packages/react-native/src/components/FileUpload.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
@@ -4600,6 +4816,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/Mark.tsx": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "7d5f047bb996c33b",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
+    },
     "packages/react-native/src/components/Menu.tsx": {
       "id": "OVL-04",
       "version": "0.1.0",
@@ -4617,6 +4842,15 @@
       "model": "claude-opus-5-5",
       "via": null,
       "stamped": "2026-12-17"
+    },
+    "packages/react-native/src/components/Meter.tsx": {
+      "id": "FBK-07",
+      "version": "0.1.0",
+      "inputs": "4478c119f3f71e4e",
+      "output": "51ca5f036e166ee0",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react-native",
+      "stamped": "2026-12-21"
     },
     "packages/react-native/src/components/NativeSelect.tsx": {
       "id": "SEL-06",
@@ -4735,6 +4969,15 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/ProgressCircle.tsx": {
+      "id": "FBK-06",
+      "version": "0.1.0",
+      "inputs": "f52e10390315974f",
+      "output": "57bd3c52a5f8aa92",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react-native",
+      "stamped": "2026-12-21"
+    },
     "packages/react-native/src/components/RadioGroup.tsx": {
       "id": "SEL-03",
       "version": "0.1.0",
@@ -4743,6 +4986,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/react-native.md",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/RelativeTime.tsx": {
+      "id": "TYP-15",
+      "version": "0.1.0",
+      "inputs": "940d726e866f6a80",
+      "output": "83d2947d271f156b",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
     },
     "packages/react-native/src/components/RemovableChip.tsx": {
       "id": "DAT-05",
@@ -4860,6 +5112,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/Sparkline.tsx": {
+      "id": "VIZ-08",
+      "version": "0.1.0",
+      "inputs": "1493723c70c5b803",
+      "output": "38bbe2edc9caab94",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react-native",
+      "stamped": "2026-12-21"
     },
     "packages/react-native/src/components/Spinner.tsx": {
       "id": "FBK-08",
@@ -5140,6 +5401,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/react-native/src/fixtures/Blockquote.fixture.tsx": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "961c27495baa7ef7",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react-native",
+      "stamped": "2026-12-21"
+    },
     "packages/react-native/src/fixtures/BottomNav.fixture.tsx": {
       "id": "NAV-04",
       "version": "0.1.0",
@@ -5329,6 +5599,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/fixtures/Figure.fixture.tsx": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "22344acbb9c007d5",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react-native",
+      "stamped": "2026-12-21"
+    },
     "packages/react-native/src/fixtures/FileUpload.fixture.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
@@ -5508,6 +5787,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/fixtures/Mark.fixture.tsx": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "29b303e3253c5cf6",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
     },
     "packages/react-native/src/fixtures/Menu.fixture.tsx": {
       "id": "OVL-04",
@@ -6175,6 +6463,24 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/react/src/components/Blockquote.css": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "6ce50968be18d8f1",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
+    "packages/react/src/components/Blockquote.tsx": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "f702ca9861408bbb",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
     "packages/react/src/components/BottomNav.css": {
       "id": "NAV-04",
       "version": "0.1.0",
@@ -6553,6 +6859,24 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/Figure.css": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "fd9e211096359da3",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
+    "packages/react/src/components/Figure.tsx": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "8419f69f22d131e6",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
     "packages/react/src/components/FileUpload.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
@@ -6859,6 +7183,24 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/Mark.css": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "1b1e03ed5e663fdf",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
+    },
+    "packages/react/src/components/Mark.tsx": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "315d79d8e3cc74a1",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
+    },
     "packages/react/src/components/Menu.css": {
       "id": "OVL-04",
       "version": "0.1.0",
@@ -6885,6 +7227,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-17"
+    },
+    "packages/react/src/components/Meter.css": {
+      "id": "FBK-07",
+      "version": "0.1.0",
+      "inputs": "4478c119f3f71e4e",
+      "output": "6e5326b8bd7a74dd",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
+    "packages/react/src/components/Meter.tsx": {
+      "id": "FBK-07",
+      "version": "0.1.0",
+      "inputs": "4478c119f3f71e4e",
+      "output": "fa3e72e36299b0cc",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
     },
     "packages/react/src/components/NativeSelect.css": {
       "id": "SEL-06",
@@ -7093,6 +7453,24 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/ProgressCircle.css": {
+      "id": "FBK-06",
+      "version": "0.1.0",
+      "inputs": "f52e10390315974f",
+      "output": "f09b1f758500f56f",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
+    "packages/react/src/components/ProgressCircle.tsx": {
+      "id": "FBK-06",
+      "version": "0.1.0",
+      "inputs": "f52e10390315974f",
+      "output": "cb4fd2650c0f338c",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
     "packages/react/src/components/RadioGroup.css": {
       "id": "SEL-03",
       "version": "0.1.0",
@@ -7110,6 +7488,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/RelativeTime.tsx": {
+      "id": "TYP-15",
+      "version": "0.1.0",
+      "inputs": "940d726e866f6a80",
+      "output": "7e71bca9f25ac511",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
     },
     "packages/react/src/components/RemovableChip.css": {
       "id": "DAT-05",
@@ -7299,6 +7686,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/Sparkline.css": {
+      "id": "VIZ-08",
+      "version": "0.1.0",
+      "inputs": "1493723c70c5b803",
+      "output": "68cc03e6435c1309",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
+    "packages/react/src/components/Sparkline.tsx": {
+      "id": "VIZ-08",
+      "version": "0.1.0",
+      "inputs": "1493723c70c5b803",
+      "output": "2e0878a2431fd883",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
     },
     "packages/react/src/components/Spinner.css": {
       "id": "FBK-08",
@@ -7732,6 +8137,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/react/src/fixtures/Blockquote.fixture.tsx": {
+      "id": "TYP-08",
+      "version": "0.1.0",
+      "inputs": "3de1251d91873c17",
+      "output": "b80225f5e0975b15",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
     "packages/react/src/fixtures/BottomNav.fixture.tsx": {
       "id": "NAV-04",
       "version": "0.1.0",
@@ -7921,6 +8335,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/fixtures/Figure.fixture.tsx": {
+      "id": "MED-10",
+      "version": "0.1.0",
+      "inputs": "960bd921b4e2c6b1",
+      "output": "b7a20ef3ad689d24",
+      "model": "claude-opus-5-5",
+      "via": "morphical-react",
+      "stamped": "2026-12-21"
+    },
     "packages/react/src/fixtures/FileUpload.fixture.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
@@ -8100,6 +8523,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/Mark.fixture.tsx": {
+      "id": "TYP-10",
+      "version": "0.1.0",
+      "inputs": "0b7d331adb5cb3f8",
+      "output": "47e75c54eb5b8f52",
+      "model": "claude-opus-5-5",
+      "via": null,
+      "stamped": "2026-12-21"
     },
     "packages/react/src/fixtures/Menu.fixture.tsx": {
       "id": "OVL-04",
@@ -9130,6 +9562,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "0709cd4"
+    "morphical": "94f8c4c"
   }
 }

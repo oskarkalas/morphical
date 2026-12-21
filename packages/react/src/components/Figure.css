@@ -1,0 +1,12 @@
+/* @morphical-generated MED-10 Figure 0.1.0 inputs:960bd921b4e2c6b1 output:fd9e211096359da3 */
+/* No native figure margin; the caption wraps to the figure width and is never clipped. */
+@layer mf-reset {
+  .mf-Figure {
+    margin: 0;
+  }
+}
+@layer mf-base {
+  .mf-Figure .mf-Figure__caption {
+    overflow-wrap: anywhere;
+  }
+}

@@ -186,7 +186,7 @@ conformance:
       - { do: render }
       - { expect: present, target: match, value: false }
       - { expect: style, property: background, value: none }
-      - { do: setProps, props: { query: "  " } }
+      - { do: setProps, props: { query: " " } }
       - { expect: present, target: match, value: false }
 
   - id: locale-case

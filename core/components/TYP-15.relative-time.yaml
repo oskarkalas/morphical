@@ -11,8 +11,9 @@ description: >
   For timestamps where recency matters more than the exact time: activity feeds (DAT-10), messages (COM-01),
   "updated" labels. The value is an ISO 8601 instant with an offset or Z. The distance to now picks one unit, by the
   elapsed time and not by calendar days: seconds below a minute, minutes below an hour, hours below a day, days below
-  7 days, weeks below 28 days, months below 365 days (30-day months, at most 11), years after that (365-day years);
-  the count is rounded toward zero, so 59 seconds is never "1 minute". The text is the platform's relative time
+  7 days, weeks below 30 days, months below 365 days (30-day months, at most 11), years after that (365-day years);
+  the count is rounded toward zero, so 59 seconds is never "1 minute" and 29 days is "4 weeks". The clock advances
+  in whole seconds, so an instant exactly 3 days ahead reads "in 3 days" until a full second has passed. The text is the platform's relative time
   formatting (BHV-14) for the resolved locale: past and future ("in 3 days"), numeric auto for "yesterday" and "now"
   or always for "1 day ago". The text is refreshed when it would next change, so the cadence gets coarser as the time
   gets older: every second under a minute, every minute under an hour, every hour under a day, then once a day. The
@@ -128,7 +129,8 @@ platforms:
     implementation:
       - { library: Intl, api: "Intl.RelativeTimeFormat(locale, { numeric, style: length }); Intl.DateTimeFormat for the absolute date" }
     notes: >
-      dateTime attribute with the ISO value; title with the absolute date (hover) and the same text as the accessible
+      dateTime attribute with the ISO value; title with the absolute date (hover) on an inner element, not on the time
+      element (there it would become the accessible name), and the same text as the accessible
       description through a visually hidden element outside the time element, referenced by aria-describedby. One setTimeout to the next change,
       cleared on unmount; the offset from now to Date.now() is kept at mount.
   angular:
@@ -193,7 +195,9 @@ conformance:
       - { expect: accessibleName, value: 2 hours ago }
       - { do: setProps, props: { now: "2026-12-26T14:00:00Z" } }
       - { expect: accessibleName, value: last week }
-      - { do: setProps, props: { now: "2027-01-30T14:00:00Z", numeric: always } }
+      - { do: setProps, props: { now: "2027-01-14T14:00:00Z", numeric: always } }
+      - { expect: accessibleName, value: 4 weeks ago }
+      - { do: setProps, props: { now: "2027-01-30T14:00:00Z" } }
       - { expect: accessibleName, value: 1 month ago }
       - { do: setProps, props: { now: "2028-12-16T14:00:00Z" } }
       - { expect: accessibleName, value: 2 years ago }

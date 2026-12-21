@@ -28,7 +28,7 @@ Work in the dependency order printed by `check .`.
 
 1. Read the local manifest, the generated contract and the components it composes. The reference
    `<morphical>/packages/react-native/src/components/<Name>.tsx` is a pattern, not a copy.
-2. Only `react-native` core components (and `react-native-svg` for icons). Props, slots and events from the contract;
+2. Only `react-native` core components (and `react-native-svg` for icons, rings and charts; it drops unknown props, so a part drawn in SVG reports on a View layer around its `Svg`). Props, slots and events from the contract;
    style from `<name>Style(props, states, tokens)` (`.view`, `.text`, `.outline`, `foreground`); tokens from
    `useMorphicalTokens()`; inherited text color through `ForegroundContext` (React Native does not inherit it). Every
    part spreads `<name>Inspect(part, states, style)`; a composed component gets the composing report as `mfInspect`;

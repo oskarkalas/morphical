@@ -499,7 +499,24 @@ export async function mount(
       const probe = document.createElement('div');
       probe.style.cssText = 'position:absolute;visibility:hidden;display:block;transition:none;';
       for (const [k, v] of decls) probe.style.setProperty(k, v);
-      target.parentElement!.appendChild(probe);
+      // An absolute probe resolves percentages (fill) against the nearest positioned ancestor. When the target's parent
+      // is not positioned, the probe sits in an absolute holder of the parent's content-box size instead, so fill
+      // resolves against the same box as the target in flow (no positioned fixture area needed). Same as React, except
+      // that the box is the nearest ancestor that is not display: contents (the component host is layout-transparent).
+      const parent = target.parentElement!;
+      let box = parent;
+      while (getComputedStyle(box).display === 'contents' && box.parentElement) box = box.parentElement;
+      const ps = getComputedStyle(box);
+      let holder: HTMLElement = probe;
+      if (ps.position === 'static') {
+        holder = document.createElement('div');
+        const w = box.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+        const hgt = box.clientHeight - parseFloat(ps.paddingTop) - parseFloat(ps.paddingBottom);
+        holder.style.cssText = `position:absolute;visibility:hidden;inline-size:${w}px;block-size:${hgt}px;`;
+        probe.style.position = 'static';
+        holder.appendChild(probe);
+      }
+      parent.appendChild(holder);
       try {
         for (const [k, v] of decls) {
           // hug (fit-content): an empty probe has no content to fit, so the target is compared with a clone of itself
@@ -522,7 +539,7 @@ export async function mount(
           await expect.poll(() => getComputedStyle(target).getPropertyValue(k), { message: `style ${k}` }).toBe(want);
         }
       } finally {
-        probe.remove();
+        holder.remove();
       }
     },
     // Position with a 1 px tolerance. inside: the whole target in of; above/below/before/after: the whole target lies on that side;

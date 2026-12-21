@@ -13,6 +13,16 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- E1 implementations on React, Angular and React Native (catalog ☑ with Figma, plus FND-18): Blockquote, Mark,
+  RelativeTime, ProgressCircle, Meter, Sparkline and Figure; 117 components, React and Angular 704 scenarios full,
+  React Native 437 full, 33 partial, 7 N/A, 223 untestable in Node. The React and Angular style probes resolve `fill`
+  against the parent's content box when the parent is not positioned, so a fill check no longer needs a fixture area.
+- RelativeTime spec before its first release: weeks run below 30 days (28–29 days read "4 weeks", not "0 months"), the
+  clock advances in whole seconds, the hover title sits on an inner element; Mark's whitespace query test uses a single
+  space, which occurs in the text.
+- Figma group 21 "Quotes, meters and figures" (Blockquote, Mark, ProgressCircle, Meter, Sparkline, Figure) built in
+  the reference library, with the E1 token variables; the runtime skips a scenario that sets a boolean prop without a
+  component property (Sparkline `full-width`) instead of failing it.
 - E1 specs with guardrails (catalog ◐): behaviors Hotkeys (BHV-15), OverflowDetection (BHV-20) and Gestures (BHV-24);
   components Blockquote (TYP-08), Mark (TYP-10, marks the whole text or every literal, locale-aware match of a query),
   RelativeTime (TYP-15, refreshes when its text would change, absolute date as the description), ProgressCircle

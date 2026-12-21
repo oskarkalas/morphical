@@ -32,10 +32,11 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `18-dates.js` | DTM-01, DTM-03, DTM-05 |
 | `19-app-bars.js` | NAV-01, NAV-02, NAV-04 |
 | `20-app-pages.js` | NAV-20, LAY-02, LAY-01 |
+| `21-quotes-meters.js` | TYP-08, TYP-10, FBK-06, FBK-07, VIZ-08, MED-10 |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
-from earlier ones (icons, Label, CloseButton, Option, Button, Checkbox, IconButton, Spinner; within a group, ToggleButton
-before ToggleGroup and Tag before RemovableChip). Rebuilding a group deletes and recreates its components, so
+from earlier ones (icons, Label, CloseButton, Option, Button, Checkbox, IconButton, Spinner, Image in Figure; within a group,
+ToggleButton before ToggleGroup and Tag before RemovableChip). Rebuilding a group deletes and recreates its components, so
 instances in later groups would point to deleted components. After regenerating group N, all groups after it are
 run as well. Phase 1 components go into new groups appended after the MVP ones (6 onward), so building them leaves
 groups 1–5 and their instances untouched.
@@ -47,7 +48,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -102,7 +103,7 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
 - **No builder:** components without their own look get none: PRI-18 Show (not a component, designers place content per
   frame width), LAY-06 Sticky and PRI-11 ScrollArea (a frame with Fix position when scrolling, or Clip content and
   prototype scrolling), TYP-11 Truncate (a text layer with Truncate text). By their specs also FRM-01 Form (composed
-  from fields), TYP-13 FormattedNumber and TYP-14 FormattedDate (text layers), SYS-02 LocaleProvider, SYS-03
+  from fields), TYP-13 FormattedNumber, TYP-14 FormattedDate and TYP-15 RelativeTime (text layers), SYS-02 LocaleProvider, SYS-03
   ErrorBoundary (its fallback is ErrorState), SYS-05 ToastProvider (a frame of stacked Toast instances) and SYS-06
   OverlayProvider.
 - **Fixture names in a composite:** for a set of a repeated part with a composite, a scenario target that is not in
@@ -129,6 +130,18 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   composed spec's tokens with an icon layer named `icon`, and the builder binds that layer's size (`h.bindSize`). The
   scenario check and the reverse import read `iconSize` of a frame part from its `icon` layer (the frame's own width
   stays the control size).
+- **A ring arc from a stroke:** a part drawn as an arc with a border (ProgressCircle's `fill`) is an ellipse with
+  `arcData` and `innerRadius: 1` (Figma's ratio 100 %), so only the arc's stroke shows and no wedge lines to the center.
+  Its stroke is centered and the ellipse inset by half the stroke weight, so it lies on the track's inside stroke; the
+  sweep is the preview value (the start at the top is `startingAngle: -π/2`, angles run clockwise).
+- **Chart geometry:** a series drawn from sample data (Sparkline) is a vector path (`vectorPaths`, coordinates
+  normalized to the layer's origin, then positioned) with `SCALE` constraints in a root frame without auto layout, so
+  it follows the size tokens. An open path only takes a center stroke: the builder resets `strokeAlign` after `mfApply`
+  and insets the points by half the stroke so the line stays inside the plot area.
+- **A boolean that changes the look without a layer:** a boolean prop in `booleanProps` that only changes a style
+  (Sparkline's `fullWidth` → `width: fill`) has no layer to toggle, so no BOOLEAN property is created and its look is
+  not in the library. `mfVerify` treats such a prop as free when the set has no property of that name, so a scenario
+  that sets it is skipped, not failed (Sparkline `full-width`).
 
 ## Mapping
 

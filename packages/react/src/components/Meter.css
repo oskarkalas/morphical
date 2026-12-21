@@ -1,0 +1,16 @@
+/* @morphical-generated FBK-07 Meter 0.1.0 inputs:4478c119f3f71e4e output:6e5326b8bd7a74dd */
+/* The fill length from the value; a value change moves it in a short transition, with reduced motion it jumps. */
+.mf-Meter {
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.mf-Meter__fill {
+  display: block;
+  inline-size: var(--mf-meter-value, 0%);
+  transition: inline-size var(--mf-motion-duration-fast) var(--mf-motion-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-Meter__fill {
+    transition: none;
+  }
+}

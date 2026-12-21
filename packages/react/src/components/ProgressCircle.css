@@ -1,0 +1,29 @@
+/* @morphical-generated FBK-06 ProgressCircle 0.1.0 inputs:f52e10390315974f output:f09b1f758500f56f */
+/* The arc: the fill ring laid exactly over the track ring (the root's border box), cut by a conic mask from twelve
+   o'clock clockwise. The mask only uses alpha, black is not a drawn color. The sweep moves in a short transition
+   (registered property), and jumps with reduced motion. */
+@property --mf-progress-circle-value {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.mf-ProgressCircle {
+  position: relative;
+  box-sizing: border-box;
+}
+.mf-ProgressCircle[data-size="sm"] { --mf-progress-circle-stroke: var(--mf-size-progress-circle-sm-stroke); }
+.mf-ProgressCircle[data-size="md"] { --mf-progress-circle-stroke: var(--mf-size-progress-circle-md-stroke); }
+.mf-ProgressCircle[data-size="lg"] { --mf-progress-circle-stroke: var(--mf-size-progress-circle-lg-stroke); }
+.mf-ProgressCircle__fill {
+  position: absolute;
+  inset: calc(-1 * var(--mf-progress-circle-stroke));
+  box-sizing: border-box;
+  border-radius: inherit;
+  mask-image: conic-gradient(black var(--mf-progress-circle-value), transparent 0);
+  transition: --mf-progress-circle-value var(--mf-motion-duration-fast) var(--mf-motion-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-ProgressCircle__fill {
+    transition: none;
+  }
+}

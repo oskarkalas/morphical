@@ -1,0 +1,32 @@
+/* @morphical-generated VIZ-08 Sparkline 0.1.0 inputs:1493723c70c5b803 output:45c669ac3bcfc80d */
+/* Implementation supplement (D1): SVG paint from the same tokens as the parts' generated colors and stroke width. The
+   padding of half the stroke keeps the line inside the root's box; the stroke does not scale with the stretched view
+   box and has round joins. The series mirrors in right-to-left like reading order. */
+@layer mf-variants {
+  .mf-Sparkline {
+    display: inline-block;
+    vertical-align: middle;
+    box-sizing: border-box;
+    padding: calc(var(--mf-border-width-thick) / 2);
+    overflow: visible;
+  }
+  .mf-Sparkline:dir(rtl) {
+    transform: scaleX(-1);
+  }
+  .mf-Sparkline .mf-Sparkline__line {
+    fill: none;
+    stroke: var(--mf-color-data-viz-categorical-1);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .mf-Sparkline .mf-Sparkline__area {
+    fill: var(--mf-color-data-viz-sequential-2);
+    stroke: none;
+  }
+  .mf-Sparkline .mf-Sparkline__bar {
+    fill: var(--mf-color-data-viz-categorical-1);
+    stroke: none;
+  }
+}

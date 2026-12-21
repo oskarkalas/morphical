@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(110 components after session D10, 659 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(117 components after session E1, 704 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -438,6 +438,37 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   after render. The shell provides `topBarMenuScope` on its host and closes the drawer on the SideNav's
   `mfsidenavnavigate` event, which bubbles from the drawer's layer (DI and a DOM scope lookup from the shell do not reach
   a SideNav that is the app's content inside a portal).
+- **Blockquote (TYP-08):** a `figure` with the rule span (aria-hidden), the body, the quote as a native `blockquote` holding
+  exactly the projected content and the attribution as a `figcaption` after it (author, then the source in a `cite` only
+  with an author). The figcaption sits inside the body part, so the figure has no accessible name of its own. Own CSS
+  removes the native margins and the italic of `cite`.
+- **Mark (TYP-10):** without query a `mark` around the projected content. With query the projected content is rendered
+  (the `ng-template` + `ngTemplateOutlet` pattern) into a `hidden` holder after the root, its `textContent` is read after
+  render and on every mutation, and the root is a span of text nodes and `mark.mf-Mark__match` elements from
+  `markSegments()` (exported from `Mark.ts`: `toLocaleLowerCase(locale)` code point by code point with a map back to the
+  original offsets, `indexOf`, never a RegExp). Children are plain text with a query (as the spec says).
+- **RelativeTime (TYP-15):** a `time` element (`datetime` = the ISO instant); the text is `Intl.RelativeTimeFormat` with
+  `relativeUnit()` (exported). An `effect` keeps the clock: the offset from `now` to `Date.now()` is taken when `now` or
+  `value` changes, and one `setTimeout` to the next change (`nextRefresh()`, at least a second) writes a signal; the
+  effect cleanup clears it. The absolute date is the `title` of an inner span (on the `time` element itself it would
+  become the accessible name) and the description through a `hidden` span outside the root (`aria-describedby`).
+- **ProgressCircle (FBK-06):** the track is the root's round border (the generated CSS); the arc is the fill span laid
+  exactly over it (`inset` = minus the stroke token) with the same border, cut by a conic mask from the top, clockwise,
+  to the clamped value (inline `--mf-progress-circle-value`, a registered number property that transitions; no transition
+  under reduced motion). The mask does not follow the text direction, so the arc stays clockwise in right-to-left. No
+  SVG: the generated CSS draws track and arc as borders, and the mask keeps that contract.
+- **Meter (FBK-07):** a div with role meter, aria-valuenow (clamped), min, max and valuetext; the region is
+  `meterRegion()` (exported, the HTML meter algorithm) set as an interaction state by an `effect`, so the fill color
+  comes only from the generated state rules.
+- **Sparkline (VIZ-08):** an inline `svg` root (role img, aria-label = label, a comma and the summary with the
+  placeholders formatted by `formatNumber`) with a 100 × 100 view box, `preserveAspectRatio="none"` and paths / rects from
+  `sparklineGeometry()` (exported), each `aria-hidden`. The SVG paint (`stroke`, `fill`) comes from the same tokens as the
+  generated border and background of the parts (own CSS); the stroke is `vector-effect: non-scaling-stroke` and the root
+  has a padding of half the stroke, so the line stays inside the box. Values outside a given min / max are held at the
+  edge of the plot. Right-to-left mirrors the root with `scaleX(-1)`.
+- **Figure (MED-10):** a `figure` with role group and `aria-labelledby` to its `figcaption`; the image part is Image's
+  markup and load logic drawn by Figure (`mf-Image mf-Figure__image`, Image's generated and own CSS in `styleUrls`, the
+  `imageSource` adapter of Image), because a template cannot use Image by its selector.
 - **Checkbox (SEL-01):** `checked` is an interaction state from ControllableState, merged with the pointer states into
   `interaction` by an `effect`.
 
@@ -483,8 +514,7 @@ elements a scenario targets carry `data-fixture="<name>"`. The fixture host is `
 The accessible name of an element with no name of its own whose role reads its content (`generic`, `listitem`, `term`,
 `definition`, `paragraph`) is the text of its accessible descendants, as a screen reader reads it. `centeredOn` compares
 centers on the axis on which target and `of` do not overlap; a target inside `of` (a Container in the viewport) is
-compared horizontally. A spec whose `fill` width is checked has a positioned fixture area, so the style probe resolves
-`fill` against the same box (Center, Container, Skeleton). Count props (Grid `columns`, Truncate `lines`) have no visual
+compared horizontally. A `fill` width resolves against the target's layout box (see the style probe below). Count props (Grid `columns`, Truncate `lines`) have no visual
 property: the component passes them to its own CSS as an inline custom property (`--mf-grid-columns`).
 Named test sources in `given` (`test-image-ok`, `test-image-missing`) are resolved by the harness to a local data URL
 (a 4 × 3 PNG, and one that fails to decode). `type` first moves the caret of a focused text field to the end of its
@@ -498,6 +528,10 @@ file picker it opens (a click on an `input type=file`, or `showPicker()`), sets 
 `navigator.clipboard` is a test stub in the harness (`testClipboard`): headless Chromium denies clipboard writes without a
 permission. A `width: hug` check compares the target with a copy of itself sized `fit-content` in the same parent (an
 empty probe has nothing to fit).
+The style probe is an absolutely positioned helper in the target's parent. When the target's layout box (the nearest
+ancestor that is not `display: contents`, so not the component host) is not positioned, the probe sits in an absolute
+holder of that box's content size, so a `fill` (100 %) resolves against the same box as the target in flow (the same
+as React's harness; a spec no longer needs a positioned fixture area for a `fill` check, Sparkline has none).
 
 ## Pitfalls
 
@@ -556,6 +590,10 @@ empty probe has nothing to fit).
   first Tab lands on it.
 - Parts drawn inside composed components that move between places (a TopBar's menu button, a SideNav in the drawer's
   layer) are marked by the fixture with a `MutationObserver` on the document (AppShell, SideNav, BottomNav fixtures).
+- A `title` attribute on an element whose role takes no name from its content (`time`, a generic span) becomes its
+  accessible name: put a hover text on an inner element (RelativeTime).
+- SVG parts get their paint from CSS `stroke` / `fill` in the component's own CSS; the generated `border-*` and
+  `background-color` of an SVG part are what the style scenarios read, so both must name the same token (Sparkline).
 - `hidden-but-present` (PRI-14) passes even with `display: none`, because the name is computed from the DOM;
   `reachable-by-tab` is the scenario that catches it (same on React).
 
