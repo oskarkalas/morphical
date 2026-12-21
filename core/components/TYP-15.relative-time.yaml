@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: TYP-15
+name: RelativeTime
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: An instant as a distance from now ("5 minutes ago", "in 3 days"), formatted for the locale and kept up to date, with the absolute date available on request.
+description: >
+  For timestamps where recency matters more than the exact time: activity feeds (DAT-10), messages (COM-01),
+  "updated" labels. The value is an ISO 8601 instant with an offset or Z. The distance to now picks one unit, by the
+  elapsed time and not by calendar days: seconds below a minute, minutes below an hour, hours below a day, days below
+  7 days, weeks below 28 days, months below 365 days (30-day months, at most 11), years after that (365-day years);
+  the count is rounded toward zero, so 59 seconds is never "1 minute". The text is the platform's relative time
+  formatting (BHV-14) for the resolved locale: past and future ("in 3 days"), numeric auto for "yesterday" and "now"
+  or always for "1 day ago". The text is refreshed when it would next change, so the cadence gets coarser as the time
+  gets older: every second under a minute, every minute under an hour, every hour under a day, then once a day. The
+  absolute date and time (FormattedDate, TYP-14, medium date and short time) is the accessible description and shows
+  on hover. The current instant comes from the device clock, or from now: the clock then starts at now and advances
+  in real time, which keeps a server-rendered page, a shared app clock and the tests deterministic.
+rationale: >
+  Relative times go stale on screen, round "59 seconds" up to "1 minute", and are built from hand-written strings
+  that do not translate, so one component owns the units, the refresh and the formatting, and takes the clock as an
+  input so it can be tested.
+
+dependsOn:
+  - TYP-14   # FormattedDate – the absolute date (and BHV-14 through it)
+
+anatomy:
+  root:
+    role: text
+    description: Inline text with the relative time; inherits typography and color and carries the machine-readable value.
+    change: fixed
+    rationale: The time is plain text in the reading flow; the exact date is attached, not shown.
+
+props:
+  value:
+    type: string
+    required: true
+    description: ISO 8601 instant with an offset or Z (2026-12-16T14:05:00Z). A calendar date or any other text renders nothing.
+    change: fixed
+    rationale: One unambiguous input format, the same as FormattedDate; relative days for calendar dates follow as a minor version.
+  now:
+    type: string
+    default: null
+    description: >
+      The current instant at mount, ISO 8601 with an offset or Z. The component's clock starts there and advances in
+      real time; a new value resets it. null = the device clock.
+    change: fixed
+    rationale: The clock is an input, so a server render and its hydration agree and scenarios do not depend on today.
+  numeric:
+    type: enum
+    values: [auto, always]
+    default: auto
+    description: auto = phrases where the locale has them ("yesterday", "now", "next week"); always = a number ("1 day ago").
+  length:
+    type: enum
+    values: [long, short, narrow]
+    default: long
+    description: Length of the unit name ("5 minutes ago", "5 min. ago", the locale's narrowest form).
+  timeZone:
+    type: string
+    default: null
+    description: IANA time zone of the absolute date in the description. The relative text does not depend on it.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider for this time only.
+
+behaviors:
+  - id: BHV-14
+    description: Resolves the locale and formats the relative text and the absolute date with the platform's locale data.
+    config: { locale: $locale }
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The relative text is what screen readers read; the absolute date and time follows as the description. Updates are
+    silent: the time is never a live region. The ISO value is attached as the machine-readable date (on the web the
+    datetime of a time element), not read aloud.
+
+invariants:
+  - id: relative-formatting
+    rule: The text is the platform's relative time formatting for the resolved locale, with the numeric and length options.
+  - id: unit-thresholds
+    rule: The unit follows the elapsed time (seconds, minutes, hours, days, weeks, months, years at the thresholds in the description) and the count is rounded toward zero.
+  - id: past-and-future
+    rule: An instant before now reads as past, one after now as future, by the same units.
+  - id: clock-input
+    rule: The clock starts at now (the device clock without it) and advances in real time; the text updates when it would change, without remounting.
+  - id: refresh-cadence
+    rule: The component schedules its next refresh for the moment the text would change, never polls faster than every second, and stops refreshing when unmounted.
+    verifiedBy: review
+    rationale: Timer scheduling cannot be observed by a scenario; a feed of hundreds of times must not run hundreds of fast timers.
+  - id: absolute-description
+    rule: The absolute date and time (medium date, short time, in timeZone) is the accessible description and the hover text.
+    verifiedBy: review
+    rationale: The scenario language has no assertion for the accessible description or the hover text.
+  - id: silent-updates
+    rule: Refreshing the text is never announced.
+    verifiedBy: review
+    rationale: A scenario can assert an announcement, not its absence.
+  - id: machine-readable
+    rule: The root carries the ISO value as a machine-readable date.
+    verifiedBy: review
+  - id: invalid-input-safe
+    rule: A value that is not an ISO 8601 instant renders nothing instead of throwing or showing Invalid Date.
+    verifiedBy: review
+  - id: not-focusable
+    rule: The time is never a focus stop.
+
+mustNot:
+  - Build the text by hand ("ago", "in") or from a table of unit names of the component's own.
+  - Round the count to the nearest unit ("59 seconds" as "1 minute").
+  - Read the device clock in a test or a server render when now is given.
+  - Refresh every time on one fast interval regardless of the age, or keep timers after unmount.
+  - Announce updates or make the text a live region.
+  - Accept platform date objects or timestamps as the value.
+
+platforms:
+  react:
+    element: time
+    implementation:
+      - { library: Intl, api: "Intl.RelativeTimeFormat(locale, { numeric, style: length }); Intl.DateTimeFormat for the absolute date" }
+    notes: >
+      dateTime attribute with the ISO value; title with the absolute date (hover) and the same text as the accessible
+      description through a visually hidden element outside the time element, referenced by aria-describedby. One setTimeout to the next change,
+      cleared on unmount; the offset from now to Date.now() is kept at mount.
+  angular:
+    notes: Intl directly (not a pipe); a time element as in React; the timer outside change detection, a signal updated when the text changes.
+  react-native:
+    notes: >
+      Intl.RelativeTimeFormat where Hermes has it, otherwise the @formatjs polyfill; accessibilityHint with the absolute
+      date. No hover; a long press shows nothing (the parent may add a Tooltip). Timer paused while the app is in the
+      background.
+  swiftui:
+    implementation:
+      - { library: Foundation, api: "RelativeDateTimeFormatter (dateTimeStyle .named for auto, .numeric for always; unitsStyle .full / .abbreviated / .narrow) with the computed unit" }
+      - { library: SwiftUI, api: "TimelineView(.explicit(dates)) for the refresh; .accessibilityHint for the absolute date; .help on macOS" }
+  compose:
+    implementation:
+      - { library: Android, api: "android.icu.text.RelativeDateTimeFormatter with the computed unit; LaunchedEffect with delay to the next change" }
+    notes: The absolute date as stateDescription or a semantics hint.
+  figma:
+    notes: A text layer; the relative time is written by the designer. No component set.
+
+conformance:
+  - id: minutes-ago
+    title: A past instant is formatted in the locale's words.
+    covers: [relative-formatting, past-and-future]
+    given: { value: "2026-12-16T14:00:00Z", now: "2026-12-16T14:05:00Z", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime formatting. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: 5 minutes ago }
+      - { do: setProps, props: { locale: de-DE } }
+      - { expect: accessibleName, value: vor 5 Minuten }
+
+  - id: future
+    title: A future instant reads as future.
+    covers: [past-and-future]
+    given: { value: "2026-12-19T14:00:00Z", now: "2026-12-16T14:00:00Z", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: in 3 days }
+
+  - id: numeric
+    title: numeric auto uses the locale's phrase, always a number.
+    covers: [relative-formatting]
+    given: { value: "2026-12-15T12:00:00Z", now: "2026-12-16T14:00:00Z", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: yesterday }
+      - { do: setProps, props: { numeric: always } }
+      - { expect: accessibleName, value: 1 day ago }
+
+  - id: thresholds
+    title: The unit follows the elapsed time and the count is rounded toward zero.
+    covers: [unit-thresholds]
+    given: { value: "2026-12-16T14:00:00Z", now: "2026-12-16T14:00:59Z", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: 59 seconds ago }
+      - { do: setProps, props: { now: "2026-12-16T16:59:00Z" } }
+      - { expect: accessibleName, value: 2 hours ago }
+      - { do: setProps, props: { now: "2026-12-26T14:00:00Z" } }
+      - { expect: accessibleName, value: last week }
+      - { do: setProps, props: { now: "2027-01-30T14:00:00Z", numeric: always } }
+      - { expect: accessibleName, value: 1 month ago }
+      - { do: setProps, props: { now: "2028-12-16T14:00:00Z" } }
+      - { expect: accessibleName, value: 2 years ago }
+
+  - id: auto-update
+    title: The clock advances from now and the text changes unit when the time comes.
+    covers: [clock-input]
+    given: { value: "2026-12-16T14:00:00Z", now: "2026-12-16T14:00:58Z", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: 58 seconds ago }
+      - { do: wait, ms: 3000 }
+      - { expect: accessibleName, value: 1 minute ago }
+
+  - id: not-focusable
+    title: The time is not a focus stop.
+    covers: [not-focusable]
+    given: { value: "2026-12-16T14:00:00Z", now: "2026-12-16T14:05:00Z", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }

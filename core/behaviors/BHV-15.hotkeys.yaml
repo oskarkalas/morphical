@@ -1,0 +1,264 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-15
+name: Hotkeys
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Runs an action on a keyboard shortcut, anywhere in the window or only inside a focused region, without breaking text input or system shortcuts.
+description: >
+  For CommandPalette (NAV-17, Mod+K anywhere), Toolbar and Menu items that show their shortcut, editors and lists with
+  their own keys. One instance handles one shortcut; a component with several shortcuts uses several instances. The
+  shortcut is written once in a platform-independent notation (Mod+K) and the behavior both matches it and formats it
+  for display (⌘K on Apple platforms, Ctrl+K elsewhere), so the key a component shows in a Kbd (TYP-07), a menu item or a
+  tooltip is always the key that works.
+rationale: >
+  Shortcuts written per component collide with each other, with typing and with the system, and drift away from the
+  hint shown to the user; one model for matching, scope, conflicts and display keeps them predictable.
+
+dependsOn: []
+
+options:
+  keys:
+    type: string
+    required: true
+    description: >
+      The shortcut: modifiers and one key joined by +, e.g. Mod+K, Shift+?, Alt+ArrowUp, Escape. Mod is the platform's
+      primary modifier (⌘ Command on Apple platforms, Ctrl elsewhere); Ctrl, Alt and Shift are the physical keys. The key
+      is a key name (Escape, ArrowUp, F1) or the character the key produces (K, /, ?), letters case-insensitive.
+    change: overridable
+    rationale: People and apps must be able to remap a shortcut (WCAG 2.1.4), so the key is data, not code.
+  label:
+    type: string
+    required: true
+    description: What the shortcut does, in words ("Open command palette"); used in the platform's shortcut list and next to the displayed keys.
+    rationale: A shortcut nobody can discover does not exist; the label is what the system shortcut overlay shows.
+  scope:
+    type: enum
+    values: [region, global]
+    default: region
+    description: region = only while focus is inside the host; global = anywhere in the window (app), unless a modal layer the host is not in holds focus.
+    change: fixed
+    rationale: A shortcut is local unless the component deliberately claims the whole window, which keeps conflicts rare.
+  allowInTextInput:
+    type: boolean
+    default: false
+    description: Also fire while focus is in an editable text field. Applies only to shortcuts with Mod, Ctrl or Alt; a shortcut of characters alone never fires while typing.
+  modifierStyle:
+    type: enum
+    values: [system, apple, standard]
+    default: system
+    description: >
+      Which modifier Mod means and how the shortcut is displayed. system = from the platform; apple = Mod is ⌘, shown
+      with symbols (⇧⌘P); standard = Mod is Ctrl, shown with words joined by + (Ctrl+Shift+P).
+  isDisabled:
+    type: boolean
+    default: false
+    change: fixed
+    description: The shortcut does not fire. An app setting that turns character shortcuts off binds here.
+
+state:
+  display: { type: string, description: "The shortcut formatted for the modifier style: ⇧⌘P (apple: ⌃ ⌥ ⇧ ⌘ then the key, no separator) or Ctrl+Shift+P (standard: Ctrl, Alt, Shift, then the key, joined by +)." }
+
+events:
+  onTrigger:
+    description: The shortcut was pressed in scope.
+    payload: { keys: string }
+    suppressedWhen: { isDisabled: true }
+    change: fixed
+
+keyboard:
+  - keys: [the keys option]
+    action: onTrigger, once per key press; the key event goes no further.
+    when: { isDisabled: false }
+
+rules:
+  - id: exact-match
+    rule: >
+      The shortcut fires only when exactly its modifiers are held: Mod+K does not fire on Mod+Shift+K or on K alone.
+      Shift is implied by a character that needs it (Shift+? and ? are the same shortcut).
+  - id: scope
+    rule: With scope region the shortcut fires only while focus is inside the host; with scope global it fires wherever focus is in the window.
+  - id: text-input
+    rule: >
+      While focus is in an editable text field the shortcut does not fire, unless allowInTextInput is on and the
+      shortcut has Mod, Ctrl or Alt. A shortcut of characters alone (with or without Shift) never fires while typing.
+    rationale: Typing a slash or a question mark must type it, not open something.
+  - id: display
+    rule: The display state formats the shortcut for the modifier style, and that formatted shortcut is the one that fires.
+  - id: disabled
+    rule: With isDisabled nothing fires and the key event passes on untouched.
+  - id: consumes
+    rule: A shortcut that fired stops the key event (no platform default, no other listener); a key that matched nothing passes on untouched.
+    verifiedBy: review
+  - id: modal-blocks
+    rule: A global shortcut does not fire while a modal layer (focus contained by FocusScope, BHV-06) holds focus and the host is not inside it.
+    verifiedBy: review
+  - id: innermost-wins
+    rule: >
+      When several active instances have the same shortcut, only one fires: the instance whose region holds focus most
+      closely, a region before a global one. Two global instances with the same shortcut are a usage error.
+    verifiedBy: review
+  - id: no-reserved
+    rule: >
+      A shortcut never takes keys the system, the browser or assistive technologies reserve (quit, close window, switch
+      tab or app, Tab and Shift+Tab, screen reader keys, Escape while an overlay closes on it).
+    verifiedBy: review
+  - id: character-shortcuts
+    rule: >
+      A shortcut of characters alone (no Mod, Ctrl or Alt) with scope global is allowed only when the app offers a
+      setting that turns it off through isDisabled (WCAG 2.1.4); in scope region it is fine.
+    verifiedBy: review
+  - id: discoverable
+    rule: >
+      The action of a shortcut is also reachable through a visible control or a listing (menu, command palette, help),
+      which shows the display state, and the shortcut is registered with its label in the platform's shortcut list
+      where one exists.
+    verifiedBy: review
+  - id: no-repeat
+    rule: Holding the keys down fires once; the key repeat of the system does not fire again.
+    verifiedBy: review
+  - id: layout
+    rule: A character is matched by what the key produces in the current keyboard layout (Z on a QWERTZ keyboard), a named key by its name.
+    verifiedBy: review
+
+mustNot:
+  - Hard-code Meta or Ctrl in a component; write Mod and let the behavior pick the key.
+  - Fire a character shortcut while the user types in a text field.
+  - Show a shortcut text that is not the display state of the instance that handles it.
+  - Offer an action only through a shortcut.
+  - Override reserved system, browser or screen reader shortcuts.
+  - Listen to raw key events on the window in a component instead of using this behavior.
+
+fixture:
+  description: >
+    A host region with a button inside, and outside it a button and a text field. The host runs the Hotkeys behavior;
+    focus can be put inside or outside it.
+  parts:
+    host: Region with the Hotkeys behavior.
+    inner: Button inside the host.
+    outside: Button outside the host.
+    field: Editable text field outside the host.
+
+platforms:
+  react:
+    notes: >
+      keydown listener on the host (region) or the document (global); match KeyboardEvent.key and the modifier flags,
+      Mod = metaKey on Apple platforms (navigator.userAgentData.platform / navigator.platform), ctrlKey elsewhere; skip
+      event.repeat and event.isComposing. Editable = input of a text type, textarea, contenteditable. Set
+      aria-keyshortcuts on the visible control that runs the same action.
+  angular:
+    notes: >
+      A directive with a host keydown listener (region) or a document listener registered through Renderer2 (global),
+      the same matching as on React; outputs run in the zone-less change detection through signals.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".keyboardShortcut(_:modifiers:) on the control, onKeyPress for a focused region" }
+    notes: Mod = .command. The system shortcut overlay (hold ⌘ on iPad) lists keyboardShortcut items with their titles.
+  compose:
+    implementation:
+      - { library: Compose, api: "Modifier.onPreviewKeyEvent (region) / onKeyEvent on the window root (global)" }
+    notes: Mod = Ctrl. Register KeyboardShortcutInfo through onProvideKeyboardShortcuts so the system helper (Meta+/) lists it.
+  react-native:
+    notes: >
+      React Native core has no hardware key events; a target that needs shortcuts (iPad, Android with a keyboard) names
+      a dependency (UIKeyCommand / onKeyDown bridge). Without one the behavior is inert and the visible control remains.
+  figma:
+    notes: Has no effect in Figma; the displayed shortcut is text in a Kbd or a menu item.
+
+conformance:
+  - id: global-trigger
+    title: A global shortcut fires wherever focus is.
+    covers: [scope]
+    given: { keys: Mod+K, label: Open command palette, scope: global }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: outside }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onTrigger, times: 1, with: { keys: Mod+K } }
+
+  - id: exact-modifiers
+    title: Extra or missing modifiers do not fire the shortcut.
+    covers: [exact-match]
+    given: { keys: Mod+K, label: Open command palette, scope: global }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: outside }
+      - { do: keyDown, key: k, modifiers: [ctrl, shift] }
+      - { do: keyDown, key: k }
+      - { expect: event, name: onTrigger, times: 0 }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onTrigger, times: 1 }
+
+  - id: region-scope
+    title: A region shortcut fires only while focus is inside the host.
+    covers: [scope]
+    given: { keys: Mod+K, label: Open command palette }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: outside }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onTrigger, times: 0 }
+      - { do: focus, target: inner }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onTrigger, times: 1 }
+
+  - id: character-not-while-typing
+    title: A character shortcut does not fire in a text field.
+    covers: [text-input]
+    given: { keys: /, label: Search, scope: global, allowInTextInput: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: keyDown, key: / }
+      - { expect: event, name: onTrigger, times: 0 }
+      - { do: focus, target: outside }
+      - { do: keyDown, key: / }
+      - { expect: event, name: onTrigger, times: 1 }
+
+  - id: modified-in-text-input
+    title: A modified shortcut fires in a text field only when allowed.
+    covers: [text-input]
+    given: { keys: Mod+K, label: Open command palette, scope: global }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onTrigger, times: 0 }
+      - { do: setProps, props: { allowInTextInput: true } }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onTrigger, times: 1 }
+
+  - id: display-standard
+    title: The standard style shows Ctrl and words joined by +.
+    covers: [display]
+    given: { keys: Mod+Shift+P, label: Show commands, modifierStyle: standard }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, name: display, value: Ctrl+Shift+P }
+
+  - id: display-apple
+    title: The apple style shows modifier symbols in the system order.
+    covers: [display]
+    given: { keys: Mod+Shift+P, label: Show commands, modifierStyle: apple }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, name: display, value: ⇧⌘P }
+
+  - id: disabled
+    title: A disabled shortcut does not fire.
+    covers: [disabled]
+    given: { keys: Mod+K, label: Open command palette, scope: global, isDisabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: outside }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onTrigger, times: 0 }

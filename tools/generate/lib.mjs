@@ -292,7 +292,7 @@ export function adaptersTs(spec, nodeType, filesType = 'readonly File[]') {
   const entries = Object.entries(spec.adapters ?? {});
   if (!entries.length) return '';
   const param = (d) => (d.type === 'enum' ? d.values.map((v) => JSON.stringify(v)).join(' | ') : d.type === 'icon' ? 'IconName'
-    : d.type === 'list' ? `readonly ${d.items === 'integer' ? 'number' : 'string'}[]`
+    : d.type === 'list' ? `readonly ${['integer', 'number'].includes(d.items) ? 'number' : 'string'}[]`
     : d.type === 'integer' ? 'number' : ['string', 'number', 'boolean'].includes(d.type) ? d.type : 'unknown');
   const ret = (r) => (r === 'node' ? nodeType : r === 'files' ? `Promise<${filesType}>`
     : ['string', 'number', 'boolean', 'void'].includes(r) ? r : 'unknown');

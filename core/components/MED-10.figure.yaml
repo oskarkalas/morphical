@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-10
+name: Figure
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: An image with a visible caption below it; the caption names the figure for assistive technologies.
+description: >
+  For illustrations in articles and documentation, screenshots, charts exported as pictures and product photos with a
+  description. The image is an Image (PRI-16) with its own text alternative; the caption is the visible text that
+  names the whole figure and is read after the picture. alt says what the picture shows, the caption what it means
+  here: when the caption already says everything the picture shows, alt may be empty and the picture is decoration.
+  The figure fills the width of its parent; with ratio (a named ratio such as ratio.video, or any number) the image
+  reserves its box before it loads, without it the image takes its own size. A quotation with an attribution is
+  Blockquote (TYP-08); a fullscreen preview is Lightbox (OVL-11).
+rationale: A caption next to an image is only a caption when it is tied to it, so the figure names itself by the caption on every platform instead of leaving two unrelated elements.
+
+dependsOn:
+  - PRI-16   # Image
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    change: fixed
+    rationale: The figure is one named group so the image and the caption are announced together.
+    description: The image and the caption stacked; carries the group role and the name from the caption.
+  image:
+    role: slot
+    composes: PRI-16
+    description: The picture with its own text alternative, ratio, fit and radius.
+  caption:
+    role: text
+    composes: TYP-01
+    change: fixed
+    rationale: The caption is visible text, the name of the figure, never a hidden label.
+    description: The caption below the image, wrapped to the width of the figure.
+
+props:
+  src:
+    type: string
+    default: null
+    description: The image source, passed to Image.
+  alt:
+    type: string
+    required: true
+    change: fixed
+    rationale: The picture needs its own decision about a text alternative; the caption does not replace it unless alt is empty on purpose.
+    description: The text alternative of the picture (Image). An empty string when the caption already describes everything the picture shows.
+  caption:
+    type: string
+    required: true
+    change: fixed
+    rationale: A figure without a caption is an Image.
+    description: The visible caption and the accessible name of the figure.
+  ratio:
+    type: number
+    description: Width divided by height of the image box, passed to Image. Use a named ratio (ratio.square, ratio.portrait, ratio.landscape, ratio.video, ratio.wide) or any number. Unset = the image's own ratio.
+  fit:
+    type: enum
+    values: [cover, contain]
+    default: cover
+    description: Passed to Image. contain for screenshots and charts that must not be cropped.
+  radius:
+    type: enum
+    values: [none, sm, md, lg, xl, full]
+    description: Corner radius of the image box (radius.*), passed to Image. The caption is not rounded.
+  lazy:
+    type: boolean
+    default: true
+    description: Passed to Image.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      width: fill
+    caption:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      width: fill
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [caption]
+  focus:
+    focusable: false
+  notes: >
+    The figure is a group named by its caption: screen readers announce the group with the caption, then read the
+    picture by its alt and the caption text. With an empty alt the picture is hidden and the caption carries the figure
+    alone. The caption is linked to the group as its name, not copied into a hidden label. Neither the figure nor the
+    picture is a focus stop; a clickable figure is wrapped in a Link or a Pressable by the parent.
+
+fixture:
+  description: >
+    A positioned area of a definite width (a card-sized box) the figure sits in. The image test sources of PRI-16:
+    test-image-ok loads a small landscape picture (4:3) quickly; wait 1000 ms is longer than it takes.
+  parts:
+    area: The area around the figure.
+
+invariants:
+  - id: named-by-caption
+    rule: The figure has the group role and its accessible name is the caption.
+    rationale: The caption is what ties the text to the picture for people who cannot see the layout.
+  - id: caption-visible
+    rule: The caption is always visible below the image, never hidden or truncated.
+  - id: image-keeps-alt
+    rule: The picture keeps its own text alternative from alt; with an empty alt it is hidden and the caption alone names the figure.
+  - id: caption-tokens
+    rule: The caption uses typography.body.sm and color.fg.muted, separated from the image by space.2.
+  - id: fills-parent
+    rule: The figure and its caption fill the width of the parent; with ratio the image box fills it too before the picture loads.
+  - id: not-focusable
+    rule: The figure is never a focus stop.
+
+mustNot:
+  - Copy the caption into alt or alt into the caption.
+  - Put the caption over the picture; text over pictures is a different component with a scrim.
+  - Name the figure with a hidden label instead of the visible caption.
+
+platforms:
+  react:
+    element: figure
+    notes: >
+      figure (margin 0) with role group and aria-labelledby pointing to the figcaption, so the name holds in every
+      browser; the image is the Image component, the caption a figcaption.
+  angular:
+    notes: The same as React (figure, role group, aria-labelledby to the figcaption).
+  react-native:
+    notes: A View with role group and accessibilityLabel from the caption (accessibilityLabelledBy on Android); the Image keeps its own label.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack of Image and Text; .accessibilityElement(children: .contain) with .accessibilityLabel(caption)" }
+  compose:
+    notes: Column with semantics { contentDescription = caption } without merging, so the Image keeps its own description.
+  figma:
+    componentSetName: Figure
+    textProps: [caption]
+    unsupportedProps: [src, alt, lazy]
+    notes: An Image instance and a caption text layer in a vertical auto layout frame with the space.2 gap.
+
+conformance:
+  - id: named-by-caption
+    title: The figure is a group named by its caption and the picture keeps its alt.
+    covers: [named-by-caption, image-keeps-alt]
+    given: { src: test-image-ok, alt: Fishing boats moored in a small harbor, caption: "The harbor at dawn, before the boats go out." }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: "The harbor at dawn, before the boats go out." }
+      - { expect: accessibleName, target: image, value: Fishing boats moored in a small harbor }
+      - { expect: visible, target: caption, value: true }
+
+  - id: decorative-image
+    title: With an empty alt the picture is hidden and the caption still names the figure.
+    covers: [image-keeps-alt, named-by-caption]
+    given: { src: test-image-ok, alt: "", caption: The harbor at dawn. }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: image, name: hidden, value: true }
+      - { expect: accessibleName, value: The harbor at dawn. }
+
+  - id: caption-visible-on-failure
+    title: The caption stays visible when the picture fails.
+    covers: [caption-visible]
+    given: { src: test-image-missing, alt: Fishing boats, caption: The harbor at dawn. }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: caption, value: true }
+      - { expect: accessibleName, value: The harbor at dawn. }
+
+  - id: tokens
+    title: The caption and the gap use their tokens (also applies to Figma).
+    covers: [caption-tokens]
+    given: { src: test-image-ok, alt: Fishing boats, caption: The harbor at dawn. }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.2}" }
+      - { expect: style, target: caption, property: typography, value: "{typography.body.sm}" }
+      - { expect: style, target: caption, property: foreground, value: "{color.fg.muted}" }
+
+  - id: fills-parent
+    title: With ratio the figure, the image box and the caption fill the parent before the picture loads.
+    covers: [fills-parent]
+    given: { src: test-image-ok, alt: Fishing boats, caption: The harbor at dawn., ratio: 1.7778 }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, relation: sameWidth, of: area }
+      - { expect: geometry, target: image, relation: sameWidth, of: area }
+      - { expect: geometry, target: caption, relation: sameWidth, of: area }
+      - { expect: geometry, target: caption, relation: below, of: image }
+
+  - id: not-focusable
+    title: The figure is not a focus stop.
+    covers: [not-focusable]
+    given: { src: test-image-ok, alt: Fishing boats, caption: The harbor at dawn. }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }

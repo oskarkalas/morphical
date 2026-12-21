@@ -42,7 +42,7 @@ Context: [generation-flow.md](generation-flow.md).
 
 **Names.** Component in PascalCase, parts, props and states in camelCase, events `onXxx`.
 
-**Prop types.** `boolean`, `string`, `number`, `integer`, `enum` (with `values`), `list` (with `items: string | integer`),
+**Prop types.** `boolean`, `string`, `number`, `integer`, `enum` (with `values`), `list` (with `items: string | integer | number`; `number` for decimals such as a data series),
 `node` (nested content) and `icon` (a name from the icon set). A `list` is an ordered list of values: selected keys
 (Listbox, SEL-08), checked values (CheckboxGroup, SEL-02; ToggleGroup, ACT-05) or offered page sizes (Pagination, NAV-07).
 Its `default` and values in `given` are YAML lists (`value: [email, sms]`); a condition can only test it for `null`.
@@ -147,7 +147,7 @@ the Czech group separator, a 12 hour clock before AM/PM) is not used as an expec
 **Accessibility semantics (D8).** The spec describes accessibility with a platform-independent vocabulary (since `specVersion: "0.2"`; the current version is `"0.3"`, which adds the guardrails),
 not the web vocabulary:
 
-- **roles** (`a11y.role`, `{ expect: role }`): `a11yRole` in the schema: `button`, `link`, `image`, `progressBar`,
+- **roles** (`a11y.role`, `{ expect: role }`): `a11yRole` in the schema: `button`, `link`, `image`, `progressBar`, `meter` (a level in a known range, not progress: web meter, React Native progressbar),
   `checkbox`, `switch`, `radio`, `radioGroup`, `slider`, `spinButton`, `textField`, `heading`, `tab`, `tabList`, `tabPanel`, `dialog`, `alertDialog`, `menu`, `menuItem`, `menuItemCheckbox`, `menuItemRadio`, `tooltip`, `listBox`, `option`,
   `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `none` (no role);
 - **states** (`a11y.attributes[].name`, `{ expect: attribute, name }`): `a11yState`: `busy`, `checked`, `current`, `disabled`,

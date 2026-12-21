@@ -29,8 +29,8 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FND-14 | Density | compact / comfortable / spacious → spacing and size modifiers | FND-03, FND-04 | 1 | ☑ |
 | FND-15 | Theme modes | Light, dark, high-contrast, brand sub-themes | FND-01 | MVP | ☑ |
 | FND-16 | Focus ring | Focus indicator style (color, offset, width) | FND-01, FND-06 | MVP | ☑ |
-| FND-17 | Illustration & imagery | Rules for illustrations, aspect ratios, placeholders | – | 2 | ☐ |
-| FND-18 | Data-viz palette | Categorical, sequential and diverging palettes for charts | FND-01 | 2 | ☐ |
+| FND-17 | Illustration & imagery | Rules for illustrations, aspect ratios, placeholders | – | 2 | ◐ |
+| FND-18 | Data-viz palette | Categorical, sequential and diverging palettes for charts | FND-01 | 2 | ◐ |
 
 ## 1. Behaviors: headless behaviors (BHV)
 
@@ -50,16 +50,16 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | BHV-12 | Live announcer | Screen reader announcements (live region) | – | 1 | ☑ |
 | BHV-13 | FormValidation | Field state (touched, dirty, invalid), error timing, submit gate; async per-field validators later | BHV-02 | 1 | ☑ |
 | BHV-14 | I18n / RTL | Locale and direction resolution, number/date formats, layout mirroring | – | 1 | ☑ |
-| BHV-15 | Hotkeys | Keyboard shortcuts, scope, conflicts | – | 2 | ☐ |
+| BHV-15 | Hotkeys | Keyboard shortcuts, scope, conflicts | – | 2 | ◐ |
 | BHV-16 | Drag & drop | Dragging, drop targets, keyboard alternative | BHV-12 | 2 | ☐ |
 | BHV-17 | Sortable | Reordering items (DnD + keyboard) | BHV-16, BHV-09 | 2 | ☐ |
 | BHV-18 | Resizable | Resizing panels/elements, keyboard alternative | BHV-01 | 2 | ☐ |
 | BHV-19 | Virtualization | Rendering only the visible items of long lists | – | 2 | ☐ |
-| BHV-20 | Overflow detection | Overflow detection (priority+ menu, "+N") | – | 2 | ☐ |
+| BHV-20 | Overflow detection | Overflow detection (priority+ menu, "+N") | – | 2 | ◐ |
 | BHV-21 | Infinite loading | Loading more data on scroll | BHV-19 | 2 | ☐ |
 | BHV-22 | Clipboard | Copy to clipboard with confirmation | BHV-12 | 1 | ☑ |
 | BHV-23 | Media query / responsive | Reacting to breakpoint, orientation, pointer, color-scheme | FND-11 | 1 | ☑ |
-| BHV-24 | Gestures | Swipe, pinch, pan (mobile platforms) | BHV-01 | 2 | ☐ |
+| BHV-24 | Gestures | Swipe, pinch, pan (mobile platforms) | BHV-01 | 2 | ◐ |
 
 ## 2. Primitives (PRI)
 
@@ -95,14 +95,14 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | TYP-05 | Link | Link (internal/external), states, external link icon | TYP-01, PRI-12, PRI-14, PRI-15, FND-01, FND-02, FND-04, FND-16 | MVP | ☑ |
 | TYP-06 | Code | Inline code | TYP-01 | 1 | ☑ |
 | TYP-07 | Kbd | Key / shortcut | TYP-01 | 1 | ☑ |
-| TYP-08 | Blockquote | Quote with author | TYP-01 | 2 | ☐ |
+| TYP-08 | Blockquote | Quote with author | TYP-01 | 2 | ◐ |
 | TYP-09 | List | Bulleted/numbered list | TYP-01 | 1 | ☑ |
-| TYP-10 | Mark / Highlight | Highlighting part of a text (e.g. a search match) | TYP-01 | 2 | ☐ |
+| TYP-10 | Mark / Highlight | Highlighting part of a text (e.g. a search match) | TYP-01, BHV-14 | 2 | ◐ |
 | TYP-11 | Truncate / LineClamp | Clamping to N lines with "more" | TYP-01 | 1 | ☑ |
 | TYP-12 | Prose / RichText | Styling arbitrary HTML/Markdown content | TYP-01–10 | 2 | ☐ |
 | TYP-13 | FormattedNumber | Localized number, currency, percent, units | BHV-14 | 1 | ☑ |
 | TYP-14 | FormattedDate | Localized date/time | BHV-14 | 1 | ☑ |
-| TYP-15 | RelativeTime | "5 minutes ago", auto-updating | TYP-14 | 2 | ☐ |
+| TYP-15 | RelativeTime | "5 minutes ago", auto-updating | TYP-14 | 2 | ◐ |
 | TYP-16 | Abbreviation | Abbreviation with explanation | TYP-01, OVL-02 | 3 | ☐ |
 | TYP-17 | Markdown renderer | Renders Markdown into library components | TYP-12, DAT-17 | 2 | ☐ |
 
@@ -253,8 +253,8 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FBK-03 | Toast | Temporary notification, queue, position, action, pause on hover | BHV-03, BHV-12, BHV-10, ACT-09 | 1 | ☑ |
 | FBK-04 | Snackbar | Mobile toast variant with a single action | FBK-03 | 2 | ☐ |
 | FBK-05 | ProgressBar | Linear progress (determinate/indeterminate) | FND-01 | 1 | ☑ |
-| FBK-06 | ProgressCircle | Circular progress with value | FND-01 | 2 | ☐ |
-| FBK-07 | Meter | Gauge for a value in a range (quota, password strength) | FBK-05 | 2 | ☐ |
+| FBK-06 | ProgressCircle | Circular progress with value | FND-01 | 2 | ◐ |
+| FBK-07 | Meter | Gauge for a value in a range (quota, password strength) | FBK-05 | 2 | ◐ |
 | FBK-08 | Spinner | Loading indicator | FND-04, FND-09 | MVP | ☑ |
 | FBK-09 | Skeleton | Content shape placeholder while loading | FND-09 | 1 | ☑ |
 | FBK-10 | LoadingOverlay | Overlay of an area while loading | OVL-06, FBK-08 | 2 | ☐ |
@@ -308,7 +308,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | VIZ-05 | PieChart / DonutChart | Pie/donut | VIZ-01 | 2 | ☐ |
 | VIZ-06 | ScatterChart | Scatter chart | VIZ-01 | 3 | ☐ |
 | VIZ-07 | Heatmap | Heat map (incl. calendar) | VIZ-01 | 3 | ☐ |
-| VIZ-08 | Sparkline | Inline mini chart | FND-18 | 2 | ☐ |
+| VIZ-08 | Sparkline | Inline mini chart | FND-18, BHV-14 | 2 | ◐ |
 | VIZ-09 | ChartLegend | Legend with series toggling | TYP-01, PRI-12 | 2 | ☐ |
 | VIZ-10 | ChartTooltip | Value tooltip in a chart | OVL-02 | 2 | ☐ |
 | VIZ-11 | Gauge | Needle/arc gauge | FBK-07 | 3 | ☐ |
@@ -328,7 +328,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | MED-07 | MapView | Interactive map with markers | OVL-01 | 3 | ☐ |
 | MED-08 | Illustration | Illustration from the set (empty states, onboarding) | FND-17 | 2 | ☐ |
 | MED-09 | Animation (Lottie) | Vector animation that respects reduced-motion | FND-09 | 3 | ☐ |
-| MED-10 | Figure | Image with a caption | PRI-16, TYP-01 | 2 | ☐ |
+| MED-10 | Figure | Image with a caption | PRI-16, TYP-01 | 2 | ◐ |
 | MED-11 | ImageCropper | Image crop and zoom | SEL-13, BHV-24 | 3 | ☐ |
 | MED-12 | Logo | Brand logo in variants (full, symbol, mono) | – | 1 | ☑ |
 

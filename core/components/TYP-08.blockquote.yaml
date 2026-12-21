@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: TYP-08
+name: Blockquote
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A quotation set apart from the running text by a rule on the start side, with its author and source below it.
+description: >
+  For quotations in articles, documentation and help pages. The quote is running text in the reading style; the
+  attribution names who said or wrote it (a person or an organization) and, after the author, where (a book, an
+  article, a talk). An inline quotation inside a sentence stays plain text with the locale's quotation marks; a
+  customer testimonial with a photo is Testimonial (MKT-04, phase 3), which builds on this one.
+rationale: A quotation must be recognizable as someone else's words and must keep its attribution next to it, so the quote, the author and the source are fixed parts instead of a styled paragraph each screen draws differently.
+
+dependsOn:
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The rule and the body side by side.
+  rule:
+    role: decoration
+    a11yHidden: true
+    description: The vertical rule on the start side, as tall as the body. Mirrors with the text direction.
+  body:
+    role: container
+    description: The quote and the attribution stacked.
+  quote:
+    role: text
+    parent: body
+    composes: TYP-01
+    change: fixed
+    rationale: The quoted words are the platform's quotation element where it has one, so screen readers can announce them as a quote.
+    description: The quoted text.
+  attribution:
+    role: container
+    parent: body
+    presentWhen: { author: { not: null } }
+    description: The author and the source in a row that wraps. Kept outside the quotation element, it is not part of the quoted words.
+  author:
+    role: text
+    parent: attribution
+    composes: TYP-01
+    description: Who said or wrote the quote.
+  source:
+    role: text
+    parent: attribution
+    composes: TYP-01
+    presentWhen: { source: { not: null } }
+    description: Where the quote comes from (the title of a work).
+
+props:
+  children:
+    type: node
+    required: true
+    description: The quoted text, possibly with inline elements (Link, Code, emphasis). Without quotation marks; the rule marks it as a quote.
+  author:
+    type: string
+    default: null
+    description: Who said or wrote it, a person or an organization. Without it there is no attribution.
+  source:
+    type: string
+    default: null
+    description: Where it comes from (a book, an article, a talk), shown after the author. Ignored without an author.
+    rationale: A source without anyone behind it is the author itself ("The Economist"), so it goes into author.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Size of the quote text; matches the surrounding running text.
+
+variants:
+  axes: [size]
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: stretch
+      gap: "{space.4}"
+      width: fill
+    rule:
+      width: "{border.width.thick}"
+      height: fill
+      background: "{color.border.strong}"
+    body:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      width: fill
+    quote:
+      typography: "{typography.prose.$size}"
+      foreground: "{color.fg.default}"
+    attribution:
+      direction: horizontal
+      wrap: wrap
+      align: baseline
+      gap: "{space.1}"
+    author:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.default}"
+    source:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The quote is read as written, then the author and the source. The rule is decoration and hidden from assistive
+    technologies. Where the platform has a quotation element, the quote uses it and screen readers announce the start
+    and the end of the quotation; the attribution stays outside it. Nothing in the blockquote is a focus stop, links
+    inside the quote are.
+
+fixture:
+  description: A one-sentence quotation.
+  parts:
+    content: Text "Simplicity is prerequisite for reliability."
+
+invariants:
+  - id: quote-verbatim
+    rule: The quote is read exactly as given, without added quotation marks or text.
+  - id: attribution-with-author
+    rule: The attribution is present when author is set, and the source only together with the author.
+  - id: attribution-outside-quote
+    rule: The author and the source are never part of the quotation element; they follow it.
+    verifiedBy: review
+    rationale: The scenario language cannot tell which platform element contains a part; the quoted words must not include who said them.
+  - id: rule-from-tokens
+    rule: The rule is border.width.thick wide in color.border.strong on the start side, the quote uses typography.prose.<size>.
+  - id: rule-decorative
+    rule: The rule is hidden from assistive technologies.
+  - id: not-focusable
+    rule: The blockquote itself is never a focus stop.
+
+mustNot:
+  - Add quotation marks or a dash around the quote or the author as text that screen readers read.
+  - Put the author or the source inside the quotation element.
+  - Draw the rule on the left in a right-to-left layout; it is on the start side.
+  - Use Blockquote only for indentation or emphasis of text that is not a quotation.
+
+platforms:
+  react:
+    element: figure
+    notes: >
+      figure (margin 0) holding blockquote (the quote part, margin 0) and figcaption (the attribution); the source in a
+      cite element. The rule is a span with aria-hidden, or border-inline-start on the body. The figure has no
+      accessible name of its own.
+  angular:
+    notes: The same structure as React (figure, blockquote, figcaption, cite).
+  react-native:
+    notes: Views and Text; no quotation role. The rule is a View with importantForAccessibility no; the layout uses start and end.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack of a Rectangle (accessibilityHidden) and a VStack of Text views" }
+  compose:
+    notes: Row of a Box (no semantics, fillMaxHeight under IntrinsicSize.Min) and a Column of BasicText.
+  figma:
+    componentSetName: Blockquote
+    textProps: [author, source]
+    notes: The rule is a rectangle bound to border.width.thick and color.border.strong; the attribution row is hidden when author is empty.
+
+conformance:
+  - id: tokens
+    title: The rule, the quote and the author use their tokens (also applies to Figma).
+    covers: [rule-from-tokens]
+    given: { children: content, author: Edsger W. Dijkstra }
+    steps:
+      - { do: render }
+      - { expect: style, target: rule, property: width, value: "{border.width.thick}" }
+      - { expect: style, target: rule, property: background, value: "{color.border.strong}" }
+      - { expect: style, target: quote, property: typography, value: "{typography.prose.md}" }
+      - { expect: style, target: author, property: typography, value: "{typography.label.sm}" }
+
+  - id: quote-and-attribution
+    title: The quote is read as written, followed by the author and the source; the rule is hidden.
+    covers: [quote-verbatim, attribution-with-author, rule-decorative]
+    given: { children: content, author: Edsger W. Dijkstra, source: "Turing Award lecture, 1980" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: quote, value: Simplicity is prerequisite for reliability. }
+      - { expect: accessibleName, target: author, value: Edsger W. Dijkstra }
+      - { expect: accessibleName, target: source, value: "Turing Award lecture, 1980" }
+      - { expect: attribute, target: rule, name: hidden, value: true }
+
+  - id: no-author
+    title: Without an author there is no attribution, even with a source.
+    covers: [attribution-with-author]
+    given: { children: content, source: Turing Award lecture }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: attribution, value: false }
+      - { expect: present, target: source, value: false }
+      - { expect: present, target: quote, value: true }
+
+  - id: author-only
+    title: An author without a source shows only the author.
+    covers: [attribution-with-author]
+    given: { children: content, author: Edsger W. Dijkstra, size: lg }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: author, value: true }
+      - { expect: present, target: source, value: false }
+      - { expect: style, target: quote, property: typography, value: "{typography.prose.lg}" }
+
+  - id: not-focusable
+    title: The blockquote is not a focus stop.
+    covers: [not-focusable]
+    given: { children: content, author: Edsger W. Dijkstra }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }

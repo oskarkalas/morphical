@@ -61,7 +61,7 @@ function prop(p) {
   const desc = [p.description?.trim(), p.type === 'icon' ? 'Icon name from the Morphical icon set.' : undefined, p.type === 'integer' ? 'Integer.' : undefined].filter(Boolean).join(' ');
   if (desc) o.description = desc;
   if (p.type === 'enum' && p.values) o.enum = [...p.values];
-  if (p.type === 'list') o.items = { type: p.items === 'integer' ? 'number' : 'string' };
+  if (p.type === 'list') o.items = { type: ['integer', 'number'].includes(p.items) ? 'number' : 'string' };
   if (p.default !== undefined && p.default !== null) o.default = p.default;
   if (p.required) o.required = true;
   return o;

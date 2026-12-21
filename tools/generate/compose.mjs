@@ -125,7 +125,7 @@ function propType(k, p) {
     case 'string': case 'icon': case 'key': return 'String';
     case 'number': return 'Double';
     case 'integer': return 'Int';
-    case 'list': return p.items === 'integer' ? 'List<Int>' : 'List<String>';
+    case 'list': return p.items === 'integer' ? 'List<Int>' : p.items === 'number' ? 'List<Double>' : 'List<String>';
     default: return null; // node is a slot
   }
 }
@@ -136,7 +136,7 @@ const literal = (spec, k, p, v, qualified = false) => {
   if (p.type === 'boolean') return v ? 'true' : 'false';
   if (p.type === 'number') return Number.isInteger(v) ? `${v}.0` : String(v);
   if (p.type === 'integer') return String(v);
-  if (p.type === 'list') return `listOf(${v.map((x) => (p.items === 'integer' ? String(x) : str(x))).join(', ')})`;
+  if (p.type === 'list') return `listOf(${v.map((x) => (p.items === 'integer' ? String(x) : p.items === 'number' ? (Number.isInteger(x) ? `${x}.0` : String(x)) : str(x))).join(', ')})`;
   return str(v);
 };
 const unsupported = (spec, k) => (spec.platforms?.compose?.unsupportedProps ?? []).includes(k);

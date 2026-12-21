@@ -226,6 +226,8 @@ function makeResolver(mode) {
       case 'grid': return ev(node.units) * recipes.grid;
       case 'typeScale': return Math.round(seed.typography.baseSize * seed.typography.scaleRatio ** ev(node.step));
       case 'alpha': { const c = parseHex(ev(node.color)); return toHex({ ...c, a: ev(node.amount) }); }
+      // A color at a given OKLCH lightness and chroma, with the hue of another color shifted by degrees (data-viz series).
+      case 'oklch': { const h = hexToOklch(ev(node.hueFrom)).H + (ev(node.hueShift) ?? 0); return oklchToHex({ L: ev(node.lightness), C: ev(node.chroma), H: ((h % 360) + 360) % 360 }); }
       case 'pickContrast': {
         const bg = ev(node.bg), min = node.min ?? 4.5;
         const cands = node.candidates.map(ev);

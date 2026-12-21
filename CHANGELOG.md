@@ -11,6 +11,22 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Added
+
+- E1 specs with guardrails (catalog ◐): behaviors Hotkeys (BHV-15), OverflowDetection (BHV-20) and Gestures (BHV-24);
+  components Blockquote (TYP-08), Mark (TYP-10, marks the whole text or every literal, locale-aware match of a query),
+  RelativeTime (TYP-15, refreshes when its text would change, absolute date as the description), ProgressCircle
+  (FBK-06, determinate), Meter (FBK-07, low / high / optimum regions recolor the fill), Sparkline (VIZ-08, line, area or
+  bar, named by a summary generated from the data) and Figure (MED-10, an Image named by its caption).
+- Tokens for illustration and imagery (FND-17): named aspect ratios `ratio.*`, `color.media.*` (placeholder, scrim
+  for text over pictures) and `color.illustration.*`; and the data-viz palette (FND-18): `color.dataViz.categorical.1–8`
+  (the primary hue rotated at one lightness and chroma, each checked 3:1 against the page), `sequential.1–7`,
+  `diverging.1–7` (orange and blue around a neutral midpoint), `other`, `grid`, `axis`. New recipe function
+  `oklch`. Also `gesture.*` thresholds, `size.progressCircle.*` and `size.sparkline.*` (`docs/tokens.md`).
+- Schema additions (specVersion and contract unchanged, nothing to regenerate): the abstract role `meter` (web meter,
+  React Native progressbar, SwiftUI progressIndicator, Compose ProgressBarRangeInfo) for Meter, and `items: number` for
+  list props with decimals (TypeScript `number[]`, Kotlin `List<Double>`, Swift `[Double]`), for Sparkline values.
+
 ### Changed
 
 - `docs/mcp.md`: setup for Codex (`~/.codex/config.toml`) and Gemini CLI, the project path for clients that start the

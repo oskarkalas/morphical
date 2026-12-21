@@ -325,8 +325,8 @@
           "enum": ["boolean", "string", "number", "integer", "enum", "list", "node", "icon"]
         },
         "items": {
-          "description": "Type of the values in a list prop: string (keys, values) or integer.",
-          "enum": ["string", "integer"]
+          "description": "Type of the values in a list prop: string (keys, values), integer or number (decimals, e.g. a data series).",
+          "enum": ["string", "integer", "number"]
         },
         "values": {
           "type": "array",
@@ -334,7 +334,7 @@
           "uniqueItems": true,
           "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" }
         },
-        "default": { "oneOf": [{ "$ref": "#/$defs/scalar" }, { "type": "array", "items": { "type": ["string", "integer"] } }] },
+        "default": { "oneOf": [{ "$ref": "#/$defs/scalar" }, { "type": "array", "items": { "type": ["string", "number"] } }] },
         "required": { "type": "boolean", "default": false },
         "description": { "type": "string" },
         "controllable": {
@@ -597,6 +597,7 @@
         "link",
         "image",
         "progressBar",
+        "meter",
         "checkbox",
         "switch",
         "radio",

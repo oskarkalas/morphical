@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: TYP-10
+name: Mark
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Highlights a run of text, or every match of a search query inside a text, without changing what is read.
+description: >
+  Two uses with one prop. Without query the whole content is marked: a phrase the author wants to point at. With query
+  the content is plain text and every occurrence of the query in it is marked: the matches of a search in a result
+  list, a filter or a command palette. The query is literal text (no patterns) compared without regard to case by the
+  case rules of the resolved locale (BHV-14), so the Turkish dotless ı matches I only in Turkish; accents must match.
+  Matches do not overlap and are found from the start. An empty query marks nothing. Mark inherits the typography of
+  the surrounding text and only adds the highlight. Telling people how many results matched is the job of the search
+  around it.
+rationale: >
+  Splitting a text around a query looks trivial and goes wrong in every hand-written copy (case, locale rules, special
+  characters read as a pattern, an empty query marking everything), so the component takes the query and does the
+  matching once.
+
+dependsOn:
+  - TYP-01   # Text
+  - BHV-14   # I18n – locale for the case rules
+  - FND-01   # Color
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: text
+    composes: TYP-01
+    description: >
+      Without query the marked run itself. With query the whole text, unmarked, holding the matches. Inherits the
+      typography of the surrounding text.
+  match:
+    role: text
+    repeat: true
+    presentWhen: { query: { not: null } }
+    description: One marked occurrence of the query, in its original case. Present only when the query occurs in the text.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The text. Plain text when query is set; without query it may hold inline elements (Link, Code).
+  query:
+    type: string
+    default: null
+    change: fixed
+    rationale: The matching rules (literal, case by locale, empty marks nothing) are the contract search results rely on.
+    description: >
+      Text to find and mark inside children, literal and without regard to case. null = the whole content is marked.
+      An empty or whitespace-only query marks nothing.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag whose case rules the query is compared by; overrides the nearest LocaleProvider.
+
+behaviors:
+  - id: BHV-14
+    description: Resolves the locale whose case rules the matching uses.
+    config: { locale: $locale }
+
+visual:
+  base:
+    match:
+      background: "{color.intent.warning.soft.bg}"
+      foreground: "{color.intent.warning.soft.fg}"
+      radius: "{radius.sm}"
+  variants:
+    - when: { query: null }
+      parts:
+        root:
+          background: "{color.intent.warning.soft.bg}"
+          foreground: "{color.intent.warning.soft.fg}"
+          radius: "{radius.sm}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The text is read exactly as without the highlight, in one piece: matches never split a word into separately read
+    parts and add no words of their own. Screen readers do not announce the highlight, so it never carries information
+    that is not elsewhere (the query the person typed, a result count around it). In forced colors mode the highlight
+    uses the system highlight colors.
+
+fixture:
+  description: Plain texts for the query.
+  parts:
+    invoice: Text "Invoice INV-204 was paid".
+    turkish: Text "Kırmızı".
+    price: Text "Price (net) 120".
+
+invariants:
+  - id: text-unchanged
+    rule: The accessible text is the full content as given, with or without matches.
+    rationale: Highlighting is visual; people using a screen reader must hear the same text.
+  - id: case-by-locale
+    rule: The query matches regardless of case, by the case rules of the resolved locale.
+  - id: literal-query
+    rule: The query is literal text; no character in it acts as a pattern.
+  - id: nothing-without-match
+    rule: A query that does not occur, an empty query or a whitespace-only query marks nothing and leaves the text unstyled.
+  - id: mark-tokens
+    rule: The highlight is color.intent.warning.soft.bg with color.intent.warning.soft.fg and the small radius, on the whole content without query and on each match with it.
+  - id: inherits-typography
+    rule: Mark never sets its own font, size or line height; it takes them from the surrounding text.
+    verifiedBy: review
+    rationale: A style assertion can only check a token that is set, not that none is.
+  - id: not-focusable
+    rule: Marked text is never a focus stop.
+
+mustNot:
+  - Build a pattern (regular expression) from the query without escaping it, or accept a pattern as the query.
+  - Lowercase with the device locale or without a locale instead of the resolved one.
+  - Mark the whole text when the query is empty.
+  - Add hidden text such as "highlight start" for screen readers.
+  - Change the font, size or weight of a match; only the highlight colors change.
+
+platforms:
+  react:
+    element: mark
+    notes: >
+      Without query a mark element. With query a span with the text split into text nodes and mark elements, matched on
+      toLocaleLowerCase(locale) of both strings with the query escaped; when lowercasing changes the length (İ in a
+      non-Turkish locale) the offsets are mapped back to the original text. Forced colors: Mark and MarkText.
+  angular:
+    notes: The same as React; the parts are rendered from a computed list of segments, not through innerHTML.
+  react-native:
+    notes: Nested Text with a backgroundColor style on the matches inside one Text, so the whole text stays one accessibility element.
+  swiftui:
+    implementation:
+      - { library: Foundation, api: "String.range(of:options: [.caseInsensitive], locale:) in a loop; AttributedString runs with backgroundColor in one Text" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "AnnotatedString with SpanStyle(background) on the matches, found on lowercase(locale)" }
+  figma:
+    componentSetName: Mark
+    unsupportedProps: [query, locale]
+    notes: An auto layout frame with the soft warning fill and the small radius around a text layer that inherits the text style; matches are drawn by the designer.
+
+conformance:
+  - id: tokens
+    title: Without query the whole content has the highlight (also applies to Figma).
+    covers: [mark-tokens]
+    given: { children: invoice }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.intent.warning.soft.bg}" }
+      - { expect: style, property: foreground, value: "{color.intent.warning.soft.fg}" }
+      - { expect: style, property: radius, value: "{radius.sm}" }
+
+  - id: query-matches
+    title: Matches are found regardless of case and the text is read in full.
+    covers: [case-by-locale, text-unchanged, mark-tokens]
+    given: { children: invoice, query: inv, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime matching. }
+    steps:
+      - { do: render }
+      - { expect: present, target: match, value: true }
+      - { expect: style, target: match, property: background, value: "{color.intent.warning.soft.bg}" }
+      - { expect: style, property: background, value: none }
+      - { expect: accessibleName, value: Invoice INV-204 was paid }
+
+  - id: no-match
+    title: A query that does not occur marks nothing.
+    covers: [nothing-without-match, text-unchanged]
+    given: { children: invoice, query: refund, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime matching. }
+    steps:
+      - { do: render }
+      - { expect: present, target: match, value: false }
+      - { expect: style, property: background, value: none }
+      - { expect: accessibleName, value: Invoice INV-204 was paid }
+
+  - id: empty-query
+    title: An empty or whitespace-only query marks nothing.
+    covers: [nothing-without-match]
+    given: { children: invoice, query: "", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime matching. }
+    steps:
+      - { do: render }
+      - { expect: present, target: match, value: false }
+      - { expect: style, property: background, value: none }
+      - { do: setProps, props: { query: "  " } }
+      - { expect: present, target: match, value: false }
+
+  - id: locale-case
+    title: The case rules come from the locale (dotless ı matches I only in Turkish).
+    covers: [case-by-locale]
+    given: { children: turkish, query: I, locale: tr-TR }
+    platforms: { exclude: [figma], reason: Runtime matching. }
+    steps:
+      - { do: render }
+      - { expect: present, target: match, value: true }
+      - { do: setProps, props: { locale: en-US } }
+      - { expect: present, target: match, value: false }
+
+  - id: literal
+    title: Characters in the query are matched literally, never as a pattern.
+    covers: [literal-query]
+    given: { children: price, query: (net), locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime matching. }
+    steps:
+      - { do: render }
+      - { expect: present, target: match, value: true }
+      - { do: setProps, props: { query: n.t } }
+      - { expect: present, target: match, value: false }
+
+  - id: not-focusable
+    title: Marked text is not a focus stop.
+    covers: [not-focusable]
+    given: { children: invoice, query: inv, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }

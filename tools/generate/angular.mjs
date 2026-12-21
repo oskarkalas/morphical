@@ -32,7 +32,7 @@ function propTsBase(p) {
     case 'boolean': return 'boolean';
     case 'string': return 'string';
     case 'number': case 'integer': return 'number';
-    case 'list': return `readonly ${p.items === 'integer' ? 'number' : 'string'}[]`;
+    case 'list': return `readonly ${['integer', 'number'].includes(p.items) ? 'number' : 'string'}[]`;
     case 'node': return 'MfContent';
     case 'icon': return p.required ? 'IconName' : 'IconName | null';
     default: return 'unknown';

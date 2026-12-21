@@ -153,7 +153,7 @@ function checkInternal(f, s, kind) {
     if (t === 'enum') return props[p].values.includes(v);
     if (t === 'boolean') return typeof v === 'boolean';
     if (t === 'number' || t === 'integer') return typeof v === 'number';
-    if (t === 'list') return Array.isArray(v) && v.every((x) => (props[p].items === 'integer' ? Number.isInteger(x) : typeof x === 'string'));
+    if (t === 'list') return Array.isArray(v) && v.every((x) => (props[p].items === 'integer' ? Number.isInteger(x) : props[p].items === 'number' ? Number.isFinite(x) : typeof x === 'string'));
     if (t === 'node') return !isBhv && (typeof v !== 'string' || isTarget(v) || true);
     return true;
   };

@@ -45,7 +45,7 @@ function propType(k, p) {
     case 'string': case 'icon': case 'key': return 'String';
     case 'number': return 'Double';
     case 'integer': return 'Int';
-    case 'list': return p.items === 'integer' ? '[Int]' : '[String]';
+    case 'list': return p.items === 'integer' ? '[Int]' : p.items === 'number' ? '[Double]' : '[String]';
     default: return null; // node is a slot
   }
 }
@@ -55,7 +55,7 @@ const literal = (k, p, v) => {
   if (p.type === 'enum') return `.${ident(v)}`;
   if (p.type === 'boolean') return v ? 'true' : 'false';
   if (p.type === 'number' || p.type === 'integer') return String(v);
-  if (p.type === 'list') return `[${v.map((x) => (p.items === 'integer' ? String(x) : str(x))).join(', ')}]`;
+  if (p.type === 'list') return `[${v.map((x) => (['integer', 'number'].includes(p.items) ? String(x) : str(x))).join(', ')}]`;
   return str(v);
 };
 // Props supported on SwiftUI (without platforms.swiftui.unsupportedProps): values and slots (node).

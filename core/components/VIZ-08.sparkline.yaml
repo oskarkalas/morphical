@@ -1,0 +1,284 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-08
+name: Sparkline
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: An inline mini chart of a numeric series (line, area or bars) without axes, announced as an image with a text summary.
+description: >
+  For the shape of a series next to a number or in a table cell: revenue over the last twelve months in a Stat
+  (DAT-09), requests per minute in a service list. It has no axes, grid, legend, tooltips or interaction; a chart people
+  read values from is a chart in a ChartContainer (VIZ-01). The picture alone says nothing to a screen reader, so the
+  sparkline is an image named by its label and a summary: by default the first, last, lowest and highest value,
+  formatted for the locale (BHV-14) from the data; the app can give its own summary instead (units, currency, a trend
+  in its own words). Values are plotted between the lowest and highest value unless min and max fix the range (to
+  compare several sparklines on one scale); bars grow from zero.
+rationale: >
+  A sparkline is a glance, not a chart, so it stays static and small; its meaning is in the summary, generated from the
+  same data as the picture so the two cannot disagree.
+
+dependsOn:
+  - BHV-14   # I18n – locale and number formatting of the summary
+  - FND-04   # Sizing – size.sparkline.*
+  - FND-06   # Border – line stroke
+  - FND-18   # Data-viz palette
+
+anatomy:
+  root:
+    role: container
+    description: The plot area. It carries the image role and the name; everything inside is hidden.
+    change: fixed
+    rationale: One named image is the whole accessible content; parts read one by one would be noise.
+  area:
+    role: decoration
+    a11yHidden: true
+    presentWhen: { type: area }
+    description: The filled region between the line and the bottom of the plot area, drawn under the line.
+  line:
+    role: decoration
+    a11yHidden: true
+    presentWhen: { type: { in: [line, area] } }
+    description: The polyline through the values, evenly spaced from start to end.
+  bar:
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    presentWhen: { type: bar }
+    description: One bar per value, evenly spaced, growing from zero (down for negative values).
+
+props:
+  values:
+    type: list
+    items: number
+    required: true
+    description: >
+      The series in order, oldest first, decimals allowed. Non-finite values are skipped in the picture and the summary.
+  label:
+    type: string
+    required: true
+    change: fixed
+    rationale: The name says what the series is; the summary only says what it does.
+    description: What the series is ("Revenue, last 12 months"); the first part of the accessible name.
+  summary:
+    type: string
+    default: "from {first} to {last}, low {min}, high {max}"
+    change: fixed
+    rationale: The summary is the only accessible form of the picture, so it can be rephrased but never dropped.
+    description: >
+      The second part of the accessible name, localized by the app. {first}, {last}, {min} and {max} are replaced with
+      the values formatted for the locale as decimals; a text without placeholders is used as it is (an app that needs
+      units, currency or its own trend words writes the whole summary).
+  type:
+    type: enum
+    values: [line, area, bar]
+    default: line
+    description: line = a polyline; area = the line with the region under it filled; bar = one bar per value.
+  min:
+    type: number
+    default: null
+    description: Bottom of the plotted range. Without it the lowest value (for bars the lower of zero and the lowest value).
+  max:
+    type: number
+    default: null
+    description: Top of the plotted range. Without it the highest value (for bars the higher of zero and the highest value).
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Height and default width from size.sparkline.<size>; sm fits a line of body text.
+  fullWidth:
+    type: boolean
+    default: false
+    description: The sparkline takes the width of its parent instead of the width token (a Stat card, a table column).
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider for the summary numbers.
+
+variants:
+  axes: [type, size]
+
+behaviors:
+  - id: BHV-14
+    description: Resolves the locale and formats the summary numbers with the platform's locale data.
+    config: { locale: $locale }
+
+visual:
+  base:
+    root:
+      width: "{size.sparkline.$size.width}"
+      height: "{size.sparkline.$size.height}"
+    line:
+      borderColor: "{color.dataViz.categorical.1}"
+      borderWidth: "{border.width.thick}"
+    area:
+      background: "{color.dataViz.sequential.2}"
+    bar:
+      background: "{color.dataViz.categorical.1}"
+  variants:
+    - when: { fullWidth: true }
+      parts:
+        root:
+          width: fill
+
+a11y:
+  role: image
+  accessibleName:
+    required: true
+    sources: [label, summary]
+  focus:
+    focusable: false
+  notes: >
+    The name is the label, a comma and the summary ("Revenue, from 1,200 to 1,850, low 1,100, high 1,900"). The
+    placeholders are formatted by the platform's locale data for the resolved locale, never by hand. With no finite
+    value the name is the label alone and nothing is drawn; with one value the line is a single point and first and
+    last are equal. The line has round joins and is not smoothed (a curve would invent values between the points).
+    Bars share the width evenly with a gap of a quarter of a bar, computed at runtime. The stroke and the bars stay
+    inside the plot area. The series runs from start to end and mirrors in a right-to-left layout like reading order.
+
+invariants:
+  - id: named-image
+    rule: The sparkline is one image named by the label and the summary; its parts are hidden from assistive technologies.
+  - id: summary-from-data
+    rule: The default summary gives the first, last, lowest and highest finite value, formatted for the resolved locale.
+  - id: custom-summary
+    rule: A summary without placeholders is used as it is; placeholders in it are replaced the same way as in the default.
+  - id: empty-series
+    rule: With no finite value nothing is drawn and the name is the label alone; the component never throws.
+  - id: honest-plot
+    rule: >
+      Points are evenly spaced and joined by straight segments; the vertical range is min to max when given, otherwise
+      the data (with zero for bars); values outside a given range are clipped to the plot area.
+    verifiedBy: review
+    rationale: The scenario language has no assertion for the drawn geometry.
+  - id: static
+    rule: The sparkline is not a focus stop and has no pointer or keyboard interaction.
+  - id: tokens
+    rule: The size, the stroke width and the colors come from tokens; the colors from the data-viz palette.
+
+mustNot:
+  - Add tooltips, hover markers, axes, grid lines or a legend. A chart people read values from is a ChartContainer (VIZ-01).
+  - Make it focusable or pressable; an action belongs to the parent (a Card, a table row).
+  - Smooth the line into a curve, or start bars anywhere but zero.
+  - Hide the summary or announce the values one by one.
+  - Build the summary numbers by hand (toFixed, inserting separators).
+  - Color the series by status (red for falling); status uses the intents next to the sparkline, not the data palette.
+
+platforms:
+  react:
+    element: svg
+    notes: >
+      An inline SVG with role img and aria-label (label and summary); a viewBox in data units with
+      preserveAspectRatio none and vector-effect non-scaling-stroke on the path, so the stroke keeps its token width at
+      any size. Numbers through Intl.NumberFormat for the resolved locale.
+  angular:
+    notes: An SVG host as in React; the name computed in a signal from the inputs and the locale's DI token.
+  react-native:
+    notes: >
+      react-native-svg (Path, Rect) when the project has it; the wrapper View is accessible with role image and
+      accessibilityLabel, the SVG has importantForAccessibility no-hide-descendants. Numbers through Intl in Hermes.
+  swiftui:
+    implementation:
+      - { library: Swift Charts, api: "Chart with LineMark / AreaMark / BarMark, .chartXAxis(.hidden), .chartYAxis(.hidden), .chartYScale(domain:)" }
+    notes: "accessibilityElement(children: .ignore) with accessibilityLabel (label and summary); the numbers with FormatStyle .number for the locale."
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas drawPath / drawRect, semantics { role = Role.Image; contentDescription }" }
+  figma:
+    componentSetName: Sparkline
+    unsupportedProps: [values, summary, min, max, locale]
+    booleanProps: [fullWidth]
+    notes: A vector path of a fixed sample series (the same in every variant), bars as rectangles; the line with a center stroke of the stroke token.
+
+conformance:
+  - id: summary
+    title: The sparkline is an image named by the label and the summary from the data.
+    covers: [named-image, summary-from-data]
+    given: { label: Revenue, values: [1200, 1100, 1900, 1850], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: image }
+      - { expect: accessibleName, value: "Revenue, from 1,200 to 1,850, low 1,100, high 1,900" }
+      - { expect: attribute, target: line, name: hidden, value: true }
+      - { do: setProps, props: { locale: de-DE } }
+      - { expect: accessibleName, value: "Revenue, from 1.200 to 1.850, low 1.100, high 1.900" }
+
+  - id: summary-follows-data
+    title: The summary changes with the data.
+    covers: [summary-from-data]
+    given: { label: Requests, values: [5, 3, 8], type: bar, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: "Requests, from 5 to 8, low 3, high 8" }
+      - { do: setProps, props: { values: [9, 2] } }
+      - { expect: accessibleName, value: "Requests, from 9 to 2, low 2, high 9" }
+
+  - id: custom-summary
+    title: A summary without placeholders is used as it is, with placeholders it is filled in.
+    covers: [custom-summary]
+    given: { label: Revenue, values: [1200, 1850], summary: up 54 percent this year, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: "Revenue, up 54 percent this year" }
+      - { do: setProps, props: { summary: "{first} to {last} CZK" } }
+      - { expect: accessibleName, value: "Revenue, 1,200 to 1,850 CZK" }
+
+  - id: empty
+    title: An empty series draws nothing and is named by the label alone.
+    covers: [empty-series]
+    given: { label: Revenue, values: [] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, value: image }
+      - { expect: accessibleName, value: Revenue }
+
+  - id: parts-by-type
+    title: The type picks the drawn parts.
+    covers: [named-image]
+    given: { label: Revenue, values: [3, 5, 4], type: area }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: area, value: true }
+      - { expect: present, target: line, value: true }
+      - { do: setProps, props: { type: line } }
+      - { expect: present, target: area, value: false }
+      - { do: setProps, props: { type: bar } }
+      - { expect: present, target: line, value: false }
+      - { expect: present, target: bar, value: true }
+
+  - id: static
+    title: The sparkline is not a focus stop.
+    covers: [static]
+    given: { label: Revenue, values: [3, 5, 4] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }
+
+  - id: tokens
+    title: Size, stroke and colors are bound to tokens (also applies to Figma).
+    covers: [tokens]
+    given: { label: Revenue, values: [3, 5, 4], type: area, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: height, value: "{size.sparkline.lg.height}" }
+      - { expect: style, property: width, value: "{size.sparkline.lg.width}" }
+      - { expect: style, target: line, property: borderColor, value: "{color.dataViz.categorical.1}" }
+      - { expect: style, target: line, property: borderWidth, value: "{border.width.thick}" }
+      - { expect: style, target: area, property: background, value: "{color.dataViz.sequential.2}" }
+
+  - id: full-width
+    title: fullWidth takes the width of the parent.
+    covers: [tokens]
+    given: { label: Revenue, values: [3, 5, 4], fullWidth: true }
+    steps:
+      - { do: render }
+      - { expect: style, property: width, value: fill }

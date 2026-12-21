@@ -19,6 +19,7 @@ semantics:
     link: link
     image: image
     progressBar: [progressIndicator, activityIndicator]
+    meter: [progressIndicator]
     checkbox: [checkBox, switch, toggle]
     switch: [switch, toggle]
     radio: [radioButton, button]

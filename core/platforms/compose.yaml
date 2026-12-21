@@ -17,6 +17,7 @@ semantics:
     link: { untestable: "Compose has no link role (LinkAnnotation in text), the test only detects the action." }
     image: Role.Image
     progressBar: ProgressBarRangeInfo
+    meter: ProgressBarRangeInfo
     checkbox: [Role.Checkbox, Role.Switch]
     switch: Role.Switch
     radio: Role.RadioButton

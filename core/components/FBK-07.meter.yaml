@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-07
+name: Meter
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A gauge for a value in a known range (storage used, password strength, battery), whose color can follow low, high and optimum thresholds.
+description: >
+  For a measurement that is not progress: how full a quota is, how strong a password is, a level or a score. It looks
+  like a ProgressBar (FBK-05), the same track and fill, but the value is a level that can go up and down, in any range
+  from min to max. Without thresholds the fill is primary. With low and/or high the range splits into up to three
+  regions (below low, between low and high, above high), and optimum says which region is best: the fill is success in
+  the optimum region, warning in the region next to it and danger in the region two steps away. This is the algorithm
+  of the HTML meter element, so web, native and design agree on it. A task that finishes is a ProgressBar or
+  ProgressCircle (FBK-06); a needle or arc gauge is Gauge (VIZ-11). The label is the accessible name; a visible label
+  and value next to the meter are the parent's.
+rationale: >
+  A level must be announced with its range and, where a number alone means little (a strength from 0 to 4), with words;
+  the color follows declared thresholds instead of a color chosen by the app, so a quota turns red at the same point on
+  every platform.
+
+dependsOn:
+  - FBK-05   # ProgressBar – the same track and fill look
+  - FND-01   # Color
+  - FND-04   # Sizing – size.track.*
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: indicator
+    description: The track, the full range from min to max.
+  fill:
+    role: decoration
+    description: The filled part from min to the value. Its length is computed at runtime.
+
+props:
+  value:
+    type: number
+    required: true
+    description: The measured value. Values outside min and max are clamped.
+  min:
+    type: number
+    default: 0
+  max:
+    type: number
+    default: 100
+  low:
+    type: number
+    default: null
+    description: Upper bound of the low region. Without it the low region is empty (low = min). Clamped to min and max.
+  high:
+    type: number
+    default: null
+    description: Lower bound of the high region. Without it the high region is empty (high = max). Clamped to low and max.
+  optimum:
+    type: number
+    default: null
+    description: >
+      The best value; its region is the optimum region. Without it the middle of min and max. Only matters when low or
+      high is set.
+  label:
+    type: string
+    required: true
+    change: fixed
+    rationale: A meter without a name announces only a number.
+    description: Accessible name ("Storage used", "Password strength").
+  valueText:
+    type: string
+    default: null
+    change: fixed
+    rationale: A number in a small range (a strength of 2 of 4) is read as a percentage unless the meter gives words.
+    description: Text announced instead of the number ("7.5 of 10 GB", "Strong"); localized by the app.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Track height from size.track.<size>, the same as ProgressBar.
+
+variants:
+  axes: [size]
+
+states:
+  optimum:
+    from: FBK-07
+    priority: 10
+    change: fixed
+    description: Low or high is set and the value lies in the optimum region.
+  suboptimum:
+    from: FBK-07
+    priority: 11
+    change: fixed
+    description: Low or high is set and the value lies in a region next to the optimum region.
+  critical:
+    from: FBK-07
+    priority: 12
+    change: fixed
+    description: Low and high are set and the value lies in the region on the other side from the optimum region.
+    rationale: Two regions away from the optimum is the only case worth the danger color; one step away is a warning.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.muted}"
+      height: "{size.track.$size}"
+      radius: "{radius.full}"
+      width: fill
+    fill:
+      background: "{color.intent.primary.solid.bg}"
+      radius: "{radius.full}"
+      height: fill
+  states:
+    optimum:
+      fill:
+        background: "{color.intent.success.solid.bg}"
+    suboptimum:
+      fill:
+        background: "{color.intent.warning.solid.bg}"
+    critical:
+      fill:
+        background: "{color.intent.danger.solid.bg}"
+
+a11y:
+  role: meter
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: valueNow
+      value: $value
+  notes: >
+    The meter carries the clamped value with min and max, and with valueText the text is announced instead of the
+    number. The region is not announced separately: the value (or the value text) carries the meaning, the color only
+    repeats it. Regions follow the HTML meter algorithm: low and high are clamped (min ≤ low ≤ high ≤ max); an optimum
+    below low makes the low region the optimum region, above high the high region, otherwise the middle region; a value
+    exactly on low or high belongs to the region closer to the optimum. The fill length is (value − min) / (max − min) of the track, computed at runtime. The meter does
+    not animate on its own; a value change may move the fill in a short transition, with reduced motion it jumps.
+
+invariants:
+  - id: value-announced
+    rule: The meter is announced with the label as its name and the clamped value as valueNow.
+  - id: clamped
+    rule: A value below min is shown and announced as min, above max as max.
+  - id: value-text
+    rule: With valueText the text is announced instead of the number.
+    verifiedBy: review
+    rationale: The scenario language has no assertion for the announced value text (the same as Slider).
+  - id: regions
+    rule: >
+      Without low and high no region state is active and the fill is primary. With them, the value in the optimum's
+      region is optimum (success), one region away suboptimum (warning), two regions away critical (danger), by the HTML
+      meter algorithm; a value on a boundary belongs to the region closer to the optimum.
+  - id: fill-length
+    rule: The fill length is the position of the value between min and max in percent of the track length.
+    verifiedBy: review
+  - id: tokens
+    rule: The track, the fill colors, the height and the round ends come from tokens; the track is the same as ProgressBar's.
+  - id: not-focusable
+    rule: The meter is not a focus stop.
+
+mustNot:
+  - Use the meter for progress of a task. That is ProgressBar (FBK-05) or ProgressCircle (FBK-06).
+  - Offer an indeterminate mode; a meter always has a value.
+  - Take the fill color from a prop instead of the regions, or compute the regions differently from the HTML meter algorithm.
+  - Show a value text inside the track. A visible value belongs to the parent next to the meter.
+  - Announce the color or the region name instead of the value.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useMeter (value, minValue, maxValue, valueLabel)" }
+    element: div
+    notes: >
+      Not the native <meter> element: its look cannot be styled the same in every browser. The fill is a child div with
+      inline-size in percent; aria-valuetext carries valueText. The region is computed in the component (the HTML
+      meter algorithm) and set as data-state.
+  angular:
+    notes: >
+      A host element with the meter semantics (role, aria-valuenow, aria-valuemin, aria-valuemax, aria-valuetext); the
+      region is a computed signal from the inputs.
+  react-native:
+    notes: role progressbar, accessibilityValue min, max, now and text (valueText); the fill width in percent.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Gauge(value:in:) with a custom linear GaugeStyle; accessibilityValue(valueText)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas track and fill, semantics progressBarRangeInfo (value, min..max) and stateDescription (valueText)" }
+  figma:
+    componentSetName: Meter
+    stateAxis: [optimum, suboptimum, critical]
+    unsupportedProps: [value, min, max, low, high, optimum, valueText]
+    notes: The fill is a frame with a fixed width per variant (70 % in the library); the region is the state variant.
+
+conformance:
+  - id: value
+    title: The meter announces its value and name.
+    covers: [value-announced]
+    given: { label: Storage used, value: 30, min: 0, max: 50 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: meter }
+      - { expect: accessibleName, value: Storage used }
+      - { expect: attribute, name: valueNow, value: 30 }
+
+  - id: clamped
+    title: Values outside min and max are clamped.
+    covers: [clamped]
+    given: { label: Storage used, value: 60, min: 0, max: 50 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, name: valueNow, value: 50 }
+      - { do: setProps, props: { value: -5 } }
+      - { expect: attribute, name: valueNow, value: 0 }
+
+  - id: no-thresholds
+    title: Without thresholds no region is active.
+    covers: [regions]
+    given: { label: Volume, value: 90 }
+    platforms: { exclude: [figma], reason: Runtime state. }
+    steps:
+      - { do: render }
+      - { expect: state, name: optimum, active: false }
+      - { expect: state, name: suboptimum, active: false }
+      - { expect: state, name: critical, active: false }
+
+  - id: quota-regions
+    title: A quota with a low optimum moves from optimum to suboptimum to critical.
+    covers: [regions]
+    given: { label: Storage used, value: 40, low: 70, high: 90, optimum: 0 }
+    platforms: { exclude: [figma], reason: Runtime state. }
+    steps:
+      - { do: render }
+      - { expect: state, name: optimum, active: true }
+      - { do: setProps, props: { value: 80 } }
+      - { expect: state, name: suboptimum, active: true }
+      - { expect: state, name: optimum, active: false }
+      - { do: setProps, props: { value: 95 } }
+      - { expect: state, name: critical, active: true }
+      - { expect: state, name: suboptimum, active: false }
+
+  - id: strength-regions
+    title: A password strength with a high optimum is critical when weak, and a value on high already counts as optimum.
+    covers: [regions]
+    given: { label: Password strength, value: 1, min: 0, max: 4, low: 2, high: 3, optimum: 4 }
+    platforms: { exclude: [figma], reason: Runtime state. }
+    steps:
+      - { do: render }
+      - { expect: state, name: critical, active: true }
+      - { do: setProps, props: { value: 2 } }
+      - { expect: state, name: suboptimum, active: true }
+      - { do: setProps, props: { value: 3 } }
+      - { expect: state, name: optimum, active: true }
+      - { expect: state, name: suboptimum, active: false }
+
+  - id: one-threshold
+    title: With only high set, a value above it is one region away and never critical.
+    covers: [regions]
+    given: { label: CPU load, value: 95, high: 80 }
+    platforms: { exclude: [figma], reason: Runtime state. }
+    steps:
+      - { do: render }
+      - { expect: state, name: suboptimum, active: true }
+      - { expect: state, name: critical, active: false }
+
+  - id: tokens
+    title: Track and fill are bound to tokens (also applies to Figma).
+    covers: [tokens]
+    given: { label: Storage used, value: 40, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.muted}" }
+      - { expect: style, property: height, value: "{size.track.lg}" }
+      - { expect: style, property: radius, value: "{radius.full}" }
+      - { expect: style, target: fill, property: background, value: "{color.intent.primary.solid.bg}" }
+
+  - id: region-tokens
+    title: The critical region draws the fill in the danger color.
+    covers: [tokens, regions]
+    given: { label: Storage used, value: 95, low: 70, high: 90, optimum: 0 }
+    platforms: { exclude: [figma], reason: The region is computed at runtime; Figma has it as the state variant. }
+    steps:
+      - { do: render }
+      - { expect: style, target: fill, property: background, value: "{color.intent.danger.solid.bg}" }
+
+  - id: not-focusable
+    title: The meter is not a focus stop.
+    covers: [not-focusable]
+    given: { label: Storage used, value: 40 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }

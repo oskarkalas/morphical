@@ -27,6 +27,8 @@ covers:
   FND-14: [density, size.control, space.control]
   FND-15: [$modes]
   FND-16: [focus]
+  FND-17: [ratio, color.media, color.illustration]
+  FND-18: [color.dataViz]
 
 palette:
   # 50–950 palette in OKLCH: hue from the anchor, lightness from the table, chroma = anchor chroma × multiplier.
@@ -312,6 +314,30 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 3, md: 4, lg: 5 } }
 
+  # ProgressCircle (FBK-06): diameter and ring stroke width. sm has the diameter of size.icon.sm, so the circle fits a
+  # list row or a button. Independent of density.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.progressCircle.$size.diameter:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 4, md: 8, lg: 12 } }
+      size.progressCircle.$size.stroke:
+        fn: choose
+        by: $size
+        values: { sm: 2, md: 3, lg: 4 }
+
+  # Sparkline (VIZ-08): default width and height; sm fits a line of body text. Independent of density.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.sparkline.$size.height:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 4, md: 8, lg: 12 } }
+      size.sparkline.$size.width:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 16, md: 24, lg: 32 } }
+
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension
     each: { r: [sm, md, lg, xl] }
@@ -462,6 +488,16 @@ rules:
     set:
       motion.distance.sm: { fn: grid, units: 2 }
 
+  # Gesture thresholds (BHV-24) where the platform has no recognizer of its own (web, React Native); native targets use
+  # the system values. Independent of the seed and of density.
+  - type: dimension
+    set:
+      gesture.slop: { fn: grid, units: 2 }            # movement before a pan starts (8 px)
+      gesture.swipe.distance: { fn: grid, units: 8 }  # minimum travel of a swipe (32 px)
+  - type: number
+    set:
+      gesture.swipe.velocity: 0.3                     # minimum swipe speed, px per ms
+
   - type: cubicBezier
     set:
       motion.easing.standard: [0.2, 0, 0, 1]
@@ -510,6 +546,69 @@ rules:
     set:
       icon.strokeWidth: $seed.icons.strokeWidth
 
+  # ── Imagery and illustration (FND-17) ──────────────────────────
+  # Aspect ratios (width / height) for media boxes: AspectRatio, Image, Figure take a ratio, these are the named ones.
+  - type: number
+    set:
+      ratio.square: 1
+      ratio.portrait: 0.75      # 3:4
+      ratio.landscape: 1.3333   # 4:3
+      ratio.video: 1.7778       # 16:9
+      ratio.wide: 2.3333        # 21:9
+  - type: color
+    set:
+      # placeholder of a media box while it loads or after it fails, and its icon
+      color.media.placeholder: "{color.bg.muted}"
+      color.media.placeholderFg: "{color.fg.subtle}"
+      # scrim behind text laid over a picture, and the text on it (same in every mode: the picture does not change)
+      color.media.scrim:
+        default: { fn: alpha, color: "{color.black}", amount: 0.6 }
+        highContrast: { fn: alpha, color: "{color.black}", amount: 0.75 }
+      color.media.onScrim: "{color.white}"
+      # illustration colors (empty states, onboarding, errors): the only colors an illustration uses, so it follows the brand and the mode
+      color.illustration.primary:   { light: "{color.palette.primary.500}", dark: "{color.palette.primary.400}", highContrast: "{color.palette.primary.700}" }
+      color.illustration.secondary: { light: "{color.palette.primary.200}", dark: "{color.palette.primary.800}", highContrast: "{color.palette.primary.300}" }
+      color.illustration.accent:    { light: "{color.palette.accent.400}", dark: "{color.palette.accent.300}", highContrast: "{color.palette.accent.700}" }
+      color.illustration.neutral:   { light: "{color.palette.neutral.300}", dark: "{color.palette.neutral.600}", highContrast: "{color.palette.neutral.500}" }
+      color.illustration.surface:   { light: "{color.palette.neutral.50}", dark: "{color.palette.neutral.900}", highContrast: "{color.white}" }
+      color.illustration.outline:   { light: "{color.palette.neutral.700}", dark: "{color.palette.neutral.200}", highContrast: "{color.black}" }
+
+  # ── Data visualization (FND-18) ────────────────────────────────
+  # Categorical: series colors at one lightness and chroma, hues spread around the wheel from the primary hue, in an
+  # order that keeps neighbors far apart. Each must read against the page (nonText 3:1, checks below).
+  - type: color
+    each: { n: ["1", "2", "3", "4", "5", "6", "7", "8"] }
+    set:
+      color.dataViz.categorical.$n:
+        fn: oklch
+        hueFrom: "{color.palette.primary.500}"
+        hueShift: { fn: choose, by: $n, values: { "1": 0, "2": 150, "3": 60, "4": 210, "5": 300, "6": 30, "7": 240, "8": 120 } }
+        lightness: { light: 0.6, dark: 0.74, highContrast: 0.48 }
+        chroma: 0.15
+  - type: color
+    set:
+      # Sequential: one hue from low (close to the page) to high (most contrast), for ordered values and heat maps.
+      color.dataViz.sequential.1: { light: "{color.palette.primary.100}", dark: "{color.palette.primary.900}", highContrast: "{color.palette.primary.200}" }
+      color.dataViz.sequential.2: { light: "{color.palette.primary.200}", dark: "{color.palette.primary.800}", highContrast: "{color.palette.primary.300}" }
+      color.dataViz.sequential.3: { light: "{color.palette.primary.300}", dark: "{color.palette.primary.700}", highContrast: "{color.palette.primary.400}" }
+      color.dataViz.sequential.4: { light: "{color.palette.primary.400}", dark: "{color.palette.primary.600}", highContrast: "{color.palette.primary.500}" }
+      color.dataViz.sequential.5: { light: "{color.palette.primary.500}", dark: "{color.palette.primary.500}", highContrast: "{color.palette.primary.600}" }
+      color.dataViz.sequential.6: { light: "{color.palette.primary.600}", dark: "{color.palette.primary.400}", highContrast: "{color.palette.primary.700}" }
+      color.dataViz.sequential.7: { light: "{color.palette.primary.800}", dark: "{color.palette.primary.200}", highContrast: "{color.palette.primary.900}" }
+      # Diverging: two hues around a neutral midpoint (4), warning (orange) below and primary above: orange and blue stay
+      # apart for the common color vision deficiencies. Not good and bad: use the intents for status.
+      color.dataViz.diverging.1: { light: "{color.palette.warning.700}", dark: "{color.palette.warning.300}", highContrast: "{color.palette.warning.800}" }
+      color.dataViz.diverging.2: { light: "{color.palette.warning.500}", dark: "{color.palette.warning.500}", highContrast: "{color.palette.warning.600}" }
+      color.dataViz.diverging.3: { light: "{color.palette.warning.200}", dark: "{color.palette.warning.800}", highContrast: "{color.palette.warning.300}" }
+      color.dataViz.diverging.4: { light: "{color.palette.neutral.100}", dark: "{color.palette.neutral.800}", highContrast: "{color.palette.neutral.100}" }
+      color.dataViz.diverging.5: { light: "{color.palette.primary.200}", dark: "{color.palette.primary.800}", highContrast: "{color.palette.primary.300}" }
+      color.dataViz.diverging.6: { light: "{color.palette.primary.500}", dark: "{color.palette.primary.500}", highContrast: "{color.palette.primary.600}" }
+      color.dataViz.diverging.7: { light: "{color.palette.primary.700}", dark: "{color.palette.primary.300}", highContrast: "{color.palette.primary.800}" }
+      # the rest series ("other"), grid lines and axis lines of a chart
+      color.dataViz.other: { light: "{color.palette.neutral.500}", dark: "{color.palette.neutral.500}", highContrast: "{color.palette.neutral.700}" }
+      color.dataViz.grid:  { light: "{color.palette.neutral.200}", dark: "{color.palette.neutral.800}", highContrast: "{color.palette.neutral.400}" }
+      color.dataViz.axis:  "{color.border.strong}"
+
 # Checks after derivation. Failure = build error (the seed or a recipe needs adjusting).
 checks:
   contrast:
@@ -536,6 +635,18 @@ checks:
     - level: nonText
       fg: "{focus.ring.default.color}"
       bg: ["{color.bg.default}"]
+    # Data-viz series and the rest series against the page (FND-18); text over a picture on the scrim (FND-17).
+    - level: nonText
+      each: { n: ["1", "2", "3", "4", "5", "6", "7", "8"] }
+      fg: "{color.dataViz.categorical.$n}"
+      bg: ["{color.bg.default}", "{color.bg.subtle}"]
+    - level: nonText
+      fg: "{color.dataViz.other}"
+      bg: ["{color.bg.default}"]
+    - level: text
+      fg: "{color.media.onScrim}"
+      bg: ["{color.media.scrim}"]
+      over: "{color.white}"   # worst case: the scrim over a white picture
     - level: text
       each: { intent: $intents, emphasis: [solid, soft, outline, ghost] }
       fg: "{color.intent.$intent.$emphasis.fg}"

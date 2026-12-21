@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-06
+name: ProgressCircle
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Circular progress of a task as a percentage, an arc filling a ring clockwise from the top.
+description: >
+  For known progress where a bar does not fit: an upload in a card or a list row, a task in a small tile, a step in a
+  compact header. It always has a value. Waiting without any progress information is a Spinner (FBK-08), linear
+  progress with room for a bar is a ProgressBar (FBK-05), a level that is not progress (a quota, a score) is a Meter
+  (FBK-07). The label is the accessible name; a visible label or percentage next to the circle is the parent's.
+rationale: >
+  The circle shares the ProgressBar contract (a named progressBar with the clamped value) in a compact shape, and leaves
+  indeterminate waiting to Spinner so there is exactly one circular indicator for each case.
+
+dependsOn:
+  - FND-01   # Color
+  - FND-04   # Sizing – size.progressCircle.*
+  - FND-05   # Radius
+  - FND-06   # Border – the ring stroke
+
+anatomy:
+  root:
+    role: indicator
+    description: The track, a full ring.
+  fill:
+    role: decoration
+    description: >
+      The arc on the track. It starts at the top and runs clockwise; its sweep is the value in percent of the full
+      circle.
+    change: fixed
+    rationale: People read a progress ring clockwise from twelve o'clock; another start or direction reads as a different value.
+
+props:
+  value:
+    type: number
+    required: true
+    change: fixed
+    rationale: Without known progress there is nothing to draw; that case is a Spinner (FBK-08).
+    description: Progress in percent, 0 to 100. Values outside are clamped.
+  label:
+    type: string
+    required: true
+    change: fixed
+    rationale: A circle without a name announces only a number.
+    description: Accessible name ("Uploading report.pdf").
+  intent:
+    type: enum
+    values: [primary, success, warning, danger]
+    default: primary
+    description: Color of the arc.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: >
+      Diameter and stroke width from size.progressCircle.<size>. sm has the diameter of a small icon, so the circle can
+      sit in a list row or a button.
+
+variants:
+  axes: [intent, size]
+
+visual:
+  base:
+    root:
+      width: "{size.progressCircle.$size.diameter}"
+      height: "{size.progressCircle.$size.diameter}"
+      radius: "{radius.full}"
+      borderWidth: "{size.progressCircle.$size.stroke}"
+      borderColor: "{color.bg.muted}"
+    fill:
+      borderWidth: "{size.progressCircle.$size.stroke}"
+      borderColor: "{color.intent.$intent.solid.bg}"
+
+a11y:
+  role: progressBar
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: valueNow
+      value: $value
+  notes: >
+    The value range is 0 to 100. The track and the arc are strokes of the same width on the same circle (the stroke
+    lies inside the diameter); the arc sweep is the clamped value in percent of the full circle, computed at runtime (no
+    token). At 0 no arc is drawn (no round cap that would look like a dot). The direction stays clockwise in a right-to-left layout. A value change may move the arc in a short
+    transition; with reduced motion it jumps.
+
+invariants:
+  - id: value-announced
+    rule: The circle is a progressBar whose valueNow is the clamped value.
+  - id: clamped
+    rule: A value below 0 is shown and announced as 0, above 100 as 100.
+  - id: name-from-label
+    rule: The accessible name is the label.
+  - id: arc-sweep
+    rule: The arc starts at the top, runs clockwise in every text direction, and its sweep is the value in percent of the full circle; at 0 no arc is drawn.
+    verifiedBy: review
+    rationale: The scenario language has no assertion for an angle.
+  - id: tokens
+    rule: The track and arc colors, the diameter, the stroke width and the round shape come from tokens.
+  - id: not-focusable
+    rule: The circle is not a focus stop.
+
+mustNot:
+  - Offer an indeterminate mode or render without a value. Waiting without known progress is a Spinner (FBK-08).
+  - Show a percentage text inside the circle. A visible value belongs to the parent next to the circle.
+  - Start the arc anywhere but the top, or run it counterclockwise (also not in a right-to-left layout).
+  - Use the circle for a value that is not progress (a level, a score). That is Meter (FBK-07).
+  - Animate the value change so long that the circle shows a value other than the announced one for more than a short transition.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useProgressBar (minValue 0, maxValue 100)" }
+    element: div
+    notes: >
+      An inline SVG with two circles (track and arc) with stroke-width from the token and the arc through
+      stroke-dasharray / stroke-dashoffset, rotated by -90deg so it starts at the top; aria-hidden on the SVG, role
+      progressbar with aria-valuenow, aria-valuemin 0 and aria-valuemax 100 on the wrapper.
+  angular:
+    notes: >
+      A host element with role progressbar and aria-valuenow, aria-valuemin, aria-valuemax; the SVG track and arc as in
+      React (stroke-dasharray), hidden from assistive technologies.
+  react-native:
+    notes: >
+      role progressbar, accessibilityValue min 0, max 100, now; the ring through react-native-svg (Circle with
+      strokeDasharray) when the project has it, otherwise two half-circle masks; static with reduced motion
+      (AccessibilityInfo).
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "ZStack of Circle().stroke (track) and Circle().trim(from: 0, to: value/100).stroke rotated by -90°; accessibilityValue" }
+    notes: A custom ProgressViewStyle on ProgressView(value:total:) keeps the native progress semantics.
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas drawArc (startAngle -90, sweep value × 3.6) over a full circle, semantics progressBarRangeInfo (value/100)" }
+    notes: No dependency on Material (CircularProgressIndicator).
+  figma:
+    componentSetName: ProgressCircle
+    unsupportedProps: [value]
+    notes: >
+      An ellipse for the track and an ellipse with arcData (start at the top, sweep 40 % in the library) for the arc,
+      both with an inside stroke of the stroke token and no fill.
+
+conformance:
+  - id: value
+    title: The circle announces its value and name.
+    covers: [value-announced, name-from-label]
+    given: { label: Uploading, value: 40 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: progressBar }
+      - { expect: accessibleName, value: Uploading }
+      - { expect: attribute, name: valueNow, value: 40 }
+      - { do: setProps, props: { value: 75 } }
+      - { expect: attribute, name: valueNow, value: 75 }
+
+  - id: clamped
+    title: Values outside 0 to 100 are clamped.
+    covers: [clamped]
+    given: { label: Uploading, value: 150 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, name: valueNow, value: 100 }
+      - { do: setProps, props: { value: -5 } }
+      - { expect: attribute, name: valueNow, value: 0 }
+
+  - id: tokens
+    title: Track and arc are bound to tokens (also applies to Figma).
+    covers: [tokens]
+    given: { label: Uploading, value: 40, intent: success, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: width, value: "{size.progressCircle.lg.diameter}" }
+      - { expect: style, property: height, value: "{size.progressCircle.lg.diameter}" }
+      - { expect: style, property: radius, value: "{radius.full}" }
+      - { expect: style, property: borderWidth, value: "{size.progressCircle.lg.stroke}" }
+      - { expect: style, property: borderColor, value: "{color.bg.muted}" }
+      - { expect: style, target: fill, property: borderColor, value: "{color.intent.success.solid.bg}" }
+
+  - id: not-focusable
+    title: The circle is not a focus stop.
+    covers: [not-focusable]
+    given: { label: Uploading, value: 40 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }

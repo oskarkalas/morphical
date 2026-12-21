@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-24
+name: Gestures
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Recognizes swipe, pan and pinch on an element, separates them from a press and from page scrolling, and reports direction, offset and scale.
+description: >
+  For BottomSheet (OVL-10, pan between detents), Carousel (MED-03, swipe between slides), ImageCropper (MED-11, pan and
+  pinch) and swipe actions on list rows. Built on Interactions (BHV-01): a touch that does not move beyond the slop stays
+  a press; once a gesture starts, the press is canceled. The behavior only reports; the component moves, snaps and
+  clamps. Every gesture has an alternative that needs no gesture, which the component provides.
+rationale: >
+  Hand-made gesture handling is where taps get swallowed, pages stop scrolling and system back swipes break; one model
+  for thresholds, direction lock and cancel keeps gestures predictable and leaves the press and the scroll alone.
+
+dependsOn:
+  - BHV-01   # Interactions
+
+options:
+  swipe:
+    type: boolean
+    default: false
+    description: Recognize a swipe (a quick stroke along the axis).
+  pan:
+    type: boolean
+    default: false
+    description: Recognize a pan (dragging that follows the pointer).
+  pinch:
+    type: boolean
+    default: false
+    description: Recognize a pinch (two pointers moving apart or together, or the trackpad pinch).
+  axis:
+    type: enum
+    values: [horizontal, vertical, both]
+    default: horizontal
+    description: Directions a swipe or a pan responds to. Movement mostly along another axis is left to scrolling.
+    change: fixed
+  isDisabled:
+    type: boolean
+    default: false
+    change: fixed
+
+state:
+  isPanning: { type: boolean, description: A pan is in progress. }
+  isPinching: { type: boolean, description: A pinch is in progress. }
+
+events:
+  onSwipe:
+    description: A swipe ended. The direction is physical; the component maps it to previous and next by the text direction (BHV-14).
+    payload: { direction: string }
+    suppressedWhen: { isDisabled: true }
+  onPanStart:
+    suppressedWhen: { isDisabled: true }
+  onPan:
+    description: The pointer moved during a pan; offset from where the pan started.
+    payload: { deltaX: number, deltaY: number }
+    suppressedWhen: { isDisabled: true }
+  onPanEnd:
+    description: The pan ended. Velocity lets the component pick a snap point; canceled means the system took the touch and the component returns to the start.
+    payload: { deltaX: number, deltaY: number, velocityX: number, velocityY: number, canceled: boolean }
+    suppressedWhen: { isDisabled: true }
+  onPinch:
+    description: The pinch changed; scale relative to the distance when it started.
+    payload: { scale: number }
+    suppressedWhen: { isDisabled: true }
+  onPinchEnd:
+    payload: { scale: number, canceled: boolean }
+    suppressedWhen: { isDisabled: true }
+
+rules:
+  - id: press-stays-press
+    rule: >
+      A touch that is released without moving beyond {gesture.slop} starts no gesture: no gesture event fires, no
+      gesture state turns on, and the press goes on through Interactions (BHV-01).
+  - id: cancel
+    rule: A touch canceled by the system before a gesture started ends with no gesture event and no gesture state on.
+  - id: slop
+    rule: >
+      A pan starts only after the pointer moved more than {gesture.slop} along an allowed axis; from then on the press
+      on the element is canceled (no onPress) and onPan reports the offset from the start.
+    verifiedBy: review
+  - id: swipe
+    rule: >
+      A swipe fires once, on release, when the stroke along an allowed axis is longer than {gesture.swipe.distance} and
+      faster than {gesture.swipe.velocity}; a slower or shorter stroke is no swipe (with pan on, it is a pan).
+    verifiedBy: review
+  - id: axis-lock
+    rule: >
+      The direction is decided once, when the slop is passed; movement mostly along an axis that is not allowed is not
+      captured and scrolls the content as usual.
+    rationale: A horizontal carousel must never stop the page from scrolling vertically.
+    verifiedBy: review
+  - id: pinch
+    rule: A pinch needs two pointers (or the trackpad pinch); scale is the current distance between them divided by the distance at the start, reported until one is lifted.
+    verifiedBy: review
+  - id: gesture-cancel
+    rule: When the system cancels a gesture in progress (an incoming call, a system gesture), onPanEnd or onPinchEnd fires with canceled true and the state turns off.
+    verifiedBy: review
+  - id: any-pointer
+    rule: A pan also works with a mouse or a pen drag; a pinch also with the trackpad pinch where the platform reports it.
+    verifiedBy: review
+  - id: disabled
+    rule: With isDisabled no gesture is recognized and touches pass to presses and scrolling unchanged.
+    verifiedBy: review
+  - id: system-edges
+    rule: Gestures never take the system's edge gestures (back swipe from the screen edge, home indicator, notification shade).
+    verifiedBy: review
+  - id: alternative
+    rule: >
+      Every action reachable by a gesture is also reachable with a single press or the keyboard and is exposed to
+      screen readers as an action (previous and next buttons, an adjustable value, zoom buttons, a custom action);
+      no action requires a path-based or multipoint gesture (WCAG 2.5.1, 2.5.7).
+    verifiedBy: review
+
+mustNot:
+  - Capture movement along an axis that is not allowed, blocking the page scroll.
+  - Fire onPress after a pan or a swipe started.
+  - Make an action reachable only by a gesture.
+  - Write thresholds as numbers in the code; they come from the gesture tokens or the platform recognizer.
+  - Animate the follow-through (snap, fling) inside the behavior; that belongs to the component.
+
+fixture:
+  description: A panel that recognizes gestures.
+  parts:
+    target: Panel with the Gestures behavior.
+
+platforms:
+  react:
+    notes: >
+      Pointer events with setPointerCapture after the slop; touch-action on the element set from axis (pan-y for a
+      horizontal axis, pan-x for vertical, none for both) so the browser keeps scrolling the other axis; trackpad pinch
+      arrives as wheel with ctrlKey. Thresholds from the gesture tokens.
+  angular:
+    notes: The same pointer event model as React in a directive, touch-action from axis on the host; no HammerJS.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "DragGesture(minimumDistance:) for pan and swipe, MagnifyGesture for pinch; .simultaneousGesture with ScrollView" }
+    notes: The system recognizer's slop applies; swipe = DragGesture end with predictedEndTranslation beyond the swipe distance.
+  compose:
+    implementation:
+      - { library: Compose, api: "Modifier.draggable / detectDragGestures (pan), anchoredDraggable (detents), detectTransformGestures (pinch)" }
+    notes: ViewConfiguration.touchSlop applies; velocity from VelocityTracker.
+  react-native:
+    implementation:
+      - { library: react-native-gesture-handler, api: "Gesture.Pan, Gesture.Fling, Gesture.Pinch with activeOffsetX/Y and failOffsetX/Y from axis" }
+    notes: Thresholds from the gesture tokens; the target names the dependency.
+  figma:
+    notes: Has no effect in Figma; prototypes can use drag triggers.
+
+conformance:
+  - id: press-is-not-gesture
+    title: A touch released without moving starts no gesture.
+    covers: [press-stays-press]
+    given: { swipe: true, pan: true, pinch: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: pointerDown, target: target, pointer: touch }
+      - { expect: state, name: isPanning, active: false }
+      - { do: pointerUp, target: target, pointer: touch }
+      - { expect: event, name: onPanStart, times: 0 }
+      - { expect: event, name: onSwipe, times: 0 }
+      - { expect: state, name: isPinching, active: false }
+
+  - id: canceled-touch
+    title: A touch canceled by the system starts no gesture.
+    covers: [cancel]
+    given: { swipe: true, pan: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: pointerDown, target: target, pointer: touch }
+      - { do: pointerCancel, target: target }
+      - { expect: event, name: onPanStart, times: 0 }
+      - { expect: event, name: onPanEnd, times: 0 }
+      - { expect: event, name: onSwipe, times: 0 }
+      - { expect: state, name: isPanning, active: false }

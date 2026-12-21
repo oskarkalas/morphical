@@ -15,6 +15,7 @@ semantics:
     link: link
     image: img
     progressBar: progressbar
+    meter: meter
     checkbox: checkbox
     switch: switch
     radio: radio

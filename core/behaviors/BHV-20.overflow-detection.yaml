@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-20
+name: OverflowDetection
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Works out which items of a row fit in the container and which are hidden behind an overflow control ("More", "+N"), and updates on resize.
+description: >
+  For priority+ navigation and Toolbar (ACT-11, hidden items in a More menu), Tabs (NAV-05), AvatarGroup (DAT-02, "+N")
+  and tag lists. The behavior measures the container and the items along one axis and reports the hidden keys; the
+  component renders the visible items in their place and the overflow control, which offers the hidden ones. Items
+  keep their collection order; they hide from the end, except pinned items, which stay as long as anything fits.
+rationale: >
+  Each component measuring its own row gets the overflow control's width, the resize timing and the order of hidden
+  items slightly wrong; one contract (container in, hidden keys out) keeps every overflowing row consistent.
+
+dependsOn: []
+
+options:
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    description: The axis along which items are laid out and measured.
+    change: fixed
+  pinnedKeys:
+    type: list
+    items: string
+    default: []
+    description: Items that stay visible as long as anything fits (the selected tab, the current page), in addition to the order from the start.
+  maxVisible:
+    type: integer
+    default: null
+    description: At most this many items are visible even when more fit (AvatarGroup max). Unset = as many as fit.
+
+state:
+  hiddenKeys: { type: keys, description: "Keys of the hidden items, in collection order." }
+  hiddenCount: { type: number, description: How many items are hidden (the N of "+N"). }
+  isOverflowing: { type: boolean, description: At least one item is hidden; the overflow control is shown. }
+
+events:
+  onOverflowChange:
+    description: The set of hidden items changed (after a resize or a change of items or options).
+    payload: { hiddenCount: integer }
+
+rules:
+  - id: fit
+    rule: >
+      The visible items are as many as fit in the container along the axis, taken in collection order from the start;
+      the rest are hidden from the end. When all items fit, nothing is hidden and isOverflowing is off.
+  - id: control-space
+    rule: >
+      While any item is hidden, the overflow control takes its space in the row and the visible items fit together
+      with it; when all items fit without it, no space is reserved for it.
+    rationale: Reserving the control's space only when it is shown is the step most hand-made overflow rows get wrong.
+  - id: pinned
+    rule: Pinned items are kept first and the remaining space is filled in collection order; visible items are shown in collection order, pinned or not.
+  - id: max-visible
+    rule: With maxVisible, no more than that many items are visible; the others are hidden and counted even when there is room.
+  - id: order
+    rule: hiddenKeys lists the hidden items in collection order, so the overflow menu shows them in the same order as the row.
+  - id: updates
+    rule: Visibility is computed again when the container size, the items or the options change, without a reload. onOverflowChange fires only when the hidden set differs from the previous one; before the first measurement it counts as empty.
+  - id: truly-hidden
+    rule: A hidden item is not visible, takes no space, is not a Tab stop and is not in the accessibility tree; it is reachable through the overflow control.
+  - id: container-not-window
+    rule: The measured size is the container's, not the window's; a row in a narrow column overflows in a wide window.
+    verifiedBy: review
+  - id: stable
+    rule: >
+      Showing or hiding the overflow control never makes the result flip back and forth; a measurement does not depend
+      on the previous result except through the control's space.
+    verifiedBy: review
+  - id: no-flash
+    rule: The first frame the user sees already has the hidden items hidden; items are measured before they are shown, not shown and then removed.
+    verifiedBy: review
+  - id: logical-end
+    rule: Items hide from the logical end, which in right-to-left text direction is the left edge.
+    verifiedBy: review
+
+mustNot:
+  - Clip overflowing items with a scroll or a mask instead of hiding them behind the overflow control.
+  - Reorder the visible items or move a hidden one to another place in the row.
+  - Leave a hidden item focusable or announced by screen readers.
+  - Measure the window instead of the container.
+  - Compute the hidden count from a fixed item width instead of measuring the items.
+
+fixture:
+  description: >
+    A row container as wide as the window, with no padding and no gap, holding five buttons item0 to item4, each 140 px
+    wide, and an overflow control 120 px wide shown while isOverflowing. At narrow (360 px) one item fits next to the
+    control (two would fit without it); at medium (768 px) all five fit without the control (700 px), not with it.
+  parts:
+    container: Row container with the OverflowDetection behavior.
+    item0: First item.
+    item1: Second item.
+    item2: Third item.
+    item3: Fourth item.
+    item4: Fifth item.
+    overflow: The overflow control (More or +N), shown while isOverflowing.
+
+platforms:
+  react:
+    notes: >
+      ResizeObserver on the container; measure every item once (also the hidden ones, rendered in an invisible
+      measuring layer or kept with visibility hidden until measured) and the control; compute before paint in a layout
+      effect. Hidden items are removed or display none, not just clipped.
+  angular:
+    notes: ResizeObserver on the host element, item sizes from the projected items' bounding boxes; the result is a signal, items hidden through display none.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "custom Layout (sizeThatFits / placeSubviews) or ViewThatFits for few steps" }
+    notes: Hidden subviews get no placement and .accessibilityHidden(true).
+  compose:
+    implementation:
+      - { library: Compose, api: "SubcomposeLayout (measure items, then the overflow control) / FlowRow with maxLines and overflow" }
+  react-native:
+    notes: onLayout of the container and of every item; hidden items are not rendered (or display none) once measured.
+  figma:
+    notes: Has no effect in Figma; overflow is shown as a separate variant with the control and fewer items.
+
+conformance:
+  - id: fits-and-reserves
+    title: At narrow width one item fits next to the overflow control and the rest are hidden in order.
+    covers: [fit, control-space, order]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: state, name: isOverflowing, active: true }
+      - { expect: state, name: hiddenKeys, value: [item1, item2, item3, item4] }
+      - { expect: state, name: hiddenCount, value: 4 }
+      - { expect: visible, target: item0, value: true }
+      - { expect: visible, target: item1, value: false }
+
+  - id: all-fit
+    title: When all items fit, nothing is hidden and no space is reserved for the control.
+    covers: [fit, control-space]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: medium }
+      - { do: render }
+      - { expect: state, name: isOverflowing, active: false }
+      - { expect: state, name: hiddenCount, value: 0 }
+      - { expect: visible, target: item4, value: true }
+
+  - id: resize
+    title: Visibility follows the container width in both directions.
+    covers: [updates]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: state, name: hiddenCount, value: 0 }
+      - { do: resize, width: narrow }
+      - { expect: state, name: hiddenCount, value: 4 }
+      - { expect: event, name: onOverflowChange, times: 1, with: { hiddenCount: 4 } }
+      - { do: resize, width: wide }
+      - { expect: state, name: isOverflowing, active: false }
+      - { expect: event, name: onOverflowChange, times: 2, with: { hiddenCount: 0 } }
+
+  - id: pinned
+    title: A pinned item stays visible and the others hide in order.
+    covers: [pinned, order]
+    given: { pinnedKeys: [item3] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: state, name: hiddenKeys, value: [item0, item1, item2, item4] }
+      - { expect: visible, target: item3, value: true }
+
+  - id: max-visible
+    title: maxVisible hides items even when there is room.
+    covers: [max-visible]
+    given: { maxVisible: 3 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: state, name: hiddenKeys, value: [item3, item4] }
+      - { expect: state, name: hiddenCount, value: 2 }
+
+  - id: hidden-not-focusable
+    title: Tab skips hidden items and goes to the overflow control.
+    covers: [truly-hidden]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: focus, target: item0 }
+      - { do: tab }
+      - { expect: focused, target: overflow }
+      - { expect: visible, target: item2, value: false }

@@ -90,12 +90,15 @@ Functions:
 - `typeScale { step }`: `baseSize × scaleRatio^step`, rounded.
 - `pickContrast { bg, candidates, min = 4.5 }`: the first candidate with enough contrast against `bg`. That is why a yellow or light intent automatically gets dark text.
 - `alpha { color, amount }`: transparency.
+- `oklch { hueFrom, hueShift, lightness, chroma }`: a color at a given OKLCH lightness and chroma with the hue of
+  `hueFrom` shifted by `hueShift` degrees (clamped to sRGB by chroma). The data-viz series use it, so they follow the
+  brand hue but keep an equal visual weight.
 
 **Checks** (`checks.contrast`): foreground × background pairs, level `text` (4.5 / 7) or `nonText` (3). A transparent background is composited over `over` (the page background). It covers text on surfaces, borders, the focus ring, the primary solid color against the page (the on track of a Switch, the border of an on ToggleButton or FilterChip) and all combinations of intent × emphasis × state (default, hover, pressed).
 
 ## What is produced
 
-Overview of groups (seed `default`, 387 tokens in each mode):
+Overview of groups (seed `default`, 467 tokens in each mode):
 
 | Group | Tokens |
 |---|---|
@@ -124,9 +127,20 @@ Overview of groups (seed `default`, 387 tokens in each mode):
 | `size.badge.sm / md` | badge height and minimum width (16, 20 px), so one digit is a circle, Badge |
 | `size.tag.sm / md` | tag height (20, 24 px), one step above the badge so a leading icon fits, Tag; md is also the small FilterChip height; independent of density |
 | `size.switch.sm / md / lg .width / .height / .thumb` | switch track and thumb (sm 28 × 16, md 36 × 20, lg 44 × 24 px; thumb 12, 16, 20 px = track height minus `border.width.thick` on each side), Switch, independent of density |
+| `size.progressCircle.sm / md / lg .diameter / .stroke` | progress ring diameter and stroke width (sm 16 / 2, md 32 / 3, lg 48 / 4 px), ProgressCircle; sm equals `size.icon.sm`; independent of density |
+| `size.sparkline.sm / md / lg .width / .height` | sparkline default width and height (sm 64 × 16, md 96 × 32, lg 128 × 48 px), Sparkline; `fullWidth` replaces the width; independent of density |
 | `motion.distance.sm` | slide distance in a transition (8 px) |
+| `gesture.slop`, `gesture.swipe.distance / velocity` | gesture thresholds (BHV-24) where the platform has no recognizer of its own: movement before a pan starts (8 px), minimum swipe travel (32 px) and speed (0.3 px/ms); native targets use the system values; independent of the seed and of density |
 | `motion.hold.short / normal / long` | how long a transient confirmation holds before it resets (1000, 2000, 4000 ms), the copied state of Clipboard (BHV-22); independent of the seed `motion` and of reduced motion |
 | `motion.dwell.short / normal / long` | how long a Toast (FBK-03) stays before it closes by itself (4000, 6000, 10000 ms); independent of the seed `motion` and of reduced motion, paused on hover and focus |
+| `ratio.square / portrait / landscape / video / wide` | named aspect ratios, width / height (1, 0.75, 1.3333, 1.7778, 2.3333), FND-17; a ratio prop (AspectRatio, Image, Figure) takes one of them or any number |
+| `color.media.placeholder / placeholderFg` | a media box while it loads or after it fails, and its icon (FND-17) |
+| `color.media.scrim / onScrim` | a dark layer behind text laid over a picture and the text on it, the same in light and dark mode (the picture does not change), denser in highContrast; checked as text over the scrim on white |
+| `color.illustration.primary / secondary / accent / neutral / surface / outline` | the only colors an illustration uses (FND-17), so it follows the brand and the mode |
+| `color.dataViz.categorical.1–8` | series colors (FND-18): the primary hue rotated around the wheel (order 0°, 150°, 60°, 210°, 300°, 30°, 240°, 120°, neighbors far apart) at one OKLCH lightness per mode and one chroma; each checked nonText 3:1 against the page and the subtle background |
+| `color.dataViz.sequential.1–7` | one hue (primary) from low (close to the page) to high, mirrored in dark mode |
+| `color.dataViz.diverging.1–7` | warning (orange) below, a neutral midpoint (4), primary above; orange and blue stay apart for the common color vision deficiencies. Not good and bad: status uses the intents |
+| `color.dataViz.other / grid / axis` | the rest series ("other", checked 3:1), grid lines, axis lines |
 | `radius.*`, `radius.control.<size>` | by `shape` (pill = fully rounded controls) |
 | `border.width.*` | thicker control borders in highContrast |
 | `typography.family.sans / mono / display` | typefaces from the seed; `display` for headings (without it the same as `sans`) |
@@ -135,7 +149,33 @@ Overview of groups (seed `default`, 387 tokens in each mode):
 
 **The output format** has the W3C DTCG structure (`$type`, `$value`). Dimensions are in the form `{ value, unit: "px" }`, durations `{ value, unit: "ms" }` and colors as hex. When a token comes from an alias, it carries it in `$extensions["dev.morphical"].alias`. The Figma generator uses it for aliased variables (semantic token → palette). Opacity (`opacity.*`) is written to Figma in percent (0.4 → 40), because that is how Figma reads a variable bound to layer opacity.
 
+## Imagery and illustration (FND-17)
+
+- **Ratios.** Media boxes reserve their space by ratio before the content loads (AspectRatio, PRI-08). Prefer the named
+  ratios; a project may use any number.
+- **Placeholders.** A box that has not loaded or failed shows `color.media.placeholder`, an icon in it
+  `color.media.placeholderFg`. Never a spinner over the whole box for an image.
+- **Text over pictures** sits on `color.media.scrim` in `color.media.onScrim`, never directly on the picture: the
+  contrast of a photo is unknown.
+- **Illustrations** use only `color.illustration.*`, strokes at the icon stroke width (`icon.strokeWidth`) and the
+  shape of the brand (`radius.*`). An illustration is decorative (empty text alternative) unless it carries information
+  that the text next to it does not.
+
+## Data visualization (FND-18)
+
+- **Categorical** colors are for series without an order, in their order: series 1 first. More than eight series: group
+  the rest as "other" (`color.dataViz.other`). Color is never the only way to tell series apart: a legend, a label or a
+  pattern says it too.
+- **Sequential** for ordered values (heat maps, density), **diverging** for values around a meaningful midpoint (change
+  against a target, above and below average).
+- Grid lines `color.dataViz.grid`, axis lines `color.dataViz.axis`, labels the text tokens (`color.fg.subtle` and up).
+- Status in a chart (over the limit, an error) uses the intents (`color.intent.danger.*` …), not the data palette.
+
 ## Open questions
+
+- **Distinguishing the categorical series.** The engine checks each series against the page, not the distance between
+  series (ΔE, or a simulation of color vision deficiencies). Eight hues at one lightness are distinct for typical vision;
+  a check between neighbors is open.
 
 - ~~Exact anchor color in the palette~~ → `anchorStep` (see above).
 - **Very light brand colors** (yellow, light green): the recipe currently assumes that steps 600/400 carry white or dark text. Light anchors may need a recipe variant (e.g. solid on a different step).

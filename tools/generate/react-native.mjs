@@ -82,7 +82,7 @@ function propTsBase(p) {
     case 'boolean': return 'boolean';
     case 'string': case 'key': return 'string';
     case 'number': case 'integer': return 'number';
-    case 'list': return `readonly ${p.items === 'integer' ? 'number' : 'string'}[]`;
+    case 'list': return `readonly ${['integer', 'number'].includes(p.items) ? 'number' : 'string'}[]`;
     case 'node': return 'ReactNode';
     case 'icon': return 'IconName';
     default: return 'unknown';
