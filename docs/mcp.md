@@ -30,7 +30,7 @@ Desktop** and others take the same command and arguments. Claude Desktop does no
 pass the absolute project path as the last argument.
 
 Use `npx morphical mcp` only where Morphical is installed in the project: then npx runs the local copy. Without an
-installation use the pinned release, `npx -y github:oskarkalas/morphical#v0.4.0 mcp`, never a bare `npx morphical`
+installation use the pinned release, `npx -y github:oskarkalas/morphical#v0.4.1 mcp`, never a bare `npx morphical`
 (the name is not registered on npm, so npx would fetch whatever might be published under it).
 
 ## Tools

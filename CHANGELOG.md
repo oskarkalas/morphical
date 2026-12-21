@@ -11,6 +11,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-21
+
+The Morphical MCP server: `npx morphical mcp` gives AI clients the catalog, manifests, the context for writing one
+component on one target, and `check` and `verify` results, read only. No spec, schema or contract changes: projects
+need no action.
+
 ### Added
 
 - MCP server (`npx morphical mcp`, `docs/mcp.md`): a read-only Model Context Protocol server over stdio for AI clients
@@ -1106,7 +1112,8 @@ private history before it.
 - `TODO.md`: BHV-04, BHV-10 and PRI-12 in state ◐. The BHV-04 item renamed to "Positioning / Floating" to match the name in the spec (`78dd653`).
 - `docs/component-spec.md`: fixed a sentence about schemas (behaviors now have their own schema). The hardcoded MVP layer order replaced with a reference to `npm run validate` (`78dd653`).
 
-[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/oskarkalas/morphical/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/oskarkalas/morphical/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/oskarkalas/morphical/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/oskarkalas/morphical/compare/v0.3.0...v0.3.1

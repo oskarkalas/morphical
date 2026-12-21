@@ -1,6 +1,6 @@
 {
   "name": "morphical",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Optional guide for Morphical, a platform-agnostic design system distributed as context: set up a project from an image, a Figma file or a conversation, add or design components as manifests, change them manifest-first, and generate and verify React, SwiftUI and Compose code against conformance tests. The process and tools live in the repository (docs/guide.md, tools/project.mjs); the skills only walk you through them.",
   "author": {
     "name": "Oskar Kalaš",

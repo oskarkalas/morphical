@@ -12,7 +12,7 @@ In a project with a `package.json`, add Morphical as a dev dependency, pinned to
 [releases](https://github.com/oskarkalas/morphical/releases) for the latest):
 
 ```bash
-npm i -D github:oskarkalas/morphical#v0.4.0
+npm i -D github:oskarkalas/morphical#v0.4.1
 npx morphical help
 ```
 
@@ -20,7 +20,7 @@ Other options:
 
 | Situation | Command |
 |---|---|
-| Try it without installing | `npx github:oskarkalas/morphical#v0.4.0 <command>` |
+| Try it without installing | `npx github:oskarkalas/morphical#v0.4.1 <command>` |
 | Project without Node | clone the repository once, then `node <checkout>/bin/morphical.mjs <command>` |
 | Update to a newer release | change the tag (`npm i -D github:oskarkalas/morphical#vX.Y.Z`), then `npx morphical upgrade` |
 | Latest development state (not pinned) | `npm i -D github:oskarkalas/morphical` |
