@@ -1,7 +1,7 @@
 # Morphical MCP server
 
 `npx morphical mcp` starts a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio. AI clients
-(Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Zed and others) start it in the project folder and get the
+(Claude Code, Claude Desktop, Codex, Gemini CLI, Cursor, VS Code, Windsurf, Zed and others) start it in the project folder and get the
 Morphical context as tools: the catalog, manifests, the exact context for writing one component on one target, and the
 results of `check` and `verify` as data instead of console text.
 
@@ -25,9 +25,28 @@ The Morphical plugin for Claude Code declares the server itself (`.claude-plugin
 installed nothing needs to be added. Its launcher (`tools/mcp-launch.mjs`) uses the project's own Morphical when it is
 installed, otherwise the plugin's copy, otherwise the plugin's release from GitHub, pinned to its tag.
 
+**Codex** (CLI and IDE extension, `~/.codex/config.toml`):
+
+```toml
+[mcp_servers.morphical]
+command = "npx"
+args = ["morphical", "mcp"]
+```
+
+**Gemini CLI** (`.gemini/settings.json` in the project, or `~/.gemini/settings.json`): the same `mcpServers` entry as for
+Claude Code above.
+
+The server prints the folder it serves as its first line on stderr. When a client starts it elsewhere (a user-wide
+config, an app that is not opened in the project), add the project path as the last argument.
+
 **Cursor** (`.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, key `servers` instead of `mcpServers`), **Claude
 Desktop** and others take the same command and arguments. Claude Desktop does not start servers in a project folder:
 pass the absolute project path as the last argument.
+
+**ChatGPT and claude.ai** (web and mobile) cannot start a local process: they connect only to remote MCP servers over
+HTTPS. A hosted read-only server over the core data is planned (see the end of this page); until then use these clients
+with the CLI or a local client. Codex cloud tasks run in a container with the repository and need no MCP: they read
+`AGENTS.md` (written by `export`) and run the CLI.
 
 Use `npx morphical mcp` only where Morphical is installed in the project: then npx runs the local copy. Without an
 installation use the pinned release, `npx -y github:oskarkalas/morphical#v0.4.1 mcp`, never a bare `npx morphical`

@@ -11,6 +11,11 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/mcp.md`: setup for Codex (`~/.codex/config.toml`) and Gemini CLI, the project path for clients that start the
+  server elsewhere, and which clients need a remote server (ChatGPT, claude.ai).
+
 ## [0.4.1] - 2026-12-21
 
 The Morphical MCP server: `npx morphical mcp` gives AI clients the catalog, manifests, the context for writing one
