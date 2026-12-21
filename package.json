@@ -101,10 +101,12 @@
     "test:react-native": "node tools/generate/index.mjs --strict && npm --prefix packages/react-native test",
     "test:angular": "node tools/generate/index.mjs --strict && npm --prefix packages/angular run typecheck && npm --prefix packages/angular test",
     "test:one": "node tools/test-one.mjs",
+    "test:mcp": "node --test tools/test-mcp.mjs",
     "test:angular:idioms": "node tools/test-angular-idioms.mjs",
     "icons:vendor": "node tools/vendor-icons.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "ajv": "8.17.1",
     "yaml": "2.6.1"
   },

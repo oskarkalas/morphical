@@ -9,5 +9,22 @@
   "homepage": "https://morphical.io",
   "repository": "https://github.com/oskarkalas/morphical",
   "license": "Apache-2.0",
-  "keywords": ["design-system", "design-tokens", "components", "accessibility", "react", "swiftui", "compose", "conformance"]
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "components",
+    "accessibility",
+    "react",
+    "swiftui",
+    "compose",
+    "conformance"
+  ],
+  "mcpServers": {
+    "morphical": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/tools/mcp-launch.mjs"
+      ]
+    }
+  }
 }

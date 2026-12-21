@@ -23,6 +23,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+      - run: npm run test:mcp
       - run: npm run test:react
       # npm 10 (Node 22) rejects this lockfile on Linux (picomatch through an optional peer), npm 11 installs it
       - run: npx -y npm@11 ci --prefix packages/react-native

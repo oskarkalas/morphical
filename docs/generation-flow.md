@@ -220,7 +220,8 @@ What this looks like concretely (files, component contract, style mapping, scena
 - Depth of platform hints: only mapping to elements, or implementation details too. With D6, hints are recommendations
   for the project's LLM, not a commitment; their form remains to be decided.
 - Distribution of the context to projects: the CLI package (`morphical`, installable from GitHub, `bin/morphical.mjs`)
-  is done; an MCP server for tools without a shell remains open. Before: (CLI package, MCP server, skill as a guide per D10) and deriving the seed from
+  is done, and so is a read-only MCP server over the same functions (`npx morphical mcp`, [mcp.md](mcp.md)); open are its
+  write tools and a hosted server for clients without a local process. Before: (CLI package, MCP server, skill as a guide per D10) and deriving the seed from
   an image (today an LLM following the table in [guide.md](guide.md)). Manifest transfer (D9)
   and the local set check are done (`tools/project.mjs`, see [targets.md](targets.md)), generation from the local set
   for React, SwiftUI and Compose; the Figma library is missing.

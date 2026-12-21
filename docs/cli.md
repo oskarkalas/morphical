@@ -219,6 +219,16 @@ npx morphical badge --stack react --theme mono
 npx morphical badge --stack markdown --size sm --theme dark
 ```
 
+### mcp
+
+```bash
+npx morphical mcp [project folder]
+```
+
+Starts the Morphical MCP server over stdio for AI clients (Claude Code, Cursor, VS Code, Claude Desktop …): the
+catalog, manifests, the context for writing one component on one target, and `check` and `verify` results as data.
+Read only. The client starts it; setup per client and the tools are in [`docs/mcp.md`](mcp.md).
+
 ### help and version
 
 ```bash
@@ -255,5 +265,6 @@ package folders under CODEOWNERS of whoever owns the design system.
 
 Morphical works with any AI coding tool that can run commands. After `export`, the block in `AGENTS.md` and
 `CLAUDE.md` tells the tool where the manifests are, that it must look in the catalog before writing a new component,
-and that generated code is never edited by hand. For Claude Code, the Morphical plugin adds guide skills and a hook
-that runs `check` after every manifest change; see the [guide](guide.md).
+and that generated code is never edited by hand. For Claude Code, the Morphical plugin adds guide skills, a hook
+that runs `check` after every manifest change and the MCP server; see the [guide](guide.md). Any client that speaks MCP
+can use the server (`npx morphical mcp`, [`docs/mcp.md`](mcp.md)).

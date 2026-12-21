@@ -271,7 +271,7 @@ In the `skills/` folder (`SKILL.md` format, in English because other projects re
 A skill finds Morphical two folders above its file (`skills/<name>/SKILL.md`), otherwise in `$MORPHICAL_HOME`, or it asks.
 
 **The Claude Code plugin** is the whole repository (`.claude-plugin/plugin.json`, `marketplace.json`): the skills and
-the hook `hooks/check-manifest.mjs`, which runs `check` after a change to a manifest, seed or profile in
+the MCP server (`tools/mcp-launch.mjs`, [mcp.md](mcp.md)), and the hook `hooks/check-manifest.mjs`, which runs `check` after a change to a manifest, seed or profile in
 `<project>/morphical/` and returns the result to the agent (on error it asks the agent to fix it). In the Morphical core
 the hook does nothing. Installation:
 

@@ -212,13 +212,16 @@ an AI tool in your project finds new specs in `node_modules/morphical` and the C
 - [`docs/targets.md`](docs/targets.md): generator contract, platform profiles, status; per platform in [`docs/targets/`](docs/targets/) (React, Angular, SwiftUI, Compose, React Native, Figma)
 - [`docs/review-mvp.md`](docs/review-mvp.md): findings from the MVP spec review
 - [`docs/brand.md`](docs/brand.md): using the name and the mark, the "Built with Morphical" badge
+- [`docs/mcp.md`](docs/mcp.md): the MCP server for AI clients (`npx morphical mcp`, read only)
 
 ## AI guide (optional)
 
 The process works with any AI tool or none: it is in [`docs/guide.md`](docs/guide.md) and the tools. The `skills/`
 folder adds guide skills (`SKILL.md` format): `morphical` walks you from an image, a Figma file or a conversation to
 verified components, `morphical-react`, `morphical-swiftui`, `morphical-compose`, `morphical-react-native` and `morphical-angular` write code for one platform,
-`morphical-new-target` adds a platform. In Claude Code the repository is also a plugin with these skills and a hook
+`morphical-new-target` adds a platform. Any AI client that speaks MCP can use the read-only Morphical MCP server
+(`npx morphical mcp`, [`docs/mcp.md`](docs/mcp.md)): catalog, manifests, the context for one component on one target,
+`check` and `verify` as data. In Claude Code the repository is also a plugin with these skills, the MCP server and a hook
 that checks your project's manifests after every edit:
 
 ```

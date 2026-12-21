@@ -24,7 +24,7 @@ either a command of the Morphical tools or an edit the user confirms. The proces
 (project folder defaults to `.`). `morphical/manifest.json` (`source.path`) records where the manifests came from.
 If this skill was installed as a plugin from the Morphical repository,
 it is two directories above this file (`<morphical>/skills/morphical/SKILL.md`). Otherwise use `$MORPHICAL_HOME`, or ask
-the user for the path to a Morphical checkout. The tools need Node.js 20+ and two packages; if
+the user for the path to a Morphical checkout. The tools need Node.js 20+ and a few packages; if
 `<morphical>/node_modules/yaml` is missing, run `npm install --omit=dev --workspaces=false` in `<morphical>`.
 
 All project commands below run from the project root:
@@ -36,6 +36,10 @@ node <morphical>/bin/morphical.mjs <command> …     # a checkout
 
 Before designing a new component, always look in the catalog: `npx morphical catalog <query>` (● = already in the
 project, `spec` = ready to export). Export it with its dependencies instead of writing your own.
+
+If the Morphical MCP server is connected (tools `catalog`, `get_context`, `check`, `verify`, `get_doc`), use it for
+reading: `get_context <ID> <target>` before writing or changing a component, `check` and `verify` after a change. The
+server only reads; export, generate, upgrade and stamp still run as commands, and stamping waits for the user's review.
 
 ## Start: two questions
 

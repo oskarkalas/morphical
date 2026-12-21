@@ -210,6 +210,7 @@ v projektu najde nové specifikace v `node_modules/morphical` a v CLI. Projekty 
 - [`docs/targets.md`](docs/targets.md): kontrakt generátoru, profily platforem, stav; po platformách v [`docs/targets/`](docs/targets/) (React, Angular, SwiftUI, Compose, React Native, Figma)
 - [`docs/review-mvp.md`](docs/review-mvp.md): nálezy z review spec MVP
 - [`docs/brand.md`](docs/brand.md): použití názvu a značky, badge „Built with Morphical“
+- [`docs/mcp.md`](docs/mcp.md): MCP server pro AI klienty (`npx morphical mcp`, jen pro čtení)
 
 Projekt je zatím ve vývoji (verze `0.0.0`, spec ve stavu `draft`).
 
@@ -218,7 +219,9 @@ Projekt je zatím ve vývoji (verze `0.0.0`, spec ve stavu `draft`).
 Postup funguje s libovolným AI nástrojem i bez něj: je v [`docs/guide.md`](docs/guide.md) a v nástrojích. Složka
 `skills/` přidává skilly průvodce (formát `SKILL.md`): `morphical` provede od obrázku, Figmy nebo rozhovoru
 k ověřeným komponentám, `morphical-react`, `morphical-swiftui`, `morphical-compose`, `morphical-react-native` a `morphical-angular` píšou kód pro jednu platformu,
-`morphical-new-target` přidá platformu. V Claude Code je repozitář zároveň plugin s těmito skilly a hookem, který po
+`morphical-new-target` přidá platformu. Každý AI klient, který umí MCP, může použít Morphical MCP server jen pro čtení
+(`npx morphical mcp`, [`docs/mcp.md`](docs/mcp.md)): katalog, manifesty, kontext pro jednu komponentu na jednom cíli,
+`check` a `verify` jako data. V Claude Code je repozitář zároveň plugin s těmito skilly, MCP serverem a hookem, který po
 každé úpravě zkontroluje manifesty projektu:
 
 ```

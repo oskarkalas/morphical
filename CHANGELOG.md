@@ -11,8 +11,20 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Added
+
+- MCP server (`npx morphical mcp`, `docs/mcp.md`): a read-only Model Context Protocol server over stdio for AI clients
+  (Claude Code, Cursor, VS Code, Claude Desktop …). Tools `catalog`, `get_component`, `get_context` (manifest,
+  dependency interfaces, tokens, platform profile and idioms, input hash, implementation files for one component on one
+  target), `check`, `verify` and `get_doc`, resources for the docs and the project's manifests, instructions on
+  connect. Nothing it does writes to the project; stamping stays with the user. The Claude Code plugin declares it
+  (`tools/mcp-launch.mjs`: the project's Morphical, else the plugin's copy, else its pinned GitHub release). Tests
+  `npm run test:mcp`, also in CI. New dependency `@modelcontextprotocol/sdk` (loaded only by `mcp`).
+
 ### Changed
 
+- `tools/project.mjs` prints the results of functions in the new `tools/project-lib.mjs` (catalog, check, guardrails,
+  verify), which the MCP server shares; the commands behave as before.
 - The Figma reference library is public to view (`docs/targets/figma.md` links it, view only), and morphical.io shows
   static previews of every component set on the component pages.
 

@@ -31,6 +31,8 @@ Usage: morphical <command> [project folder] [options]      (project folder defau
                                              events only)
   tokens --seed <seed.yaml> [--recipes <file>] [--specs <dir>] --out <dir>
                                              derive tokens from a seed and check contrast
+  mcp                                        MCP server (stdio, read only) for AI clients: catalog, manifests,
+                                             generation context, check, verify, docs (docs/mcp.md)
   badge [--stack <s>] [--shape <s>] [--size <s>] [--theme <t>] [--svg] [--list]
                                              print a "Built with Morphical" badge snippet (docs/brand.md)
 
@@ -51,6 +53,9 @@ if (!cmd || cmd === 'help' || cmd === '--help' || cmd === '-h') {
   await import(pathToFileURL(path.join(ROOT, 'tools/derive-tokens.mjs')).href);
 } else if (cmd === 'openui') {
   await import(pathToFileURL(path.join(ROOT, 'tools/openui.mjs')).href);
+} else if (cmd === 'mcp') {
+  // loaded only here: the MCP SDK is not needed by the other commands
+  await (await import(pathToFileURL(path.join(ROOT, 'tools/mcp.mjs')).href)).main(rest);
 } else if (cmd === 'badge') {
   await import(pathToFileURL(path.join(ROOT, 'tools/badge/cli.mjs')).href);
 } else {
