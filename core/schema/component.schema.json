@@ -449,6 +449,7 @@
         "width": { "$ref": "#/$defs/styleValue" },
         "height": { "$ref": "#/$defs/styleValue" },
         "minWidth": { "$ref": "#/$defs/styleValue" },
+        "minHeight": { "$ref": "#/$defs/styleValue" },
         "maxWidth": { "$ref": "#/$defs/styleValue" },
         "typography": { "$ref": "#/$defs/styleValue" },
         "iconSize": { "$ref": "#/$defs/styleValue" },
@@ -718,7 +719,7 @@
       "required": ["do"],
       "properties": {
         "do": {
-          "description": "pointerDown/pointerUp/pointerLeave/pointerCancel = individual press phases; pressOutside = press outside the component; type = typing text; unmount = removal from the tree; scroll = scrolling the page so the target ends up in position to; resize = change of viewport width; drop = files dragged from the operating system and dropped on the target; chooseFiles = the user picks files in the platform's file picker opened by the target (the harness supplies the picker's result); drag = the pointer goes down on the target, moves onto another element (onto) or to the viewport edge (toward) and is released.",
+          "description": "pointerDown/pointerUp/pointerLeave/pointerCancel = individual press phases; pressOutside = press outside the component; type = typing text; paste = text pasted from the clipboard into the target in one step, replacing its selection; unmount = removal from the tree; scroll = scrolling the page so the target ends up in position to; resize = change of viewport width; drop = files dragged from the operating system and dropped on the target; chooseFiles = the user picks files in the platform's file picker opened by the target (the harness supplies the picker's result); drag = the pointer goes down on the target, moves onto another element (onto) or to the viewport edge (toward) and is released.",
           "enum": [
             "render",
             "unmount",
@@ -732,6 +733,7 @@
             "pressOutside",
             "keyDown",
             "type",
+            "paste",
             "focus",
             "blur",
             "tab",
@@ -785,6 +787,7 @@
         { "if": { "properties": { "do": { "const": "setProps" } } }, "then": { "required": ["props"] } },
         { "if": { "properties": { "do": { "const": "wait" } } }, "then": { "required": ["ms"] } },
         { "if": { "properties": { "do": { "const": "type" } } }, "then": { "required": ["text"] } },
+        { "if": { "properties": { "do": { "const": "paste" } } }, "then": { "required": ["target", "text"] } },
         { "if": { "properties": { "do": { "const": "scroll" } } }, "then": { "required": ["target", "to"] } },
         { "if": { "properties": { "do": { "const": "resize" } } }, "then": { "required": ["width"] } },
         { "if": { "properties": { "do": { "enum": ["drop", "chooseFiles"] } } }, "then": { "required": ["target", "files"] } },

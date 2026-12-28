@@ -295,6 +295,17 @@ export async function mount(
       await userEvent.keyboard(text);
       await settle();
     },
+    // One step like the system does it: the paste event with the clipboard data, then, unless the component took it over,
+    // the text in place of the selection (or at the end) with one input event.
+    async paste(t: Target, text: string) {
+      const e = el(t) as HTMLInputElement | HTMLTextAreaElement;
+      e.focus();
+      if (e.selectionStart !== null && e.selectionStart === e.selectionEnd) e.setSelectionRange(e.value.length, e.value.length);
+      const clipboardData = new DataTransfer();
+      clipboardData.setData('text/plain', text);
+      if (e.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }))) document.execCommand('insertText', false, text);
+      await settle();
+    },
     async hover(t: Target, pointer: Pointer = 'mouse') {
       const e = el(t);
       if (pointer === 'mouse') await userEvent.hover(e, { force: true });

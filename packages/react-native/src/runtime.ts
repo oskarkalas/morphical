@@ -197,6 +197,7 @@ export class PartStyle {
         else if (value !== 'hug' && !none) s.height = value;
         break;
       case 'minWidth': if (none) delete s.minWidth; else s.minWidth = value; break;
+      case 'minHeight': if (none) delete s.minHeight; else s.minHeight = value; break;
       case 'maxWidth': if (none) delete s.maxWidth; else s.maxWidth = value; break;
       case 'opacity': s.opacity = none ? 1 : value; break;
       case 'iconSize': this.iconSize = none ? undefined : (value as number); break;

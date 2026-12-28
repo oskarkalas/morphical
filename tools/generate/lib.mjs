@@ -306,3 +306,25 @@ export function adaptersTs(spec, nodeType, filesType = 'readonly File[]') {
   }
   return s + `}\n`;
 }
+
+/** Shared data as a module next to a component's contract: the calling codes of PhoneInput (FRM-14). */
+export function writeDataModules(pkg, specName) {
+  if (specName !== 'PhoneInput') return [];
+  const { source, countries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/data/calling-codes.json'), 'utf8'));
+  const rows = Object.entries(countries).map(([c, v]) => `  ${c}: ${v.trunk ? `{ code: '${v.code}', trunk: '${v.trunk}' }` : `{ code: '${v.code}' }`},`);
+  return [writeFile(`${pkg}/src/generated/callingCodes.ts`, `// ${GENERATED_HEADER('core/data/calling-codes.json')}
+// Source: ${source}
+
+export interface CallingCode {
+  /** Calling code without the plus. Several countries can share one (+1, +7). */
+  code: string;
+  /** National prefix dropped in the international format (0 in 07911). */
+  trunk?: string;
+}
+
+/** By ISO 3166-1 alpha-2 country. */
+export const CALLING_CODES: Readonly<Record<string, CallingCode>> = {
+${rows.join('\n')}
+};
+`)];
+}

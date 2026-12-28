@@ -1,0 +1,344 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-14
+name: PhoneInput
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A telephone field with a country code list inside its frame; the value is one international number (+420777123456).
+description: >
+  For a phone number the app will call, text or store. The frame of an InputGroup (FRM-07) starts with a compact
+  Select (SEL-05) of countries showing the chosen calling code (+420), followed by the national number. The value is
+  always one string in the international format (E.164): a plus, the calling code and the digits, without spaces. A
+  number pasted or filled with a plus switches the country by itself. The list of countries comes from the app
+  (countries, in the order it wants), the names from the locale and the calling codes from the shared data
+  (core/data/calling-codes.json). The component groups the digits for reading but does not check that the number
+  exists. A number within one country only is a TextField of type tel (FRM-06).
+rationale: A number without its country cannot be called from elsewhere, and people type it in many forms, so the component always gives the app one international string and keeps the country choice in the same field.
+
+dependsOn:
+  - FRM-07   # InputGroup – the frame, label, states
+  - SEL-05   # Select – the country list
+  - FRM-06   # TextField – the national number
+  - BHV-02   # ControllableState
+  - BHV-14   # I18n – country names and their order
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-07
+    description: The InputGroup with its label, field frame, error and helper text.
+    change: fixed
+    rationale: The country and the number are one field with one label, one error and one value.
+  inputWrapper:
+    role: container
+    description: The field frame with the country and the number in a row.
+  country:
+    parent: inputWrapper
+    role: control
+    composes: SEL-05
+    description: The Select's trigger without its own frame, showing the calling code and a chevron.
+  divider:
+    parent: inputWrapper
+    role: decoration
+    a11yHidden: true
+    description: A thin line between the country and the number.
+  input:
+    parent: inputWrapper
+    role: control
+    description: The national number, of type tel.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  countries:
+    type: list
+    items: string
+    required: true
+    description: ISO 3166-1 alpha-2 codes offered in the list, in the order of the app ([CZ, SK, PL, DE]).
+  defaultCountry:
+    type: string
+    default: null
+    description: Country chosen while the value is empty. Without it the first of countries.
+  value:
+    type: string
+    description: Controlled value in the international format, or an empty string.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+    default: ""
+  countryLabel:
+    type: string
+    default: null
+    description: Name of the country list. Without it the localized "Country code".
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider (country names).
+  placeholder:
+    type: string
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { value: string, country: string }
+    description: The international number and its country after every change of the digits or the country; an empty string without digits.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+  focused:
+    from: BHV-01
+    priority: 20
+    description: Focus is in the number.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focused]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange with the international number.
+  - id: BHV-14
+    description: Country names in the resolved locale.
+    config: { locale: $locale }
+
+visual:
+  base:
+    country:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      gap: "{space.1}"
+      direction: horizontal
+      align: center
+      width: hug
+    divider:
+      width: "{border.width.thin}"
+      height: "{size.icon.$size}"
+      background: "{color.border.default}"
+    input:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      width: fill
+
+a11y:
+  role: textField
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Tab]
+      action: Moves from the country to the number.
+  attributes:
+    - name: invalid
+      value: true
+      target: input
+      when: { invalid: true }
+    - name: required
+      value: true
+      target: input
+      when: { required: true }
+    - name: disabled
+      value: true
+      target: country
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The number is a text field named by the label. The country is a comboBox named Country code whose value reads the
+    country and its code ("Czechia, +420"); the visible trigger shows only the code. A press on a row of the list
+    returns focus to the country, like in Select. No flags: they stand for states, not languages or codes, and are not
+    drawn everywhere.
+
+fixture:
+  description: A phone field with the countries CZ, SK, GB and US, and a focusable element after it. The rows are named optCZ to optUS.
+  parts:
+    optSK: The row Slovakia, +421.
+    after: Focusable element after the field.
+
+invariants:
+  - id: names
+    rule: The number is a text field named by the label, the country a comboBox named Country code or countryLabel.
+  - id: international-value
+    rule: onChange gives the plus, the calling code and the digits without spaces, or an empty string without digits.
+  - id: country-changes-value
+    rule: Choosing a country keeps the digits and reports the number with the new code.
+  - id: paste-international
+    rule: A number pasted with a plus or 00 switches to its country when it is in countries, and the code is not repeated in the number.
+  - id: trunk-prefix
+    rule: A national trunk prefix (the leading 0 in 07911) is not part of the value where the country drops it.
+  - id: controlled-from-outside
+    rule: A controlled field shows the country and the number of the value from outside.
+  - id: disabled-inert
+    rule: A disabled field disables the country and the number, Tab skips both.
+  - id: one-frame
+    rule: The country and the number share one field frame, with the country first.
+  - id: shared-code
+    rule: Where countries share a code (+1), the chosen country stays when it has that code; otherwise the first of countries with it is chosen.
+    verifiedBy: review
+
+mustNot:
+  - Report the number without its calling code or with spaces.
+  - Show flags as the only sign of a country.
+  - Claim the number is valid; the app verifies it.
+  - Guess the country from the network address or the device without the app.
+  - Keep a private table of calling codes; the shared data is the only source.
+
+platforms:
+  react:
+    element: input
+    notes: input type tel, autocomplete tel; Intl.DisplayNames for the country names. Autofill gives an international number, handled like a paste.
+  angular:
+    notes: The same as React; the country is the Select part without its frame.
+  react-native:
+    notes: TextInput with keyboardType phone-pad, textContentType telephoneNumber and autoComplete tel; Intl.DisplayNames needs a polyfill on Hermes, without it the list shows the ISO code.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Menu + TextField, .textContentType(.telephoneNumber), Locale.localizedString(forRegionCode:)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "BasicTextField with KeyboardType.Phone, Locale.getDisplayCountry" }
+  figma:
+    componentSetName: PhoneInput
+    stateAxis: [hover, focused, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [countries, defaultCountry, value, defaultValue, countryLabel, locale]
+
+conformance:
+  - id: names
+    title: The number is named by the label and the country has its own name.
+    covers: [names]
+    given: { label: Phone, countries: [CZ, SK, GB, US] }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: input, value: textField }
+      - { expect: accessibleName, target: input, value: Phone }
+      - { expect: role, target: country, value: comboBox }
+      - { expect: accessibleName, target: country, value: Country code }
+
+  - id: typing
+    title: Typed digits are reported with the code of the first country; deleting them gives an empty value.
+    covers: [international-value]
+    given: { label: Phone, countries: [CZ, SK, GB, US] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "77" }
+      - { expect: event, name: onChange, times: 2, with: { value: "+42077", country: CZ } }
+      - { do: keyDown, key: Backspace }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 4, with: { value: "" } }
+
+  - id: choose-country
+    title: Choosing a country keeps the digits.
+    covers: [country-changes-value]
+    given: { label: Phone, countries: [CZ, SK, GB, US], defaultValue: "+420777123456" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: country }
+      - { do: press, target: optSK }
+      - { expect: event, name: onChange, times: 1, with: { value: "+421777123456", country: SK } }
+
+  - id: paste-international
+    title: A pasted international number switches the country.
+    covers: [paste-international, international-value]
+    given: { label: Phone, countries: [CZ, SK, GB, US] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "+421 905 123 456" }
+      - { expect: event, name: onChange, times: 1, with: { value: "+421905123456", country: SK } }
+
+  - id: trunk-prefix
+    title: The leading zero of a British number is not part of the value.
+    covers: [trunk-prefix]
+    given: { label: Phone, countries: [CZ, SK, GB, US], defaultCountry: GB }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "07911 123456" }
+      - { expect: event, name: onChange, times: 1, with: { value: "+447911123456", country: GB } }
+
+  - id: controlled
+    title: A controlled field shows only the value from outside.
+    covers: [controlled-from-outside]
+    given: { label: Phone, countries: [CZ, SK, GB, US], value: "+42077" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "1" }
+      - { expect: event, name: onChange, times: 1, with: { value: "+420771", country: CZ } }
+      - { do: type, text: "2" }
+      - { expect: event, name: onChange, times: 2, with: { value: "+420772", country: CZ } }
+
+  - id: disabled
+    title: A disabled field is skipped with its country.
+    covers: [disabled-inert]
+    given: { label: Phone, countries: [CZ, SK, GB, US], disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: country, name: disabled, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: one-frame
+    title: The country is before the number, both in the frame.
+    covers: [one-frame]
+    given: { label: Phone, countries: [CZ, SK, GB, US] }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: country, relation: before, of: input }
+      - { expect: geometry, target: country, relation: inside, of: inputWrapper }
+      - { expect: geometry, target: input, relation: inside, of: inputWrapper }
+
+  - id: tokens
+    title: The country and the number share the body typography of the size (also applies to Figma).
+    given: { label: Phone, countries: [CZ, SK, GB, US], size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: country, property: typography, value: "{typography.body.md}" }
+      - { expect: style, target: divider, property: background, value: "{color.border.default}" }

@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  CTX, loadSpecs, inputHash, camel, kebab, partClass, writeFile, GENERATED_HEADER,
+  CTX, loadSpecs, inputHash, camel, kebab, partClass, writeFile, writeDataModules, GENERATED_HEADER,
   getPlatform, buildScenario, emptyStats, readyForDone, adaptersTs } from './lib.mjs';
 import { componentCss, visualProps, stepCode, LABEL, HEADER_RE } from './react.mjs';
 import { tokensCss } from './tokens.mjs';
@@ -290,6 +290,7 @@ export function generateAngular() {
     if (!spec.anatomy) continue; // behaviors have no output of their own, components use them
     written.push(writeFile(`${PKG}/src/generated/${spec.name}.css`, componentCss(spec)));
     written.push(writeFile(`${PKG}/src/generated/${spec.name}.contract.ts`, componentContract(spec)));
+    written.push(...writeDataModules(PKG, spec.name));
     if (!impl.has(id)) { report.missing.push(id); continue; }
     report.ok.push(id);
     const hasFixture = fs.existsSync(path.join(CTX.outRoot, PKG, `src/fixtures/${spec.name}.fixture.ts`));

@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  CTX, MODES, loadSpecs, inputHash, tokenIndex, flattenTokens, loadTokens, camel, writeFile, GENERATED_HEADER,
+  CTX, MODES, loadSpecs, inputHash, tokenIndex, flattenTokens, loadTokens, camel, writeFile, writeDataModules, GENERATED_HEADER,
   getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs } from './lib.mjs';
 import { ICONS, lucideNodes } from './icons.mjs';
 import { densityTokens } from './tokens.mjs';
@@ -197,7 +197,7 @@ export function componentContract(spec) {
 
   s += `/** Style of every part from the spec's visual section for the given props and active states (states of an item for a repeated part). */\n`;
   s += `export function ${lc}Style(props: ${N}Props, states: readonly string[], t: MorphicalTokens): Record<${N}Part, PartStyle> {\n`;
-  s += `  const p = { ...${lc}Defaults, ...Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined)) } as ${N}Props & Record<string, unknown>;\n`;
+  s += `  const p = { ...${lc}Defaults, ...Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined)) } as unknown as ${N}Props & Record<string, unknown>;\n`;
   s += `  const has = (x: string) => states.includes(x);\n`;
   s += `  void p; void has;\n`;
   s += `  const s = { ${parts.map((x) => `${J(x)}: new PartStyle()`).join(', ')} };\n`;
@@ -251,6 +251,7 @@ function stepCode(spec, st) {
       case 'wait': return code(`await h.wait(${st.ms});`);
       case 'unmount': return code(`await h.unmountComponent();`);
       // The harness's test picker (the filePicker adapter) returns the named test files, then the target is pressed.
+      case 'paste': return code(`await h.paste(${T}, ${J(st.text)});`);
       case 'chooseFiles': return code(`await h.chooseFiles(${T}, ${J(st.files)});`);
       default: return debt(`step ${st.do} has no React Native translation yet`);
     }
@@ -341,6 +342,7 @@ export function generateReactNative() {
   for (const [id, { spec }] of loadSpecs()) {
     if (!spec.anatomy) continue;
     written.push(writeFile(`${PKG}/src/generated/${spec.name}.contract.ts`, componentContract(spec)));
+    written.push(...writeDataModules(PKG, spec.name));
     if (!impl.has(id)) { report.missing.push(id); continue; }
     report.ok.push(id);
     if (!(spec.conformance ?? []).some((sc) => !(sc.platforms?.exclude ?? []).includes(TARGET))) continue;

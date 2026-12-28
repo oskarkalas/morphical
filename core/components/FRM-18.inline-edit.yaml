@@ -1,0 +1,434 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-18
+name: InlineEdit
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A text that turns into a field in place, with Save and Cancel, for renaming without opening a form.
+description: >
+  For one short value that is mostly read and sometimes changed: the name of a project, a title, a note in a table. It
+  shows the text with a pencil button; the button (or a press on the text) replaces it with a TextField (FRM-06) of
+  the same size holding the text, selected. Enter, Save or leaving the field saves, Escape or Cancel returns the
+  original. onSave is called only for a changed value. While the app stores it (saving) the field waits, and an error
+  keeps it open with the message. Several values together belong in a form (FRM-01).
+rationale: Opening a form to fix one word is too much, but silent editing loses changes, so the component makes the start, the save and the way back explicit and puts focus back where it was.
+
+dependsOn:
+  - TYP-01   # Text – the shown value
+  - FRM-06   # TextField – the field
+  - ACT-02   # IconButton – edit, save, cancel
+  - PRI-15   # Icon – pencil, check, close
+  - BHV-01   # Interactions – press on the text
+  - BHV-02   # ControllableState
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    description: The text with its button, or the field with its two buttons, in one row of the same height.
+  display:
+    role: container
+    presentWhen: { $state: reading }
+    description: The text and the pencil; a press anywhere on it starts editing.
+  text:
+    parent: display
+    role: text
+    composes: TYP-01
+    description: The value, or the placeholder when it is empty.
+  edit:
+    parent: display
+    role: control
+    composes: ACT-02
+    presentWhen: { readOnly: false }
+    description: The pencil IconButton named "Edit" and the label. The only tab stop while reading.
+    change: fixed
+    rationale: The text itself stays text for a screen reader, the button is the action.
+  field:
+    role: control
+    composes: FRM-06
+    presentWhen: { $state: editing }
+    description: The TextField; its label is the accessible name only and is not drawn.
+  input:
+    parent: field
+    role: control
+    description: The input of the TextField.
+  save:
+    role: control
+    composes: ACT-02
+    presentWhen: { $state: editing }
+    description: The IconButton with the check mark, named Save. Shows the loading state while saving.
+  cancel:
+    role: control
+    composes: ACT-02
+    presentWhen: { $state: editing }
+    description: The IconButton with the cross, named Cancel.
+
+props:
+  label:
+    type: string
+    required: true
+    description: What the value is ("Project name"). Names the field and completes the name of the pencil.
+    change: fixed
+  value:
+    type: string
+    description: Controlled saved value.
+    controllable: { defaultProp: defaultValue, changeEvent: onSave }
+  defaultValue:
+    type: string
+    default: ""
+  editing:
+    type: boolean
+    description: Controlled editing mode (the app opens it, for example right after creating an item).
+    controllable: { defaultProp: defaultEditing, changeEvent: onEditingChange }
+  defaultEditing:
+    type: boolean
+    default: false
+  placeholder:
+    type: string
+    default: null
+    description: Shown in place of an empty value ("Add a description").
+  required:
+    type: boolean
+    default: false
+    description: An empty text cannot be saved; saving it returns the original.
+  saving:
+    type: boolean
+    default: false
+    description: The app stores the value; the field stays open, read-only and busy.
+  errorMessage:
+    type: string
+    default: null
+    description: Why the value was not stored. Keeps the field open and invalid.
+  readOnly:
+    type: boolean
+    default: false
+    description: Only the text, without the pencil.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onSave:
+    payload: { value: string }
+    description: The user saved a changed value.
+    change: fixed
+  onEditingChange:
+    payload: { editing: boolean }
+    description: Editing started or ended.
+
+variants:
+  axes: [size]
+
+states:
+  reading:
+    from: FRM-18
+    priority: 4
+    description: The text is shown.
+  editing:
+    from: FRM-18
+    priority: 5
+    description: The field is shown.
+  hover:
+    from: BHV-01
+    priority: 10
+    description: The pointer is over the text.
+  empty:
+    from: FRM-18
+    priority: 12
+    description: The value is empty and the placeholder is shown.
+  saving:
+    when: { saving: true }
+    priority: 20
+
+behaviors:
+  - id: BHV-02
+    description: The saved value and the editing mode, each controlled or not. The text being typed is internal.
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      width: fill
+    display:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      minHeight: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      radius: "{radius.control.$size}"
+      transition: "{motion.transition.fast}"
+    text:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+    field:
+      width: fill
+  states:
+    hover:
+      display:
+        background: "{color.bg.subtle}"
+    empty:
+      text:
+        foreground: "{color.fg.muted}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: In the field saves and returns focus to the pencil.
+    - keys: [Escape]
+      action: In the field returns the original text and focus to the pencil.
+  attributes:
+    - name: invalid
+      value: true
+      target: input
+      when: { errorMessage: { not: null } }
+    - name: busy
+      value: true
+      target: save
+      when: { saving: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    While reading, the value is plain text followed by a button "Edit Project name". While editing, the input is a text
+    field named by the label. Save and Cancel are for touch and pointer and are in the tab order after the field.
+    Moving focus from the field to them is not leaving the field.
+
+fixture:
+  description: An editable text between two focusable elements.
+  parts:
+    before: Focusable element before the component.
+    after: Focusable element after the component.
+
+invariants:
+  - id: named-parts
+    rule: The pencil is a button named "Edit" with the label, the input a text field named by the label.
+  - id: starts-with-focus
+    rule: The pencil or a press on the text shows the field with the value and focus in it.
+  - id: save-changed
+    rule: Enter, Save and leaving the field end editing; onSave is called once and only when the text changed.
+  - id: cancel-restores
+    rule: Escape and Cancel end editing with the original value and without onSave.
+  - id: focus-returns
+    rule: After Enter, Escape, Save and Cancel focus is on the pencil; after leaving the field it stays where the user moved it.
+  - id: required-not-empty
+    rule: With required an empty text is never saved, the original stays.
+  - id: stays-open
+    rule: While saving or with an errorMessage the field stays open; an error makes it invalid.
+  - id: read-only
+    rule: A read-only value has no pencil and cannot be edited.
+  - id: no-jump
+    rule: The field takes the place of the text, with the same height and typography.
+    verifiedBy: review
+
+mustNot:
+  - Make the text itself a button or a tab stop.
+  - Save on every keystroke.
+  - Lose a typed text without Escape or Cancel.
+  - Use it for a value that needs a confirmation or more fields.
+
+platforms:
+  react:
+    notes: The blur of the whole component (focus leaving root) saves, so a press on Cancel does not save first.
+  angular:
+    notes: focusout with relatedTarget outside the root saves.
+  react-native:
+    notes: The field gets focus after mount and selectTextOnFocus; leaving it is onBlur unless a press on Save or Cancel started. Android's back button cancels.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Text / TextField with @FocusState, onSubmit, onExitCommand" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Text / BasicTextField with FocusRequester, ImeAction.Done, BackHandler" }
+  figma:
+    componentSetName: InlineEdit
+    stateAxis: [reading, hover, editing]
+    textProps: [value]
+    unsupportedProps: [label, defaultValue, editing, defaultEditing, placeholder, required, saving, errorMessage, readOnly]
+
+conformance:
+  - id: reading
+    title: The value is text with a named pencil as the only tab stop.
+    covers: [named-parts]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: edit, value: Edit Project name }
+      - { expect: role, target: edit, value: button }
+      - { expect: present, target: field, value: false }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: edit }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: start
+    title: The pencil opens the field with focus in it.
+    covers: [starts-with-focus, named-parts]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { expect: event, name: onEditingChange, times: 1, with: { editing: true } }
+      - { expect: accessibleName, target: input, value: Project name }
+      - { expect: focused, target: input }
+      - { expect: present, target: text, value: false }
+
+  - id: press-text
+    title: A press on the text opens the field.
+    covers: [starts-with-focus]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: text }
+      - { expect: present, target: field, value: true }
+
+  - id: enter-saves
+    title: Enter saves the replaced text and returns focus to the pencil.
+    covers: [save-changed, focus-returns]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { do: paste, target: input, text: Orion }
+      - { expect: event, name: onSave, times: 0 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSave, times: 1, with: { value: Orion } }
+      - { expect: event, name: onEditingChange, times: 2, with: { editing: false } }
+      - { expect: focused, target: edit }
+
+  - id: save-button
+    title: Save saves once and closes the field.
+    covers: [save-changed]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { do: paste, target: input, text: Orion }
+      - { do: press, target: save }
+      - { expect: event, name: onSave, times: 1, with: { value: Orion } }
+      - { expect: present, target: field, value: false }
+
+  - id: unchanged
+    title: Saving an unchanged text only closes the field.
+    covers: [save-changed]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { do: press, target: save }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: present, target: field, value: false }
+
+  - id: escape
+    title: Escape returns the original.
+    covers: [cancel-restores, focus-returns]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { do: paste, target: input, text: Orion }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: present, target: field, value: false }
+      - { expect: focused, target: edit }
+
+  - id: cancel-button
+    title: Cancel does not save although it takes focus from the field.
+    covers: [cancel-restores]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { do: paste, target: input, text: Orion }
+      - { do: press, target: cancel }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: present, target: field, value: false }
+
+  - id: leave-saves
+    title: Leaving the component saves and focus stays where the user went.
+    covers: [save-changed, focus-returns]
+    given: { label: Project name, defaultValue: Atlas }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { do: paste, target: input, text: Orion }
+      - { do: focus, target: after }
+      - { expect: event, name: onSave, times: 1, with: { value: Orion } }
+      - { expect: focused, target: after }
+
+  - id: required
+    title: A required value cannot be saved empty.
+    covers: [required-not-empty]
+    given: { label: Project name, defaultValue: A, required: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: edit }
+      - { do: keyDown, key: Backspace }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: present, target: field, value: false }
+
+  - id: error
+    title: An error keeps the field open and invalid.
+    covers: [stays-open]
+    given: { label: Project name, defaultValue: Atlas, defaultEditing: true, errorMessage: This name is taken }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: input, name: invalid, value: true }
+      - { do: press, target: save }
+      - { expect: present, target: field, value: true }
+
+  - id: saving
+    title: While saving the field stays open and Save is busy.
+    covers: [stays-open]
+    given: { label: Project name, defaultValue: Atlas, defaultEditing: true, saving: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: save, name: busy, value: true }
+      - { expect: attribute, target: input, name: readOnly, value: true }
+      - { do: press, target: save }
+      - { expect: present, target: field, value: true }
+
+  - id: read-only
+    title: A read-only value has no pencil and does not open.
+    covers: [read-only]
+    given: { label: Project name, defaultValue: Atlas, readOnly: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: edit, value: false }
+      - { do: press, target: text }
+      - { expect: present, target: field, value: false }
+
+  - id: tokens
+    title: The text keeps the height and typography of a field (also applies to Figma).
+    given: { label: Project name, defaultValue: Atlas, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: display, property: minHeight, value: "{size.control.md.height}" }
+      - { expect: style, target: text, property: typography, value: "{typography.body.md}" }

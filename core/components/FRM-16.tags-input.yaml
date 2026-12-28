@@ -1,0 +1,415 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-16
+name: TagsInput
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A field that turns typed or pasted text into removable tags and reports them as a list.
+description: >
+  For a few free values: keywords, labels, e-mail addresses of guests. Enter or a comma turns the typed text into a
+  RemovableChip (DAT-05) inside the frame; a pasted list is split at commas, semicolons and line breaks; text left in
+  the field becomes a tag when the field is left, so nothing typed is lost. A value already in the list is not added
+  again. Choosing from known options is a MultiSelect (SEL-07); one value is a TextField (FRM-06).
+rationale: A comma-separated text hides mistakes and cannot be edited by item, so each value becomes a visible tag that can be removed by keyboard, pointer and touch.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - FRM-06   # TextField – the look and states of the frame
+  - DAT-05   # RemovableChip – the tags
+  - BHV-01   # Interactions – hover, focus
+  - BHV-02   # ControllableState
+  - BHV-12   # LiveAnnouncer – added and removed tags
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+    description: The FormField with the label, the frame, the error and the helper text.
+  inputWrapper:
+    role: container
+    description: The field frame; the tags and the input wrap onto more lines and the frame grows.
+  tagList:
+    parent: inputWrapper
+    role: container
+    presentWhen: { $state: filled }
+    description: The list of tags, named by the label.
+  tag:
+    parent: tagList
+    role: control
+    composes: DAT-05
+    repeat: true
+    description: A RemovableChip for each value.
+  input:
+    parent: inputWrapper
+    role: control
+    description: The text field after the last tag.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: list
+    items: string
+    description: Controlled list of tags.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: list
+    items: string
+    default: []
+  maxTags:
+    type: integer
+    default: null
+    description: Most tags. When reached, further text is refused.
+  placeholder:
+    type: string
+    description: Shown only while there is no tag.
+  description:
+    type: string
+    default: null
+    description: Helper text; say how to add a tag ("Press Enter after each").
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { value: value }
+    description: The whole list after tags were added or one was removed; a paste is one change.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onReject:
+    payload: { value: string, reason: string }
+    description: A text was not added, with the reason duplicate or max.
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [size]
+
+states:
+  filled:
+    from: FRM-16
+    priority: 5
+    description: There is at least one tag.
+  hover:
+    from: BHV-01
+    priority: 10
+  focused:
+    from: BHV-01
+    priority: 20
+    description: Focus is in the input.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focused]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange with the whole list.
+  - id: BHV-12
+    description: Announces an added, removed and refused tag politely.
+
+visual:
+  base:
+    inputWrapper:
+      minHeight: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      paddingY: "{space.1}"
+      gap: "{space.1}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      wrap: wrap
+      width: fill
+    tagList:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      wrap: wrap
+    input:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      width: fill
+  states:
+    hover:
+      inputWrapper:
+        borderColor: "{color.border.strong}"
+    focused:
+      inputWrapper:
+        borderColor: "{color.intent.primary.solid.bg}"
+        focusRing: "{focus.ring.default}"
+    invalid:
+      inputWrapper:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      inputWrapper:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: textField
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, ","]
+      action: Turns the typed text into a tag. Enter in the empty field submits the form (FRM-01).
+    - keys: [Backspace]
+      action: In the empty field moves focus to the remove button of the last tag; there Backspace or Delete removes it.
+  attributes:
+    - name: invalid
+      value: true
+      target: input
+      when: { invalid: true }
+    - name: required
+      value: true
+      target: input
+      when: { required: true }
+    - name: disabled
+      value: true
+      target: input
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The input is a text field named by the label. The tags are a list of the same name before it, each with its own
+    remove button ("Remove design"). Adding announces "design added", removing "design removed", a refused text its
+    reason ("design is already in the list"). After a removal focus goes to the next tag, else the previous one, else
+    the input.
+
+fixture:
+  description: A tags field and a focusable element after it. tagX is the tag with the value X in lower case, removeX its remove button.
+  parts:
+    tagDesign: The tag design.
+    tagCode: The tag code.
+    removeDesign: The remove button of design.
+    removeCode: The remove button of code.
+    after: Focusable element after the field.
+
+invariants:
+  - id: named-field
+    rule: The input is a text field named by the label.
+  - id: add-by-keys
+    rule: Enter and a comma turn the trimmed text into a tag, clear the input and call onChange once with the whole list; empty text adds nothing.
+  - id: paste-splits
+    rule: A pasted text with commas, semicolons or line breaks becomes several tags in one onChange.
+  - id: blur-adds
+    rule: Text left in the field becomes a tag when the field is left.
+  - id: no-duplicates
+    rule: A value already in the list (ignoring case) is not added; onReject reports it with the reason duplicate.
+  - id: max
+    rule: Over maxTags nothing is added; onReject reports it with the reason max and the text stays in the field.
+  - id: backspace-in-two-steps
+    rule: Backspace in the empty input only focuses the last tag's remove button; the second press removes it.
+    rationale: One Backspace too many must not delete a finished value.
+  - id: focus-after-remove
+    rule: After a removal focus moves to the next tag, the previous one or the input.
+  - id: announced
+    rule: Added and removed tags are announced politely.
+  - id: controlled-from-outside
+    rule: A controlled field shows only the list from outside.
+  - id: disabled-inert
+    rule: A disabled field cannot be changed, neither the input nor its tags.
+  - id: field-look
+    rule: The frame looks like a TextField, is at least as high as one and grows with the tags.
+
+mustNot:
+  - Delete a tag by the first Backspace in the empty field.
+  - Drop typed text when the field is left.
+  - Report the list as one joined string.
+  - Change the text of a value beyond trimming spaces.
+
+platforms:
+  react:
+    element: input
+    notes: onPaste splits the clipboard text and prevents the default only when it contains a separator. The separator in the text (Android keyboards send no key) is handled in onChange too.
+  angular:
+    notes: The same handling on the paste, input and keydown events.
+  react-native:
+    notes: A separator in onChangeText adds the tag (also from a paste); onSubmitEditing is Enter with submitBehavior submit. Backspace in the empty field comes through onKeyPress.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "A wrapping Layout of chips + TextField with onSubmit and onChange" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "FlowRow of chips + BasicTextField with InputTransformation" }
+  figma:
+    componentSetName: TagsInput
+    stateAxis: [hover, focused, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [value, defaultValue, maxTags]
+
+conformance:
+  - id: role-and-name
+    title: The input is a text field named by the label.
+    covers: [named-field]
+    given: { label: Keywords, defaultValue: [design] }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: input, value: textField }
+      - { expect: accessibleName, target: input, value: Keywords }
+      - { expect: role, target: tagList, value: list }
+      - { expect: accessibleName, target: removeDesign, value: Remove design }
+
+  - id: add-enter
+    title: Enter and a comma add tags; empty text adds nothing.
+    covers: [add-by-keys, announced]
+    given: { label: Keywords }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: design }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 1, with: { value: [design] } }
+      - { expect: announced, text: design added, politeness: polite }
+      - { do: type, text: "code," }
+      - { expect: event, name: onChange, times: 2, with: { value: [design, code] } }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 2 }
+      - { expect: focused, target: input }
+
+  - id: paste
+    title: A pasted list becomes several tags in one change.
+    covers: [paste-splits]
+    given: { label: Keywords }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "design, code; test," }
+      - { expect: event, name: onChange, times: 1, with: { value: [design, code, test] } }
+      - { expect: present, target: tagCode, value: true }
+
+  - id: blur
+    title: Text left in the field becomes a tag.
+    covers: [blur-adds]
+    given: { label: Keywords }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: design }
+      - { do: blur, target: input }
+      - { expect: event, name: onChange, times: 1, with: { value: [design] } }
+
+  - id: duplicate
+    title: A value already in the list is refused.
+    covers: [no-duplicates]
+    given: { label: Keywords, defaultValue: [design] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "Design," }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: event, name: onReject, times: 1, with: { value: Design, reason: duplicate } }
+
+  - id: max
+    title: Over maxTags the text is refused.
+    covers: [max]
+    given: { label: Keywords, defaultValue: [design], maxTags: 1 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "code," }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: event, name: onReject, times: 1, with: { value: code, reason: max } }
+
+  - id: backspace
+    title: Backspace first focuses the last tag, then removes it.
+    covers: [backspace-in-two-steps, focus-after-remove]
+    given: { label: Keywords, defaultValue: [design, code] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: focused, target: removeCode }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: [design] } }
+      - { expect: focused, target: removeDesign }
+
+  - id: remove
+    title: The remove button removes its tag and it is announced.
+    covers: [announced]
+    given: { label: Keywords, defaultValue: [design, code] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: removeDesign }
+      - { expect: event, name: onChange, times: 1, with: { value: [code] } }
+      - { expect: present, target: tagDesign, value: false }
+      - { expect: announced, text: design removed, politeness: polite }
+
+  - id: controlled
+    title: A controlled field shows only the list from outside.
+    covers: [controlled-from-outside]
+    given: { label: Keywords, value: [design] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: removeDesign }
+      - { expect: event, name: onChange, times: 1, with: { value: [] } }
+      - { expect: present, target: tagDesign, value: true }
+      - { do: setProps, props: { value: [] } }
+      - { expect: present, target: tagDesign, value: false }
+
+  - id: disabled
+    title: A disabled field and its tags cannot be changed.
+    covers: [disabled-inert]
+    given: { label: Keywords, defaultValue: [design], disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: removeDesign }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: attribute, target: input, name: disabled, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The frame looks like a TextField of the size (also applies to Figma).
+    covers: [field-look]
+    given: { label: Keywords, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: inputWrapper, property: minHeight, value: "{size.control.md.height}" }
+      - { expect: style, target: inputWrapper, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: input, property: typography, value: "{typography.body.md}" }

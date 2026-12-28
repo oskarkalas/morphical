@@ -345,6 +345,14 @@ rules:
         by: $size
         values: { sm: 2, md: 3, lg: 4 }
 
+  # ImageUpload (FRM-23): side of the square or round preview. Independent of density.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.imagePreview.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 16, md: 24, lg: 40 } }
+
   # Sparkline (VIZ-08): default width and height; sm fits a line of body text. Independent of density.
   - type: dimension
     each: { size: [sm, md, lg] }

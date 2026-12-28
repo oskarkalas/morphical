@@ -98,7 +98,7 @@ verify the nesting in the DOM after each scenario, Figma in the layers of each v
 (`size.arrow.<size>.width`), `height` the height (`size.arrow.<size>.height`). On the start/end sides it is rotated by 90°.
 
 **Visual properties** are shared by all platforms: `background`, `foreground`, `borderColor`, `borderWidth`, `radius`,
-`paddingX`, `paddingY`, `gap`, `width`, `height`, `minWidth`, `maxWidth`, `typography`, `iconSize`, `opacity`, `shadow`, `focusRing`, `transition`, `distance` (movement distance in a transition, `motion.distance.*`).
+`paddingX`, `paddingY`, `gap`, `width`, `height`, `minWidth`, `minHeight` (a frame that grows with its content, TagsInput), `maxWidth`, `typography`, `iconSize`, `opacity`, `shadow`, `focusRing`, `transition`, `distance` (movement distance in a transition, `motion.distance.*`).
 The value is a token or a layout keyword (`fill`, `hug`, `none`).
 
 **Keyword properties** have no tokens, their value is a fixed word:
@@ -116,7 +116,7 @@ The value can also be `$prop` (e.g. `align: $align`): the value of the enum prop
 
 **A conformance scenario** is a list of steps. A step is either an action (`do`) or an expectation (`expect`):
 
-- actions: `render`, `unmount`, `setProps`, `press`, `longPress`, `pointerDown`, `pointerUp`, `pointerLeave`, `pointerCancel`, `pressOutside`, `keyDown`, `type`, `focus`, `blur`, `tab`, `hover`, `unhover`, `wait`, `scroll` (`target` + `to`: `intoView`, `outOfView`, `nearTop`, `nearBottom`, `nearStart`, `nearEnd`), `resize` (`width`: `narrow` 360 px, `medium` 768 px, `wide` 1280 px), `drop` and `chooseFiles` (`target` + `files`, see Files in scenarios), `drag` (`target` + `onto` or `toward`, see Dragging in scenarios); optionally `pointer` (input type) and `modifiers` (`shift`, `ctrl` = the platform's primary modifier, `alt`, `meta`)
+- actions: `render`, `unmount`, `setProps`, `press`, `longPress`, `pointerDown`, `pointerUp`, `pointerLeave`, `pointerCancel`, `pressOutside`, `keyDown`, `type`, `paste` (`target` + `text`: clipboard text inserted in one step in place of the selection), `focus`, `blur`, `tab`, `hover`, `unhover`, `wait`, `scroll` (`target` + `to`: `intoView`, `outOfView`, `nearTop`, `nearBottom`, `nearStart`, `nearEnd`), `resize` (`width`: `narrow` 360 px, `medium` 768 px, `wide` 1280 px), `drop` and `chooseFiles` (`target` + `files`, see Files in scenarios), `drag` (`target` + `onto` or `toward`, see Dragging in scenarios); optionally `pointer` (input type) and `modifiers` (`shift`, `ctrl` = the platform's primary modifier, `alt`, `meta`)
 - expectations: `event` (optionally `with` = payload), `attribute` (abstract state, see Accessibility semantics), `role` (abstract role), `accessibleName`, `focused`, `state` (`active` for a boolean state, otherwise `value`; optionally `target` = item), `present` (is in the tree), `visible` (is visible), `announced`, `style`, `geometry` (`relation` to `of`: `inside`, `above`, `below`, `before`, `after`, `sameWidth`, `centeredOn`; `of` is a part, a scene part or `viewport`)
 
 Steps before `render` set up the scene and the window before the component mounts: a `resize` picks the window width

@@ -10,6 +10,7 @@ conventions:
   pressFocus: { na: "On Android a touch or mouse press does not focus the element (touch mode): the pressed element gets no focus, and focus does not return to it after closing." }
 capabilities:
   adapters: { support: unsupported, reason: "Adapters (D13) are not implemented on this target yet: no adapter types in the contract, no test adapters in the Robolectric harness; catch-up in block S (target paused since 2026-12-14)." }
+  pasting: { support: supported, testable: false, reason: "Not translated yet, catch-up in block S (target paused since 2026-12-14)." }
   fileDrop: { support: supported, testable: false, reason: "Android accepts files dropped from another app (Modifier.dragAndDropTarget), Robolectric cannot drag between apps." }
 semantics:
   roles:

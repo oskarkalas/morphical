@@ -1,0 +1,382 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-12
+name: PinInput
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A field for a short code of a fixed length (a one-time code, a PIN), drawn as one cell per character, with paste and autofill of the whole code.
+description: >
+  For a code the user copies from a message, an app or a card: a one-time sign-in code, a PIN, a voucher. It looks like
+  a row of cells but is one text field, so the system fills the whole code from a message, paste works anywhere in it
+  and a screen reader announces one field with one label. Characters that do not belong to type are dropped (a pasted
+  "123-456" becomes 123456). onChange reports every change, onComplete the full code once when the last character
+  arrives, so the app can verify it without a button. A code of variable length or a long key is a TextField (FRM-06);
+  a value with a visible pattern is a MaskedInput (FRM-13).
+rationale: Separate fields per character break paste, autofill and screen readers, so the component keeps one real field and draws the cells over it.
+
+dependsOn:
+  - FRM-06   # TextField – the one field with its states
+  - FRM-02   # FormField – label, description, error
+  - BHV-01   # Interactions – hover, focus
+  - BHV-02   # ControllableState
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+    description: The FormField with the label, the cells, the error and the helper text.
+  field:
+    role: container
+    description: The row of cells with the input over it. Always left to right, codes are not mirrored.
+  input:
+    parent: field
+    role: control
+    description: The one real text field, transparent and as large as the row.
+    change: fixed
+    rationale: One element carries the role, the name and the whole value, which is what paste and autofill need.
+  cell:
+    parent: field
+    role: decoration
+    repeat: true
+    a11yHidden: true
+    description: One drawn cell per character, length of them.
+  character:
+    parent: cell
+    role: text
+    a11yHidden: true
+    presentWhen: { $state: filled }
+    description: The character of the cell, or a dot with masked.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+    rationale: The label is the accessible name of the one field.
+  length:
+    type: integer
+    default: 6
+    description: Number of characters, 3 to 8.
+  type:
+    type: enum
+    values: [numeric, alphanumeric]
+    default: numeric
+    description: Accepted characters. numeric opens the number keyboard; alphanumeric takes letters and digits and turns letters into capitals.
+  value:
+    type: string
+    description: Controlled value, at most length characters.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+    default: ""
+  masked:
+    type: boolean
+    default: false
+    description: Shows dots instead of the characters (a PIN typed in public).
+  oneTimeCode:
+    type: boolean
+    default: true
+    description: Lets the system offer the code from a message. Turn it off for a PIN the user knows.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { value: string }
+    description: The accepted characters after every change; a paste is one change.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onComplete:
+    payload: { value: string }
+    description: The code became complete by typing, paste or autofill. Fires after onChange, again only after the code was changed.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  filled:
+    from: FRM-12
+    priority: 5
+    description: The cell has a character.
+  hover:
+    from: BHV-01
+    priority: 10
+  active:
+    from: FRM-12
+    priority: 20
+    description: The field has focus and the next character goes to this cell (the last one when the code is complete).
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, active]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange.
+
+visual:
+  base:
+    root:
+      width: fill
+    field:
+      direction: horizontal
+      gap: "{space.2}"
+      align: center
+      width: hug
+    cell:
+      width: "{size.control.$size.height}"
+      height: "{size.control.$size.height}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      direction: horizontal
+      align: center
+      justify: center
+      transition: "{motion.transition.fast}"
+    character:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+  states:
+    hover:
+      cell:
+        borderColor: "{color.border.strong}"
+    active:
+      cell:
+        borderColor: "{color.intent.primary.solid.bg}"
+        focusRing: "{focus.ring.default}"
+    invalid:
+      cell:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      cell:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: textField
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Backspace]
+      action: Deletes the last character.
+  attributes:
+    - name: invalid
+      value: true
+      target: input
+      when: { invalid: true }
+    - name: required
+      value: true
+      target: input
+      when: { required: true }
+    - name: disabled
+      value: true
+      target: input
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A screen reader meets one text field named by the label; the cells and characters are hidden. Say the length in the
+    label or the description ("6-digit code"). The caret always stands after the last character, a press on any cell
+    focuses the field there. A masked field is a password field, so its characters are not read aloud.
+
+fixture:
+  description: A code field and a focusable element after it. cell1 to cell6 are the drawn cells in order.
+  parts:
+    cell1: The first cell.
+    cell2: The second cell.
+    cell6: The sixth cell.
+    after: Focusable element after the field.
+
+invariants:
+  - id: one-field
+    rule: There is one text field named by the label and one tab stop, whatever the length.
+  - id: accepted-characters
+    rule: Only characters of type are kept, at most length of them, in typing, paste and autofill alike; alphanumeric letters become capitals.
+  - id: paste-whole
+    rule: Pasting a code fills all cells at once and calls onChange once.
+  - id: complete-once
+    rule: onComplete is called once when the code becomes complete, after onChange with the same value.
+  - id: controlled-from-outside
+    rule: A controlled field shows only the value from outside.
+  - id: disabled-inert
+    rule: A disabled field cannot be changed and is skipped in the focus order.
+  - id: cell-look
+    rule: The cells are squares of the control height with the field border; an invalid field has danger borders.
+  - id: autofill
+    rule: With oneTimeCode the system can offer the code from a message.
+    verifiedBy: review
+
+mustNot:
+  - Render one text field per character or move focus between cells.
+  - Block paste or insert only its first character.
+  - Submit or verify the code; the app does that on onComplete.
+  - Announce every cell; the field is one.
+
+platforms:
+  react:
+    element: input
+    notes: One input with maxLength off (paste is filtered first), inputMode numeric or text, autocomplete one-time-code, opacity 0 over the cells; the caret is drawn in the active cell.
+  angular:
+    notes: The same structure as React, the cells aria-hidden.
+  react-native:
+    notes: One TextInput over the cells, keyboardType number-pad, textContentType oneTimeCode (iOS) and autoComplete sms-otp (Android).
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TextField + .textContentType(.oneTimeCode) + .keyboardType(.numberPad) under an HStack of cells" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "BasicTextField with a decorationBox drawing the cells, contentType SmsOtpCode" }
+  figma:
+    componentSetName: PinInput
+    stateAxis: [active, invalid, disabled]
+    textProps: [label, description, errorMessage]
+    unsupportedProps: [length, type, value, defaultValue, masked, oneTimeCode]
+
+conformance:
+  - id: role-and-name
+    title: One text field named by the label, one tab stop.
+    covers: [one-field]
+    given: { label: Sign-in code }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: input, value: textField }
+      - { expect: accessibleName, target: input, value: Sign-in code }
+      - { do: tab }
+      - { expect: focused, target: input }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: typing
+    title: Typed characters fill the cells and the active cell moves on; other characters are dropped.
+    covers: [accepted-characters]
+    given: { label: Sign-in code }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { expect: state, target: cell1, name: active, active: true }
+      - { do: type, text: "1x" }
+      - { expect: event, name: onChange, times: 1, with: { value: "1" } }
+      - { expect: state, target: cell1, name: filled, active: true }
+      - { expect: state, target: cell2, name: active, active: true }
+      - { expect: event, name: onComplete, times: 0 }
+
+  - id: paste
+    title: A pasted code with a separator fills all cells in one change and completes the field.
+    covers: [paste-whole, complete-once, accepted-characters]
+    given: { label: Sign-in code }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "123-456" }
+      - { expect: event, name: onChange, times: 1, with: { value: "123456" } }
+      - { expect: event, name: onComplete, times: 1, with: { value: "123456" } }
+      - { expect: state, target: cell6, name: filled, active: true }
+
+  - id: alphanumeric
+    title: Letters become capitals and characters over the length are dropped.
+    covers: [accepted-characters]
+    given: { label: Voucher, type: alphanumeric, length: 4 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: ab12cd }
+      - { expect: event, name: onChange, times: 1, with: { value: AB12 } }
+      - { expect: event, name: onComplete, times: 1, with: { value: AB12 } }
+
+  - id: complete-again
+    title: Deleting and completing the code again reports it again.
+    covers: [complete-once]
+    given: { label: PIN, length: 4 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "1234" }
+      - { expect: event, name: onComplete, times: 1, with: { value: "1234" } }
+      - { do: type, text: "5" }
+      - { expect: event, name: onComplete, times: 1 }
+      - { do: keyDown, key: Backspace }
+      - { do: type, text: "9" }
+      - { expect: event, name: onComplete, times: 2, with: { value: "1239" } }
+
+  - id: controlled
+    title: A controlled field shows only the value from outside.
+    covers: [controlled-from-outside]
+    given: { label: Sign-in code, value: "" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "12" }
+      - { expect: event, name: onChange, times: 1, with: { value: "12" } }
+      - { expect: state, target: cell1, name: filled, active: false }
+      - { do: setProps, props: { value: "12" } }
+      - { expect: state, target: cell2, name: filled, active: true }
+
+  - id: disabled
+    title: A disabled field is skipped.
+    covers: [disabled-inert]
+    given: { label: Sign-in code, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: input, name: disabled, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The cells are squares of the control height (also applies to Figma).
+    covers: [cell-look]
+    given: { label: Sign-in code, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: cell, property: width, value: "{size.control.md.height}" }
+      - { expect: style, target: cell, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: cell, property: borderColor, value: "{color.border.default}" }
+
+  - id: invalid-look
+    title: An invalid field has danger borders.
+    covers: [cell-look]
+    given: { label: Sign-in code, invalid: true, errorMessage: The code has expired }
+    steps:
+      - { do: render }
+      - { expect: style, target: cell, property: borderColor, value: "{color.intent.danger.solid.bg}" }

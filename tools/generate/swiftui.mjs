@@ -108,7 +108,7 @@ function styleAssign(spec, prop, value) {
     case 'foreground': v = tok ? expr : 'nil'; break;
     case 'borderWidth': case 'radius': case 'paddingX': case 'paddingY': case 'gap': v = tok ? expr : '0'; break;
     case 'width': case 'height': v = length(); break;
-    case 'minWidth': case 'iconSize': v = tok ? expr : null; break;
+    case 'minWidth': case 'minHeight': case 'iconSize': v = tok ? expr : null; break;
     case 'maxWidth': case 'distance': v = tok ? expr : 'nil'; break;
     case 'opacity': v = tok ? expr : '1'; break;
     case 'shadow': case 'focusRing': case 'transition': v = tok ? expr : 'nil'; break;

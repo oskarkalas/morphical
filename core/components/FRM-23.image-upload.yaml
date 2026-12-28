@@ -1,0 +1,429 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-23
+name: ImageUpload
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A field for one image (a profile photo, a logo, a cover) with its preview, a button to choose or change it and a button to remove it.
+description: >
+  For one picture that belongs to a record. It is a FormField with a square or round preview: an empty one shows an
+  upload icon, a chosen image shows at once from the device, before the app uploads it. Choose image opens the
+  platform's picker, an image can also be dropped on the preview; the type and size are checked like in FileUpload
+  (FRM-22) and a refused file is explained. The app uploads the file from onImageSelect and then passes its address in
+  src. Cropping comes with ImageCropper (MED-11); several files are a FileUpload.
+rationale: People need to see which picture they chose before it is stored, and a round preview alone does not say it can be pressed, so the preview comes with real, named buttons.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - FRM-22   # FileUpload – picker, drop and checks
+  - PRI-16   # Image – the preview
+  - ACT-01   # Button – choose and remove
+  - PRI-15   # Icon – upload
+  - FBK-08   # Spinner – uploading
+  - BHV-12   # LiveAnnouncer – chosen, removed, refused
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+    description: The FormField with the label, the preview with the buttons, the error and the helper text.
+  row:
+    role: container
+    description: A group named by the label, with the preview and the buttons side by side.
+  preview:
+    parent: row
+    role: container
+    description: The square or round frame with the image or the icon; also the drop target. Not a tab stop.
+  image:
+    parent: preview
+    role: decoration
+    composes: PRI-16
+    a11yHidden: true
+    presentWhen: { $state: filled }
+    description: The chosen image, or the one from src, filling the frame.
+  icon:
+    parent: preview
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { $state: empty }
+    description: The upload icon.
+  spinner:
+    parent: preview
+    role: indicator
+    composes: FBK-08
+    presentWhen: { uploading: true }
+    description: The Spinner over the image while the app uploads.
+  actions:
+    parent: row
+    role: container
+    description: The two buttons in a row.
+  choose:
+    parent: actions
+    role: control
+    composes: ACT-01
+    description: The Button (outline, sm) named Choose image, or Change image once there is one. Opens the picker.
+  remove:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { $state: filled }
+    description: The Button (ghost, sm) named Remove.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  src:
+    type: string
+    default: null
+    description: Address of the stored image. A newly chosen image is shown instead of it until src changes.
+  shape:
+    type: enum
+    values: [square, circle]
+    default: square
+    description: circle for people, square for logos and covers.
+  accept:
+    type: list
+    items: string
+    default: [image/png, image/jpeg, image/webp]
+    description: Accepted MIME types.
+  maxSize:
+    type: number
+    default: null
+    description: Largest accepted file in bytes. Say the limit in description.
+  uploading:
+    type: boolean
+    default: false
+    description: The app uploads the image; the buttons wait.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onImageSelect:
+    payload: { files: files }
+    description: The accepted image (always one file).
+    suppressedWhen: { $state: [disabled, uploading] }
+    change: fixed
+  onImageReject:
+    payload: { files: files, reason: string }
+    description: The refused file and why (type, size or count).
+    suppressedWhen: { $state: [disabled, uploading] }
+  onRemove:
+    description: The user removed the image. The preview empties at once; the app deletes the stored one and clears src.
+    suppressedWhen: { $state: [disabled, uploading] }
+
+variants:
+  axes: [shape, size]
+
+states:
+  empty:
+    from: FRM-23
+    priority: 4
+    description: There is no image.
+  filled:
+    from: FRM-23
+    priority: 5
+    description: An image is shown, chosen or from src.
+  dragOver:
+    from: FRM-23
+    priority: 20
+    description: A file is dragged over the preview.
+  uploading:
+    when: { uploading: true }
+    priority: 25
+  rejected:
+    from: FRM-23
+    priority: 28
+    description: The last file was refused; cleared by the next accepted one.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [dragOver]
+
+behaviors:
+  - id: BHV-12
+    description: Announces a chosen, removed and refused image politely.
+
+visual:
+  base:
+    row:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+    preview:
+      width: "{size.imagePreview.$size}"
+      height: "{size.imagePreview.$size}"
+      background: "{color.bg.subtle}"
+      borderColor: "{color.border.strong}"
+      borderWidth: "{border.width.control}"
+      direction: horizontal
+      align: center
+      justify: center
+      transition: "{motion.transition.fast}"
+    icon:
+      iconSize: "{size.icon.lg}"
+      foreground: "{color.fg.muted}"
+    actions:
+      direction: horizontal
+      align: center
+      gap: "{space.2}"
+  variants:
+    - when: { shape: square }
+      parts:
+        preview:
+          radius: "{radius.control.md}"
+    - when: { shape: circle }
+      parts:
+        preview:
+          radius: "{radius.full}"
+  states:
+    dragOver:
+      preview:
+        borderColor: "{color.intent.primary.solid.bg}"
+        background: "{color.intent.primary.soft.bg}"
+    uploading:
+      image:
+        opacity: "{opacity.disabled}"
+    rejected:
+      preview:
+        borderColor: "{color.intent.danger.solid.bg}"
+    invalid:
+      preview:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      preview:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: busy
+      value: true
+      target: row
+      when: { uploading: true }
+    - name: disabled
+      value: true
+      target: choose
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The row is a group named by the label, described by the helper text and the error. The preview is decoration: that an image is there is said by the name of the button (Change image) and by the Remove
+    button. "Image selected", "Image removed" and a refusal are announced politely. After Remove focus goes to Choose
+    image. While uploading the buttons stay focusable, announce busy and do nothing.
+
+fixture:
+  description: >
+    The field and a focusable element after it. Test files come from the harness as in FileUpload (test-file-image,
+    test-file-text, test-file-large); test-image-ok is a local picture.
+  parts:
+    after: Focusable element after the field.
+
+invariants:
+  - id: named-group
+    rule: The row is a group named by the label; the buttons are named Choose image or Change image, and Remove.
+  - id: preview-at-once
+    rule: An accepted file is shown at once, before src changes, and reported once by onImageSelect.
+  - id: same-checks
+    rule: A picked and a dropped file go through the same checks (type, size, one file); a refused one is reported, shown as the error and announced, and the previous image stays.
+  - id: remove
+    rule: Remove empties the preview, calls onRemove once and moves focus to Choose image.
+  - id: announced
+    rule: A chosen image is announced politely.
+  - id: uploading-waits
+    rule: While uploading a Spinner is shown, the group is busy and neither button does anything.
+  - id: disabled-inert
+    rule: A disabled field ignores drops and its buttons are disabled.
+  - id: frame
+    rule: The preview is a square of size.imagePreview, round with shape circle.
+
+mustNot:
+  - Upload the file or change it (resize, crop, convert).
+  - Make the preview the only way to choose an image.
+  - Clear the stored image when a new file is refused.
+  - Keep object addresses of replaced previews in memory.
+
+platforms:
+  react:
+    element: div
+    notes: The preview from URL.createObjectURL, revoked when replaced and on unmount; the hidden input and the drop handlers are shared with FileUpload.
+  angular:
+    notes: The same as React with the shared parts of FileUpload.
+  react-native:
+    notes: No drop; Choose image calls the filePicker adapter with the image types (an image picker module of the app). The uri of the file is the preview.
+  swiftui:
+    implementation:
+      - { library: PhotosUI, api: "PhotosPicker(selection:matching: .images) + .dropDestination" }
+  compose:
+    implementation:
+      - { library: Android, api: "ActivityResultContracts.PickVisualMedia(ImageOnly)" }
+  figma:
+    componentSetName: ImageUpload
+    stateAxis: [empty, filled, dragOver, uploading, invalid, disabled]
+    textProps: [label, description, errorMessage]
+    unsupportedProps: [src, accept, maxSize, uploading, required]
+
+adapters:
+  filePicker:
+    description: Opens the platform's image picker and returns the picked file (empty when cancelled).
+    params:
+      accept: { type: list, items: string }
+      multiple: { type: boolean }
+    returns: files
+    fallback: The platform's built-in picker (web input type file, iOS PhotosPicker, Android photo picker). React Native has none, the button stays disabled without the adapter.
+
+conformance:
+  - id: names
+    title: The group is named by the label and the empty field offers Choose image.
+    covers: [named-group]
+    given: { label: Profile photo }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: row, value: group }
+      - { expect: accessibleName, target: row, value: Profile photo }
+      - { expect: accessibleName, target: choose, value: Choose image }
+      - { expect: present, target: remove, value: false }
+      - { expect: present, target: icon, value: true }
+
+  - id: stored
+    title: A stored image offers Change image and Remove.
+    covers: [named-group]
+    given: { label: Profile photo, src: test-image-ok }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: state, name: filled, active: true }
+      - { expect: accessibleName, target: choose, value: Change image }
+      - { expect: accessibleName, target: remove, value: Remove }
+
+  - id: choose
+    title: A chosen image is shown at once, reported and announced.
+    covers: [preview-at-once, announced]
+    given: { label: Profile photo }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: chooseFiles, target: choose, files: [test-file-image] }
+      - { expect: event, name: onImageSelect, times: 1 }
+      - { expect: state, name: filled, active: true }
+      - { expect: present, target: image, value: true }
+      - { expect: announced, text: Image selected, politeness: polite }
+
+  - id: drop
+    title: An image dropped on the preview is chosen, two are refused.
+    covers: [same-checks]
+    given: { label: Profile photo }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drop, target: preview, files: [test-file-image] }
+      - { expect: event, name: onImageSelect, times: 1 }
+      - { do: drop, target: preview, files: [test-file-image, test-file-text] }
+      - { expect: event, name: onImageReject, times: 1, with: { reason: count } }
+      - { expect: event, name: onImageSelect, times: 1 }
+
+  - id: reject
+    title: A refused file is explained and the stored image stays.
+    covers: [same-checks]
+    given: { label: Profile photo, src: test-image-ok }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: chooseFiles, target: choose, files: [test-file-text] }
+      - { expect: event, name: onImageReject, times: 1, with: { reason: type } }
+      - { expect: event, name: onImageSelect, times: 0 }
+      - { expect: state, name: rejected, active: true }
+      - { expect: state, name: filled, active: true }
+
+  - id: remove
+    title: Remove empties the preview and focus goes to Choose image.
+    covers: [remove]
+    given: { label: Profile photo, src: test-image-ok }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: remove }
+      - { expect: event, name: onRemove, times: 1 }
+      - { expect: state, name: empty, active: true }
+      - { expect: present, target: remove, value: false }
+      - { expect: focused, target: choose }
+
+  - id: uploading
+    title: While uploading the group is busy and the buttons wait.
+    covers: [uploading-waits]
+    given: { label: Profile photo, src: test-image-ok, uploading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: spinner, value: true }
+      - { expect: attribute, target: row, name: busy, value: true }
+      - { do: press, target: remove }
+      - { expect: event, name: onRemove, times: 0 }
+
+  - id: disabled
+    title: A disabled field ignores drops.
+    covers: [disabled-inert]
+    given: { label: Profile photo, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drop, target: preview, files: [test-file-image] }
+      - { expect: event, name: onImageSelect, times: 0 }
+      - { expect: attribute, target: choose, name: disabled, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens-square
+    title: The preview is a square with the control radius (also applies to Figma).
+    covers: [frame]
+    given: { label: Logo, shape: square, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: preview, property: width, value: "{size.imagePreview.md}" }
+      - { expect: style, target: preview, property: radius, value: "{radius.control.md}" }
+
+  - id: tokens-circle
+    title: The round preview has the full radius (also applies to Figma).
+    covers: [frame]
+    given: { label: Profile photo, shape: circle, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, target: preview, property: height, value: "{size.imagePreview.lg}" }
+      - { expect: style, target: preview, property: radius, value: "{radius.full}" }

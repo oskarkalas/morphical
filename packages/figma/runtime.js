@@ -214,6 +214,7 @@ function mfApply(node, st, inh) {
       case 'width': case 'height': break; // after insertion into the parent (mfSizing)
       case 'maxWidth': if (mfIsTok(v)) node.setBoundVariable('maxWidth', mfVar(mfTok(v))); break;
       case 'minWidth': if (mfIsTok(v)) node.setBoundVariable('minWidth', mfVar(mfTok(v))); break;
+      case 'minHeight': if (mfIsTok(v)) node.setBoundVariable('minHeight', mfVar(mfTok(v))); break;
       case 'opacity': if (mfIsTok(v)) node.setBoundVariable('opacity', mfVar(mfTok(v))); break;
       case 'shadow': if (mfIsTok(v)) node.effectStyleId = MF.effect[mfTok(v).replace(/\./g, '/')].id; break;
       case 'focusRing':
@@ -594,6 +595,7 @@ function mfRead(node, prop) {
     case 'iconSize': { const ic = (node.type === 'FRAME' && mfIconOf(node)) || node; return tok(mfBound(ic, 'width')); }
     case 'maxWidth': return tok(mfBound(node, 'maxWidth'));
     case 'minWidth': return tok(mfBound(node, 'minWidth'));
+    case 'minHeight': return tok(mfBound(node, 'minHeight'));
     case 'opacity': return tok(mfBound(node, 'opacity'));
     case 'typography': { if (node.type !== 'TEXT' && 'findAllWithCriteria' in node) node = node.findAllWithCriteria({ types: ['TEXT'] })[0] || node; const s = node.type === 'TEXT' && node.textStyleId ? Object.values(MF.text).find((x) => x.id === node.textStyleId) : null; return s ? '{typography.' + s.name.replace(/\//g, '.') + '}' : 'none'; }
     case 'shadow': { const s = node.effectStyleId ? Object.values(MF.effect).find((x) => x.id === node.effectStyleId) : null; return s ? '{' + s.name.replace(/\//g, '.') + '}' : 'none'; }

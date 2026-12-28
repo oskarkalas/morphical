@@ -1,0 +1,469 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-07
+name: MultiSelect
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Selection of several options from a drop-down list, shown in the field as removable tags or as a count.
+description: >
+  For choosing several of about 5 to 30 known options: assignees, categories, regions. The field looks like a Select
+  (SEL-05); its list is a Listbox (SEL-08) with multiple selection that stays open while the user picks. The chosen
+  options are shown in the field as RemovableChips (DAT-05) that wrap onto more lines, or with display count as one
+  text ("3 selected") that keeps the height, for filters and tables. Up to about five options are better as a
+  CheckboxGroup (SEL-02), free values are TagsInput (FRM-16), one value is a Select. Filtering the list by typing
+  follows as a minor version.
+rationale: Choosing several values needs a list that does not close after each one and a field that shows what was chosen without opening it, and a chip inside a button cannot be operated, so the chips stand beside the trigger.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - SEL-05   # Select – the look and keyboard of the trigger
+  - OVL-01   # Popover – the panel
+  - SEL-08   # Listbox – multiple selection
+  - DAT-05   # RemovableChip – the chosen options
+  - PRI-12   # Pressable – the trigger
+  - PRI-15   # Icon – chevron
+  - BHV-12   # LiveAnnouncer – removed options
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+  field:
+    role: container
+    description: The field frame with the chips and the trigger. A press anywhere outside a chip opens the list.
+  tagList:
+    parent: field
+    role: container
+    presentWhen: { display: tags, $state: filled }
+    description: The list of chosen options, named by the label.
+  tag:
+    parent: tagList
+    role: control
+    composes: DAT-05
+    repeat: true
+    description: A RemovableChip for each chosen option, in the order of the list.
+  trigger:
+    parent: field
+    role: control
+    composes: PRI-12
+    description: Fills the rest of the row; carries the placeholder or the count and the chevron.
+    change: fixed
+    rationale: The trigger carries the comboBox role, the name and the expanded state; the chips are beside it, never inside.
+  valueText:
+    parent: trigger
+    role: text
+    description: The placeholder without a selection, the count with display count, otherwise empty.
+  chevron:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+    description: Panel with the list, as wide as the field.
+  listbox:
+    parent: popover
+    role: container
+    composes: SEL-08
+    description: The Listbox with selectionMode multiple.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  children:
+    type: node
+    required: true
+    description: Items (key, text, optionally disabled) as in Listbox.
+  selectedKeys:
+    type: list
+    items: string
+    description: Controlled selection.
+    controllable: { defaultProp: defaultSelectedKeys, changeEvent: onSelectionChange }
+  defaultSelectedKeys:
+    type: list
+    items: string
+    default: []
+  display:
+    type: enum
+    values: [tags, count]
+    default: tags
+    description: How the chosen options are shown in the field.
+  placeholder:
+    type: string
+    description: Text shown with no selection.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onSelectionChange:
+    payload: { keys: value }
+    description: The whole selection after an option was chosen, unchosen or its chip removed, in the order of the list.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+
+variants:
+  axes: [display, size]
+
+states:
+  filled:
+    from: SEL-07
+    priority: 5
+    description: At least one option is chosen.
+  selected:
+    from: BHV-09
+    priority: 8
+    description: The option in the list is chosen (drawn by the Listbox).
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+    description: The trigger has keyboard focus.
+  open:
+    from: SEL-07
+    priority: 18
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focusVisible]
+
+behaviors:
+  - id: BHV-12
+    description: Announces a removed option politely.
+
+visual:
+  base:
+    field:
+      minHeight: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      paddingY: "{space.1}"
+      gap: "{space.1}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      width: fill
+    tagList:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      wrap: wrap
+    trigger:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.control.$size.gap}"
+      width: fill
+    valueText:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.subtle}"
+    chevron:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+    popover:
+      paddingX: "{space.0}"
+      paddingY: "{space.1}"
+  states:
+    filled:
+      valueText:
+        foreground: "{color.fg.default}"
+    hover:
+      field:
+        borderColor: "{color.border.strong}"
+    focusVisible:
+      field:
+        focusRing: "{focus.ring.default}"
+    invalid:
+      field:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      field:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: comboBox
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space, ArrowDown, ArrowUp]
+      action: On the trigger opens the list with focus on the first chosen option, otherwise the first.
+    - keys: [Enter, Space]
+      action: In the list chooses or unchooses the option; the list stays open.
+    - keys: [Escape]
+      action: Closes the list and returns focus to the trigger; the choices stay.
+    - keys: [Tab]
+      action: Closes the list and moves on.
+    - keys: [Backspace, Delete]
+      action: On the remove button of a chip removes it.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+    - name: invalid
+      value: true
+      target: trigger
+      when: { invalid: true }
+    - name: required
+      value: true
+      target: trigger
+      when: { required: true }
+    - name: disabled
+      value: true
+      target: trigger
+      when: { disabled: true }
+    - name: multiSelectable
+      value: true
+      target: listbox
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The trigger is a comboBox named by the label whose value reads the chosen texts ("Design, Code"), or with display
+    count the count. The chips are a list before it, each with a remove button named with its text. Removing announces
+    "Design removed"; focus then goes to the next chip, the previous one or the trigger.
+
+fixture:
+  description: >
+    Four items as in Listbox: Apple (apple), Banana (banana, disabled), Lemon (lemon) and Date (date), and a focusable
+    element after the field. removeX is the remove button of the chip of X. Closing waits 1000 ms.
+  parts:
+    items: The four items.
+    optApple: Item Apple.
+    optBanana: Item Banana, disabled.
+    optLemon: Item Lemon.
+    optDate: Item Date.
+    removeApple: Remove button of the chip Apple.
+    removeLemon: Remove button of the chip Lemon.
+    after: Focusable element after the field.
+
+invariants:
+  - id: trigger-named
+    rule: The trigger has the comboBox role, the label as its name and an expanded state that matches the open list; the list is multiSelectable.
+  - id: stays-open
+    rule: Choosing or unchoosing an option reports the whole selection once and keeps the list open.
+  - id: list-order
+    rule: The selection and the chips are in the order of the list, not of choosing.
+  - id: chips-removable
+    rule: The remove button of a chip unchooses its option without opening the list; focus goes to the next chip, the previous one or the trigger, and the removal is announced.
+  - id: chips-outside-trigger
+    rule: The chips are never inside the trigger.
+    verifiedBy: review
+  - id: count
+    rule: With display count there are no chips and the trigger shows the localized count.
+  - id: close-keeps
+    rule: Escape closes the list, keeps the choices and returns focus to the trigger.
+  - id: disabled-options
+    rule: A disabled option cannot be chosen.
+  - id: controlled-from-outside
+    rule: A controlled selection changes only from outside.
+  - id: disabled-inert
+    rule: A disabled field does not open and its chips cannot be removed.
+  - id: field-look
+    rule: The frame looks like a Select, is at least as high as one and grows with the chips.
+
+mustNot:
+  - Close the list after each choice.
+  - Nest the remove buttons in the trigger.
+  - Report only the changed option; the event always carries the whole selection.
+  - Reimplement the list; it is a Listbox (SEL-08) in a Popover (OVL-01).
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "Popover (OVL-01) with Listbox (SEL-08) selectionMode multiple" }
+    notes: aria-describedby or the value text of the trigger carries the chosen texts.
+  angular:
+    notes: The same composition as Select with the list in multiple mode.
+  react-native:
+    notes: The list opens like in Select; a chosen row carries checked. Done by pressing outside or Android back.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Button + .popover with List(selection: Set)" }
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "ExposedDropdownMenuBox with checkable DropdownMenuItems, FlowRow of chips" }
+  figma:
+    componentSetName: MultiSelect
+    stateAxis: [filled, hover, focusVisible, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [children, selectedKeys, defaultSelectedKeys, required]
+
+conformance:
+  - id: role-and-name
+    title: The trigger is a collapsed comboBox named by the label.
+    covers: [trigger-named]
+    given: { label: Fruit, children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: trigger, value: comboBox }
+      - { expect: accessibleName, target: trigger, value: Fruit }
+      - { expect: attribute, target: trigger, name: expanded, value: false }
+      - { do: press, target: trigger }
+      - { expect: attribute, target: trigger, name: expanded, value: true }
+      - { expect: attribute, target: listbox, name: multiSelectable, value: true }
+
+  - id: choose-several
+    title: Options are chosen one after another with the list open, in the order of the list.
+    covers: [stays-open, list-order]
+    given: { label: Fruit, children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: optLemon }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [lemon] } }
+      - { do: press, target: optApple }
+      - { expect: event, name: onSelectionChange, times: 2, with: { keys: [apple, lemon] } }
+      - { expect: state, target: optApple, name: selected, active: true }
+      - { expect: present, target: optDate, value: true }
+      - { do: press, target: optLemon }
+      - { expect: event, name: onSelectionChange, times: 3, with: { keys: [apple] } }
+
+  - id: disabled-option
+    title: A disabled option cannot be chosen.
+    covers: [disabled-options]
+    given: { label: Fruit, children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: optBanana }
+      - { expect: event, name: onSelectionChange, times: 0 }
+
+  - id: remove-chip
+    title: Removing a chip unchooses the option, moves focus to the next chip and does not open the list.
+    covers: [chips-removable]
+    given: { label: Fruit, children: items, defaultSelectedKeys: [apple, lemon] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: removeApple }
+      - { do: press, target: removeApple }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [lemon] } }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: focused, target: removeLemon }
+      - { expect: announced, text: Apple removed, politeness: polite }
+
+  - id: remove-last-chip
+    title: After the last chip focus goes to the trigger.
+    covers: [chips-removable]
+    given: { label: Fruit, children: items, defaultSelectedKeys: [apple] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: removeApple }
+      - { do: keyDown, key: Delete }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [] } }
+      - { expect: focused, target: trigger }
+
+  - id: count
+    title: With display count there are no chips.
+    covers: [count]
+    given: { label: Fruit, children: items, defaultSelectedKeys: [apple, lemon], display: count }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: tagList, value: false }
+      - { expect: present, target: valueText, value: true }
+      - { expect: state, name: filled, active: true }
+
+  - id: escape
+    title: Escape closes the list and keeps the choice.
+    covers: [close-keeps]
+    given: { label: Fruit, children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: trigger }
+      - { do: keyDown, key: Enter }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [apple] } }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onSelectionChange, times: 1 }
+      - { expect: present, target: listbox, value: false }
+      - { expect: focused, target: trigger }
+
+  - id: controlled
+    title: A controlled selection changes only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Fruit, children: items, selectedKeys: [apple] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: removeApple }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [] } }
+      - { expect: present, target: removeApple, value: true }
+      - { do: setProps, props: { selectedKeys: [] } }
+      - { expect: present, target: removeApple, value: false }
+
+  - id: disabled
+    title: A disabled field does not open and its chips stay.
+    covers: [disabled-inert]
+    given: { label: Fruit, children: items, defaultSelectedKeys: [apple], disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: press, target: removeApple }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The frame looks like a field of the size (also applies to Figma).
+    covers: [field-look]
+    given: { label: Fruit, children: items, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: field, property: minHeight, value: "{size.control.md.height}" }
+      - { expect: style, target: field, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: chevron, property: iconSize, value: "{size.icon.md}" }

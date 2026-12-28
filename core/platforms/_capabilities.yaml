@@ -35,3 +35,6 @@ filePicker:
 dragging:
   description: Dragging inside the app with a pointer or a finger (reordering, resizing), measured against real element positions.
   actions: [drag]
+pasting:
+  description: Text pasted from the clipboard into a field in one step.
+  actions: [paste]

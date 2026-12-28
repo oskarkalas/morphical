@@ -130,6 +130,7 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 | `size.tag.sm / md` | tag height (20, 24 px), one step above the badge so a leading icon fits, Tag; md is also the small FilterChip height; independent of density |
 | `size.switch.sm / md / lg .width / .height / .thumb` | switch track and thumb (sm 28 × 16, md 36 × 20, lg 44 × 24 px; thumb 12, 16, 20 px = track height minus `border.width.thick` on each side), Switch, independent of density |
 | `size.progressCircle.sm / md / lg .diameter / .stroke` | progress ring diameter and stroke width (sm 16 / 2, md 32 / 3, lg 48 / 4 px), ProgressCircle; sm equals `size.icon.sm`; independent of density |
+| `size.imagePreview.sm / md / lg` | side of the preview (64, 96, 160 px), ImageUpload; independent of density |
 | `size.sparkline.sm / md / lg .width / .height` | sparkline default width and height (sm 64 × 16, md 96 × 32, lg 128 × 48 px), Sparkline; `fullWidth` replaces the width; independent of density |
 | `motion.distance.sm` | slide distance in a transition (8 px) |
 | `gesture.slop`, `gesture.swipe.distance / velocity` | gesture thresholds (BHV-24) where the platform has no recognizer of its own: movement before a pan starts (8 px), minimum swipe travel (32 px) and speed (0.3 px/ms); native targets use the system values; independent of the seed and of density |

@@ -24,12 +24,21 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Abstract role `toolbar` (web and React Native toolbar; not applicable on iOS and Android).
 - Tokens `density.<density>.control.*` (control sizes of all three densities, for DensityProvider) and `size.fab.*`.
 
+- E4 specs with guardrails (catalog ◐): PinInput (FRM-12), MaskedInput (FRM-13), PhoneInput (FRM-14), CurrencyInput
+  (FRM-15), TagsInput (FRM-16), InlineEdit (FRM-18), ImageUpload (FRM-23) and MultiSelect (SEL-07).
+- Scenario action `paste` with the capability `pasting` (React, Angular and React Native harness), visual property
+  `minHeight`, tokens `size.imagePreview.*` and the abstract icon `pencil`.
+- `core/data/calling-codes.json`: calling codes and trunk prefixes by country for PhoneInput, vendored from the
+  libphonenumber metadata with `tools/vendor-calling-codes.mjs` and generated as `callingCodes.ts` for
+  React, Angular and React Native.
+
 ### Fixed
 
 - React: a Toast whose action is a Morphical Button closes after the action. The button stops the click from bubbling, so
   the toast stayed open.
 - React Native: Toast and ToastProvider respect the safe area; the icon of EmptyState and ErrorState is drawn in the size
   the spec gives.
+- React Native contracts: a prop of type list can have a default value (the generated code did not typecheck).
 - Figma: paints carry the color of their variable instead of a black placeholder, which stayed visible when the same
   variable was assigned again.
 - Token CSS: `[data-theme]` sets only the tokens that differ between modes, a nested theme no longer resets the rest.

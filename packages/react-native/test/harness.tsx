@@ -174,6 +174,11 @@ export async function mount(
       await user.press(e);
       await settle();
     },
+    // Replaces the whole text (the user event of the testing library), which is a paste into an empty or fully selected field.
+    async paste(t: Target, text: string) {
+      await user.paste(el(t), text);
+      await settle();
+    },
     // The picker the target opens returns the named test files (the test picker plugged in at mount).
     async chooseFiles(t: Target, files: string[]) {
       if (!options.filePicker) throw new Error('chooseFiles needs the test picker (mount option filePicker).');

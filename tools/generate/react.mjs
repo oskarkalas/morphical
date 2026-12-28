@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   CTX, loadSpecs, getSpec, inputHash, tokenIndex, cssVar, kebab, camel, pascal,
-  rootClass, partClass, dataAttr, writeFile, GENERATED_HEADER,
+  rootClass, partClass, dataAttr, writeFile, writeDataModules, GENERATED_HEADER,
   getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs } from './lib.mjs';
 
 // Translation of abstract roles and states to WAI-ARIA is in the profile core/platforms/react.yaml (D8).
@@ -64,6 +64,8 @@ export function styleDecls(prop, value, { forTest = false } = {}) {
       return simple('block-size');
     case 'minWidth':
       return tok ? [['min-inline-size', v()]] : [];
+    case 'minHeight':
+      return tok ? [['min-block-size', v()]] : [];
     case 'maxWidth':
       return tok ? [['max-inline-size', v()]] : value === 'none' ? [['max-inline-size', 'none']] : [];
     case 'iconSize':
@@ -391,6 +393,7 @@ export function stepCode(spec, st, platform = PLATFORM()) {
       case 'tab': return `await h.tab(${st.shift ? 'true' : ''});`;
       case 'keyDown': return `await h.key(${JSON.stringify(st.key)});`;
       case 'type': return `await h.type(${JSON.stringify(st.text)});`;
+      case 'paste': return `await h.paste(${T}, ${JSON.stringify(st.text)});`;
       case 'hover': return `await h.hover(${T}, ${JSON.stringify(st.pointer ?? 'mouse')});`;
       case 'unhover': return `await h.unhover(${T});`;
       case 'pointerDown': return `await h.pointer('down', ${T}, ${JSON.stringify(st.pointer ?? 'mouse')});`;
@@ -510,6 +513,7 @@ export function generateReact() {
     if (!spec.anatomy) continue; // behaviors have no output of their own, components use them
     written.push(writeFile(`${PKG}/src/generated/${spec.name}.css`, componentCss(spec)));
     written.push(writeFile(`${PKG}/src/generated/${spec.name}.contract.ts`, componentContract(spec)));
+    written.push(...writeDataModules(PKG, spec.name));
     const i = impl.get(id);
     if (!i) { report.missing.push(id); continue; }
     report.ok.push(id);

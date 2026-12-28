@@ -1,0 +1,392 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-15
+name: CurrencyInput
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A NumberInput for an amount of money, with the currency shown in the frame or chosen from a list, and decimals by the currency.
+description: >
+  For an amount the user enters: a price, a transfer, a budget. It is a NumberInput (FRM-10) without the step buttons:
+  the amount is grouped and rounded for the locale when the field is left, with as many decimals as the currency has
+  (two for EUR, none for JPY). With one currency its code stands at the end of the frame; with several (currencies) a
+  compact Select (SEL-05) takes its place. Changing the currency never converts the amount. The value is a number in
+  the main unit (12.5 = 12.50 EUR) and the currency is reported separately. Showing an amount is FormattedNumber
+  (TYP-13).
+rationale: An amount without its currency is meaningless and its decimals depend on it, so the amount and the currency live in one field and the component never converts between them.
+
+dependsOn:
+  - FRM-10   # NumberInput – parsing, formatting, commit
+  - SEL-05   # Select – the currency list
+  - BHV-02   # ControllableState
+  - BHV-14   # I18n – currency names and decimals
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-10
+    description: The NumberInput with its label, frame, error and helper text, without the step buttons.
+    change: fixed
+    rationale: Parsing, rounding and committing stay the NumberInput's.
+  inputWrapper:
+    role: container
+    description: The field frame with the amount and the currency in a row.
+  input:
+    parent: inputWrapper
+    role: control
+    description: The amount, aligned to the end so decimals line up under each other.
+  currencyCode:
+    parent: inputWrapper
+    role: text
+    presentWhen: { currencies: null }
+    a11yHidden: true
+    description: The code of the only currency (EUR).
+  divider:
+    parent: inputWrapper
+    role: decoration
+    a11yHidden: true
+    presentWhen: { currencies: { not: null } }
+    description: A thin line between the amount and the currency list.
+  currencySelect:
+    parent: inputWrapper
+    role: control
+    composes: SEL-05
+    presentWhen: { currencies: { not: null } }
+    description: The Select's trigger without its own frame, showing the code and a chevron.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: number
+    description: Controlled amount in the main unit. null = empty.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: number
+    default: null
+  currency:
+    type: string
+    description: ISO 4217 code of the amount.
+    controllable: { defaultProp: defaultCurrency, changeEvent: onCurrencyChange }
+  defaultCurrency:
+    type: string
+    default: EUR
+  currencies:
+    type: list
+    items: string
+    default: null
+    description: ISO 4217 codes to choose from, in the order of the app. Without it the currency is fixed.
+  min:
+    type: number
+    default: null
+    description: Lowest amount; 0 forbids negative amounts.
+  max:
+    type: number
+    default: null
+  currencyLabel:
+    type: string
+    default: null
+    description: Name of the currency list. Without it the localized "Currency".
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+  placeholder:
+    type: string
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { value: number }
+    description: A committed amount (blur, Enter, an arrow key), rounded to the decimals of the currency; null when cleared.
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+  onCurrencyChange:
+    payload: { currency: string }
+    description: The user chose another currency. The amount is not converted.
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+  focused:
+    from: BHV-01
+    priority: 20
+  readOnly:
+    when: { readOnly: true }
+    priority: 25
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focused]
+
+behaviors:
+  - id: BHV-02
+    description: The amount and the currency, each controlled or not.
+  - id: BHV-14
+    description: Parsing, formatting and currency names in the resolved locale.
+    config: { locale: $locale }
+
+visual:
+  base:
+    input:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      textAlign: end
+      width: fill
+    currencyCode:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.muted}"
+    divider:
+      width: "{border.width.thin}"
+      height: "{size.icon.$size}"
+      background: "{color.border.default}"
+    currencySelect:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      gap: "{space.1}"
+      direction: horizontal
+      align: center
+      width: hug
+
+a11y:
+  role: spinButton
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowUp, ArrowDown]
+      action: Changes the amount by one main unit, like NumberInput.
+    - keys: [Enter]
+      action: Commits the typed amount (and submits the form, FRM-01).
+    - keys: [Tab]
+      action: Moves from the amount to the currency list, when there is one.
+  attributes:
+    - name: valueNow
+      value: $value
+      target: input
+    - name: invalid
+      value: true
+      target: input
+      when: { invalid: true }
+    - name: disabled
+      value: true
+      target: currencySelect
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The amount is a spin button named by the label; its value text is the amount with the name of the currency
+    ("12.50 euros"), so the code in the frame is hidden. The list is a comboBox named Currency whose rows read the code
+    and the name ("CZK, Czech koruna").
+
+fixture:
+  description: An amount field and a focusable element after it. With currencies [EUR, CZK, JPY] the rows are optEUR, optCZK and optJPY.
+  parts:
+    optCZK: The row CZK in the list.
+    optJPY: The row JPY in the list.
+    after: Focusable element after the field.
+
+invariants:
+  - id: amount-named
+    rule: The amount has the spinButton role, the label as its name and the amount as valueNow.
+  - id: decimals-by-currency
+    rule: A committed amount is rounded to the decimals of the currency (EUR 2, JPY 0).
+  - id: commit-not-keystroke
+    rule: Typing does not call onChange; leaving the field or Enter does, once.
+  - id: never-converts
+    rule: Choosing a currency calls onCurrencyChange and leaves the amount; onChange fires only when the new currency has fewer decimals and the amount had to be rounded.
+  - id: list-only-with-choice
+    rule: Without currencies the code is plain text and the amount is the only tab stop; with them the list follows the amount.
+  - id: controlled-currency
+    rule: A controlled currency changes only from outside.
+  - id: disabled-inert
+    rule: A disabled field disables the amount and the list, Tab skips both.
+  - id: locale-format
+    rule: The amount is shown and parsed in the locale, a pasted currency sign or code is ignored.
+    verifiedBy: review
+
+mustNot:
+  - Convert the amount between currencies.
+  - Report the amount as formatted text or in the smallest unit.
+  - Draw step buttons; amounts are typed.
+  - Assume two decimals for every currency.
+
+platforms:
+  react:
+    notes: The NumberInput with format decimal and the fraction digits from Intl.NumberFormat(currency).resolvedOptions(); Intl.DisplayNames type currency for the names.
+  angular:
+    notes: The same Intl calls; the currency is the Select part without its frame.
+  react-native:
+    notes: keyboardType decimal-pad (number-pad without decimals); Intl.DisplayNames needs a polyfill on Hermes, without it the list shows the codes.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TextField(value:format: .number.precision) + Menu; Locale.Currency" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "BasicTextField with KeyboardType.Decimal, java.util.Currency.defaultFractionDigits" }
+  figma:
+    componentSetName: CurrencyInput
+    stateAxis: [hover, focused, readOnly, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [value, defaultValue, currency, defaultCurrency, currencies, min, max, currencyLabel, locale]
+
+conformance:
+  - id: amount
+    title: The amount is a spin button named by the label with the amount as its value.
+    covers: [amount-named]
+    given: { label: Price, defaultValue: 12.5, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: input, value: spinButton }
+      - { expect: accessibleName, target: input, value: Price }
+      - { expect: attribute, target: input, name: valueNow, value: 12.5 }
+
+  - id: decimals-eur
+    title: An amount in euros is rounded to cents on leaving the field.
+    covers: [decimals-by-currency, commit-not-keystroke]
+    given: { label: Price, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "9.996" }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: blur, target: input }
+      - { expect: event, name: onChange, times: 1, with: { value: 10 } }
+
+  - id: decimals-jpy
+    title: An amount in yen has no decimals.
+    covers: [decimals-by-currency]
+    given: { label: Price, defaultCurrency: JPY, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "1200.4" }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 1, with: { value: 1200 } }
+
+  - id: choose-currency
+    title: Choosing a currency keeps the amount.
+    covers: [never-converts]
+    given: { label: Price, defaultValue: 12.5, currencies: [EUR, CZK, JPY], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: currencySelect, value: Currency }
+      - { do: press, target: currencySelect }
+      - { do: press, target: optCZK }
+      - { expect: event, name: onCurrencyChange, times: 1, with: { currency: CZK } }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: attribute, target: input, name: valueNow, value: 12.5 }
+
+  - id: fewer-decimals
+    title: A currency without decimals rounds the amount and reports it.
+    covers: [never-converts, decimals-by-currency]
+    given: { label: Price, defaultValue: 12.4, currencies: [EUR, CZK, JPY], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: currencySelect }
+      - { do: press, target: optJPY }
+      - { expect: event, name: onCurrencyChange, times: 1, with: { currency: JPY } }
+      - { expect: event, name: onChange, times: 1, with: { value: 12 } }
+
+  - id: one-currency
+    title: With one currency the code is text and Tab leaves the field.
+    covers: [list-only-with-choice]
+    given: { label: Price, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: currencyCode, value: true }
+      - { expect: present, target: currencySelect, value: false }
+      - { do: focus, target: input }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tab-to-list
+    title: With several currencies Tab goes from the amount to the list.
+    covers: [list-only-with-choice]
+    given: { label: Price, currencies: [EUR, CZK, JPY], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: tab }
+      - { expect: focused, target: currencySelect }
+
+  - id: controlled-currency
+    title: A controlled currency only reports the choice.
+    covers: [controlled-currency]
+    given: { label: Price, defaultValue: 12.4, currency: EUR, currencies: [EUR, CZK, JPY], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: currencySelect }
+      - { do: press, target: optJPY }
+      - { expect: event, name: onCurrencyChange, times: 1, with: { currency: JPY } }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: attribute, target: input, name: valueNow, value: 12.4 }
+
+  - id: disabled
+    title: A disabled field is skipped with its list.
+    covers: [disabled-inert]
+    given: { label: Price, currencies: [EUR, CZK, JPY], disabled: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: currencySelect, name: disabled, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The amount is aligned to the end and the code is muted (also applies to Figma).
+    given: { label: Price, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: input, property: textAlign, value: end }
+      - { expect: style, target: currencyCode, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, target: currencyCode, property: typography, value: "{typography.body.md}" }

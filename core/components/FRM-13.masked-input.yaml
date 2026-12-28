@@ -1,0 +1,304 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-13
+name: MaskedInput
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A TextField that groups the typed characters by a fixed pattern (a card number, an IBAN, a postal code) and reports the value without the separators.
+description: >
+  For a value of a known shape that people read in groups: a card number, an IBAN, a postal code, a tax number. The
+  mask describes the shape: # is a digit, A a letter, * a letter or a digit, any other character is a separator the
+  field adds itself. The user types or pastes the characters with or without separators; the value reported by onChange
+  has none, together with whether it is complete. The mask helps with typing, it does not validate: a checksum or an
+  existing account is checked by the app. A short code drawn in cells is a PinInput (FRM-12), a phone number a
+  PhoneInput (FRM-14), a number a NumberInput (FRM-10) and a date a DateField (DTM-03).
+rationale: Grouped characters are easier to check against a card or a letter, but the separators must never get into the data or fight with paste and deletion, so one component owns both.
+
+dependsOn:
+  - FRM-06   # TextField – the field, label, states
+  - BHV-02   # ControllableState
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-04   # Sizing
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-06
+    description: The TextField with its label, frame, error and helper text.
+    change: fixed
+    rationale: The mask changes what is typed, never the field around it.
+  inputWrapper:
+    role: container
+    description: The TextField's frame.
+  input:
+    parent: inputWrapper
+    role: control
+    description: The TextField's input with the grouped text.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  mask:
+    type: string
+    required: true
+    description: "The pattern: # digit, A letter, * letter or digit, anything else a separator (\"#### #### #### ####\", \"### ##\")."
+    change: fixed
+    rationale: The meaning of the three characters is the contract of every mask in the app.
+  uppercase:
+    type: boolean
+    default: false
+    description: Turns letters into capitals (IBAN, licence plate).
+  value:
+    type: string
+    description: Controlled value without separators.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+    default: ""
+  placeholder:
+    type: string
+    description: An example in the shape of the mask ("1234 5678 9012 3456").
+  autoComplete:
+    type: string
+    description: Autocomplete value (cc-number, postal-code). WCAG 1.3.5.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { value: string, complete: boolean }
+    description: The characters without separators and whether every place of the mask is filled. Not called when nothing was accepted.
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+  focused:
+    from: BHV-01
+    priority: 20
+  readOnly:
+    when: { readOnly: true }
+    priority: 25
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focused]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange with the value without separators.
+
+visual:
+  base:
+    input:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+
+a11y:
+  role: textField
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Backspace, Delete]
+      action: Deletes the nearest character in that direction; a separator is passed over, never a stop.
+  attributes:
+    - name: invalid
+      value: true
+      target: input
+      when: { invalid: true }
+    - name: readOnly
+      value: true
+      target: input
+      when: { readOnly: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The field is a plain text field. Say the expected shape in the description ("16 digits"), not only by the
+    placeholder. The caret keeps its place among the characters when separators appear before it. The keyboard is
+    numeric when the mask has only digits.
+
+fixture:
+  description: A masked field and a focusable element after it.
+  parts:
+    after: Focusable element after the field.
+
+invariants:
+  - id: value-without-separators
+    rule: onChange reports only the characters the user entered, never the separators, with complete true when the mask is full.
+  - id: filter-by-place
+    rule: A character that does not fit its place in the mask is dropped, as is everything past its end; nothing accepted means no onChange.
+  - id: paste-any-form
+    rule: Pasting works with and without separators and is one change.
+  - id: delete-over-separator
+    rule: Backspace after a separator deletes the character before it.
+  - id: controlled-from-outside
+    rule: A controlled field shows only the value from outside.
+  - id: read-only
+    rule: A read-only field can be focused but not changed.
+  - id: grouped-text
+    rule: The shown text is the value with the separators of the mask; a separator appears only once a character follows it, and the caret keeps its place.
+    verifiedBy: review
+
+mustNot:
+  - Put the separators into the value.
+  - Fill the empty places with underscores or other characters.
+  - Validate the value or show an error by itself.
+  - Use a mask where the shape differs between users (names, phone numbers, dates, amounts).
+
+platforms:
+  react:
+    element: input
+    notes: Format in onChange from the raw characters and restore the caret by the number of characters before it in a layout effect.
+  angular:
+    notes: The same algorithm on the input event of the TextField's input.
+  react-native:
+    notes: Controlled TextInput; onChangeText gives the whole text, so the raw value is computed from it and a deleted separator deletes the character before it.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TextField(text:) with a Binding that formats, or TextField(value:format:) with a ParseableFormatStyle" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "BasicTextField(state) with InputTransformation and OutputTransformation" }
+  figma:
+    componentSetName: MaskedInput
+    stateAxis: [hover, focused, readOnly, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [mask, uppercase, value, defaultValue, autoComplete]
+
+conformance:
+  - id: role-and-name
+    title: The field is a text field named by the label.
+    given: { label: Card number, mask: "#### #### #### ####" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: input, value: textField }
+      - { expect: accessibleName, target: input, value: Card number }
+
+  - id: typing
+    title: Typing reports the characters without separators and completes the mask.
+    covers: [value-without-separators, filter-by-place]
+    given: { label: Postal code, mask: "### ##" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "11000" }
+      - { expect: event, name: onChange, times: 5, with: { value: "11000", complete: true } }
+      - { do: type, text: "9" }
+      - { expect: event, name: onChange, times: 5 }
+
+  - id: wrong-character
+    title: A letter in the place of a digit is dropped.
+    covers: [filter-by-place]
+    given: { label: Postal code, mask: "### ##" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: x }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: type, text: "1" }
+      - { expect: event, name: onChange, times: 1, with: { value: "1", complete: false } }
+
+  - id: paste-grouped
+    title: Pasting with separators gives the same value as without them.
+    covers: [paste-any-form, value-without-separators]
+    given: { label: Card number, mask: "#### #### #### ####" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "4111-1111 1111 1111" }
+      - { expect: event, name: onChange, times: 1, with: { value: "4111111111111111", complete: true } }
+
+  - id: paste-uppercase
+    title: With uppercase pasted letters become capitals.
+    covers: [paste-any-form]
+    given: { label: IBAN, mask: "AA## #### ####", uppercase: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: cz6508000000 }
+      - { expect: event, name: onChange, times: 1, with: { value: CZ6508000000, complete: true } }
+
+  - id: backspace-over-separator
+    title: Backspace deletes the character before the separator.
+    covers: [delete-over-separator]
+    given: { label: Postal code, mask: "### ##", defaultValue: "1100" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: "110", complete: false } }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 2, with: { value: "11", complete: false } }
+
+  - id: controlled
+    title: A controlled field keeps the value from outside.
+    covers: [controlled-from-outside]
+    given: { label: Postal code, mask: "### ##", value: "11" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "0" }
+      - { expect: event, name: onChange, times: 1, with: { value: "110" } }
+      - { do: type, text: "5" }
+      - { expect: event, name: onChange, times: 2, with: { value: "115" } }
+
+  - id: read-only
+    title: A read-only field can be focused but not changed.
+    covers: [read-only]
+    given: { label: Postal code, mask: "### ##", defaultValue: "11000", readOnly: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: attribute, target: input, name: readOnly, value: true }
+
+  - id: tokens
+    title: The text has the body typography of the size (also applies to Figma).
+    given: { label: Card number, mask: "#### #### #### ####", size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: input, property: typography, value: "{typography.body.md}" }

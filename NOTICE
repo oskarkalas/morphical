@@ -12,3 +12,6 @@ your own product, fork or service without prior written permission.
 You may show the official "Built with Morphical" badge, unchanged, in any of the
 shapes, sizes and themes that Morphical generates (`morphical badge`, see
 docs/brand.md), to say that your product was designed or built with Morphical.
+
+core/data/calling-codes.json is derived from the metadata of Google libphonenumber,
+Copyright The Libphonenumber Authors, licensed under the Apache License, Version 2.0.
