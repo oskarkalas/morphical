@@ -328,6 +328,7 @@ The component still sees an uncanceled `click` on the link.
 | `resize` | viewport narrow 360, medium 768, wide 1280 px (height 800), back to wide after the test |
 | `scroll` | page scroll: `intoView` to the center, `outOfView` past the target, `nearTop`/`nearBottom`/`nearStart`/`nearEnd` to the edge with an 8 px margin |
 | `drop` | `dragenter`, `dragover` and `drop` on the target with a `DataTransfer` carrying the named test files |
+| `drag` | synthetic pointer events: down on the target (a mouse also focuses it), 12 moves one frame apart to the center of `onto` or to the viewport edge (`toward`), then up and the click a browser sends, or a pointer cancel. The harness keeps the pointer capture itself for that time (`setPointerCapture` ignores synthetic pointers): events go to the capturing element, for touch to the one it started on, otherwise to the element under the pointer. After `release: hold` a `pointerUp` step releases it where it is |
 | `unmount` | the component leaves the tree (`unmountComponent`), the scene stays; overlays and layers must disappear with it |
 | `chooseFiles` | a real click on the target; for its duration the harness replaces `HTMLInputElement.prototype.click` and `showPicker`, so a file input opened by the target gets the named test files and fires `input` and `change` instead of the system dialog (the test fails when the target opens no file input) |
 

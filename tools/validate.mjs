@@ -257,7 +257,8 @@ function checkInternal(f, s, kind) {
     sc.steps.forEach((st, i) => {
       const ws = `${w}.steps[${i}]`;
       if (st.target && !isTarget(st.target)) err(f, `${ws}: unknown target ${st.target}${isBhv ? ' (not in the fixture)' : ''}`);
-      if (isBhv && !st.target && ['press', 'pointerDown', 'pointerUp', 'pointerLeave', 'pointerCancel', 'hover', 'focus', 'longPress'].includes(st.do)) err(f, `${ws}: in a behavior the action ${st.do} must have a target`);
+      if (isBhv && !st.target && ['press', 'pointerDown', 'pointerUp', 'pointerLeave', 'pointerCancel', 'hover', 'focus', 'longPress', 'drag'].includes(st.do)) err(f, `${ws}: in a behavior the action ${st.do} must have a target`);
+      if (st.onto && !isTarget(st.onto)) err(f, `${ws}: unknown drag destination ${st.onto}`);
       if (st.do === 'setProps') for (const [k, v] of Object.entries(st.props)) { if (!isProp(k)) err(f, `${ws}: unknown ${isBhv ? 'option' : 'prop'} ${k}`); else if (!propValueOk(k, v)) err(f, `${ws}: ${k} cannot have the value ${JSON.stringify(v)}`); }
       if (st.expect === 'event' && !(st.name in events)) err(f, `${ws}: unknown event ${st.name}`);
       if (st.expect === 'state' && !isState(st.name)) err(f, `${ws}: unknown state ${st.name}`);

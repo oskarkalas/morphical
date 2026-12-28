@@ -1,0 +1,431 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: LAY-04
+name: SplitView
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Two panes side by side or above each other with a handle between them that changes their sizes.
+description: >
+  For an editor with a preview, a file tree next to its content, a mail list with a message. The size of the first pane
+  is a percentage of the view; the second pane takes the rest. The handle resizes by dragging, with the arrow keys and by
+  pressing it, which goes through the preset sizes (Resizable, BHV-18). The view fills its container, the panes scroll
+  their own content. More panes are made by nesting. The panes stay side by side at any width: a list and a detail
+  that turn into one column on a phone are a MasterDetail (LAY-05). Collapsing a pane follows as a minor version.
+rationale: >
+  A split pane is a layout people adjust to their work, so its handle must be as reachable as any other control. The
+  handle is one named separator with a value, the same on every platform, instead of a decorated edge.
+
+dependsOn:
+  - BHV-18   # Resizable – the size, drag, keys, presets
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The view, filling its container.
+  startPane:
+    role: slot
+    description: The first pane; its size is the value. Clips and scrolls its content.
+  handle:
+    role: control
+    description: The bar between the panes; it carries the separator role, the name, the value and the focus.
+    change: fixed
+    rationale: One element is dragged, focused and announced.
+  grip:
+    parent: handle
+    role: decoration
+    a11yHidden: true
+    description: The short rounded line in the middle that shows the bar can be moved.
+  endPane:
+    role: slot
+    description: The second pane; takes the remaining space. Clips and scrolls its content.
+
+props:
+  start:
+    type: node
+    required: true
+    description: Content of the first pane (left or top).
+  end:
+    type: node
+    required: true
+    description: Content of the second pane.
+  label:
+    type: string
+    required: true
+    description: Accessible name of the handle, what it resizes ("File list width").
+    change: fixed
+    rationale: Without a name a screen reader announces only a separator and a number.
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    description: horizontal = panes side by side, vertical = one above the other.
+  value:
+    type: number
+    description: Controlled size of the first pane in percent of the view.
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: number
+    default: 50
+    description: Initial size and the size a press on the handle returns to.
+  min:
+    type: number
+    default: 20
+  max:
+    type: number
+    default: 80
+  step:
+    type: number
+    default: 5
+    description: Percent an arrow key moves the handle by.
+  disabled:
+    type: boolean
+    default: false
+    description: The sizes are fixed; the handle stays as a divider.
+
+events:
+  onValueChange:
+    payload: { value: number }
+    description: The size changed (continuously while dragging).
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onValueCommit:
+    payload: { value: number }
+    description: The final size after a drag, a key or a press; the place to store it.
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [orientation]
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+  focusVisible:
+    from: BHV-01
+    priority: 15
+  resizing:
+    from: BHV-18
+    priority: 20
+    description: The handle is being dragged (isResizing).
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focusVisible, resizing]
+
+behaviors:
+  - id: BHV-18
+    config: { orientation: $orientation, value: $value, defaultValue: $defaultValue, min: $min, max: $max, step: $step, isDisabled: $disabled }
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: stretch
+      width: fill
+      height: fill
+    handle:
+      direction: horizontal
+      align: center
+      justify: center
+      background: "{color.bg.muted}"
+      transition: "{motion.transition.fast}"
+    grip:
+      radius: "{radius.full}"
+      background: "{color.border.strong}"
+      transition: "{motion.transition.fast}"
+  variants:
+    - when: { orientation: horizontal }
+      parts:
+        handle:
+          width: "{space.2}"
+          height: fill
+        grip:
+          width: "{size.track.sm}"
+          height: "{size.target.min}"
+    - when: { orientation: vertical }
+      parts:
+        root:
+          direction: vertical
+        handle:
+          width: fill
+          height: "{space.2}"
+        grip:
+          width: "{size.target.min}"
+          height: "{size.track.sm}"
+  states:
+    hover:
+      grip:
+        background: "{color.intent.primary.solid.bg}"
+    focusVisible:
+      handle:
+        focusRing: "{focus.ring.default}"
+    resizing:
+      grip:
+        background: "{color.intent.primary.solid.bg}"
+    disabled:
+      grip:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: separator
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowRight, ArrowLeft]
+      action: Moves the handle one step toward the arrow.
+      when: { orientation: horizontal }
+    - keys: [ArrowDown, ArrowUp]
+      action: Moves the handle one step toward the arrow.
+      when: { orientation: vertical }
+    - keys: [Home, End]
+      action: Sets the first pane to min or max.
+    - keys: [Enter]
+      action: Next preset size (default, max, min).
+    - keys: [Escape]
+      action: Cancels a drag in progress.
+  attributes:
+    - name: valueNow
+      value: $value
+      target: handle
+    - name: orientation
+      value: vertical
+      target: handle
+      when: { orientation: horizontal }
+    - name: orientation
+      value: horizontal
+      target: handle
+      when: { orientation: vertical }
+    - name: disabled
+      value: true
+      target: handle
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The separator role, the name and the value belong to the handle. Its orientation is that of the bar: panes side by
+    side have a vertical separator. The announced value is rounded to whole percent and comes with min and max. The bar is
+    thinner than the minimum target, so its pressable area reaches over the panes on both sides. The reading and Tab order
+    is first pane, handle, second pane.
+
+invariants:
+  - id: handle-semantics
+    rule: The handle is a separator named by label, with the size of the first pane as its value and the orientation of the bar.
+  - id: resize-by-drag
+    rule: Dragging the handle resizes the panes between min and max and commits the size once, on release.
+  - id: resize-without-drag
+    rule: Every size between min and max, in steps, is reachable with the keyboard, and a press on the handle goes through the default, max and min.
+    rationale: Dragging must not be the only way (WCAG 2.5.7).
+  - id: cancel-restores
+    rule: Escape during a drag restores the size and commits nothing.
+  - id: controlled-from-outside
+    rule: With value set the panes move only when value changes from outside.
+  - id: disabled-fixed
+    rule: With disabled the sizes cannot be changed and the handle is not a tab stop.
+  - id: layout
+    rule: The handle lies between the panes, which together fill the view; content never overflows a pane.
+  - id: content-kept
+    rule: Resizing never remounts the content of the panes or resets its scroll position and state.
+    verifiedBy: review
+  - id: handle-tokens
+    rule: The bar is bg.muted and space.2 thick, the grip border.strong, in the primary color while hovered or dragged.
+
+mustNot:
+  - Use SplitView for a fixed two-column layout; that is a Grid (PRI-04) or an Inline (PRI-03).
+  - Name the handle by the action or the look ("Drag", "Divider") instead of what it resizes.
+  - Make the pressable area narrower than the minimum target size.
+  - Store the size in pixels.
+
+fixture:
+  description: >
+    The view in an area of 600 × 300 px, away from the edges of the window, with a focusable element after it. The first
+    pane holds the button One, the second the button Two.
+  parts:
+    startContent: Content of the first pane with the button One.
+    endContent: Content of the second pane with the button Two.
+    buttonOne: Button in the first pane.
+    buttonTwo: Button in the second pane.
+    after: Focusable element after the view.
+
+platforms:
+  react:
+    notes: >
+      The handle is a div with role separator, tabindex 0, aria-valuemin, aria-valuemax and aria-controls of the first
+      pane. The size goes to flex-basis through a custom property on the root. The larger pressable area is a pseudo element.
+  angular:
+    notes: start and end follow the namedContent idiom; the handle as on React.
+  react-native:
+    notes: >
+      The handle is a View with accessibilityRole adjustable, accessibilityValue in percent and the actions increment,
+      decrement and activate; hitSlop for the pressable area. The panes are Views with flexBasis in percent.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Custom HStack / VStack with a handle (HSplitView is macOS only); accessibilityAdjustableAction, accessibilityValue" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Row / Column with Modifier.weight and a draggable handle; progressBarRangeInfo and setProgress" }
+  figma:
+    componentSetName: SplitView
+    stateAxis: [hover, focusVisible, resizing, disabled]
+    unsupportedProps: [start, end, label, value, defaultValue, min, max, step]
+    notes: The panes are slots at the default share.
+
+conformance:
+  - id: semantics
+    title: The handle is a named separator with the default size.
+    covers: [handle-semantics]
+    given: { start: startContent, end: endContent, label: File list width }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: handle, value: separator }
+      - { expect: accessibleName, target: handle, value: File list width }
+      - { expect: attribute, target: handle, name: valueNow, value: 50 }
+      - { expect: attribute, target: handle, name: orientation, value: vertical }
+
+  - id: layout-horizontal
+    title: The panes lie on both sides of the handle inside the view.
+    covers: [layout]
+    given: { start: startContent, end: endContent, label: File list width, defaultValue: 30 }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: startPane, relation: before, of: handle }
+      - { expect: geometry, target: endPane, relation: after, of: handle }
+      - { expect: geometry, target: endPane, relation: inside, of: root }
+
+  - id: layout-vertical
+    title: A vertical view has the panes above each other and a horizontal separator.
+    covers: [layout, handle-semantics]
+    given: { start: startContent, end: endContent, label: Preview height, orientation: vertical }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: startPane, relation: above, of: handle }
+      - { expect: geometry, target: endPane, relation: below, of: handle }
+      - { expect: attribute, target: handle, name: orientation, value: horizontal }
+
+  - id: drag-to-limits
+    title: Dragging past the edge stops at max or min and commits once per drag.
+    covers: [resize-by-drag]
+    given: { start: startContent, end: endContent, label: File list width }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handle, toward: end }
+      - { expect: attribute, target: handle, name: valueNow, value: 80 }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: 80 } }
+      - { do: drag, target: handle, toward: start, pointer: touch }
+      - { expect: attribute, target: handle, name: valueNow, value: 20 }
+      - { expect: event, name: onValueCommit, times: 2, with: { value: 20 } }
+
+  - id: escape-cancels
+    title: Escape during a drag restores the size.
+    covers: [cancel-restores]
+    given: { start: startContent, end: endContent, label: File list width }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handle, toward: end, release: hold }
+      - { expect: state, name: resizing, active: true }
+      - { expect: attribute, target: handle, name: valueNow, value: 80 }
+      - { do: keyDown, key: Escape }
+      - { do: pointerUp, target: handle }
+      - { expect: state, name: resizing, active: false }
+      - { expect: attribute, target: handle, name: valueNow, value: 50 }
+      - { expect: event, name: onValueCommit, times: 0 }
+
+  - id: keyboard
+    title: The handle sits between the panes in the Tab order and the keys resize.
+    covers: [resize-without-drag]
+    given: { start: startContent, end: endContent, label: File list width }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: buttonOne }
+      - { do: tab }
+      - { expect: focused, target: handle }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: 55 } }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onValueCommit, times: 1 }
+      - { do: keyDown, key: End }
+      - { expect: attribute, target: handle, name: valueNow, value: 80 }
+      - { do: keyDown, key: Home }
+      - { expect: attribute, target: handle, name: valueNow, value: 20 }
+      - { do: tab }
+      - { expect: focused, target: buttonTwo }
+
+  - id: press-presets
+    title: Presses on the handle go through max, min and the default.
+    covers: [resize-without-drag]
+    given: { start: startContent, end: endContent, label: File list width, defaultValue: 40 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: 80 } }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueCommit, times: 2, with: { value: 20 } }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueCommit, times: 3, with: { value: 40 } }
+
+  - id: controlled
+    title: A controlled view moves only from outside.
+    covers: [controlled-from-outside]
+    given: { start: startContent, end: endContent, label: File list width, value: 30 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueChange, times: 1 }
+      - { expect: attribute, target: handle, name: valueNow, value: 30 }
+      - { do: setProps, props: { value: 60 } }
+      - { expect: attribute, target: handle, name: valueNow, value: 60 }
+
+  - id: disabled-press
+    title: A disabled handle ignores presses and is exposed as disabled.
+    covers: [disabled-fixed]
+    given: { start: startContent, end: endContent, label: File list width, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueChange, times: 0 }
+      - { expect: attribute, target: handle, name: disabled, value: true }
+
+  - id: disabled-tab
+    title: Tab skips a disabled handle and a drag does nothing.
+    covers: [disabled-fixed]
+    given: { start: startContent, end: endContent, label: File list width, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handle, toward: end }
+      - { expect: event, name: onValueChange, times: 0 }
+      - { do: focus, target: buttonOne }
+      - { do: tab }
+      - { expect: focused, target: buttonTwo }
+
+  - id: tokens
+    title: The bar and the grip are bound to tokens (applies to Figma too).
+    covers: [handle-tokens]
+    given: { start: startContent, end: endContent, label: File list width }
+    steps:
+      - { do: render }
+      - { expect: style, target: handle, property: width, value: "{space.2}" }
+      - { expect: style, target: handle, property: background, value: "{color.bg.muted}" }
+      - { expect: style, target: grip, property: width, value: "{size.track.sm}" }
+      - { expect: style, target: grip, property: background, value: "{color.border.strong}" }

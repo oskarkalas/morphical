@@ -1,0 +1,398 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-20
+name: VirtualList
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: An ItemList for hundreds to thousands of rows that keeps only the rows near the visible part in the tree and can load more at its end.
+description: >
+  For contacts, logs, search results or a long history. It is an ItemList (DAT-07) in its own scrolling region
+  (ScrollArea, PRI-11) that fills the container, with the rows virtualized (BHV-19). With hasMore it asks for the next
+  batch when the end comes near, or through a button (InfiniteLoading, BHV-21); the app loads the data and sets
+  loadStatus. A list of a few dozen rows is a plain ItemList; rows with columns are a DataGrid (DAT-16).
+rationale: >
+  A thousand rows in the tree slow every platform down, and hand-made virtualization loses focus, positions and the end
+  of the list. The rows stay those of ItemList, so a list can grow into a virtual one without a change of its look.
+
+dependsOn:
+  - DAT-07   # ItemList – the list and its rows
+  - PRI-11   # ScrollArea – the scrolling region
+  - BHV-19   # Virtualization – rows in the tree
+  - BHV-21   # InfiniteLoading – when to ask for more
+  - FBK-08   # Spinner – loading
+  - ACT-01   # Button – load more, try again
+  - TYP-01   # Text – error message
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-11
+    description: The scrolling region that fills its container, named by label.
+  list:
+    role: container
+    composes: DAT-07
+    description: The list, as long as the whole collection.
+  item:
+    parent: list
+    role: container
+    repeat: true
+    description: A row of the ItemList near the visible part.
+    change: fixed
+    rationale: The row carries its position in the whole collection.
+  footer:
+    role: container
+    presentWhen: { hasMore: true }
+    description: The end of the region after the list, with the state of loading.
+  spinner:
+    parent: footer
+    role: indicator
+    composes: FBK-08
+    presentWhen: { hasMore: true, loadStatus: loading }
+    description: Named by loadingLabel.
+  errorMessage:
+    parent: footer
+    role: text
+    composes: TYP-01
+    presentWhen: { hasMore: true, loadStatus: error }
+  retry:
+    parent: footer
+    role: control
+    composes: ACT-01
+    presentWhen: { hasMore: true, loadStatus: error }
+    description: Button that asks for the failed batch again.
+  loadMore:
+    parent: footer
+    role: control
+    composes: ACT-01
+    presentWhen: { hasMore: true, loadTrigger: manual, loadStatus: idle }
+    description: Button that asks for the next batch.
+
+props:
+  children:
+    type: node
+    required: true
+    description: "All items as in ItemList (ListItem): key, title, optionally description, leading, trailing, href and disabled. The component decides which of them are in the tree."
+  label:
+    type: string
+    required: true
+    description: Accessible name of the region ("Contacts").
+    change: fixed
+    rationale: The region is a focus stop while it overflows, and a virtual list always does.
+  interactive:
+    type: boolean
+    default: false
+    description: Rows are pressable, as in ItemList.
+  dividers:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Text size of the title, as in ItemList.
+  hasMore:
+    type: boolean
+    default: false
+    description: More items can be loaded.
+  loadStatus:
+    type: enum
+    values: [idle, loading, error]
+    default: idle
+    description: State of the last request, set by the app.
+    change: fixed
+  loadTrigger:
+    type: enum
+    values: [auto, manual]
+    default: auto
+    description: auto = asks when the end comes near, manual = the Load more button.
+  loadingLabel:
+    type: string
+    default: Loading more
+  errorLabel:
+    type: string
+    default: Could not load more items.
+  retryLabel:
+    type: string
+    default: Try again
+  loadMoreLabel:
+    type: string
+    default: Load more
+
+events:
+  onAction:
+    description: An interactive row was activated, as in ItemList.
+    payload: { key: key }
+    suppressedWhen: { interactive: false }
+    change: fixed
+  onLoadMore:
+    description: The app should load the next batch and set loadStatus.
+    suppressedWhen: { hasMore: false }
+    change: fixed
+
+variants:
+  axes: [size]
+
+behaviors:
+  - id: BHV-19
+    description: itemCount is the number of items in children.
+  - id: BHV-21
+    config: { hasMore: $hasMore, status: $loadStatus, trigger: $loadTrigger }
+
+visual:
+  base:
+    root:
+      width: fill
+      height: fill
+    list:
+      width: fill
+    footer:
+      direction: vertical
+      align: center
+      gap: "{space.stack.sm}"
+      paddingY: "{space.inset.md}"
+      width: fill
+    errorMessage:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowDown, ArrowUp, PageDown, PageUp, Home, End]
+      action: Scroll the region, as in ScrollArea.
+    - keys: [Tab]
+      action: Moves through the rows' actions and controls; the next rows appear as it goes.
+  attributes:
+    - name: busy
+      value: true
+      target: list
+      when: { loadStatus: loading }
+  notes: >
+    The region has the group role and the name; the list inside has the list role and its rows the listItem role with
+    their position and the size of the collection (all known items). The row with focus stays in the tree while
+    the region scrolls away from it. The start of loading and a failure are announced politely, the loaded rows are not.
+
+fixture:
+  description: >
+    The list in an area 400 px wide and 400 px high (about ten rows) with a focusable element before it. The rows are
+    titled Item 1, Item 2 and so on (keys item-1, item-2…). A wait of 1000 ms after a scrolling key covers smooth scrolling.
+  parts:
+    manyItems: A thousand items.
+    fewItems: Three items, which fit.
+    itemFirst: Row Item 1.
+    itemThird: Row Item 3.
+    itemLast: Row Item 1000.
+    actionFirst: The action of row Item 1 (in an interactive list).
+    before: Focusable element before the list.
+
+invariants:
+  - id: only-near-rows
+    rule: Of a long collection only the rows near the visible part are in the tree; scrolling brings the others, up to the last one.
+  - id: list-semantics
+    rule: The region is a named group with a list of listItem rows, each with its position in the whole collection and the collection's size.
+  - id: focused-row-stays
+    rule: The row that holds focus stays in the tree and keeps focus wherever the region scrolls.
+  - id: short-list-whole
+    rule: Items that fit are all in the tree.
+  - id: rows-as-item-list
+    rule: The rows look and act as in ItemList; a press on an interactive row fires onAction with its key.
+  - id: load-once
+    rule: With hasMore and loadTrigger auto, onLoadMore fires once when the end comes near, not again while loadStatus is loading, and again when the end is still near after it.
+  - id: load-error
+    rule: With loadStatus error the message and the retry button are shown and only the button fires onLoadMore.
+  - id: load-manual
+    rule: With loadTrigger manual only the Load more button fires onLoadMore.
+  - id: load-end
+    rule: Without hasMore there is no footer and nothing is requested.
+  - id: scroll-kept
+    rule: Loaded items appear below without moving the rows in view.
+    verifiedBy: review
+
+mustNot:
+  - Give the rows a look of their own; they are ItemList's rows.
+  - Let the list grow with its content instead of scrolling in its container.
+  - Use VirtualList for a short list or as the scrolling of the whole page.
+  - Announce every loaded row.
+  - Fix the height of the rows.
+
+platforms:
+  react:
+    notes: >
+      children are elements, so only the descriptions of all rows are created, not their content; the rows in the tree
+      sit in an element of the full length. aria-setsize and aria-posinset on every row.
+  angular:
+    notes: >
+      The items are ng-template items (a template is not rendered until it is in the window), unlike ItemList's projected
+      elements, which always exist.
+  react-native:
+    implementation:
+      - { library: react-native, api: "FlatList with ListFooterComponent, onEndReached, windowSize 3" }
+    notes: The FlatList is the scrolling region itself, not nested in a ScrollView.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "List or ScrollView with LazyVStack; onAppear of the last rows" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "LazyColumn with items(key = …) and a footer item" }
+  figma:
+    componentSetName: VirtualList
+    unsupportedProps: [children, label, interactive, dividers, size, hasMore, loadStatus, loadTrigger]
+    notes: Only the footer by loadStatus; the rows are ListItem instances (DAT-07).
+
+conformance:
+  - id: only-near-rows
+    title: Of a thousand rows the last one is not in the tree, each knows its position.
+    covers: [only-near-rows, list-semantics]
+    given: { children: manyItems, label: Contacts }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: list, value: list }
+      - { expect: role, target: itemFirst, value: listItem }
+      - { expect: present, target: itemFirst, value: true }
+      - { expect: present, target: itemLast, value: false }
+      - { expect: attribute, target: itemFirst, name: positionInSet, value: 1 }
+      - { expect: attribute, target: itemFirst, name: setSize, value: 1000 }
+
+  - id: scroll-to-end
+    title: The region is a named focus stop and End brings the last row.
+    covers: [only-near-rows, list-semantics]
+    given: { children: manyItems, label: Contacts }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, value: true }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Contacts }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: itemLast, value: true }
+      - { expect: attribute, target: itemLast, name: positionInSet, value: 1000 }
+      - { expect: present, target: itemFirst, value: false }
+
+  - id: focused-row-stays
+    title: The focused row stays in the tree after scrolling to the end.
+    covers: [focused-row-stays]
+    given: { children: manyItems, label: Contacts, interactive: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: actionFirst }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: itemLast, value: true }
+      - { expect: focused, target: actionFirst }
+
+  - id: short
+    title: Three rows are all in the tree without a footer.
+    covers: [short-list-whole, load-end]
+    given: { children: fewItems, label: Contacts }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: itemFirst, value: true }
+      - { expect: present, target: itemThird, value: true }
+      - { expect: present, target: footer, value: false }
+      - { expect: event, name: onLoadMore, times: 0 }
+
+  - id: row-action
+    title: A press on an interactive row fires onAction with its key.
+    covers: [rows-as-item-list]
+    given: { children: manyItems, label: Contacts, interactive: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: itemFirst }
+      - { expect: event, name: onAction, times: 1, with: { key: item-1 } }
+
+  - id: load-near-end
+    title: Nothing is requested at the top, one batch at the end.
+    covers: [load-once]
+    given: { children: manyItems, label: Contacts, hasMore: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: event, name: onLoadMore, times: 0 }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 1 }
+      - { do: setProps, props: { loadStatus: loading } }
+      - { do: keyDown, key: Home }
+      - { do: wait, ms: 1000 }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 1 }
+
+  - id: load-until-filled
+    title: A list that does not fill its area asks at once and again after each batch.
+    covers: [load-once]
+    given: { children: fewItems, label: Contacts, hasMore: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: scroll, target: itemThird, to: intoView }
+      - { expect: event, name: onLoadMore, times: 1 }
+      - { do: setProps, props: { loadStatus: loading } }
+      - { do: setProps, props: { loadStatus: idle } }
+      - { expect: event, name: onLoadMore, times: 2 }
+
+  - id: loading
+    title: Loading shows a named spinner, marks the list busy and is announced.
+    covers: [load-once]
+    given: { children: fewItems, label: Contacts, hasMore: true, loadTrigger: manual }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { loadStatus: loading } }
+      - { expect: role, target: spinner, value: progressBar }
+      - { expect: accessibleName, target: spinner, value: Loading more }
+      - { expect: attribute, target: list, name: busy, value: true }
+      - { expect: present, target: loadMore, value: false }
+      - { expect: announced, text: Loading more, politeness: polite }
+
+  - id: load-error
+    title: After an error only the retry button asks again.
+    covers: [load-error]
+    given: { children: fewItems, label: Contacts, hasMore: true, loadStatus: error }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: errorMessage, value: Could not load more items. }
+      - { expect: event, name: onLoadMore, times: 0 }
+      - { do: press, target: retry }
+      - { expect: event, name: onLoadMore, times: 1 }
+
+  - id: load-manual
+    title: With loadTrigger manual only the button asks.
+    covers: [load-manual]
+    given: { children: fewItems, label: Contacts, hasMore: true, loadTrigger: manual }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: event, name: onLoadMore, times: 0 }
+      - { do: press, target: loadMore }
+      - { expect: event, name: onLoadMore, times: 1 }
+
+  - id: tokens
+    title: The footer is bound to tokens (applies to Figma too).
+    given: { children: fewItems, label: Contacts, hasMore: true, loadStatus: error }
+    steps:
+      - { do: render }
+      - { expect: style, target: footer, property: paddingY, value: "{space.inset.md}" }
+      - { expect: style, target: errorMessage, property: typography, value: "{typography.body.sm}" }
+      - { expect: style, target: errorMessage, property: foreground, value: "{color.fg.muted}" }

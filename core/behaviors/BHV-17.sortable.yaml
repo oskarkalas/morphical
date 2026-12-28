@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-17
+name: Sortable
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Reorders the items of a collection by dragging, with the keyboard or with two presses, previewing the new order until the drop.
+description: >
+  For SortableList (DAT-21), KanbanBoard (DAT-22) and Dashboard grid (LAY-09). DragDrop (BHV-16) whose targets are the
+  positions of the items: the picked up item takes the place of the item it is over and the others shift by one. The
+  order is a controllable list of keys (keys as in CollectionSelection, BHV-09), so a selection survives reordering.
+rationale: >
+  Where exactly an item lands is what sortable lists disagree on. One rule (it takes the place of the item it is over),
+  the same for the pointer, the keyboard and presses, makes the result predictable and testable.
+
+dependsOn:
+  - BHV-16   # DragDrop – pick up, targets, drop, cancel, announcements
+  - BHV-09   # CollectionSelection – items with stable keys
+
+options:
+  order:
+    type: list
+    items: string
+    description: Controlled order, the list of all keys.
+    controllable: { defaultProp: defaultOrder, changeEvent: onOrderChange }
+  defaultOrder:
+    type: list
+    items: string
+    description: Initial order. Without it the order in which the items are given.
+  disabledKeys:
+    type: list
+    items: string
+    description: Items that cannot be picked up. The others still move around them.
+  orientation:
+    type: enum
+    values: [vertical, horizontal]
+    default: vertical
+    change: fixed
+  isDisabled:
+    type: boolean
+    default: false
+    change: fixed
+
+state:
+  isSorting: { type: boolean, description: An item is picked up. }
+  activeKey: { type: key, description: Key of the picked up item. }
+  order: { type: keys, description: "The committed order, without the preview." }
+
+events:
+  onOrderChange:
+    description: An item was dropped at a new position. keys is the whole new order.
+    payload: { keys: value }
+    suppressedWhen: { isDisabled: true }
+    change: fixed
+
+keyboard:
+  - keys: [Enter, Space]
+    action: Picks the focused item up, drops it at the previewed position.
+  - keys: [ArrowDown, ArrowUp]
+    action: Moves the picked up item by one position.
+    when: { orientation: vertical }
+  - keys: [ArrowRight, ArrowLeft]
+    action: Moves the picked up item by one position.
+    when: { orientation: horizontal }
+  - keys: [Home, End]
+    action: Moves the picked up item to the first or last position.
+  - keys: [Escape]
+    action: Cancels and returns the item.
+
+rules:
+  - id: takes-place
+    rule: >
+      The item takes the place of the item under the pointer and the items between the two positions shift by one toward
+      the freed place. Moving the first item onto the third of [a, b, c, d] gives [b, c, a, d].
+  - id: resting-positions
+    rule: The item under the pointer is found by the positions the items had when the item was picked up (adjusted for scrolling), not by the shifted preview.
+    rationale: With shifted positions items of different heights flicker back and forth under a still pointer.
+    verifiedBy: review
+  - id: preview
+    rule: While an item is picked up the others show the resulting order, but the order itself changes only on the drop.
+  - id: one-event
+    rule: A drop at a new position fires onOrderChange once with all keys; a drop at the original position fires nothing.
+  - id: keyboard
+    rule: With the item picked up an arrow along the orientation moves it by one position and stops at the ends without wrapping.
+  - id: press-press
+    rule: A press on a handle and then on another item moves the first to the second's place.
+  - id: cancel
+    rule: Escape or a pointer canceled by the system returns the item and fires nothing.
+  - id: focus-follows
+    rule: After a drop or a cancel focus is on the handle of the moved item, at its new place.
+  - id: disabled-keys
+    rule: Disabled items cannot be picked up.
+  - id: controlled
+    rule: With order set from outside, after the drop the items show order again; the event only reports.
+  - id: announce
+    rule: Every step is announced with the item's name, its position and the count ("Inbox, position 2 of 4").
+  - id: reduced-motion
+    rule: Items shift with {motion.transition.fast}; with reduced motion they change places at once.
+    verifiedBy: review
+  - id: rtl
+    rule: In a horizontal collection the left and right arrows follow the visual direction.
+    verifiedBy: review
+
+mustNot:
+  - Fire onOrderChange while the item is still picked up.
+  - Report the move only by indexes; keys stay valid when the data changes meanwhile.
+  - Wrap from the last position to the first.
+  - Lose focus after the drop.
+
+fixture:
+  description: A vertical list of four items A, B, C and D (keys a, b, c, d), each with a handle.
+  parts:
+    a: Item A.
+    b: Item B.
+    c: Item C.
+    d: Item D.
+    handleA: Handle of item A.
+    handleB: Handle of item B.
+
+platforms:
+  react:
+    notes: The preview through transforms, not by changing the DOM order, so focus and capture stay; the DOM order changes with the committed order.
+  angular:
+    notes: The preview through transforms; after the drop the handle is focused again when moving the node lost focus.
+  react-native:
+    notes: The preview through Animated or Reanimated transforms; accessibilityActions Move up and Move down.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "List with .onMove for a plain list; otherwise DragGesture with an offset preview" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "LazyColumn with Modifier.animateItem and detectDragGestures; customActions for the moves" }
+  figma:
+    notes: Has no effect in Figma.
+
+conformance:
+  - id: drag-takes-place
+    title: Dragging the first item onto the third puts it there.
+    covers: [takes-place, one-event, focus-follows]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleA, onto: c }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [b, c, a, d] } }
+      - { expect: geometry, target: a, relation: below, of: c }
+      - { expect: geometry, target: a, relation: above, of: d }
+      - { expect: focused, target: handleA }
+
+  - id: preview-and-cancel
+    title: During the drag only the preview changes; Escape returns the item.
+    covers: [preview, cancel, focus-follows]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleA, onto: c, release: hold }
+      - { expect: state, name: isSorting, active: true }
+      - { expect: state, name: order, value: [a, b, c, d] }
+      - { expect: event, name: onOrderChange, times: 0 }
+      - { do: keyDown, key: Escape }
+      - { do: pointerUp, target: c }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOrderChange, times: 0 }
+      - { expect: geometry, target: a, relation: above, of: b }
+      - { expect: focused, target: handleA }
+
+  - id: keyboard
+    title: Space, two arrows and Space move the item by two positions.
+    covers: [keyboard, one-event, announce]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: handleA }
+      - { do: keyDown, key: Space }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: announced, text: position 2 of 4, politeness: polite }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onOrderChange, times: 0 }
+      - { do: keyDown, key: Space }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [b, c, a, d] } }
+
+  - id: no-change
+    title: An arrow past the edge and a drop at the original place fire nothing.
+    covers: [keyboard, one-event]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: handleA }
+      - { do: keyDown, key: Space }
+      - { do: keyDown, key: ArrowUp }
+      - { do: keyDown, key: Space }
+      - { expect: state, name: isSorting, active: false }
+      - { expect: event, name: onOrderChange, times: 0 }
+
+  - id: press-press
+    title: A press on a handle and on another item reorder.
+    covers: [press-press]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handleA }
+      - { do: press, target: b }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [b, a, c, d] } }
+
+  - id: disabled-item
+    title: A disabled item cannot be picked up.
+    covers: [disabled-keys]
+    given: { disabledKeys: [b] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handleB }
+      - { expect: state, name: isSorting, active: false }
+      - { do: drag, target: handleB, onto: d }
+      - { expect: event, name: onOrderChange, times: 0 }
+
+  - id: controlled
+    title: A controlled order changes only from outside.
+    covers: [controlled]
+    given: { order: [a, b, c, d] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handleA }
+      - { do: press, target: b }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [b, a, c, d] } }
+      - { expect: state, name: order, value: [a, b, c, d] }
+      - { do: setProps, props: { order: [b, a, c, d] } }
+      - { expect: state, name: order, value: [b, a, c, d] }

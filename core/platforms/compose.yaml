@@ -76,3 +76,5 @@ semantics:
     modal: { na: "A dialog in Compose is a modal window, the state is not set." }
     multiSelectable: { na: "Android has no multi-select list state." }
     orientation: { na: "Android has no list orientation state." }
+    positionInSet: { untestable: "Android carries it in CollectionItemInfo, the harness does not read it yet." }
+    setSize: { untestable: "Android carries it in CollectionInfo of the list, the harness does not read it yet." }

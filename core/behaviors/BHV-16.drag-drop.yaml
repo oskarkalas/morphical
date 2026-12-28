@@ -1,0 +1,247 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-16
+name: DragDrop
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Moves an item to a drop target by dragging, with the keyboard or with two presses, announcing every step to screen readers.
+description: >
+  For Sortable (BHV-17), KanbanBoard (DAT-22) and Scheduler (DTM-12). A source has a key and a type, a target says which
+  types it accepts. One operation has three ways in: drag the handle and release over a target; pick up with Enter or
+  Space, choose a target with the arrows and drop with Enter or Space; or press the handle and then press a target.
+  The behavior only reports the result, the component moves the data. Files dragged from the operating system are not
+  part of it (FileUpload, FRM-22), neither is dragging between windows.
+rationale: >
+  Drag and drop is usually added for the mouse first and never finished for anyone else. Picking up, choosing a target,
+  dropping and canceling are one model here, so the pointer, the keyboard, touch and screen readers share the same steps.
+
+dependsOn:
+  - BHV-01   # Interactions – press versus drag, focus on the handle
+  - BHV-12   # LiveAnnouncer – picked up, over a target, dropped, canceled
+
+options:
+  activation:
+    type: enum
+    values: [immediate, longPress]
+    default: immediate
+    description: >
+      When a touch starts a drag. immediate = after the slop ({gesture.slop}), for a dedicated handle; longPress = after a
+      long press, when the whole item is the source and a plain swipe must scroll. A mouse always starts after the slop.
+  isDisabled:
+    type: boolean
+    default: false
+    change: fixed
+
+state:
+  isDragging: { type: boolean, description: "An item is picked up, by any of the three ways." }
+  draggedKey: { type: key, description: Key of the picked up item. }
+  targetKey: { type: key, description: The target the item would drop on now. }
+
+events:
+  onDragStart:
+    description: An item was picked up.
+    payload: { key: key }
+    suppressedWhen: { isDisabled: true }
+  onDrop:
+    description: The item was dropped on a target that accepts it.
+    payload: { key: key, targetKey: key }
+    suppressedWhen: { isDisabled: true }
+    change: fixed
+  onDragEnd:
+    description: The operation ended, after onDrop or with canceled true when nothing was dropped.
+    payload: { key: key, canceled: boolean }
+    suppressedWhen: { isDisabled: true }
+
+keyboard:
+  - keys: [Enter, Space]
+    action: On a handle picks the item up; with an item picked up drops it on the current target.
+  - keys: [ArrowDown, ArrowRight]
+    action: Next target that accepts the item (with an item picked up).
+  - keys: [ArrowUp, ArrowLeft]
+    action: Previous target that accepts the item (with an item picked up).
+  - keys: [Escape]
+    action: Cancels; the item stays where it was.
+
+rules:
+  - id: pointer-drop
+    rule: Dragging starts after the slop; a release over a target that accepts the item fires onDrop once, then onDragEnd with canceled false.
+  - id: accepts
+    rule: A target that does not accept the item's type never becomes the current target, and a release over it or outside every target cancels.
+  - id: keyboard
+    rule: >
+      Enter or Space on a handle picks the item up and focus stays on the handle; arrows go through the accepting
+      targets in reading order without wrapping, Enter or Space drops, Escape cancels.
+  - id: press-press
+    rule: >
+      A press on a handle without dragging picks the item up; a press on an accepting target then drops it there, a press
+      on the same handle or outside every accepting target cancels.
+    rationale: Moving must be possible with a single pointer without dragging (WCAG 2.5.7), also with a screen reader on touch.
+  - id: drag-is-not-press
+    rule: The release that ends a drag never picks an item up again and never activates what lies under it.
+  - id: cancel
+    rule: Escape, a pointer canceled by the system or a picked up item that disappears end the operation without onDrop, with onDragEnd canceled true.
+  - id: one-at-a-time
+    rule: At most one item is picked up in the window; picking up another one cancels the first.
+    verifiedBy: review
+  - id: announce
+    rule: Picking up, a change of target, dropping and canceling are announced politely; the names of the item and the target are part of the message.
+  - id: disabled
+    rule: With isDisabled nothing can be picked up.
+  - id: tab-cancels
+    rule: Tab with an item picked up by the keyboard cancels and then moves focus as usual.
+    verifiedBy: review
+  - id: long-press
+    rule: With activation longPress a touch that moves before the long press scrolls and picks nothing up.
+    verifiedBy: review
+  - id: autoscroll
+    rule: Dragging near the edge of a scrollable area scrolls it, faster closer to the edge; keyboard targets are scrolled into view.
+    verifiedBy: review
+
+mustNot:
+  - Use the browser's native drag and drop; it does not work with touch and cannot be styled or announced reliably.
+  - Make a dragged item reachable only by a pointer drag.
+  - Change the data before the drop; the component may only preview the result.
+  - Use color alone to show the current target.
+  - Capture a touch before the drag starts, blocking the page scroll.
+
+fixture:
+  description: >
+    Two sources with their handles, Card (key card, type card) and Note (key note, type note), and three targets in
+    reading order: Trash (key trash, accepts note), Today (key today) and Later (key later, both accept card).
+  parts:
+    handleCard: Handle of the source Card, named “Move Card”.
+    handleNote: Handle of the source Note.
+    trash: Target that does not accept a card.
+    today: Target that accepts a card.
+    later: Target that accepts a card.
+    outside: Empty area outside every target.
+
+platforms:
+  react:
+    notes: >
+      Pointer events with setPointerCapture; targets are found from the pointer's coordinates and the measured
+      rectangles, not from enter and leave events (the capture suppresses them). A library that covers the rules may be
+      used (dnd-kit with its keyboard sensor); react-aria useDrag and useDrop rest on the native drag and drop.
+  angular:
+    notes: The same pointer event model in directives; without the CDK DragDrop, which has no keyboard alternative.
+  react-native:
+    notes: >
+      PanResponder on the handle (long press through Pressable), positions from measureInWindow; the picked up item in an
+      absolutely positioned layer. The press-press way and accessibilityActions serve screen readers.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "LongPressGesture sequenced before DragGesture; .draggable / .dropDestination only between apps" }
+    notes: accessibilityAction(named:) for the moves; UIAccessibility drag descriptors where the system offers them.
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "detectDragGestures / detectDragGesturesAfterLongPress; positions from onGloballyPositioned" }
+    notes: customActions in semantics for the moves.
+  figma:
+    notes: Has no effect in Figma; the picked up look is a state variant of the component.
+
+conformance:
+  - id: drag-to-target
+    title: Releasing over an accepting target drops once and picks nothing up again.
+    covers: [pointer-drop, drag-is-not-press]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleCard, onto: today }
+      - { expect: event, name: onDrop, times: 1, with: { key: card, targetKey: today } }
+      - { expect: event, name: onDragEnd, times: 1, with: { key: card, canceled: false } }
+      - { expect: state, name: isDragging, active: false }
+
+  - id: drag-to-refusing-target
+    title: A target that does not accept the item cancels.
+    covers: [accepts]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleCard, onto: trash }
+      - { expect: event, name: onDrop, times: 0 }
+      - { expect: event, name: onDragEnd, times: 1, with: { key: card, canceled: true } }
+
+  - id: escape-during-drag
+    title: Escape cancels a drag and the following release drops nothing.
+    covers: [cancel]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleCard, onto: today, release: hold }
+      - { expect: state, name: targetKey, value: today }
+      - { do: keyDown, key: Escape }
+      - { expect: state, name: isDragging, active: false }
+      - { do: pointerUp, target: today }
+      - { expect: event, name: onDrop, times: 0 }
+      - { expect: event, name: onDragEnd, times: 1, with: { canceled: true } }
+
+  - id: touch-canceled
+    title: A touch drag canceled by the system drops nothing.
+    covers: [cancel]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleCard, onto: today, pointer: touch, release: cancel }
+      - { expect: event, name: onDrop, times: 0 }
+      - { expect: state, name: isDragging, active: false }
+
+  - id: keyboard
+    title: Space picks up, arrows go through accepting targets, Space drops.
+    covers: [keyboard, accepts]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: handleCard }
+      - { do: keyDown, key: Space }
+      - { expect: event, name: onDragStart, times: 1, with: { key: card } }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: state, name: targetKey, value: today }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: state, name: targetKey, value: later }
+      - { expect: focused, target: handleCard }
+      - { do: keyDown, key: Space }
+      - { expect: event, name: onDrop, times: 1, with: { key: card, targetKey: later } }
+
+  - id: press-press
+    title: A press on the handle and a press on a target move the item.
+    covers: [press-press]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handleCard }
+      - { expect: state, name: isDragging, active: true }
+      - { do: press, target: later }
+      - { expect: event, name: onDrop, times: 1, with: { key: card, targetKey: later } }
+
+  - id: press-outside
+    title: A press outside the targets cancels.
+    covers: [press-press, cancel]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handleCard }
+      - { do: press, target: outside }
+      - { expect: event, name: onDrop, times: 0 }
+      - { expect: event, name: onDragEnd, times: 1, with: { canceled: true } }
+
+  - id: announced
+    title: Picking up names the item for screen readers.
+    covers: [announce]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handleCard }
+      - { expect: announced, text: Card, politeness: polite }
+
+  - id: disabled
+    title: A disabled behavior picks nothing up.
+    covers: [disabled]
+    given: { isDisabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handleCard }
+      - { do: drag, target: handleCard, onto: today }
+      - { expect: event, name: onDragStart, times: 0 }
+      - { expect: event, name: onDrop, times: 0 }

@@ -78,3 +78,5 @@ semantics:
     modal: { untestable: "XCUITest does not read accessibilityViewIsModal." }
     multiSelectable: { na: "iOS has no multi-select list state." }
     orientation: { na: "iOS has no list orientation state." }
+    positionInSet: { na: "iOS has no position in a set; VoiceOver derives it from the list." }
+    setSize: { na: "iOS has no set size; VoiceOver derives it from the list." }

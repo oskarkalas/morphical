@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-19
+name: Virtualization
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Keeps only the items near the visible part of a long collection in the tree, without losing focus, positions or the item count.
+description: >
+  For VirtualList (DAT-20), DataGrid (DAT-16) and MessageList (COM-02), from hundreds of items up. The scrolling stays
+  native and the scrollable length matches the whole collection. Items may have different sizes: an unmeasured item is
+  estimated from the measured ones and corrected when it appears. A short collection does not need it.
+rationale: >
+  Virtualization trades memory for a list of quiet failures: focus lost with its row, "item 3 of 12" in a list of a
+  thousand, a jumping scrollbar. The contract names them, so a fast list stays a correct one.
+
+dependsOn: []
+
+options:
+  itemCount:
+    type: integer
+    required: true
+    description: Number of items in the whole collection.
+  orientation:
+    type: enum
+    values: [vertical, horizontal]
+    default: vertical
+    change: fixed
+
+state:
+  firstIndex: { type: number, description: "Index of the first item in the tree, from 0 (not counting a kept focused item)." }
+  lastIndex: { type: number, description: Index of the last item in the tree. }
+
+rules:
+  - id: window
+    rule: >
+      The tree holds the items in the visible part and at most one more visible length on each side; the others are not
+      in the tree.
+  - id: no-gaps
+    rule: After scrolling to any place, by any means, the items of that place appear; the end of the collection is reachable.
+  - id: short-collection
+    rule: A collection that fits is in the tree whole.
+  - id: focused-stays
+    rule: An item that has focus or contains it stays in the tree, wherever the collection scrolls, until focus leaves it.
+    rationale: Removing the focused element throws keyboard and screen reader users back to the start of the page.
+  - id: position-exposed
+    rule: Each item exposes its position and the size of the whole collection to assistive technologies, not its index in the tree.
+  - id: length
+    rule: The scrollable length corresponds to the whole collection from the first render; correcting an estimate never moves the items in view.
+    verifiedBy: review
+  - id: before-paint
+    rule: Items appear before the scrolled frame is painted at normal scrolling speed; a very fast jump may show an empty area for a moment.
+    verifiedBy: review
+  - id: stable-keys
+    rule: Items are identified by key, so inserting or removing items does not remount the others or move the ones in view.
+    verifiedBy: review
+  - id: print-and-find
+    rule: The limits (find in page and printing see only the items in the tree) are stated in the component's documentation.
+    verifiedBy: review
+
+mustNot:
+  - Replace native scrolling with an own one.
+  - Remove the item that holds focus from the tree.
+  - Require a fixed item size.
+  - Reuse one item's state (an open menu, typed text) for another item.
+  - Turn it on for collections of a few dozen items.
+
+fixture:
+  description: A focusable scrolling region that shows about ten rows of a list of itemCount rows, each with a button.
+  parts:
+    region: The scrolling region.
+    row1: The first row.
+    row1000: The thousandth row.
+    button1: The button in the first row.
+
+platforms:
+  react:
+    notes: >
+      Own window from scrollTop, clientHeight and sizes measured by a ResizeObserver, spacers or translated rows inside an
+      element of the full length; overflow-anchor none when the behavior corrects the position itself. A project with
+      @tanstack/react-virtual may use it.
+  angular:
+    notes: The same computation with signals; the CDK virtual scroll viewport needs a fixed item size, so it does not meet the rules.
+  react-native:
+    implementation:
+      - { library: react-native, api: "FlatList (windowSize 3, getItemLayout only for equal sizes)" }
+    notes: FlatList announces the position on Android itself; removeClippedSubviews stays off for rows that take focus.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "List or LazyVStack in a ScrollView" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "LazyColumn / LazyRow with key and contentType" }
+  figma:
+    notes: Has no effect in Figma.
+
+conformance:
+  - id: window
+    title: Of a thousand rows only those near the top are in the tree.
+    covers: [window, position-exposed]
+    given: { itemCount: 1000 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: row1, value: true }
+      - { expect: present, target: row1000, value: false }
+      - { expect: attribute, target: row1, name: positionInSet, value: 1 }
+      - { expect: attribute, target: row1, name: setSize, value: 1000 }
+
+  - id: scroll-to-end
+    title: End shows the last row and the first one leaves the tree.
+    covers: [no-gaps, window]
+    given: { itemCount: 1000 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: region }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: row1000, value: true }
+      - { expect: attribute, target: row1000, name: positionInSet, value: 1000 }
+      - { expect: present, target: row1, value: false }
+
+  - id: focused-stays
+    title: The row with focus stays in the tree after scrolling away.
+    covers: [focused-stays]
+    given: { itemCount: 1000 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: button1 }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: row1000, value: true }
+      - { expect: focused, target: button1 }
+
+  - id: short
+    title: A short list is in the tree whole.
+    covers: [short-collection]
+    given: { itemCount: 3 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: row1, value: true }
+      - { expect: state, name: lastIndex, value: 2 }

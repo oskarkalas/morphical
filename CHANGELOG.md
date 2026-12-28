@@ -13,6 +13,15 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- E2 specs with guardrails (catalog ◐): behaviors DragDrop (BHV-16), Sortable (BHV-17), Resizable (BHV-18),
+  Virtualization (BHV-19) and InfiniteLoading (BHV-21), and the components that use them: SplitView (LAY-04),
+  VirtualList (DAT-20) and SortableList (DAT-21). Reordering and resizing always have a way with the keyboard and with
+  single presses, without dragging.
+- Scenario action `drag` (`onto` a part or `toward` a viewport edge; `release` drop, hold or cancel) with the capability
+  `dragging`, translated for React and Angular; untestable in React Native's Jest, not translated yet for the paused
+  SwiftUI and Compose.
+- Abstract states `positionInSet` and `setSize` for items of a collection that is only partly in the tree (web
+  `aria-posinset` and `aria-setsize`).
 - E1 implementations on React, Angular and React Native (catalog ☑ with Figma, plus FND-18): Blockquote, Mark,
   RelativeTime, ProgressCircle, Meter, Sparkline and Figure; 117 components, React and Angular 704 scenarios full,
   React Native 437 full, 33 partial, 7 N/A, 223 untestable in Node. The React and Angular style probes resolve `fill`
@@ -39,6 +48,7 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Changed
 
+- React Native profile: a `separator` may also be `adjustable` (the movable handle of SplitView).
 - `docs/mcp.md`: setup for Codex (`~/.codex/config.toml`) and Gemini CLI, the project path for clients that start the
   server elsewhere, and which clients need a remote server (ChatGPT, claude.ai).
 

@@ -16,6 +16,7 @@ capabilities:
   geometry: { support: supported, testable: false, reason: "Jest has no layout engine: every element measures 0 × 0." }
   viewport: { support: supported, testable: false, reason: "The Jest preset mocks Dimensions, the layout does not react to a resize." }
   scrolling: { support: supported, testable: false, reason: "Without layout, scroll position and visibility in a ScrollView cannot be verified." }
+  dragging: { support: supported, testable: false, reason: "Without layout there are no positions to drag between; PanResponder and gesture recognizers cannot be driven against real elements in Jest." }
   fileDrop: { support: unsupported, reason: "React Native has no drop target for files from the operating system; files come only from the picker." }
 semantics:
   roles:
@@ -54,7 +55,7 @@ semantics:
     cell: cell
     grid: grid
     gridCell: [cell, button]   # React Native has no grid cell role; a day is a button (or cell) that carries selected
-    separator: separator
+    separator: [separator, adjustable]   # a separator that can be moved (SplitView handle) is adjustable (increment and decrement actions)
     group: group
     article: article
     navigation: navigation
@@ -82,3 +83,5 @@ semantics:
     required: { na: "React Native has no required state, it is carried by the name or a hint." }
     multiSelectable: { na: "React Native has no multi-select list state." }
     orientation: { na: "React Native has no list orientation state." }
+    positionInSet: { na: "React Native has no position in a set; FlatList reports it to TalkBack itself." }
+    setSize: { na: "React Native has no set size; FlatList reports it to TalkBack itself." }

@@ -403,6 +403,7 @@ export function stepCode(spec, st, platform = PLATFORM()) {
       case 'scroll': return `await h.scroll(${T}, ${JSON.stringify(st.to)});`;
       case 'drop': return `await h.drop(${T}, ${JSON.stringify(st.files)});`;
       case 'chooseFiles': return `await h.chooseFiles(${T}, ${JSON.stringify(st.files)});`;
+      case 'drag': return `await h.drag(${T}, ${st.onto ? `{ onto: ${targetExpr(spec, st.onto)} }` : JSON.stringify({ toward: st.toward })}, ${JSON.stringify(st.pointer ?? 'mouse')}, ${JSON.stringify(st.release ?? 'drop')});`;
       default: throw new Error(`${spec.id}: action ${st.do} has no React translation yet.`);
     }
   }

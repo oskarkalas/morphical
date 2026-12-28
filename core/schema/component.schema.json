@@ -655,10 +655,12 @@
         "modal",
         "multiSelectable",
         "orientation",
+        "positionInSet",
         "pressed",
         "readOnly",
         "required",
         "selected",
+        "setSize",
         "valueNow"
       ]
     },
@@ -715,7 +717,7 @@
       "required": ["do"],
       "properties": {
         "do": {
-          "description": "pointerDown/pointerUp/pointerLeave/pointerCancel = individual press phases; pressOutside = press outside the component; type = typing text; unmount = removal from the tree; scroll = scrolling the page so the target ends up in position to; resize = change of viewport width; drop = files dragged from the operating system and dropped on the target; chooseFiles = the user picks files in the platform's file picker opened by the target (the harness supplies the picker's result).",
+          "description": "pointerDown/pointerUp/pointerLeave/pointerCancel = individual press phases; pressOutside = press outside the component; type = typing text; unmount = removal from the tree; scroll = scrolling the page so the target ends up in position to; resize = change of viewport width; drop = files dragged from the operating system and dropped on the target; chooseFiles = the user picks files in the platform's file picker opened by the target (the harness supplies the picker's result); drag = the pointer goes down on the target, moves onto another element (onto) or to the viewport edge (toward) and is released.",
           "enum": [
             "render",
             "unmount",
@@ -738,7 +740,8 @@
             "scroll",
             "resize",
             "drop",
-            "chooseFiles"
+            "chooseFiles",
+            "drag"
           ]
         },
         "target": { "$ref": "#/$defs/target" },
@@ -761,6 +764,18 @@
         "width": {
           "description": "Viewport width (resize). The harness maps it to fixed widths: narrow 360 px, medium 768 px, wide 1280 px.",
           "enum": ["narrow", "medium", "wide"]
+        },
+        "onto": {
+          "description": "Drag destination: the center of this part or scene part, measured when the drag starts.",
+          "$ref": "#/$defs/identifier"
+        },
+        "toward": {
+          "description": "Drag destination without an element: straight to the edge of the viewport in this direction (start/end logical).",
+          "enum": ["start", "end", "up", "down"]
+        },
+        "release": {
+          "description": "How the drag ends: drop = the pointer is released at the destination (default); hold = the pointer stays down there, so the next steps see the drag in progress, until a pointerUp step releases it; cancel = the system takes the pointer (pointer cancel).",
+          "enum": ["drop", "hold", "cancel"]
         }
       },
       "additionalProperties": false,
@@ -771,7 +786,12 @@
         { "if": { "properties": { "do": { "const": "type" } } }, "then": { "required": ["text"] } },
         { "if": { "properties": { "do": { "const": "scroll" } } }, "then": { "required": ["target", "to"] } },
         { "if": { "properties": { "do": { "const": "resize" } } }, "then": { "required": ["width"] } },
-        { "if": { "properties": { "do": { "enum": ["drop", "chooseFiles"] } } }, "then": { "required": ["target", "files"] } }
+        { "if": { "properties": { "do": { "enum": ["drop", "chooseFiles"] } } }, "then": { "required": ["target", "files"] } },
+        {
+          "if": { "properties": { "do": { "const": "drag" } } },
+          "then": { "required": ["target"], "oneOf": [{ "required": ["onto"] }, { "required": ["toward"] }] },
+          "else": { "not": { "anyOf": [{ "required": ["onto"] }, { "required": ["toward"] }, { "required": ["release"] }] } }
+        }
       ]
     },
     "assertion": {

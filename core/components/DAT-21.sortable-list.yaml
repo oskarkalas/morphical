@@ -1,0 +1,430 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-21
+name: SortableList
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A list of rows people put in their own order by dragging a handle, with the keyboard or with two presses.
+description: >
+  For a playlist, priorities, the order of form fields or favorites. The rows are those of ItemList (DAT-07) with a
+  title, an optional description, a leading and a trailing element; each row adds a handle at its end. Dragging the
+  handle, picking up with Space and moving with the arrows, or pressing the handle and then another row all do the same
+  (Sortable, BHV-17). The order is a list of keys. In this version the rows are static (no row action); a list that is
+  only read is an ItemList, columns with cards are a KanbanBoard (DAT-22).
+rationale: >
+  A dedicated handle keeps scrolling by touch and the row's own controls working, and gives the keyboard and screen
+  readers a named button per row, which a list draggable as a whole row cannot offer.
+
+dependsOn:
+  - DAT-07   # ItemList – the list and its rows
+  - BHV-17   # Sortable – order, drag, keys, presses, announcements
+  - PRI-12   # Pressable – the handle
+  - PRI-15   # Icon – grip
+  - FND-01   # Color
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-07   # Elevation – the picked up row
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: DAT-07
+    description: The list.
+  item:
+    role: container
+    repeat: true
+    description: A row of the ItemList, with its content and the handle at the end.
+  handle:
+    parent: item
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: Button at the end of the row that picks it up, named "Reorder" and the row's title.
+    change: fixed
+    rationale: The handle is the one place for the pointer, the keyboard and screen readers.
+  handleIcon:
+    parent: handle
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+    description: The grip icon.
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The items as in ItemList (ListItem): key, title, optionally description, leading and trailing."
+  label:
+    type: string
+    default: null
+    description: Accessible name of the list when no heading above it names it.
+  order:
+    type: list
+    items: string
+    description: Controlled order, the keys of all items.
+    controllable: { defaultProp: defaultOrder, changeEvent: onOrderChange }
+  defaultOrder:
+    type: list
+    items: string
+    description: Initial order. Without it the order of the items in children.
+  disabledKeys:
+    type: list
+    items: string
+    description: Rows that cannot be picked up. The others still move around them.
+  handleLabel:
+    type: string
+    default: Reorder
+    description: Word before the row's title in the name of the handle (localized by the app).
+  dividers:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Text size of the title, as in ItemList.
+  disabled:
+    type: boolean
+    default: false
+    description: Nothing can be reordered; the handles stay visible and disabled.
+
+events:
+  onOrderChange:
+    payload: { keys: value }
+    description: A row was dropped at a new position; keys is the whole new order.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  handleHover:
+    from: PRI-12
+    priority: 10
+    description: The pointer is over the handle.
+  focusVisible:
+    from: PRI-12
+    priority: 15
+    description: The handle has keyboard focus.
+  dragging:
+    from: BHV-17
+    priority: 30
+    description: This row is picked up, by any of the three ways.
+  itemDisabled:
+    from: DAT-21
+    priority: 40
+    description: This row cannot be picked up (disabledKeys or disabled).
+    suppresses: [handleHover, focusVisible, dragging]
+
+behaviors:
+  - id: BHV-17
+    config: { order: $order, defaultOrder: $defaultOrder, disabledKeys: $disabledKeys, orientation: vertical, isDisabled: $disabled }
+
+visual:
+  base:
+    root:
+      width: fill
+    item:
+      width: fill
+      radius: "{radius.sm}"
+      transition: "{motion.transition.fast}"
+    handle:
+      direction: horizontal
+      align: center
+      justify: center
+      width: "{size.control.sm.height}"
+      height: "{size.control.sm.height}"
+      radius: "{radius.control.sm}"
+      foreground: "{color.fg.muted}"
+    handleIcon:
+      iconSize: "{size.icon.sm}"
+  states:
+    handleHover:
+      handle:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    focusVisible:
+      handle:
+        focusRing: "{focus.ring.default}"
+    dragging:
+      item:
+        background: "{color.bg.default}"
+        shadow: "{shadow.md}"
+      handle:
+        foreground: "{color.fg.default}"
+    itemDisabled:
+      handle:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: list
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the rows' own controls and the handles; disabled handles are skipped.
+    - keys: [Enter, Space]
+      action: On a handle picks the row up; with a row picked up drops it.
+    - keys: [ArrowDown, ArrowUp]
+      action: Moves the picked up row by one position.
+    - keys: [Home, End]
+      action: Moves the picked up row to the start or the end.
+    - keys: [Escape]
+      action: Cancels and returns the row.
+  attributes:
+    - name: disabled
+      value: true
+      target: handle
+      when: { $state: itemDisabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The handle is a button named by handleLabel and the row's title. Each step is announced with the title, the position
+    and the count: picked up, moved, dropped, canceled. The handle also offers the moves up and down as actions of the
+    screen reader where the platform has them. The trailing element of the row stays a separate tab stop before the handle.
+
+fixture:
+  description: >
+    Four rows: Inbox (key inbox), Drafts (drafts, description "3 messages"), Archive (archive) and Docs (docs), and a
+    focusable element after the list. A wait of 1000 ms covers the shift of the rows.
+  parts:
+    items: The four rows.
+    itemInbox: Row Inbox.
+    itemDrafts: Row Drafts.
+    itemArchive: Row Archive.
+    itemDocs: Row Docs.
+    handleInbox: Handle of row Inbox.
+    handleDrafts: Handle of row Drafts.
+    handleArchive: Handle of row Archive.
+    after: Focusable element after the list.
+
+invariants:
+  - id: list-semantics
+    rule: The list has the list role, the rows the listItem role, and every row has a handle with the button role named by handleLabel and the row's title.
+  - id: takes-place
+    rule: A dropped row takes the place of the row it is over, the rows between shift by one, and onOrderChange fires once with all keys.
+  - id: three-ways
+    rule: Dragging the handle, the keyboard, and pressing the handle and then another row all reorder with the same result.
+    rationale: Dragging must not be the only way (WCAG 2.1.1, 2.5.7).
+  - id: order-only-on-drop
+    rule: While a row is picked up onOrderChange does not fire; Escape returns the row and fires nothing.
+  - id: focus-stays
+    rule: After a drop and after a cancel focus is on the handle of the moved row.
+  - id: position-announced
+    rule: Picking up and every move are announced with the row's title, its position and the count.
+  - id: disabled-rows
+    rule: A row in disabledKeys, or every row with disabled, cannot be picked up; its handle is exposed as disabled.
+  - id: controlled-from-outside
+    rule: With order set the rows follow only order.
+  - id: scroll-free
+    rule: A touch that starts on a row outside its handle scrolls the page and never drags the row.
+    verifiedBy: review
+  - id: picked-up-look
+    rule: A picked up row is raised by shadow.md on bg.default, not marked by color alone.
+
+mustNot:
+  - Make the whole row draggable instead of the handle.
+  - Show the handle only on hover.
+  - Put the handle inside another control of the row.
+  - Use SortableList for data sorted by a rule (a name, a date); that is a sorted Table or DataGrid.
+
+platforms:
+  react:
+    element: ul
+    notes: Rows as in ItemList with the handle after the trailing element; touch-action none only on the handle; the preview through transforms.
+  angular:
+    notes: The rows are ItemList's item directives in the projected DOM; the new order through the CSS order is not allowed (the reading order would differ), the nodes are moved.
+  react-native:
+    notes: PanResponder on the handle; accessibilityActions Move up and Move down; the list itself is ItemList's View, not a FlatList.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "List with ForEach.onMove and an always active edit mode, or custom rows with DragGesture on the handle" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "LazyColumn with animateItem, detectDragGestures on the handle, customActions" }
+  figma:
+    componentSetName: SortableListItem
+    stateAxis: [handleHover, focusVisible, dragging, itemDisabled]
+    unsupportedProps: [children, label, order, defaultOrder, disabledKeys, handleLabel, dividers, disabled]
+    notes: One row with the handle by size and state; the list is a composed column.
+
+conformance:
+  - id: semantics
+    title: A list of rows with named handles.
+    covers: [list-semantics]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: list }
+      - { expect: role, target: itemInbox, value: listItem }
+      - { expect: role, target: handleInbox, value: button }
+      - { expect: accessibleName, target: handleInbox, value: Reorder Inbox }
+
+  - id: drag
+    title: Dragging the first row onto the third puts it there and keeps focus on its handle.
+    covers: [takes-place, three-ways, focus-stays]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleInbox, onto: itemArchive }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [drafts, archive, inbox, docs] } }
+      - { expect: geometry, target: itemInbox, relation: below, of: itemArchive }
+      - { expect: geometry, target: itemInbox, relation: above, of: itemDocs }
+      - { expect: focused, target: handleInbox }
+      - { expect: state, target: itemInbox, name: dragging, active: false }
+
+  - id: touch-drag-up
+    title: A touch drag moves a row up.
+    covers: [takes-place, three-ways]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleArchive, onto: itemInbox, pointer: touch }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [archive, inbox, drafts, docs] } }
+
+  - id: escape-cancels
+    title: Escape during a drag returns the row.
+    covers: [order-only-on-drop, focus-stays]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleInbox, onto: itemArchive, release: hold }
+      - { expect: state, target: itemInbox, name: dragging, active: true }
+      - { expect: event, name: onOrderChange, times: 0 }
+      - { do: keyDown, key: Escape }
+      - { do: pointerUp, target: itemArchive }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOrderChange, times: 0 }
+      - { expect: geometry, target: itemInbox, relation: above, of: itemDrafts }
+      - { expect: focused, target: handleInbox }
+
+  - id: keyboard
+    title: Space, two arrows and Space move the row and announce its position.
+    covers: [three-ways, position-announced, order-only-on-drop, focus-stays]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: handleInbox }
+      - { do: keyDown, key: Space }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: announced, text: "Inbox, position 2 of 4", politeness: polite }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onOrderChange, times: 0 }
+      - { do: keyDown, key: Space }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [drafts, archive, inbox, docs] } }
+      - { expect: focused, target: handleInbox }
+
+  - id: same-place
+    title: A drop at the original place fires nothing.
+    covers: [takes-place]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: handleInbox }
+      - { do: keyDown, key: Space }
+      - { do: keyDown, key: ArrowUp }
+      - { do: keyDown, key: Space }
+      - { expect: state, target: itemInbox, name: dragging, active: false }
+      - { expect: event, name: onOrderChange, times: 0 }
+
+  - id: press-press
+    title: A press on the handle and on another row reorder without dragging.
+    covers: [three-ways, takes-place, position-announced]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: handleInbox }
+      - { expect: state, target: itemInbox, name: dragging, active: true }
+      - { expect: announced, text: "Inbox, position 1 of 4", politeness: polite }
+      - { do: press, target: itemArchive }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [drafts, archive, inbox, docs] } }
+      - { expect: state, target: itemInbox, name: dragging, active: false }
+
+  - id: press-handle-again
+    title: A second press on the same handle puts the row back.
+    covers: [order-only-on-drop]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: handleInbox }
+      - { do: press, target: handleInbox }
+      - { expect: state, target: itemInbox, name: dragging, active: false }
+      - { expect: event, name: onOrderChange, times: 0 }
+
+  - id: disabled-row
+    title: A disabled row cannot be picked up, others move past it.
+    covers: [disabled-rows]
+    given: { children: items, disabledKeys: [drafts] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: handleDrafts, name: disabled, value: true }
+      - { do: press, target: handleDrafts }
+      - { expect: state, target: itemDrafts, name: dragging, active: false }
+      - { do: press, target: handleInbox }
+      - { do: press, target: itemDrafts }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [drafts, inbox, archive, docs] } }
+
+  - id: disabled-list
+    title: In a disabled list nothing can be picked up.
+    covers: [disabled-rows]
+    given: { children: items, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: handleInbox }
+      - { expect: state, target: itemInbox, name: dragging, active: false }
+      - { expect: attribute, target: handleInbox, name: disabled, value: true }
+
+  - id: controlled
+    title: A controlled list changes only when order does.
+    covers: [controlled-from-outside]
+    given: { children: items, order: [docs, inbox, drafts, archive] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: handleInbox }
+      - { do: press, target: itemDocs }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [inbox, docs, drafts, archive] } }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: itemDocs, relation: above, of: itemInbox }
+      - { do: setProps, props: { order: [inbox, docs, drafts, archive] } }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: itemInbox, relation: above, of: itemDocs }
+
+  - id: picked-up-look
+    title: A picked up row is raised.
+    covers: [picked-up-look]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: The state variant is checked by the builder. }
+    steps:
+      - { do: render }
+      - { do: press, target: handleInbox }
+      - { do: wait, ms: 1000 }
+      - { expect: style, target: itemInbox, property: shadow, value: "{shadow.md}" }
+      - { expect: style, target: itemInbox, property: background, value: "{color.bg.default}" }
+
+  - id: tokens
+    title: The handle is bound to tokens (applies to Figma too).
+    given: { children: items }
+    steps:
+      - { do: render }
+      - { expect: style, target: handle, property: width, value: "{size.control.sm.height}" }
+      - { expect: style, target: handleIcon, property: iconSize, value: "{size.icon.sm}" }

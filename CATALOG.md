@@ -51,12 +51,12 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | BHV-13 | FormValidation | Field state (touched, dirty, invalid), error timing, submit gate; async per-field validators later | BHV-02 | 1 | ☑ |
 | BHV-14 | I18n / RTL | Locale and direction resolution, number/date formats, layout mirroring | – | 1 | ☑ |
 | BHV-15 | Hotkeys | Keyboard shortcuts, scope, conflicts | – | 2 | ◐ |
-| BHV-16 | Drag & drop | Dragging, drop targets, keyboard alternative | BHV-12 | 2 | ☐ |
-| BHV-17 | Sortable | Reordering items (DnD + keyboard) | BHV-16, BHV-09 | 2 | ☐ |
-| BHV-18 | Resizable | Resizing panels/elements, keyboard alternative | BHV-01 | 2 | ☐ |
-| BHV-19 | Virtualization | Rendering only the visible items of long lists | – | 2 | ☐ |
+| BHV-16 | Drag & drop | Dragging, drop targets, keyboard alternative | BHV-12 | 2 | ◐ |
+| BHV-17 | Sortable | Reordering items (DnD + keyboard) | BHV-16, BHV-09 | 2 | ◐ |
+| BHV-18 | Resizable | Resizing panels/elements, keyboard alternative | BHV-01 | 2 | ◐ |
+| BHV-19 | Virtualization | Rendering only the visible items of long lists | – | 2 | ◐ |
 | BHV-20 | Overflow detection | Overflow detection (priority+ menu, "+N") | – | 2 | ◐ |
-| BHV-21 | Infinite loading | Loading more data on scroll | BHV-19 | 2 | ☐ |
+| BHV-21 | Infinite loading | Loading more data on scroll | BHV-19 | 2 | ◐ |
 | BHV-22 | Clipboard | Copy to clipboard with confirmation | BHV-12 | 1 | ☑ |
 | BHV-23 | Media query / responsive | Reacting to breakpoint, orientation, pointer, color-scheme | FND-11 | 1 | ☑ |
 | BHV-24 | Gestures | Swipe, pinch, pan (mobile platforms) | BHV-01 | 2 | ◐ |
@@ -289,8 +289,8 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | DAT-17 | CodeBlock | Code block with highlighting, line numbers, copying | TYP-06, ACT-10 | 2 | ☐ |
 | DAT-18 | DiffViewer | Text/code comparison (split/unified) | DAT-17 | 3 | ☐ |
 | DAT-19 | JSONViewer | JSON data tree | DAT-12 | 3 | ☐ |
-| DAT-20 | VirtualList | Virtualized list | DAT-07, BHV-19 | 2 | ☐ |
-| DAT-21 | SortableList | Reorderable list | DAT-07, BHV-17 | 2 | ☐ |
+| DAT-20 | VirtualList | Virtualized list | DAT-07, BHV-19 | 2 | ◐ |
+| DAT-21 | SortableList | Reorderable list | DAT-07, BHV-17 | 2 | ◐ |
 | DAT-22 | KanbanBoard | Columns with cards, DnD between columns | DAT-06, BHV-17 | 3 | ☐ |
 | DAT-23 | PropertyPanel / Inspector | Object property panel with editing | DAT-08, FRM-18, DAT-13 | 3 | ☐ |
 | DAT-24 | FilterBar | Filter bar (chips, select, reset, saved filters) | SEL-11, SEL-05, FRM-11, ACT-01 | 2 | ☐ |
@@ -339,7 +339,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | LAY-01 | AppShell | App shell: header, sidebar, main, aside, footer | NAV-01, NAV-02, PRI-09, OVL-09, NAV-16, BHV-23 | 1 | ☑ |
 | LAY-02 | Page | Page content with PageHeader and sections | NAV-20, PRI-02 | 1 | ☑ |
 | LAY-03 | Section | Section with title, description and actions | TYP-02, PRI-02 | 1 | ☑ |
-| LAY-04 | SplitView / ResizablePanels | Split panels with resizable size | BHV-18 | 2 | ☐ |
+| LAY-04 | SplitView / ResizablePanels | Split panels with resizable size | BHV-18 | 2 | ◐ |
 | LAY-05 | MasterDetail | List + detail (responsive stack on mobile) | LAY-04, DAT-07 | 2 | ☐ |
 | LAY-06 | Sticky | Sticky element (header, action bar) | – | 1 | ☑ |
 | LAY-07 | Masonry | Masonry grid of varying heights | PRI-04 | 3 | ☐ |

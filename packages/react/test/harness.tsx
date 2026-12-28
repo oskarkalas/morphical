@@ -178,6 +178,81 @@ export async function mount(
     return undefined;
   };
 
+  // A drag in progress. Synthetic pointer events cannot be captured by the browser (setPointerCapture ignores them), so for
+  // the time of the drag the harness keeps the capture itself and sends the events where the browser would: to the
+  // capturing element (a touch is captured by the element it started on), otherwise to the element under the pointer.
+  let activeDrag: { finish(how: 'drop' | 'cancel'): Promise<void> } | undefined;
+  const startDrag = async (e: HTMLElement, to: { x: number; y: number }, pointerType: Pointer) => {
+    if (activeDrag) throw new Error('A drag is already in progress (release: hold needs a pointerUp step).');
+    const pointerId = pointerType === 'touch' ? 2 : 1;
+    const r = e.getBoundingClientRect();
+    const hit = hitPoint(e);
+    const from = hit ? { x: r.left + hit.x, y: r.top + hit.y } : { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    let at = from;
+    const under = () => document.elementFromPoint(at.x, at.y) ?? document.documentElement;
+    const downOn = hit ? under() : e;
+    let captured: Element | null = pointerType === 'touch' ? downOn : null;
+    const proto = Element.prototype;
+    const { setPointerCapture, releasePointerCapture, hasPointerCapture } = proto;
+    proto.setPointerCapture = function (this: Element, id: number) {
+      if (id === pointerId) captured = this;
+      else setPointerCapture.call(this, id);
+    };
+    proto.releasePointerCapture = function (this: Element, id: number) {
+      if (id !== pointerId) releasePointerCapture.call(this, id);
+      else if (captured === this) captured = null;
+    };
+    proto.hasPointerCapture = function (this: Element, id: number) {
+      return id === pointerId ? captured === this : hasPointerCapture.call(this, id);
+    };
+    const init = (down: boolean) => ({
+      bubbles: true, cancelable: true, composed: true, view: window, button: 0, buttons: down ? 1 : 0, detail: 1,
+      clientX: at.x, clientY: at.y,
+    });
+    const fire = (type: string, target: Element, down: boolean) =>
+      target.dispatchEvent(new PointerEvent(type, {
+        ...init(down), button: type === 'pointermove' ? -1 : 0, pointerId, pointerType, isPrimary: true,
+        width: pointerType === 'touch' ? 20 : 1, height: pointerType === 'touch' ? 20 : 1, pressure: down ? 0.5 : 0,
+      }));
+    const receiver = () => (captured?.isConnected ? captured : under());
+    const frame = () => new Promise((done) => requestAnimationFrame(done));
+
+    activeDrag = {
+      async finish(how) {
+        activeDrag = undefined;
+        const target = receiver();
+        const wasCaptured = captured;
+        try {
+          fire(how === 'drop' ? 'pointerup' : 'pointercancel', target, false);
+          if (wasCaptured?.isConnected) fire('lostpointercapture', wasCaptured, false);
+        } finally {
+          Object.assign(proto, { setPointerCapture, releasePointerCapture, hasPointerCapture });
+        }
+        // The browser fires a click after a release: on the capturing element, otherwise on the nearest common ancestor of
+        // the elements the pointer went down and up on. A component must not take it for a press.
+        if (how === 'drop') {
+          let common: Element | null = wasCaptured ?? downOn;
+          while (common && !common.contains(target)) common = common.parentElement;
+          if (common?.isConnected) common.dispatchEvent(new MouseEvent('click', init(false)));
+        }
+        await settle();
+      },
+    };
+    fire('pointerdown', downOn, true);
+    // A mouse press focuses the nearest focusable ancestor unless the component prevents it.
+    if (pointerType === 'mouse' && downOn.dispatchEvent(new MouseEvent('mousedown', init(true)))) {
+      downOn.closest<HTMLElement>('button, input, select, textarea, a[href], [tabindex]')?.focus();
+    }
+    await frame();
+    const steps = 12;
+    for (let i = 1; i <= steps; i++) {
+      at = { x: from.x + ((to.x - from.x) * i) / steps, y: from.y + ((to.y - from.y) * i) / steps };
+      fire('pointermove', receiver(), true);
+      await frame();
+    }
+    await settle();
+  };
+
   return {
     async press(t: Target, pointer: Pointer = 'mouse') {
       const e = el(t);
@@ -234,6 +309,8 @@ export async function mount(
       await settle();
     },
     async pointer(kind: 'down' | 'up' | 'leave', t: Target, pointer: Pointer = 'mouse') {
+      // Releases a drag held by drag … release: hold, at the place where it is.
+      if (kind === 'up' && activeDrag) return activeDrag.finish('drop');
       const e = el(t);
       if (kind === 'down') firePointer('pointerdown', e, pointer);
       if (kind === 'up') firePointer('pointerup', e, pointer);
@@ -247,6 +324,27 @@ export async function mount(
         }
       }
       await settle();
+    },
+    // The pointer goes down on the target, moves in small steps to the center of onto (where it was when the drag started)
+    // or straight to the viewport edge, and is released, held (a pointerUp step releases it) or canceled by the system.
+    async drag(t: Target, to: { onto: Target } | { toward: string }, pointer: Pointer = 'mouse', release: 'drop' | 'hold' | 'cancel' = 'drop') {
+      const e = el(t);
+      let point: { x: number; y: number };
+      if ('onto' in to) {
+        const c = center(el(to.onto));
+        point = { x: c.clientX, y: c.clientY };
+      } else {
+        const c = center(e);
+        const rtl = getComputedStyle(e).direction === 'rtl';
+        const m = 2;
+        const left = to.toward === (rtl ? 'end' : 'start');
+        if (to.toward === 'up') point = { x: c.clientX, y: m };
+        else if (to.toward === 'down') point = { x: c.clientX, y: window.innerHeight - m };
+        else point = { x: left ? m : document.documentElement.clientWidth - m, y: c.clientY };
+      }
+      await startDrag(e, point, pointer);
+      if (release !== 'hold') await activeDrag!.finish(release);
+      else await settle();
     },
     async setProps(next: Record<string, unknown>) {
       props = { ...props, ...Object.fromEntries(Object.entries(next).map(([k, v]) => [k, fromFixture(v)])) };
@@ -487,6 +585,7 @@ export async function mount(
       expect(bad, 'part tree per anatomy.parent').toEqual([]);
     },
     async unmount() {
+      await activeDrag?.finish('cancel');
       await page.viewport(1280, 800);
       window.scrollTo(0, 0);
       nav.removeEventListener('navigate', blockNavigation);

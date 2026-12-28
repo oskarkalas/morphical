@@ -116,7 +116,7 @@ The value can also be `$prop` (e.g. `align: $align`): the value of the enum prop
 
 **A conformance scenario** is a list of steps. A step is either an action (`do`) or an expectation (`expect`):
 
-- actions: `render`, `unmount`, `setProps`, `press`, `longPress`, `pointerDown`, `pointerUp`, `pointerLeave`, `pointerCancel`, `pressOutside`, `keyDown`, `type`, `focus`, `blur`, `tab`, `hover`, `unhover`, `wait`, `scroll` (`target` + `to`: `intoView`, `outOfView`, `nearTop`, `nearBottom`, `nearStart`, `nearEnd`), `resize` (`width`: `narrow` 360 px, `medium` 768 px, `wide` 1280 px), `drop` and `chooseFiles` (`target` + `files`, see Files in scenarios); optionally `pointer` (input type) and `modifiers` (`shift`, `ctrl` = the platform's primary modifier, `alt`, `meta`)
+- actions: `render`, `unmount`, `setProps`, `press`, `longPress`, `pointerDown`, `pointerUp`, `pointerLeave`, `pointerCancel`, `pressOutside`, `keyDown`, `type`, `focus`, `blur`, `tab`, `hover`, `unhover`, `wait`, `scroll` (`target` + `to`: `intoView`, `outOfView`, `nearTop`, `nearBottom`, `nearStart`, `nearEnd`), `resize` (`width`: `narrow` 360 px, `medium` 768 px, `wide` 1280 px), `drop` and `chooseFiles` (`target` + `files`, see Files in scenarios), `drag` (`target` + `onto` or `toward`, see Dragging in scenarios); optionally `pointer` (input type) and `modifiers` (`shift`, `ctrl` = the platform's primary modifier, `alt`, `meta`)
 - expectations: `event` (optionally `with` = payload), `attribute` (abstract state, see Accessibility semantics), `role` (abstract role), `accessibleName`, `focused`, `state` (`active` for a boolean state, otherwise `value`; optionally `target` = item), `present` (is in the tree), `visible` (is visible), `announced`, `style`, `geometry` (`relation` to `of`: `inside`, `above`, `below`, `before`, `after`, `sameWidth`, `centeredOn`; `of` is a part, a scene part or `viewport`)
 
 Steps before `render` set up the scene and the window before the component mounts: a `resize` picks the window width
@@ -139,6 +139,23 @@ the harness supplies the picker's result instead of the system dialog). Events c
 `files` (web `File[]`, React Native `{ uri, name, size, type }[]`, Swift `[URL]`, Kotlin `List<Uri>`); an adapter
 that picks files returns `files` (asynchronously).
 
+**Dragging in scenarios.** `drag` is one whole drag inside the app (reordering, resizing; files from the operating system are
+`drop`): the pointer goes down on `target`, moves in small steps and is released. The destination is either `onto` (the
+center of a part or scene part, measured when the drag starts, so a list that shifts under the pointer does not move it)
+or `toward` (`start`, `end`, `up`, `down`: straight to the edge of the viewport, past every limit, so the expected value
+is the limit). `release` says how it ends: `drop` (default), `hold` (the pointer stays down, the next steps see the drag
+in progress, a `pointerUp` step releases it) or `cancel` (the system takes the pointer). `pointer: touch` drags with a
+finger. The harness also sends the click a browser fires after the release, so a component that takes the end of a drag
+for a press fails. It needs the capability `dragging`; swipes and pinches have no action yet. Examples: SplitView
+(LAY-04), SortableList (DAT-21).
+
+```yaml
+- { do: drag, target: handleInbox, onto: itemArchive }
+- { do: drag, target: handle, toward: end, release: hold }
+- { do: keyDown, key: Escape }
+- { do: pointerUp, target: handle }
+```
+
 **Formatted text in scenarios.** Numbers and dates (FormattedNumber, TYP-13; FormattedDate, TYP-14) are verified as
 the accessible name with an explicit `locale` (and `timeZone` for an instant) in `given`, so the device does not
 matter. Expected strings must contain only plain spaces: a format whose output has a no-break space (currency code,
@@ -151,8 +168,8 @@ not the web vocabulary:
   `checkbox`, `switch`, `radio`, `radioGroup`, `slider`, `spinButton`, `textField`, `heading`, `tab`, `tabList`, `tabPanel`, `dialog`, `alertDialog`, `menu`, `menuItem`, `menuItemCheckbox`, `menuItemRadio`, `tooltip`, `listBox`, `option`,
   `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `none` (no role);
 - **states** (`a11y.attributes[].name`, `{ expect: attribute, name }`): `a11yState`: `busy`, `checked`, `current`, `disabled`,
-  `expanded`, `hidden`, `invalid`, `level`, `live`, `modal`, `multiSelectable`, `orientation`, `pressed`, `readOnly`,
-  `required`, `selected`, `valueNow`.
+  `expanded`, `hidden`, `invalid`, `level`, `live`, `modal`, `multiSelectable`, `orientation`, `positionInSet`, `pressed`, `readOnly`,
+  `required`, `selected`, `setSize`, `valueNow`.
 
 `switch` is an on/off control with an immediate effect (Switch, SEL-04); it carries `checked` like a checkbox but is announced
 as a switch. `radio` is one option of a `radioGroup` (RadioGroup, SEL-03) and carries `checked`; the group is one tab stop with arrow
@@ -169,6 +186,9 @@ column and row. iOS has no table or row role (cells are read in order, headers c
 the position through collection item info.
 `grid` is an interactive two-dimensional widget navigated with the arrow keys (the month of Calendar, DTM-01) made of
 `gridCell`s that carry `selected`; React Native and iOS carry a cell as a button.
+`separator` is a passive divider, or the movable handle between two panes (SplitView, LAY-04), which is focusable and carries
+`valueNow` (React Native and iOS adjustable). `positionInSet` and `setSize` give an item its place in the whole collection when
+only a part of it is in the tree (VirtualList, DAT-20).
 `navigation` is a landmark around a set of navigation links (Pagination, NAV-07; Breadcrumbs, NAV-06; SideNav, NAV-02;
 BottomNav, NAV-04), `region` a landmark for a section named by its heading (Section, LAY-03). The app frame has four more
 landmarks: `banner` (the app's top bar, TopBar, NAV-01), `main` (the main content), `complementary` (an aside) and

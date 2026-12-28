@@ -525,6 +525,8 @@ the harness as `File` objects with the spec's name, type and size (the shared `s
 and `drop` with a `DataTransfer` holding the files on the target; `chooseFiles` clicks the target and intercepts the
 file picker it opens (a click on an `input type=file`, or `showPicker()`), sets the input's files and fires `input` and
 `change` instead of the system dialog; it fails when the target opens no picker.
+`drag` is the same as on React ([react.md](react.md)): synthetic pointer events in small steps with the pointer capture kept by the
+harness, a click after the release, `hold` released by a `pointerUp` step.
 `navigator.clipboard` is a test stub in the harness (`testClipboard`): headless Chromium denies clipboard writes without a
 permission. A `width: hug` check compares the target with a copy of itself sized `fit-content` in the same parent (an
 empty probe has nothing to fit).

@@ -297,6 +297,7 @@ Testing Library helpers (`getRole`, `computeAccessibleName`, `computeAria*`, `is
 | `drop` | N/A: React Native has no drop of files from the operating system (`fileDrop` unsupported) |
 | `wait` | real timers inside `act`; a test may run 30 s (`jest.setTimeout` in the harness), since a toast's dwell plus its exit is over Jest's default 5 s |
 | `focus`, `blur`, `tab`, `keyDown`, `type` | untestable: no focus model, Tab order or key events in the test renderer |
+| `drag` | untestable (`dragging`): no positions to drag between; the way without dragging (press the handle, press the target) is tested |
 | `resize`, `scroll` | untestable: no layout engine (Dimensions is mocked) |
 
 | Expectation | Translation |

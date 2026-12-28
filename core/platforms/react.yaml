@@ -66,6 +66,8 @@ semantics:
     modal: aria-modal
     multiSelectable: aria-multiselectable
     orientation: aria-orientation
+    positionInSet: aria-posinset
+    setSize: aria-setsize
     pressed: aria-pressed
     readOnly: aria-readonly
     required: aria-required

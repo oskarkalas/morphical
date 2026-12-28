@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-21
+name: InfiniteLoading
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Asks for more items when the end of a collection comes near, once per batch, and stops on an error or at the end.
+description: >
+  For VirtualList (DAT-20), Feed (DAT-10) and MessageList (COM-02). The app loads the data and tells the behavior the
+  state (idle, loading, error) and whether there is more; the behavior decides when to ask. With trigger manual it never
+  asks by itself and the component shows a button. Use automatic loading only inside its own scrolling region or where
+  nothing follows the collection; otherwise the content after it can never be reached.
+rationale: >
+  Infinite lists fail in two ways: the same batch is requested five times, or a failed request repeats forever. One
+  small state machine rules out both and keeps the loading audible.
+
+dependsOn:
+  - BHV-19   # Virtualization – distance from the end of the collection
+  - BHV-12   # LiveAnnouncer – loading, loaded, failed
+
+options:
+  hasMore:
+    type: boolean
+    default: false
+    description: More items can be loaded.
+  status:
+    type: enum
+    values: [idle, loading, error]
+    default: idle
+    description: State of the last request, set by the app.
+    change: fixed
+  trigger:
+    type: enum
+    values: [auto, manual]
+    default: auto
+    description: auto = asks when the end comes near, manual = only through the component's button.
+
+state:
+  isLoading: { type: boolean, description: "A batch is being loaded (status loading, or requested and not yet answered)." }
+
+events:
+  onLoadMore:
+    description: The app should load the next batch and set status.
+    suppressedWhen: { hasMore: false }
+    change: fixed
+
+rules:
+  - id: near-end
+    rule: With trigger auto, onLoadMore fires when less than one visible length of content remains below the visible part.
+  - id: once
+    rule: It fires once per batch, not again until status has left idle and returned to it or the number of items has changed.
+  - id: fills-view
+    rule: When a loaded batch still does not fill the visible part, the next one is requested without scrolling.
+  - id: not-while-loading
+    rule: While status is loading nothing is requested, neither by scrolling nor by the button.
+  - id: error-stops
+    rule: With status error nothing is requested automatically; only the user's retry fires onLoadMore.
+    rationale: An automatic retry of a failing request is an endless loop against the server.
+  - id: end
+    rule: Without hasMore nothing is requested and no loading indicator is shown.
+  - id: manual
+    rule: With trigger manual only a press on the button fires onLoadMore.
+  - id: position-kept
+    rule: Added items never move the items in view or the focus.
+    verifiedBy: review
+  - id: announce
+    rule: The start of loading and a failure are announced politely; the loaded items are not read out.
+
+mustNot:
+  - Request the next batch on every scroll event.
+  - Retry a failed request automatically.
+  - Use automatic loading on a page with content after the collection (a footer).
+  - Move focus to the added items.
+
+fixture:
+  description: >
+    A focusable scrolling region with a list three times as long as the region and, by status and trigger, a button at
+    its end.
+  parts:
+    region: The scrolling region.
+    button: The button at the end of the list, Load more (trigger manual) or Try again (status error).
+
+platforms:
+  react:
+    notes: The distance from the end comes from Virtualization, or an IntersectionObserver on a sentinel with a rootMargin of one region height.
+  angular:
+    notes: As on React; the request is an output, never an effect that writes signals.
+  react-native:
+    implementation:
+      - { library: react-native, api: "FlatList onEndReached with onEndReachedThreshold 1" }
+    notes: onEndReached can fire repeatedly; the once rule is on the behavior.
+  swiftui:
+    notes: onAppear of an item near the end, or onScrollGeometryChange.
+  compose:
+    notes: snapshotFlow over LazyListState.layoutInfo.
+  figma:
+    notes: Has no effect in Figma.
+
+conformance:
+  - id: near-end
+    title: Nothing is requested at the top, one batch at the end.
+    covers: [near-end, once, not-while-loading]
+    given: { hasMore: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: event, name: onLoadMore, times: 0 }
+      - { do: focus, target: region }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 1 }
+      - { do: setProps, props: { status: loading } }
+      - { do: keyDown, key: Home }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 1 }
+
+  - id: still-not-filled
+    title: When the end is still near after a batch, the next one is requested.
+    covers: [fills-view, once]
+    given: { hasMore: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: region }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { do: setProps, props: { status: loading } }
+      - { do: setProps, props: { status: idle } }
+      - { expect: event, name: onLoadMore, times: 2 }
+
+  - id: error
+    title: After an error only the retry asks again.
+    covers: [error-stops]
+    given: { hasMore: true, status: error }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: region }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 0 }
+      - { do: press, target: button }
+      - { expect: event, name: onLoadMore, times: 1 }
+
+  - id: manual
+    title: With trigger manual only the button asks.
+    covers: [manual]
+    given: { hasMore: true, trigger: manual }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: region }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 0 }
+      - { do: press, target: button }
+      - { expect: event, name: onLoadMore, times: 1 }
+
+  - id: end
+    title: Without more items nothing is requested.
+    covers: [end]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: region }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 0 }
+
+  - id: announced
+    title: Loading is announced.
+    covers: [announce]
+    given: { hasMore: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { status: loading } }
+      - { expect: state, name: isLoading, active: true }
+      - { expect: announced, text: Loading more, politeness: polite }

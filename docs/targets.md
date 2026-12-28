@@ -218,7 +218,7 @@ profile, the spec schema does not change.
 A profile contains:
 
 - **`capabilities`:** capabilities from `core/platforms/_capabilities.yaml` (`keyboard`, `pointer`, `touch`, `announcements`,
-  `viewport`, `scrolling`, `geometry`, `adapters`, `fileDrop`, `filePicker`). For each capability, the file says which actions and expectations
+  `viewport`, `scrolling`, `geometry`, `adapters`, `fileDrop`, `filePicker`, `dragging`). For each capability, the file says which actions and expectations
   require it; `adapters` is required by a scenario's `adapters` list (SwiftUI and Compose: unsupported until block S).
   The value is `supported` (default), `unsupported` (the platform does not have it), `outOfScope` (it has it, but it is
   not tested; e.g. keyboard on iOS), and `testable: false` when the platform has it but the test tool does not (pointer in XCUITest).

@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=../schema/behavior.schema.json
+specVersion: "0.3"
+id: BHV-18
+name: Resizable
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Changes the share of space an element takes by dragging its handle, with the keyboard or with single presses, between a minimum and a maximum.
+description: >
+  For SplitView (LAY-04), DataGrid columns (DAT-16) and dashboard widgets (LAY-09). The size is a controllable value in
+  percent of the container, so it survives a change of the window. The handle carries the focus and the value; the
+  behavior computes the size, the component lays it out. Built on Interactions (BHV-01), which tells a press from a drag.
+rationale: >
+  A thin draggable edge is the least accessible control there is: hard to hit, invisible to the keyboard and impossible
+  without a steady hand. One contract gives every resizable edge the same keys, limits, cancel and a way without dragging.
+
+dependsOn:
+  - BHV-01   # Interactions – press, drag, focus on the handle
+
+options:
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    description: Axis along which the size changes (horizontal = the width).
+    change: fixed
+  value:
+    type: number
+    description: Controlled size in percent of the container.
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: number
+    default: 50
+    description: Initial size, also the size the handle's press returns to.
+  min:
+    type: number
+    default: 20
+  max:
+    type: number
+    default: 80
+  step:
+    type: number
+    default: 5
+    description: Percent an arrow key adds or takes. Dragging is continuous.
+  isDisabled:
+    type: boolean
+    default: false
+    change: fixed
+
+state:
+  isResizing: { type: boolean, description: The handle is being dragged. }
+  value: { type: number, description: "Current size in percent, always between min and max." }
+
+events:
+  onValueChange:
+    description: The size changed (continuously while dragging).
+    payload: { value: number }
+    suppressedWhen: { isDisabled: true }
+    change: fixed
+  onValueCommit:
+    description: The final size after a drag, a key or a press. The place to store it.
+    payload: { value: number }
+    suppressedWhen: { isDisabled: true }
+    change: fixed
+
+keyboard:
+  - keys: [ArrowRight, ArrowLeft]
+    action: Moves the handle one step toward the arrow.
+    when: { orientation: horizontal }
+  - keys: [ArrowDown, ArrowUp]
+    action: Moves the handle one step toward the arrow.
+    when: { orientation: vertical }
+  - keys: [Home, End]
+    action: Sets min or max.
+  - keys: [Enter]
+    action: Same as a press on the handle (next preset size).
+  - keys: [Escape]
+    action: Cancels a drag in progress and restores the size it started with.
+
+rules:
+  - id: drag
+    rule: While the handle is dragged the size follows the pointer and onValueChange reports it; onValueCommit fires once, on release.
+  - id: clamp
+    rule: The size never leaves min and max. Dragging further changes nothing; the size follows again once the pointer returns over the handle's limit.
+  - id: keys
+    rule: An arrow along the orientation changes the size by step, Home and End set min and max; each effective key fires onValueChange and onValueCommit once. Arrows across the orientation are ignored.
+  - id: press-presets
+    rule: >
+      A press on the handle without dragging moves to the next preset size: from the default to max, from max to min,
+      from min and from any other size to the default.
+    rationale: Resizing must be possible with a single pointer without dragging (WCAG 2.5.7); the keyboard does not cover touch users.
+  - id: drag-is-not-press
+    rule: Releasing after a drag never counts as a press, also when the pointer ends over the handle.
+  - id: cancel
+    rule: Escape or a pointer canceled by the system ends the drag, restores the size it started with through onValueChange and fires no onValueCommit.
+  - id: controlled
+    rule: With value set from outside the size changes only when value does; the events only report.
+  - id: disabled
+    rule: With isDisabled the handle reacts to nothing and leaves the tab order.
+  - id: relative
+    rule: The size is a share of the container. When the container changes, the share stays and no event fires.
+    verifiedBy: review
+  - id: grab-offset
+    rule: The point where the handle was grabbed stays under the pointer; the handle does not jump to the pointer when the drag starts.
+    verifiedBy: review
+  - id: rtl
+    rule: In right-to-left text direction a horizontal drag and the left and right arrows follow the visual direction of the handle.
+    verifiedBy: review
+  - id: no-side-effects
+    rule: During a drag no text is selected, embedded frames do not swallow the pointer and the resize cursor stays, also outside the handle.
+    verifiedBy: review
+
+mustNot:
+  - Make dragging the only way to resize.
+  - Keep the size in pixels; it would not survive a change of the window.
+  - Store or save the size on every onValueChange; that is what onValueCommit is for.
+  - Animate the size while it follows the pointer.
+
+fixture:
+  description: A container with a resizable first area, a handle and the rest, in a scene wider and higher than the container.
+  parts:
+    handle: The handle between the two areas; carries the focus.
+    after: Focusable element after the container.
+
+platforms:
+  react:
+    notes: >
+      Pointer events with setPointerCapture on the handle and touch-action none on it. The size goes to the layout as a
+      percentage (flex-basis or a grid track through a custom property), so React does not render on every move.
+  angular:
+    notes: The same pointer event model in a directive; the size as a style binding or a custom property.
+  react-native:
+    notes: PanResponder on the handle, the container measured by onLayout; accessibilityActions increment, decrement and activate.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "DragGesture on the handle with .accessibilityAdjustableAction; GeometryReader or a custom Layout for the share" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Modifier.draggable on the handle, Modifier.weight for the areas; semantics setProgress" }
+  figma:
+    notes: Has no effect in Figma.
+
+conformance:
+  - id: drag-commits-once
+    title: Dragging past the limit stops at max and commits once.
+    covers: [drag, clamp, drag-is-not-press]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handle, toward: end }
+      - { expect: state, name: value, value: 80 }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: 80 } }
+      - { expect: state, name: isResizing, active: false }
+
+  - id: escape-cancels
+    title: Escape during a drag restores the size and commits nothing.
+    covers: [cancel, drag]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handle, toward: end, release: hold }
+      - { expect: state, name: isResizing, active: true }
+      - { expect: state, name: value, value: 80 }
+      - { do: keyDown, key: Escape }
+      - { expect: state, name: isResizing, active: false }
+      - { expect: state, name: value, value: 50 }
+      - { do: pointerUp, target: handle }
+      - { expect: state, name: value, value: 50 }
+      - { expect: event, name: onValueCommit, times: 0 }
+
+  - id: system-cancels
+    title: A drag canceled by the system restores the size.
+    covers: [cancel]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handle, toward: start, pointer: touch, release: cancel }
+      - { expect: state, name: value, value: 50 }
+      - { expect: event, name: onValueCommit, times: 0 }
+
+  - id: keys
+    title: Arrows move by a step, Home and End to the limits.
+    covers: [keys, clamp]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: handle }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: 55 } }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onValueChange, times: 1 }
+      - { do: keyDown, key: End }
+      - { expect: state, name: value, value: 80 }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onValueChange, times: 2 }
+      - { do: keyDown, key: Home }
+      - { expect: state, name: value, value: 20 }
+
+  - id: press-presets
+    title: Presses go through max, min and back to the default.
+    covers: [press-presets]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: 80 } }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueCommit, times: 2, with: { value: 20 } }
+      - { do: press, target: handle }
+      - { expect: event, name: onValueCommit, times: 3, with: { value: 50 } }
+
+  - id: controlled
+    title: A controlled size changes only from outside.
+    covers: [controlled]
+    given: { value: 40 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: handle }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onValueChange, times: 1, with: { value: 45 } }
+      - { expect: state, name: value, value: 40 }
+      - { do: setProps, props: { value: 45 } }
+      - { expect: state, name: value, value: 45 }
+
+  - id: disabled
+    title: A disabled handle cannot be dragged or focused.
+    covers: [disabled]
+    given: { isDisabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handle, toward: end }
+      - { expect: state, name: value, value: 50 }
+      - { expect: event, name: onValueChange, times: 0 }
+      - { do: blur }
+      - { do: tab }
+      - { expect: focused, target: after }
