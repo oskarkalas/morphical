@@ -1,0 +1,319 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-13
+name: ResultPage
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The content of a page that only says how something ended, a finished order or a page that was not found, and where to go next.
+description: >
+  For the last step of a flow (order placed, payment failed) and for error pages (403, 404, 500, maintenance). It is an
+  EmptyState (FBK-11) at the size of a page: a picture by status, an optional code, a level 1 heading, an explanation
+  and the way on. A part of a page that failed to load is an ErrorState (FBK-12), a short confirmation that keeps the
+  page is a Toast (FBK-03) or an Alert (FBK-01).
+rationale: >
+  At the end of a flow, or lost, people need to know what happened and what to do next. One layout with a picture by status keeps success
+  and failure pages alike and makes sure each one has a heading and a way out.
+
+dependsOn:
+  - FBK-11   # EmptyState – layout, heading, description, actions
+  - ACT-01   # Button – primary action
+  - PRI-15   # Icon – picture by status
+  - TYP-01   # Text – the code
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+
+anatomy:
+  root:
+    role: container
+    composes: FBK-11
+    description: The EmptyState column at page size.
+    change: fixed
+    rationale: Layout and outline stay EmptyState's.
+  media:
+    role: slot
+    a11yHidden: true
+    description: The picture slot, the icon by status or the project's own picture.
+  icon:
+    parent: media
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { media: null }
+    description: "By status: success checkCircle, failure alertCircle, forbidden alertTriangle, notFound search, serverError alertCircle, maintenance info."
+    change: fixed
+    rationale: The same status looks the same in every flow.
+  content:
+    role: container
+    description: Column with the code, the title and the description.
+  code:
+    parent: content
+    role: text
+    composes: TYP-01
+    presentWhen: { code: { not: null } }
+    description: Short code above the title ("404", "Order 1042").
+  title:
+    parent: content
+    role: text
+    description: Level 1 heading.
+  description:
+    parent: content
+    role: text
+    presentWhen: { description: { not: null } }
+  actions:
+    role: container
+    description: Row with the primary action and the project's own actions.
+  action:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { actionLabel: { not: null } }
+    description: Primary solid Button with actionLabel.
+  extraActions:
+    parent: actions
+    role: slot
+    presentWhen: { actions: { not: null } }
+
+props:
+  status:
+    type: enum
+    values: [success, failure, forbidden, notFound, serverError, maintenance]
+    required: true
+    description: What happened; picks the icon and its color.
+  title:
+    type: string
+    required: true
+    description: What happened in the user's words ("Order placed", "We could not find that page").
+    change: fixed
+    rationale: The title is the page's heading and says the result without the picture.
+  description:
+    type: string
+    default: null
+    description: What it means and what to do next.
+  code:
+    type: string
+    default: null
+    description: A code people can quote to support (404, an order number). Never the only text.
+  media:
+    type: node
+    default: null
+    description: The project's own picture in place of the icon. Always decorative.
+  actionLabel:
+    type: string
+    default: null
+    description: Label of the main way on ("Back to shop", "Try again").
+  actions:
+    type: node
+    default: null
+    description: Further ways on (a Link to support).
+  focusOnMount:
+    type: boolean
+    default: false
+    description: Moves focus to the title on mount, for a result that replaced a form without a page load.
+    change: fixed
+    rationale: Where focus lands after a submit is part of the accessibility contract, as in PageHeader (NAV-20).
+
+events:
+  onAction:
+    payload: { pointerType: pointerType }
+    description: The primary action was pressed.
+    change: fixed
+
+variants:
+  axes: [status]
+
+visual:
+  base:
+    root:
+      paddingX: "{space.inset.lg}"
+      paddingY: "{space.stack.lg}"
+      gap: "{space.stack.md}"
+      direction: vertical
+      align: center
+      width: fill
+    icon:
+      iconSize: "{size.icon.lg}"
+      foreground: "{color.fg.muted}"
+    content:
+      direction: vertical
+      align: center
+      textAlign: center
+      gap: "{space.2}"
+      maxWidth: "{size.measure.prose}"
+    code:
+      typography: "{typography.label.lg}"
+      foreground: "{color.fg.muted}"
+    title:
+      typography: "{typography.heading.xl}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.lg}"
+      foreground: "{color.fg.muted}"
+  variants:
+    - when: { status: success }
+      parts:
+        icon:
+          foreground: "{color.intent.success.ghost.fg}"
+    - when: { status: { in: [failure, serverError] } }
+      parts:
+        icon:
+          foreground: "{color.intent.danger.ghost.fg}"
+    - when: { status: forbidden }
+      parts:
+        icon:
+          foreground: "{color.intent.warning.ghost.fg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  attributes:
+    - name: level
+      value: 1
+      target: title
+  notes: >
+    The title is the page's level 1 heading, so a page with a ResultPage has no PageHeader title besides it. The code is
+    plain text before the heading. With focusOnMount the title takes focus once, without a focus ring and without
+    becoming a tab stop. The app sets the window title and, on the web, the response status.
+
+invariants:
+  - id: named-heading
+    rule: The root is a group named by the title and the title is a level 1 heading.
+  - id: status-picture
+    rule: The icon and its color follow status and are hidden from assistive technology; media replaces the icon.
+  - id: way-on
+    rule: The primary Button is present only with actionLabel and fires onAction once.
+  - id: focus-on-mount
+    rule: With focusOnMount the title is focused on mount; without it focus does not move.
+  - id: code-not-alone
+    rule: The code is shown in addition to the title, as plain text that is not part of the heading.
+  - id: always-a-way-out
+    rule: Every result page offers at least one action or link.
+    verifiedBy: review
+
+mustNot:
+  - Show a stack trace or an internal message.
+  - Say the result only by the picture or the code.
+  - Redirect by itself after a while.
+  - Use it inside a card or a panel (that is EmptyState or ErrorState).
+
+fixture:
+  description: A focusable element of the page before the result and a link Contact support.
+  parts:
+    support: Link “Contact support”.
+    illustration: A decorative picture (an image hidden from assistive technology).
+    pageStart: Focusable element before the result.
+
+platforms:
+  react:
+    element: div
+    notes: Built on EmptyState with level 1; focusOnMount gives the h1 tabIndex -1 and focuses it in an effect.
+  angular:
+    notes: Wraps the EmptyState component; afterNextRender focuses the title.
+  react-native:
+    notes: ScrollView content; AccessibilityInfo focus on the title with focusOnMount.
+  swiftui:
+    notes: VStack centered in a ScrollView; @AccessibilityFocusState on the title.
+  compose:
+    notes: Column centered in a scrolling Box; the title with heading() semantics.
+  figma:
+    componentSetName: ResultPage
+    textProps: [title, description, code, actionLabel]
+    unsupportedProps: [media, actions, focusOnMount]
+
+conformance:
+  - id: semantics
+    title: A group named by the title, which is a level 1 heading, with a hidden picture.
+    covers: [named-heading, status-picture]
+    given: { status: success, title: Order placed }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Order placed }
+      - { expect: role, target: title, value: heading }
+      - { expect: attribute, target: title, name: level, value: 1 }
+      - { expect: attribute, target: media, name: hidden, value: true }
+
+  - id: not-found
+    title: The code is shown next to the title and is not part of the name.
+    covers: [code-not-alone]
+    given: { status: notFound, code: "404", title: Page not found }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: code, value: true }
+      - { expect: accessibleName, target: title, value: Page not found }
+      - { expect: accessibleName, value: Page not found }
+
+  - id: way-on
+    title: The primary action fires once and stands next to the project's own.
+    covers: [way-on]
+    given: { status: failure, title: Payment failed, actionLabel: Try again, actions: support }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: action, value: Try again }
+      - { expect: present, target: support, value: true }
+      - { do: press, target: action }
+      - { expect: event, name: onAction, times: 1 }
+
+  - id: no-action
+    title: Without actionLabel there is no primary Button.
+    covers: [way-on]
+    given: { status: maintenance, title: Back at 14:00, actions: support }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: action, value: false }
+
+  - id: media
+    title: A project picture replaces the icon.
+    covers: [status-picture]
+    given: { status: success, title: Order placed, media: illustration }
+    platforms: { exclude: [figma], reason: Slot content. }
+    steps:
+      - { do: render }
+      - { expect: present, target: illustration, value: true }
+      - { expect: present, target: icon, value: false }
+
+  - id: focus-on-mount
+    title: With focusOnMount the title is focused.
+    covers: [focus-on-mount]
+    given: { status: success, title: Order placed, focusOnMount: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: focused, target: title }
+
+  - id: focus-stays
+    title: Without focusOnMount focus does not move.
+    covers: [focus-on-mount]
+    given: { status: success, title: Order placed }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: focused, target: title, value: false }
+
+  - id: success-tokens
+    title: Success has a success icon and a large heading (applies to Figma too).
+    covers: [status-picture]
+    given: { status: success, title: Order placed }
+    steps:
+      - { do: render }
+      - { expect: style, target: icon, property: foreground, value: "{color.intent.success.ghost.fg}" }
+      - { expect: style, target: title, property: typography, value: "{typography.heading.xl}" }
+
+  - id: server-error-tokens
+    title: A server error has a danger icon (applies to Figma too).
+    covers: [status-picture]
+    given: { status: serverError, title: Something went wrong }
+    steps:
+      - { do: render }
+      - { expect: style, target: icon, property: foreground, value: "{color.intent.danger.ghost.fg}" }

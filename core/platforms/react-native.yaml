@@ -64,6 +64,7 @@ semantics:
     main: main
     complementary: complementary
     contentInfo: contentinfo
+    toolbar: toolbar
     none: [none, presentation, text]
   states:
     disabled: disabled

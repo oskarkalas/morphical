@@ -109,12 +109,14 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 | `space.*`, `space.inset/stack/inline.*` | scale and semantic spacing |
 | `size.control.<size>.height`, `space.control.<size>.*`, `size.icon.*`, `size.target.min` | controls by density (FND-14) |
 | `density.mode` | the seed's density as a string, for code that adapts to it |
+| `density.<density>.control.<size>.height / .paddingX` | control sizes of all three densities, put in place of `size.control` and `space.control` by DensityProvider (SYS-08); components never reference them |
 | `layer.*` | stacking order (FND-10): base 0, raised 1, dropdown 1000, sticky 1100, overlay 1200, modal 1300, popover 1400, toast 1500, tooltip 1600; popover above modal so a menu in a dialog shows |
 | `breakpoint.*` | minimum window or container width of each size class (FND-11): compact 0, medium 600, expanded 840, large 1200, extraLarge 1600 px |
 | `layout.<class>.columns / margin / gutter`, `layout.container.sm–xl` | layout grid per size class (FND-12): 4, 8 or 12 columns; container widths 640–1280 px |
 | `size.measure.prose` | maximum line length of running text (680 px, about 70 characters), Paragraph |
 | `size.dialog.sm / md / lg` | maximum dialog width (400, 560, 720 px), independent of density |
 | `size.tooltip.maxWidth` | maximum tooltip width (320 px), independent of density |
+| `size.fab.sm / md / lg` | floating action button diameter and height (40, 56, 72 px), FAB (ACT-08), independent of density |
 | `size.menu.minWidth` | minimum width of a Menu panel (180 px, OVL-04), independent of density |
 | `size.drawer.sm / md / lg` | width of a side Drawer (320, 400, 560 px, OVL-09); on a narrower display the panel takes the window width |
 | `size.topBar.height` | height of the TopBar row (64 px, NAV-01) |

@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SYS-04
+name: SuspenseFallback
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: What an area shows while its content loads for the first time, shown only when loading takes long enough to notice.
+description: >
+  Around content that is not there yet: a lazy route, a panel waiting for data. Until ready it shows a Skeleton
+  (FBK-09), a Spinner (FBK-08) or the project's own placeholder, but only after a short delay, so a fast load shows
+  nothing at all. Without children it is a plain fallback to hand to the framework's own mechanism (React Suspense,
+  Angular @defer). Content that is already there and loads again keeps its place under a LoadingOverlay (FBK-10); a
+  failed load is an ErrorState (FBK-12) or the ErrorBoundary (SYS-03).
+rationale: >
+  Placeholders that flash for a moment make a fast app look slow and jumpy. One fallback with one delay, and one way to
+  tell assistive technology that the area is busy, keeps every loading place the same.
+
+dependsOn:
+  - FBK-09   # Skeleton
+  - FBK-08   # Spinner
+  - FND-03   # Spacing
+  - FND-09   # Motion – motion.duration.slow
+
+anatomy:
+  root:
+    role: container
+    description: The area. Busy while loading.
+  fallback:
+    role: container
+    presentWhen: { $state: shown }
+    description: The placeholder, in place of the content.
+  skeleton:
+    parent: fallback
+    role: indicator
+    composes: FBK-09
+    repeat: true
+    presentWhen: { variant: skeleton, placeholder: null }
+    description: Three lines of text.
+  spinner:
+    parent: fallback
+    role: indicator
+    composes: FBK-08
+    presentWhen: { variant: spinner, placeholder: null }
+    description: Spinner in the middle, named by the label.
+  content:
+    role: slot
+    presentWhen: { loading: false }
+    description: The loaded content (children).
+
+props:
+  children:
+    type: node
+    default: null
+    description: The content. Rendered only when loading is false.
+  loading:
+    type: boolean
+    default: true
+    description: True by default, so it works as a fallback without props.
+    change: fixed
+  variant:
+    type: enum
+    values: [skeleton, spinner]
+    default: skeleton
+    description: skeleton for content with a known shape (text, cards), spinner for small or unknown areas.
+  placeholder:
+    type: node
+    default: null
+    description: The project's own Skeletons in the shape of the content, in place of the built-in ones.
+  label:
+    type: string
+    default: null
+    description: Accessible name of the busy area. Without it the localized "Loading".
+  delay:
+    type: enum
+    values: [none, short]
+    default: short
+    description: How long loading may take without showing anything; short = {motion.duration.slow}.
+    change: fixed
+    rationale: The delay is long enough to hide fast loads and short enough not to look frozen.
+
+variants:
+  axes: [variant]
+
+states:
+  shown:
+    from: SYS-04
+    priority: 10
+    description: Loading and the delay has passed.
+
+visual:
+  base:
+    root:
+      width: fill
+    fallback:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+  variants:
+    - when: { variant: spinner }
+      parts:
+        fallback:
+          align: center
+          justify: center
+          paddingY: "{space.inset.lg}"
+
+a11y:
+  role: region
+  accessibleName:
+    required: false   # the localized default name is always present
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: busy
+      value: true
+      when: { loading: true }
+  notes: >
+    While loading the area is a busy region named by label, from the first moment (the delay is only visual). The
+    skeletons are hidden from assistive technology. Once loaded the root loses the role and the name and only the
+    content remains. Neither the start nor the end is announced, the app announces a result people wait for.
+
+invariants:
+  - id: delayed
+    rule: The placeholder appears only when loading lasts longer than the delay; a faster load never shows it.
+  - id: swaps
+    rule: Once loading is false the content replaces the placeholder at once; they are never shown together.
+  - id: busy-region
+    rule: While loading the area is a busy region named by label; afterwards it is neither.
+  - id: own-placeholder
+    rule: The project's placeholder replaces the built-in skeletons or spinner.
+  - id: no-focus
+    rule: Neither the placeholder nor the swap moves focus.
+    verifiedBy: review
+  - id: same-shape
+    rule: The placeholder takes about the space of the content, so the page does not jump.
+    verifiedBy: review
+
+mustNot:
+  - Show the placeholder at once "just in case"; delay none is for loads known to be slow.
+  - Render the content hidden underneath while loading.
+  - Use it for loading again over existing content (that is a LoadingOverlay).
+  - Show an error in it.
+
+fixture:
+  description: >
+    Content with the text “Orders” and a placeholder of the project. The delay is motion.duration.slow, under 1000 ms in
+    every seed; scenarios wait 1000 ms for it.
+  parts:
+    loaded: The content, text “Orders”.
+    shape: The project's own placeholder.
+
+platforms:
+  react:
+    element: div
+    notes: 'Usable as <Suspense fallback={<SuspenseFallback />}>, then without children. The delay is a timer in an effect.'
+  angular:
+    notes: Usable in @defer (… ) { } @placeholder / @loading; the delay stays in the component, not in @loading (after), so both ways behave the same.
+  react-native:
+    notes: accessibilityState busy and the label on the root View.
+  swiftui:
+    notes: "The .redacted(reason: .placeholder) modifier is not used, its shapes do not follow the tokens."
+  compose:
+    notes: Crossfade is not used, the swap is immediate.
+  figma:
+    componentSetName: SuspenseFallback
+    unsupportedProps: [children, loading, placeholder, label, delay]
+
+conformance:
+  - id: fast-load
+    title: A load faster than the delay shows no placeholder.
+    covers: [delayed, swaps]
+    given: { children: loaded, loading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: fallback, value: false }
+      - { expect: present, target: loaded, value: false }
+      - { do: setProps, props: { loading: false } }
+      - { expect: present, target: loaded, value: true }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: fallback, value: false }
+
+  - id: slow-load
+    title: After the delay the skeletons show, and the content replaces them.
+    covers: [delayed, swaps, busy-region]
+    given: { children: loaded, loading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Loading }
+      - { expect: attribute, name: busy, value: true }
+      - { do: wait, ms: 1000 }
+      - { expect: state, name: shown, active: true }
+      - { expect: present, target: skeleton, value: true }
+      - { do: setProps, props: { loading: false } }
+      - { expect: present, target: fallback, value: false }
+      - { expect: visible, target: loaded, value: true }
+      - { expect: attribute, name: busy, value: false }
+
+  - id: no-delay
+    title: With delay none the spinner shows at once.
+    covers: [delayed]
+    given: { variant: spinner, delay: none }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: spinner, value: true }
+      - { expect: present, target: skeleton, value: false }
+
+  - id: own-placeholder
+    title: The project's placeholder replaces the skeletons.
+    covers: [own-placeholder]
+    given: { placeholder: shape, delay: none }
+    platforms: { exclude: [figma], reason: Slot content. }
+    steps:
+      - { do: render }
+      - { expect: present, target: shape, value: true }
+      - { expect: present, target: skeleton, value: false }
+
+  - id: tokens
+    title: The placeholder lines are stacked with the small gap (applies to Figma too).
+    given: { variant: skeleton, delay: none }
+    steps:
+      - { do: render }
+      - { expect: style, target: fallback, property: gap, value: "{space.stack.sm}" }
+      - { expect: style, target: fallback, property: direction, value: vertical }

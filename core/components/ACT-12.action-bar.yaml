@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: ACT-12
+name: ActionBar
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A bar that appears while items are selected, says how many and offers actions for all of them.
+description: >
+  For bulk actions over a Table (DAT-15), a list or a gallery. It appears when selectedCount rises above zero, states
+  the count, holds a Toolbar (ACT-11) of actions and a button that clears the selection, and leaves when nothing is
+  selected. By default it is held at the bottom of the window, over the content. Permanent actions of a view are a
+  Toolbar; the selection itself stays in the component that owns it.
+rationale: >
+  Actions on a selection need three things in one place: how much is selected, what can be done and a way out. A bar
+  that comes and goes must not steal focus or drop it when it leaves, which hand-made ones usually do.
+
+dependsOn:
+  - ACT-11   # Toolbar – the actions
+  - ACT-09   # CloseButton – clears the selection
+  - TYP-01   # Text – the count
+  - BHV-10   # Presence – enter and exit
+  - BHV-12   # LiveAnnouncer – the count
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-07   # Elevation
+  - FND-10   # Z-index – layer.sticky
+
+anatomy:
+  root:
+    role: container
+    description: The raised bar. In the tree only while something is selected and during its exit.
+  clear:
+    role: control
+    composes: ACT-09
+    description: Button that clears the selection, first in the bar.
+    change: fixed
+    rationale: There is always a visible way out of the selection.
+  count:
+    role: text
+    composes: TYP-01
+    description: How many items are selected ("3 selected").
+  toolbar:
+    role: container
+    composes: ACT-11
+    description: The actions; the ones that do not fit are in its More menu.
+
+props:
+  selectedCount:
+    type: integer
+    required: true
+    description: Number of selected items. Zero hides the bar.
+    change: fixed
+    rationale: The bar is present exactly while there is a selection, there is no separate open prop to get out of sync.
+  items:
+    type: node
+    required: true
+    description: Actions as in Toolbar (ACT-11).
+  label:
+    type: string
+    default: null
+    description: Accessible name of the bar and its toolbar. Without it the localized "Actions for the selection".
+  countLabel:
+    type: string
+    default: null
+    description: Text of the count, formatted by the app ("3 of 120 orders"). Without it the localized "{count} selected".
+  display:
+    type: enum
+    values: [icon, text]
+    default: text
+    description: As in Toolbar.
+  placement:
+    type: enum
+    values: [none, bottom]
+    default: bottom
+    description: bottom holds it at the bottom of the window above the safe area, none leaves it where the app put it.
+  disabled:
+    type: boolean
+    default: false
+    description: Disables the actions (one of them is running). Clearing stays available.
+
+events:
+  onAction:
+    payload: { key: key }
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onClear:
+    description: The clear button was pressed, or Escape with focus in the bar. The app clears the selection.
+    change: fixed
+
+variants:
+  axes: [display]
+
+behaviors:
+  - id: BHV-10
+    config: { speed: normal }
+    description: Present while selectedCount is above zero.
+  - id: BHV-12
+    config: { politeness: polite }
+    description: Announces the count when the bar appears and when the count changes.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.lg}"
+      shadow: "{shadow.lg}"
+      paddingX: "{space.inset.sm}"
+      paddingY: "{space.inset.sm}"
+      gap: "{space.inline.md}"
+      direction: horizontal
+      align: center
+      width: fill
+      maxWidth: "{layout.container.sm}"
+      transition: "{motion.transition.normal}"
+    count:
+      typography: "{typography.label.md}"
+    toolbar:
+      width: fill
+
+a11y:
+  role: region
+  accessibleName:
+    required: false   # the localized default name is always present
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Escape]
+      action: With focus in the bar clears the selection (onClear). An open More menu takes Escape first.
+  notes: >
+    The bar is a region named by label, so it can be found by landmark after its count was announced. Appearing never
+    moves focus. When it leaves while it holds focus, focus returns to the element that had it before it entered the
+    bar. Tab order: clear, then the toolbar as one stop.
+
+invariants:
+  - id: present-with-selection
+    rule: The bar is present exactly while selectedCount is above zero (and during its exit).
+  - id: appears-quietly
+    rule: Appearing and every change of the count is announced politely and never moves focus.
+  - id: clear
+    rule: The clear button and Escape inside the bar fire onClear; the bar leaves only once selectedCount is zero.
+  - id: actions
+    rule: An action fires onAction with its key; disabled blocks the actions but not clearing.
+  - id: focus-returned
+    rule: When the bar leaves with focus inside, focus returns to the element that had it before the bar was entered.
+    rationale: Otherwise focus falls to the start of the page in the middle of work with a long list.
+  - id: held-at-bottom
+    rule: With placement bottom the bar is held at the bottom of the window and stays inside it.
+  - id: no-actions-lost
+    rule: A narrow bar keeps the count and the clear button visible and moves the actions into the More menu.
+    verifiedBy: review
+
+mustNot:
+  - Move focus into the bar when it appears.
+  - Clear the selection or hide the bar by itself after an action; the app decides.
+  - Leave the empty bar on the screen with zero selected.
+  - Show the count only by color or a badge without words.
+  - Use it as a permanent toolbar.
+
+fixture:
+  description: >
+    Actions Archive (key archive, icon inbox) and Duplicate (key duplicate, icon copy), a focusable row of the page
+    before the bar and a small element in the middle of the window. Leaving waits 1000 ms.
+  parts:
+    items: The two actions.
+    itemArchive: Action Archive in the row.
+    row: Focusable row on the page before the bar.
+    pageCenter: Small element in the middle of the window.
+
+platforms:
+  react:
+    element: section
+    notes: aria-label on the section, position fixed above env(safe-area-inset-bottom), z-index layer.sticky. The last element focused outside is remembered on focusin.
+  angular:
+    notes: Host with role region; the presence and the announcer behaviors.
+  react-native:
+    notes: An absolutely positioned View above the bottom safe area; the count through AccessibilityInfo.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".toolbar(placement: .bottomBar) in edit mode, or .safeAreaInset(edge: .bottom)" }
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "AnimatedVisibility with BottomAppBar or a Surface row" }
+  figma:
+    componentSetName: ActionBar
+    textProps: [countLabel]
+    unsupportedProps: [selectedCount, items, label, placement, disabled]
+
+conformance:
+  - id: appears
+    title: The bar appears with the selection, is announced and focus stays.
+    covers: [present-with-selection, appears-quietly]
+    given: { selectedCount: 0, items: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: false }
+      - { do: focus, target: row }
+      - { do: setProps, props: { selectedCount: 3 } }
+      - { expect: present, target: root, value: true }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Actions for the selection }
+      - { expect: accessibleName, target: count, value: 3 selected }
+      - { expect: announced, text: 3 selected, politeness: polite }
+      - { expect: focused, target: row }
+
+  - id: count-changes
+    title: A change of the count is announced.
+    covers: [appears-quietly]
+    given: { selectedCount: 1, items: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { selectedCount: 2 } }
+      - { expect: announced, text: 2 selected, politeness: polite }
+
+  - id: clear
+    title: The clear button fires onClear and the bar leaves once nothing is selected.
+    covers: [clear, present-with-selection]
+    given: { selectedCount: 3, items: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: clear, value: Clear selection }
+      - { do: press, target: clear }
+      - { expect: event, name: onClear, times: 1 }
+      - { expect: present, target: root, value: true }
+      - { do: setProps, props: { selectedCount: 0 } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: escape-returns-focus
+    title: Escape in the bar fires onClear and focus returns to the row when the bar leaves.
+    covers: [clear, focus-returned]
+    given: { selectedCount: 3, items: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: row }
+      - { do: focus, target: clear }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onClear, times: 1 }
+      - { do: setProps, props: { selectedCount: 0 } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: row }
+
+  - id: actions
+    title: An action fires onAction; disabled blocks actions but not clearing.
+    covers: [actions]
+    given: { selectedCount: 3, items: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: itemArchive }
+      - { expect: event, name: onAction, times: 1, with: { key: archive } }
+      - { do: setProps, props: { disabled: true } }
+      - { do: press, target: itemArchive }
+      - { expect: event, name: onAction, times: 1 }
+      - { do: press, target: clear }
+      - { expect: event, name: onClear, times: 1 }
+
+  - id: held-at-bottom
+    title: The bar is held at the bottom of the window.
+    covers: [held-at-bottom]
+    given: { selectedCount: 3, items: items }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: root, relation: below, of: pageCenter }
+      - { expect: geometry, target: root, relation: inside, of: viewport }
+
+  - id: tokens
+    title: The bar is a raised surface (applies to Figma too).
+    given: { selectedCount: 3, items: items }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.default}" }
+      - { expect: style, property: shadow, value: "{shadow.lg}" }
+      - { expect: style, target: count, property: typography, value: "{typography.label.md}" }

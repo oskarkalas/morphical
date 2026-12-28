@@ -166,7 +166,7 @@ not the web vocabulary:
 
 - **roles** (`a11y.role`, `{ expect: role }`): `a11yRole` in the schema: `button`, `link`, `image`, `progressBar`, `meter` (a level in a known range, not progress: web meter, React Native progressbar),
   `checkbox`, `switch`, `radio`, `radioGroup`, `slider`, `spinButton`, `textField`, `heading`, `tab`, `tabList`, `tabPanel`, `dialog`, `alertDialog`, `menu`, `menuItem`, `menuItemCheckbox`, `menuItemRadio`, `tooltip`, `listBox`, `option`,
-  `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `none` (no role);
+  `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `toolbar`, `none` (no role);
 - **states** (`a11y.attributes[].name`, `{ expect: attribute, name }`): `a11yState`: `busy`, `checked`, `current`, `disabled`,
   `expanded`, `hidden`, `invalid`, `level`, `live`, `modal`, `multiSelectable`, `orientation`, `positionInSet`, `pressed`, `readOnly`,
   `required`, `selected`, `setSize`, `valueNow`.
@@ -189,6 +189,8 @@ the position through collection item info.
 `separator` is a passive divider, or the movable handle between two panes (SplitView, LAY-04), which is focusable and carries
 `valueNow` (React Native and iOS adjustable). `positionInSet` and `setSize` give an item its place in the whole collection when
 only a part of it is in the tree (VirtualList, DAT-20).
+`toolbar` is a row of actions with one tab stop and arrow keys (Toolbar, ACT-11); iOS and Android have no such role, the
+actions are read as buttons in order.
 `navigation` is a landmark around a set of navigation links (Pagination, NAV-07; Breadcrumbs, NAV-06; SideNav, NAV-02;
 BottomNav, NAV-04), `region` a landmark for a section named by its heading (Section, LAY-03). The app frame has four more
 landmarks: `banner` (the app's top bar, TopBar, NAV-01), `main` (the main content), `complementary` (an aside) and

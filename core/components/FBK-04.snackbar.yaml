@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-04
+name: Snackbar
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: One short message at the bottom of the screen with at most one text action, the compact form of Toast for phones.
+description: >
+  For the same feedback as a Toast (FBK-03) where space is short: "Message archived" with Undo. It is a Toast with a
+  fixed form: one message without a title, icon or intent, an inverse surface, an action given by its label. It shares
+  Toast's contract (announced without focus, closes by itself, pauses, joins the ToastProvider's region). An app picks
+  Toast or Snackbar as its style and does not mix them.
+rationale: >
+  Phones have a habit of their own for this message, dark and at the bottom. Making it a narrowed Toast keeps the timing,
+  the announcement and the queue in one place.
+
+dependsOn:
+  - FBK-03   # Toast – the whole behavior
+  - ACT-01   # Button – the action
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-07   # Elevation
+
+anatomy:
+  root:
+    role: container
+    composes: FBK-03
+    description: The Toast with the inverse surface; its title is the message.
+    change: fixed
+    rationale: Timing, announcement and the region stay Toast's.
+  message:
+    role: text
+    description: The message, one or two lines.
+  action:
+    role: control
+    composes: ACT-01
+    presentWhen: { actionLabel: { not: null } }
+    description: Button with actionLabel at the end of the row, in the inverse text color.
+
+props:
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: true
+  message:
+    type: string
+    required: true
+    description: What happened ("Message archived"). Also the accessible name.
+  actionLabel:
+    type: string
+    default: null
+    description: The single action ("Undo"). It must be available elsewhere in the app too.
+  duration:
+    type: enum
+    values: [short, normal, long]
+    default: normal
+    description: "{motion.dwell.$duration}. There is no persistent snackbar, a message that must stay is a Banner (FBK-02)."
+    change: fixed
+
+events:
+  onAction:
+    description: The action was pressed. Followed by onOpenChange with open false.
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+    description: The snackbar asks to be closed (time ran out, the action, Escape with focus inside).
+    change: fixed
+
+visual:
+  base:
+    root:
+      background: "{color.bg.inverse}"
+      foreground: "{color.fg.inverse}"
+      radius: "{radius.md}"
+      shadow: "{shadow.lg}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.sm}"
+      gap: "{space.inline.md}"
+      direction: horizontal
+      align: center
+      width: fill
+      maxWidth: "{size.toast.width}"
+      transition: "{motion.transition.normal}"
+    message:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.inverse}"
+      width: fill
+    action:
+      foreground: "{color.fg.inverse}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [message]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Escape]
+      action: With focus on the action closes the snackbar.
+  notes: >
+    A group named by the message, announced politely without moving focus (Toast contract). There is no close button:
+    it leaves by itself, and the time stops while the pointer or focus is on it.
+
+invariants:
+  - id: announced-not-focused
+    rule: Appearing announces the message politely and never moves focus.
+  - id: closes-by-itself
+    rule: After its duration it asks to be closed through onOpenChange; the time stops while the pointer or focus is on it.
+  - id: single-action
+    rule: The action is present only with actionLabel; pressing it fires onAction once and then onOpenChange with open false.
+  - id: inverse-look
+    rule: The surface and the texts use the inverse colors, without an icon or an intent.
+  - id: not-mixed
+    rule: An app uses either Toast or Snackbar.
+    verifiedBy: review
+
+mustNot:
+  - Add an icon, a title, an intent or a second action (that is a Toast or a Banner).
+  - Use it for an error the user must deal with.
+  - Offer something in the action that is not available elsewhere.
+  - Cover a BottomNav or a FAB with it.
+
+fixture:
+  description: >
+    A text field on the page. Duration short is motion.dwell.short, 4000 ms in every seed; scenarios wait 4500 ms for
+    it and 1000 ms for the exit.
+  parts:
+    pageField: Text field on the page.
+
+platforms:
+  react:
+    element: div
+    notes: The Toast component with its slots; the region comes from the ToastProvider, without one it sits at the bottom of the window.
+  angular:
+    notes: Wraps the Toast component.
+  react-native:
+    notes: An absolutely positioned View above the bottom safe area, as Toast.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".overlay(alignment: .bottom) with .transition(.move(edge: .bottom))" }
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "SnackbarHost + Snackbar(action)" }
+  figma:
+    componentSetName: Snackbar
+    textProps: [message, actionLabel]
+    unsupportedProps: [open, defaultOpen, duration]
+
+conformance:
+  - id: announced
+    title: The snackbar is announced politely and focus stays.
+    covers: [announced-not-focused]
+    given: { message: Message archived, open: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: pageField }
+      - { do: setProps, props: { open: true } }
+      - { expect: announced, text: Message archived, politeness: polite }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Message archived }
+      - { expect: focused, target: pageField }
+      - { expect: present, target: action, value: false }
+
+  - id: closes-by-itself
+    title: After its duration it closes, hovering stops the time.
+    covers: [closes-by-itself]
+    given: { message: Message archived, duration: short }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: hover, target: root }
+      - { do: wait, ms: 4500 }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: unhover, target: root }
+      - { do: wait, ms: 4500 }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+
+  - id: action
+    title: The action fires once and closes the snackbar.
+    covers: [single-action]
+    given: { message: Message archived, actionLabel: Undo }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: action, value: button }
+      - { expect: accessibleName, target: action, value: Undo }
+      - { do: press, target: action }
+      - { expect: event, name: onAction, times: 1 }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+
+  - id: tokens
+    title: The snackbar has the inverse colors (applies to Figma too).
+    covers: [inverse-look]
+    given: { message: Message archived }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.inverse}" }
+      - { expect: style, target: message, property: foreground, value: "{color.fg.inverse}" }
+      - { expect: style, property: maxWidth, value: "{size.toast.width}" }

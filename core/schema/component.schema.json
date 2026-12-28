@@ -637,6 +637,7 @@
         "main",
         "complementary",
         "contentInfo",
+        "toolbar",
         "none"
       ]
     },

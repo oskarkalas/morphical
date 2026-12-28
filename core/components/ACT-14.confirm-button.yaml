@@ -1,0 +1,346 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: ACT-14
+name: ConfirmButton
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A button that asks before it acts, by a second press in place or in an AlertDialog.
+description: >
+  For an action worth a second thought: remove a row, reset a form, delete a project. In mode inline the first press
+  turns the button into the question ("Remove?"), the second press confirms, and the question goes away by itself after
+  a while, on Escape or when focus leaves. In mode dialog the press opens an AlertDialog (OVL-08) that states the
+  consequence. Use inline for small things that are easy to do again, dialog for what cannot be undone or needs an
+  explanation. When the action can be undone, prefer doing it at once and offering Undo in a Toast (FBK-03).
+rationale: >
+  Confirmation written by hand tends to miss the details: a double click that goes through, a question that stays armed,
+  a change nobody hears. One component fixes them and makes the choice between the two modes one prop.
+
+dependsOn:
+  - ACT-01   # Button
+  - OVL-08   # AlertDialog – mode dialog
+  - BHV-12   # LiveAnnouncer – the question in mode inline
+  - FND-01   # Color
+  - FND-04   # Sizing
+  - FND-09   # Motion – motion.dwell.short, motion.duration.slow
+
+anatomy:
+  root:
+    role: control
+    composes: ACT-01
+    description: The button. While armed it shows confirmLabel in the solid look of its intent.
+    change: fixed
+    rationale: It stays one element, so focus and the pointer stay on it between the two presses.
+  dialog:
+    parent: none
+    role: container
+    composes: OVL-08
+    description: The confirmation in mode dialog.
+
+props:
+  label:
+    type: string
+    required: true
+    description: Text and accessible name at rest ("Remove").
+  confirmLabel:
+    type: string
+    required: true
+    description: Text while armed ("Remove?"), or of the confirming action of the dialog ("Delete project"). Names the action.
+    change: fixed
+    rationale: "\"Are you sure?\" and \"OK\" do not say what will happen."
+  mode:
+    type: enum
+    values: [inline, dialog]
+    default: inline
+    change: fixed
+    rationale: The two modes are two contracts, a third way of asking is a different component.
+  title:
+    type: string
+    default: null
+    description: Title of the dialog ("Delete project?"). Required in mode dialog.
+  description:
+    type: string
+    default: null
+    description: The consequence, shown in the dialog. Required in mode dialog.
+  intent:
+    type: enum
+    values: [neutral, primary, danger]
+    default: danger
+  emphasis:
+    type: enum
+    values: [soft, outline, ghost]
+    default: outline
+    description: Look at rest. Solid is kept for the armed state, so the change is visible.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  leadingIcon:
+    type: icon
+    default: null
+  loading:
+    type: boolean
+    default: false
+    description: The confirmed action is running.
+  disabled:
+    type: boolean
+    default: false
+
+events:
+  onConfirm:
+    description: The action was confirmed by the second press or in the dialog.
+    suppressedWhen: { $state: [disabled, loading] }
+    change: fixed
+  onCancel:
+    description: The question was dismissed (Escape, focus left, time ran out, Cancel in the dialog).
+    change: fixed
+
+variants:
+  axes: [intent, emphasis, size]
+
+states:
+  armed:
+    from: ACT-14
+    priority: 25
+    description: Mode inline after the first press, waiting for the second.
+    change: fixed
+  loading:
+    when: { loading: true }
+    priority: 30
+    suppresses: [armed]
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [armed]
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: assertive }
+    description: Announces confirmLabel when the button gets armed.
+
+visual:
+  base:
+    root:
+      background: "{color.intent.$intent.$emphasis.bg}"
+      foreground: "{color.intent.$intent.$emphasis.fg}"
+      borderColor: "{color.intent.$intent.$emphasis.border}"
+      height: "{size.control.$size.height}"
+  states:
+    armed:
+      root:
+        background: "{color.intent.$intent.solid.bg}"
+        foreground: "{color.intent.$intent.solid.fg}"
+        borderColor: "{color.intent.$intent.solid.border}"
+
+a11y:
+  role: button
+  accessibleName:
+    required: true
+    sources: [label, confirmLabel]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space]
+      action: Arms the button or opens the dialog; on an armed button confirms.
+    - keys: [Escape]
+      action: Disarms an armed button.
+  attributes:
+    - name: busy
+      value: true
+      when: { $state: loading }
+    - name: disabled
+      value: true
+      when: { disabled: true }
+  notes: >
+    The accessible name follows the visible text: label at rest, confirmLabel while armed. The change is announced
+    assertively, because the next press acts. The question stays for motion.dwell.short and the time stops while the
+    pointer is over the button. In mode dialog the button opens an AlertDialog with focus on Cancel.
+
+invariants:
+  - id: two-steps
+    rule: The first press never fires onConfirm; it arms the button (inline) or opens the dialog (dialog).
+  - id: second-press-confirms
+    rule: A press on the armed button fires onConfirm once and disarms it.
+  - id: double-press-safe
+    rule: A second press that comes within motion.duration.slow of the first is ignored.
+    rationale: A double click or a trembling hand must not go through both steps.
+  - id: disarms
+    rule: Escape, focus leaving the button and the end of motion.dwell.short disarm the button and fire onCancel.
+  - id: announced
+    rule: Getting armed keeps focus, changes the name to confirmLabel and announces it assertively.
+  - id: dialog-mode
+    rule: In mode dialog the AlertDialog gets title, description, confirmLabel and the intent; its confirmation fires onConfirm, its cancellation onCancel.
+  - id: loading-disabled
+    rule: While loading or disabled the button neither arms nor opens the dialog.
+  - id: stable-size
+    rule: Arming does not move the elements around the button more than the longer of the two texts needs.
+    verifiedBy: review
+
+mustNot:
+  - Fire onConfirm on the first press, a long press or a double click.
+  - Leave the button armed after focus left it.
+  - Use "Are you sure?", "Yes" or "OK" as confirmLabel.
+  - Use mode inline for something that cannot be undone and has a consequence to explain.
+  - Swap the button for two new buttons under the pointer.
+
+fixture:
+  description: >
+    A focusable element after the button. The armed state lasts motion.dwell.short, 4000 ms in every seed; the guard
+    against a double press is motion.duration.slow, under 1000 ms in every seed. Scenarios wait 1000 ms between the two
+    presses and 4500 ms for the end of the armed state.
+  parts:
+    after: Focusable element after the button.
+    dialogConfirm: The confirming button of the AlertDialog.
+
+platforms:
+  react:
+    element: button
+    notes: One button element for both texts. On a pointer leaving the window the time keeps running.
+  angular:
+    notes: The Button component with the armed state as a signal; the AlertDialog component in mode dialog.
+  react-native:
+    notes: One Pressable; focus leaving is a press elsewhere on the screen or the screen blur.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Button with @State armed; mode dialog through .alert or .confirmationDialog" }
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "Button with remembered armed state; AlertDialog for mode dialog" }
+  figma:
+    componentSetName: ConfirmButton
+    stateAxis: [armed, disabled]
+    textProps: [label]
+    unsupportedProps: [mode, title, description, confirmLabel, loading, leadingIcon]
+
+conformance:
+  - id: arms-then-confirms
+    title: The first press arms and announces, the second confirms once.
+    covers: [two-steps, second-press-confirms, announced]
+    given: { label: Remove, confirmLabel: Remove item? }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: Remove }
+      - { do: focus }
+      - { do: keyDown, key: Enter }
+      - { expect: state, name: armed, active: true }
+      - { expect: accessibleName, value: Remove item? }
+      - { expect: announced, text: Remove item?, politeness: assertive }
+      - { expect: focused }
+      - { expect: event, name: onConfirm, times: 0 }
+      - { do: wait, ms: 1000 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onConfirm, times: 1 }
+      - { expect: state, name: armed, active: false }
+      - { expect: event, name: onCancel, times: 0 }
+
+  - id: double-press
+    title: A quick second press does not confirm.
+    covers: [double-press-safe]
+    given: { label: Remove, confirmLabel: Remove item? }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { do: press }
+      - { expect: event, name: onConfirm, times: 0 }
+      - { expect: state, name: armed, active: true }
+
+  - id: escape-disarms
+    title: Escape disarms the button.
+    covers: [disarms]
+    given: { label: Remove, confirmLabel: Remove item? }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus }
+      - { do: keyDown, key: Enter }
+      - { do: keyDown, key: Escape }
+      - { expect: state, name: armed, active: false }
+      - { expect: accessibleName, value: Remove }
+      - { expect: event, name: onCancel, times: 1 }
+
+  - id: blur-disarms
+    title: Leaving the button disarms it.
+    covers: [disarms]
+    given: { label: Remove, confirmLabel: Remove item? }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus }
+      - { do: keyDown, key: Enter }
+      - { do: tab }
+      - { expect: focused, target: after }
+      - { expect: state, name: armed, active: false }
+      - { expect: event, name: onCancel, times: 1 }
+
+  - id: time-runs-out
+    title: The question goes away by itself.
+    covers: [disarms]
+    given: { label: Remove, confirmLabel: Remove item? }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus }
+      - { do: keyDown, key: Enter }
+      - { do: wait, ms: 4500 }
+      - { expect: state, name: armed, active: false }
+      - { expect: event, name: onCancel, times: 1 }
+      - { expect: event, name: onConfirm, times: 0 }
+
+  - id: dialog
+    title: In mode dialog the press opens an AlertDialog and only its action confirms.
+    covers: [two-steps, dialog-mode]
+    given: { label: Delete, confirmLabel: Delete project, mode: dialog, title: Delete project?, description: The project will be deleted. }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { expect: role, target: dialog, value: alertDialog }
+      - { expect: accessibleName, target: dialog, value: Delete project? }
+      - { expect: event, name: onConfirm, times: 0 }
+      - { do: press, target: dialogConfirm }
+      - { expect: event, name: onConfirm, times: 1 }
+
+  - id: dialog-cancel
+    title: Escape in the dialog cancels.
+    covers: [dialog-mode]
+    given: { label: Delete, confirmLabel: Delete project, mode: dialog, title: Delete project?, description: The project will be deleted. }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onCancel, times: 1 }
+      - { expect: event, name: onConfirm, times: 0 }
+
+  - id: loading
+    title: While loading the button is busy and does not arm.
+    covers: [loading-disabled]
+    given: { label: Remove, confirmLabel: Remove item?, loading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, name: busy, value: true }
+      - { do: press }
+      - { expect: state, name: armed, active: false }
+
+  - id: armed-tokens
+    title: The armed button is solid.
+    given: { label: Remove, confirmLabel: Remove item? }
+    platforms: { exclude: [figma], reason: The armed state needs a press; Figma shows it as a variant. }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { expect: style, property: background, value: "{color.intent.danger.solid.bg}" }
+
+  - id: tokens
+    title: At rest the button is an outline button (applies to Figma too).
+    given: { label: Remove, confirmLabel: Remove item?, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, property: borderColor, value: "{color.intent.danger.outline.border}" }
+      - { expect: style, property: height, value: "{size.control.md.height}" }

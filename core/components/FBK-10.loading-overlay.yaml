@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-10
+name: LoadingOverlay
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Covers an area while it loads again or saves, keeps its content visible underneath but out of reach.
+description: >
+  Around a card, a table or a form whose current content stays while something runs: refreshing data, saving. A scrim
+  and a Spinner (FBK-08) with an optional text cover the content, which cannot be used meanwhile and keeps its state. For the first load,
+  when there is nothing to show yet, use Skeleton (FBK-09) or SuspenseFallback (SYS-04); for one action the loading
+  state of its Button. It covers its own area, never the whole window.
+rationale: >
+  Covering content is easy to get half right: the pointer is blocked but the keyboard still reaches the form, or focus
+  is lost when the area comes back. One component blocks all input the same way and gives focus back.
+
+dependsOn:
+  - OVL-06   # Overlay – the scrim look and its token
+  - FBK-08   # Spinner
+  - PRI-10   # Surface – the panel under the spinner
+  - TYP-01   # Text – the label
+  - BHV-10   # Presence – fade
+  - BHV-12   # LiveAnnouncer
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: The area; the overlay is positioned to it.
+  content:
+    role: slot
+    description: The covered content (children). Stays mounted.
+    change: fixed
+    rationale: Unmounting would lose typed values and scroll position.
+  scrim:
+    role: decoration
+    a11yHidden: true
+    presentWhen: { loading: true }
+    description: Dimming over the area, the look of Overlay (OVL-06) limited to the root.
+  indicator:
+    role: container
+    composes: PRI-10
+    presentWhen: { loading: true }
+    description: Small raised panel in the middle of the area with the spinner and the label. Holds focus while loading if the content had it.
+  spinner:
+    parent: indicator
+    role: indicator
+    composes: FBK-08
+  label:
+    parent: indicator
+    role: text
+    presentWhen: { label: { not: null } }
+    description: Visible text ("Saving…").
+
+props:
+  children:
+    type: node
+    required: true
+  loading:
+    type: boolean
+    required: true
+    change: fixed
+  label:
+    type: string
+    default: null
+    description: Visible text and the announcement. Without it only the spinner shows, named by the localized "Loading".
+
+variants:
+  axes: [loading]
+
+states:
+  loading:
+    when: { loading: true }
+    priority: 30
+
+behaviors:
+  - id: BHV-10
+    config: { present: $loading, speed: fast }
+    description: Fade of the scrim and the indicator.
+  - id: BHV-12
+    config: { politeness: polite }
+    description: Announces the label when loading starts.
+
+visual:
+  base:
+    root:
+      width: fill
+    scrim:
+      background: "{color.overlay.scrim}"
+      width: fill
+      height: fill
+      transition: "{motion.transition.fast}"
+    indicator:
+      background: "{color.bg.default}"
+      radius: "{radius.md}"
+      shadow: "{shadow.md}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      gap: "{space.inline.md}"
+      direction: horizontal
+      align: center
+    label:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+    sources: []
+  focus:
+    focusable: false
+  attributes:
+    - name: busy
+      value: true
+      when: { $state: loading }
+    - name: hidden
+      value: true
+      target: content
+      when: { $state: loading }
+  notes: >
+    The area is busy while loading and its content is out of the focus order and hidden from assistive technology. When
+    the content held focus, focus moves to the indicator, and after loading returns to the element that had it (if it
+    is still there and enabled). Focus outside the area never moves. The start is announced politely; the end is up to
+    the app, which knows the result.
+
+invariants:
+  - id: blocked
+    rule: While loading the content reacts to neither pointer nor keyboard, is hidden from assistive technology and the area is busy.
+  - id: content-kept
+    rule: The content stays mounted and visible under the scrim and keeps its state.
+  - id: announced
+    rule: The start of loading is announced politely with the label or the localized Loading.
+  - id: focus-kept
+    rule: Focus inside the content moves to the indicator while loading and returns to the same element after; focus elsewhere does not move.
+  - id: own-area
+    rule: The scrim and the indicator stay inside the area.
+  - id: not-for-window
+    rule: The overlay is never used over the whole window or for a first load without content.
+    verifiedBy: review
+
+mustNot:
+  - Unmount or replace the content while loading.
+  - Block only the pointer and leave the content reachable with the keyboard.
+  - Move focus into the area when it was elsewhere.
+  - Close the overlay by a press or Escape.
+
+fixture:
+  description: >
+    A field “Name” in the covered area and a focusable element after it, both inside a page. The fade is over within
+    1000 ms.
+  parts:
+    form: The covered content with the field.
+    field: Text field “Name” in the content.
+    after: Focusable element after the area.
+
+platforms:
+  react:
+    element: div
+    notes: The content wrapper gets inert while loading; aria-busy on the root. The scrim is absolute in the root, not the fixed Overlay.
+  angular:
+    notes: inert on the content wrapper through a host binding.
+  react-native:
+    notes: pointerEvents none and importantForAccessibility no-hide-descendants (accessibilityElementsHidden on iOS) on the content View; accessibilityState busy on the root.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".overlay { … } + .disabled(loading) + .accessibilityHidden(loading) on the content" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Box with a Surface over the content, pointerInput that consumes events, clearAndSetSemantics on the content" }
+  figma:
+    componentSetName: LoadingOverlay
+    textProps: [label]
+    unsupportedProps: [children]
+
+conformance:
+  - id: blocks-content
+    title: While loading the area is busy and the content is hidden and out of the focus order.
+    covers: [blocked, content-kept]
+    given: { children: form, loading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, name: busy, value: true }
+      - { expect: attribute, target: content, name: hidden, value: true }
+      - { expect: present, target: field, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: announced
+    title: The start of loading is announced and focus outside stays.
+    covers: [announced, focus-kept]
+    given: { children: form, loading: false, label: Saving… }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: after }
+      - { do: setProps, props: { loading: true } }
+      - { expect: announced, text: Saving…, politeness: polite }
+      - { expect: visible, target: label, value: true }
+      - { expect: focused, target: after }
+
+  - id: focus-returns
+    title: Focus from the content waits on the indicator and returns.
+    covers: [focus-kept, content-kept]
+    given: { children: form, loading: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: setProps, props: { loading: true } }
+      - { expect: focused, target: indicator }
+      - { do: setProps, props: { loading: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: field }
+      - { expect: present, target: scrim, value: false }
+
+  - id: own-area
+    title: The indicator is inside the area.
+    covers: [own-area]
+    given: { children: form, loading: true }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: scrim, relation: inside, of: root }
+      - { expect: geometry, target: indicator, relation: centeredOn, of: root }
+
+  - id: tokens
+    title: The scrim and the panel come from tokens (applies to Figma too).
+    given: { children: form, loading: true }
+    steps:
+      - { do: render }
+      - { expect: style, target: scrim, property: background, value: "{color.overlay.scrim}" }
+      - { expect: style, target: indicator, property: background, value: "{color.bg.default}" }
+      - { expect: style, target: indicator, property: shadow, value: "{shadow.md}" }

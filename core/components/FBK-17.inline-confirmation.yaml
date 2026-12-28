@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-17
+name: InlineConfirmation
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A short “Saved ✓” next to the thing that was just saved, which announces itself and fades away.
+description: >
+  For small actions with their result in sight: a setting saved on change, a field saved on blur, a link sent. A check
+  icon and a word or two appear next to the control, are announced politely (BHV-12) and leave after a while. A result
+  that offers an action, or happens away from where people look, is a Toast (FBK-03); a failure is never shown
+  this way, it stays in place as an ErrorMessage (FRM-04) or an Alert (FBK-01).
+rationale: >
+  Autosave without a word leaves people unsure, and a toast for every field is noise. A quiet confirmation in place
+  answers "did it save?" where the question arises.
+
+dependsOn:
+  - BHV-12   # LiveAnnouncer
+  - PRI-17   # Transition – fade
+  - PRI-15   # Icon – check
+  - TYP-01   # Text – the message
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-09   # Motion – motion.hold.*
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-17
+    description: Row with the icon and the message, in the tree only while open and during the fade.
+  icon:
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    description: The check icon.
+    change: fixed
+    rationale: The check says success without relying on color.
+  message:
+    role: text
+    composes: TYP-01
+
+props:
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+  message:
+    type: string
+    default: null
+    description: A word or two ("Link sent"). Without it the localized "Saved".
+  duration:
+    type: enum
+    values: [short, normal, long]
+    default: normal
+    description: How long it stays ({motion.hold.$duration}).
+    change: fixed
+    rationale: The message is repeated by the announcement, so a short time is enough; anything longer to read is a Toast.
+  size:
+    type: enum
+    values: [sm, md]
+    default: sm
+
+events:
+  onOpenChange:
+    payload: { open: boolean }
+    description: The time ran out, the confirmation asks to be closed.
+    change: fixed
+
+variants:
+  axes: [size]
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: polite }
+    description: Announces the message on every opening.
+
+visual:
+  base:
+    root:
+      foreground: "{color.intent.success.ghost.fg}"
+      gap: "{space.inline.sm}"
+      direction: horizontal
+      align: center
+      width: hug
+    icon:
+      iconSize: "{size.icon.$size}"
+    message:
+      typography: "{typography.label.$size}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The message is announced through the live announcer, so the row itself is plain text and is not a live region of
+    its own (it would be read twice). It never takes focus and holds nothing interactive.
+
+invariants:
+  - id: announced
+    rule: Every opening announces the message once, politely, and focus does not move.
+  - id: leaves-by-itself
+    rule: After its duration it asks to be closed through onOpenChange, and once closed fades and leaves the tree.
+  - id: check-and-text
+    rule: It always shows both the check icon and the text, in the success color.
+  - id: success-only
+    rule: It confirms success only; no prop turns it into an error or a warning.
+    verifiedBy: review
+  - id: no-layout-jump
+    rule: The place next to the control is kept free by the app, so the content around does not jump.
+    verifiedBy: review
+
+mustNot:
+  - Show an error, a warning or progress with it.
+  - Put a button or a link into it.
+  - Show the check without the text.
+  - Announce it a second time through a live region.
+
+fixture:
+  description: >
+    A text field before the confirmation. Duration short is motion.hold.short, 1000 ms in every seed; scenarios wait
+    1500 ms for it and 1000 ms for the fade.
+  parts:
+    field: Text field before the confirmation.
+
+platforms:
+  react:
+    element: span
+    notes: The Transition component (fade) around the row; announce() from the LiveAnnouncer behavior.
+  angular:
+    notes: Host inline-flex; the presence and announcer behaviors.
+  react-native:
+    notes: View row; AccessibilityInfo.announceForAccessibility.
+  swiftui:
+    notes: Label with .transition(.opacity) and AccessibilityNotification.Announcement.
+  compose:
+    notes: AnimatedVisibility with a Row; the announcement through LiveRegion semantics.
+  figma:
+    componentSetName: InlineConfirmation
+    textProps: [message]
+    unsupportedProps: [open, defaultOpen, duration]
+
+conformance:
+  - id: announced
+    title: Opening shows and announces the message, focus stays.
+    covers: [announced]
+    given: { open: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: false }
+      - { do: focus, target: field }
+      - { do: setProps, props: { open: true } }
+      - { expect: visible, target: message, value: true }
+      - { expect: announced, text: Saved, politeness: polite }
+      - { expect: focused, target: field }
+
+  - id: custom-message
+    title: The app's own message is shown and announced.
+    covers: [announced]
+    given: { open: false, message: Link sent }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { open: true } }
+      - { expect: accessibleName, target: message, value: Link sent }
+      - { expect: announced, text: Link sent, politeness: polite }
+
+  - id: leaves-by-itself
+    title: After its duration it asks to be closed and leaves the tree.
+    covers: [leaves-by-itself]
+    given: { defaultOpen: true, duration: short }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: true }
+      - { do: wait, ms: 1500 }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: check-and-text
+    title: The icon is hidden from assistive technology and stands next to the text.
+    covers: [check-and-text]
+    given: { open: true }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: icon, name: hidden, value: true }
+      - { expect: visible, target: message, value: true }
+
+  - id: tokens
+    title: The row has the success color and the size's tokens (applies to Figma too).
+    covers: [check-and-text]
+    given: { open: true, size: sm }
+    steps:
+      - { do: render }
+      - { expect: style, property: foreground, value: "{color.intent.success.ghost.fg}" }
+      - { expect: style, target: icon, property: iconSize, value: "{size.icon.sm}" }
+      - { expect: style, target: message, property: typography, value: "{typography.label.sm}" }

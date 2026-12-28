@@ -57,6 +57,7 @@ semantics:
     main: { na: "Android has no main landmark; the screen content is the main content." }
     complementary: { na: "Android has no complementary landmark; the aside is read in order after the main content." }
     contentInfo: { na: "Android has no content info landmark; the footer is read in order at the end." }
+    toolbar: { na: "Android has no toolbar role; the actions are read in order as buttons." }
     none: NoRole
   states:
     disabled: Disabled

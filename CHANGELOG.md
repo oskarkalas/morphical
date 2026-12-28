@@ -11,6 +11,15 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Added
+
+- E3 specs with guardrails (catalog ◐): SplitButton (ACT-06), FAB (ACT-08), Toolbar (ACT-11, one tab stop, hidden
+  actions in a More menu), ActionBar (ACT-12, actions for a selection), ConfirmButton (ACT-14, a second press or an
+  AlertDialog), Snackbar (FBK-04), LoadingOverlay (FBK-10), ResultPage (FBK-13), InlineConfirmation (FBK-17),
+  SuspenseFallback (SYS-04) and DensityProvider (SYS-08).
+- Abstract role `toolbar` (web and React Native toolbar; not applicable on iOS and Android).
+- Tokens `density.<density>.control.*` (control sizes of all three densities, for DensityProvider) and `size.fab.*`.
+
 ### Fixed
 
 - Figma: the focus ring shows on layers without a fill (ghost and outline Button and IconButton, CloseButton, Link, Tab,

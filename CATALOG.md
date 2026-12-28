@@ -115,15 +115,15 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | ACT-03 | ButtonGroup | Grouped buttons (attached/separate) | ACT-01 | 1 | ☑ |
 | ACT-04 | ToggleButton | Button with an on/off state | ACT-01, BHV-02, PRI-15 | 1 | ☑ |
 | ACT-05 | ToggleGroup | Group of toggle buttons (single/multi) | ACT-04, BHV-07, BHV-09 | 1 | ☑ |
-| ACT-06 | SplitButton | Main action + menu of alternatives | ACT-01, OVL-04 | 2 | ☐ |
+| ACT-06 | SplitButton | Main action + menu of alternatives | ACT-01, OVL-04 | 2 | ◐ |
 | ACT-07 | MenuButton | Button that opens a menu | ACT-01, OVL-04 | 1 | ☑ |
-| ACT-08 | FAB | Floating action button (+ expandable variant) | ACT-01 | 2 | ☐ |
+| ACT-08 | FAB | Floating action button (+ expandable variant) | ACT-01 | 2 | ◐ |
 | ACT-09 | CloseButton | Standardized close button | ACT-02 | MVP | ☑ |
 | ACT-10 | CopyButton | Copies a value with confirmation | ACT-02, BHV-22, OVL-02 | 1 | ☑ |
-| ACT-11 | Toolbar | Toolbar with roving focus and overflow | ACT-*, BHV-07, BHV-20 | 2 | ☐ |
-| ACT-12 | ActionBar | Contextual action bar (e.g. during bulk selection) | ACT-11 | 2 | ☐ |
+| ACT-11 | Toolbar | Toolbar with roving focus and overflow | ACT-*, BHV-07, BHV-20 | 2 | ◐ |
+| ACT-12 | ActionBar | Contextual action bar (e.g. during bulk selection) | ACT-11 | 2 | ◐ |
 | ACT-13 | ShareButton | Sharing (native share sheet / fallback menu) | ACT-01, OVL-04 | 3 | ☐ |
-| ACT-14 | ConfirmButton | Action with confirmation (inline or dialog) | ACT-01, OVL-08 | 2 | ☐ |
+| ACT-14 | ConfirmButton | Action with confirmation (inline or dialog) | ACT-01, OVL-08 | 2 | ◐ |
 
 ## 5. Forms: structure and text inputs (FRM)
 
@@ -251,20 +251,20 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FBK-01 | Alert / Callout | Inline message (info/success/warning/danger), action, dismiss | PRI-10, PRI-15, ACT-09, TYP-01, FND-01, FND-02, FND-03, FND-05, FND-06 | MVP | ☑ |
 | FBK-02 | Banner | Page-wide announcement bar | FBK-01 | 1 | ☑ |
 | FBK-03 | Toast | Temporary notification, queue, position, action, pause on hover | BHV-03, BHV-12, BHV-10, ACT-09 | 1 | ☑ |
-| FBK-04 | Snackbar | Mobile toast variant with a single action | FBK-03 | 2 | ☐ |
+| FBK-04 | Snackbar | Mobile toast variant with a single action | FBK-03 | 2 | ◐ |
 | FBK-05 | ProgressBar | Linear progress (determinate/indeterminate) | FND-01 | 1 | ☑ |
 | FBK-06 | ProgressCircle | Circular progress with value | FND-01 | 2 | ☑ |
 | FBK-07 | Meter | Gauge for a value in a range (quota, password strength) | FBK-05 | 2 | ☑ |
 | FBK-08 | Spinner | Loading indicator | FND-04, FND-09 | MVP | ☑ |
 | FBK-09 | Skeleton | Content shape placeholder while loading | FND-09 | 1 | ☑ |
-| FBK-10 | LoadingOverlay | Overlay of an area while loading | OVL-06, FBK-08 | 2 | ☐ |
+| FBK-10 | LoadingOverlay | Overlay of an area while loading | OVL-06, FBK-08 | 2 | ◐ |
 | FBK-11 | EmptyState | Empty state: `media` slot (default icon, illustration from phase 2), text and action | TYP-02, ACT-01, PRI-15 | 1 | ☑ |
 | FBK-12 | ErrorState | Error state with retry | FBK-11 | 1 | ☑ |
-| FBK-13 | ResultPage | Operation result (success/failure/403/404/500) | FBK-11 | 2 | ☐ |
+| FBK-13 | ResultPage | Operation result (success/failure/403/404/500) | FBK-11 | 2 | ◐ |
 | FBK-14 | StatusIndicator / Dot | Colored status dot (online, error, running) | FND-01, PRI-14 | 1 | ☑ |
 | FBK-15 | NotificationCenter | Notification panel/list, unread, actions | OVL-01, DAT-10, DAT-03 | 3 | ☐ |
 | FBK-16 | OfflineIndicator | Connection loss warning | FBK-02 | 3 | ☐ |
-| FBK-17 | InlineConfirmation | Short in-place action confirmation ("Saved ✓") | BHV-12, PRI-17 | 2 | ☐ |
+| FBK-17 | InlineConfirmation | Short in-place action confirmation ("Saved ✓") | BHV-12, PRI-17 | 2 | ◐ |
 
 ## 11. Data display (DAT)
 
@@ -401,10 +401,10 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | SYS-01 | ThemeProvider | Applies tokens and modes (light/dark/brand) | FND-01, FND-02, FND-15 | MVP | ☑ |
 | SYS-02 | LocaleProvider | Language, formats, text direction | BHV-14 | 1 | ☑ |
 | SYS-03 | ErrorBoundary | Error capture with fallback UI | FBK-12 | 1 | ☑ |
-| SYS-04 | SuspenseFallback | Unified loading state for async content | FBK-09, FBK-08 | 2 | ☐ |
+| SYS-04 | SuspenseFallback | Unified loading state for async content | FBK-09, FBK-08 | 2 | ◐ |
 | SYS-05 | ToastProvider | Toast queue and region | FBK-03 | 1 | ☑ |
 | SYS-06 | OverlayProvider | Layer management, z-index, stack dismiss | BHV-03, BHV-05, FND-10 | 1 | ☑ |
-| SYS-08 | DensityProvider | Density switch for a subtree | FND-14 | 2 | ☐ |
+| SYS-08 | DensityProvider | Density switch for a subtree | FND-14 | 2 | ◐ |
 
 SYS-07 IconProvider was removed (2026-12-14): a project plugs in its own icon artwork through the `iconArtwork` adapter
 of Icon (PRI-15), with the adapters for the whole app in one place (`MorphicalAdapters` / `provideMorphicalAdapters`).

@@ -52,6 +52,7 @@ semantics:
     main: main
     complementary: complementary
     contentInfo: contentinfo
+    toolbar: toolbar
     none: generic
   states:
     busy: aria-busy

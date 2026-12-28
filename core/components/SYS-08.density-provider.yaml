@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SYS-08
+name: DensityProvider
+kind: provider
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Sets how tightly the controls of a subtree are packed, compact, comfortable or spacious.
+description: >
+  Around a place that needs another density than the rest of the app: a compact table with its toolbar, a spacious kiosk
+  screen, or the whole app by a user setting. The seed sets the default density for the brand; the provider puts another
+  set of control heights and paddings in place for its subtree. Components do not know about it, they read
+  size.control.* and space.control.* as always. Text size, spacing between blocks and colors do not change.
+rationale: >
+  A compact prop on every component multiplies variants and drifts apart. One switch of the tokens keeps every control
+  in the subtree consistent, and a user can choose density like a theme.
+
+dependsOn:
+  - FND-14   # Density – density.*
+  - FND-04   # Sizing – size.control
+
+anatomy:
+  root:
+    role: container
+    description: Wrapper of the subtree, without a look or a layout of its own.
+
+props:
+  children:
+    type: node
+    required: true
+  density:
+    type: enum
+    values: [inherit, compact, comfortable, spacious]
+    default: inherit
+    description: inherit = the density of the nearest provider above, at the root the seed's.
+    change: fixed
+    rationale: The values match the generated density tokens.
+
+states:
+  compact:
+    when: { density: compact }
+    priority: 10
+  comfortable:
+    when: { density: comfortable }
+    priority: 11
+  spacious:
+    when: { density: spacious }
+    priority: 12
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    A change of density moves no focus and replaces no component. Compact controls keep the minimum target size
+    (size.target.min), and on touch devices the platform's own minimum applies.
+
+invariants:
+  - id: controls-follow
+    rule: Controls in the subtree take the height and the padding of the density (density.<density>.control.*).
+  - id: nested
+    rule: A nested provider applies to its own subtree only; inherit takes the density from above.
+  - id: switch-keeps-state
+    rule: Switching the density at runtime moves no focus and keeps the content in the tree.
+  - id: only-controls
+    rule: Text styles, colors and layout spacing do not change with density.
+    verifiedBy: review
+  - id: reaches-overlays
+    rule: Menus, dialogs and other overlays opened from the subtree have its density, even when they render elsewhere in the tree.
+    verifiedBy: review
+
+mustNot:
+  - Read density.* from a component; components use size.control and space.control.
+  - Give components a density prop.
+  - Scale text or the whole subtree.
+  - Remount the subtree when the density changes.
+  - Draw anything or take part in the layout.
+
+fixture:
+  description: >
+    Two Buttons (size md) in the subtree, one directly in the provider and one in a nested DensityProvider with density
+    spacious.
+  parts:
+    controls: Both buttons.
+    outerButton: Button “Outer” directly in the provider.
+    innerButton: Button “Inner” in the nested spacious provider.
+
+platforms:
+  react:
+    element: div
+    notes: display contents and data-density; the generated token CSS maps --size-control-* and --space-control-* to the density under [data-density]. Portals copy the attribute of their source.
+  angular:
+    notes: Host with display contents and the data-density attribute; the same generated CSS as React; the overlay container gets the attribute of the opener.
+  react-native:
+    notes: A context with the token set of the density; components read control sizes through useTokens, not from the static tokens.
+  swiftui:
+    notes: An EnvironmentKey with the control sizes, next to the theme.
+  compose:
+    notes: A CompositionLocal with the control sizes.
+  figma:
+    notes: Has no component. Later a variable mode Density on the control size variables.
+
+conformance:
+  - id: compact
+    title: Buttons in a compact subtree have the compact height, a nested spacious one its own.
+    covers: [controls-follow, nested]
+    given: { children: controls, density: compact }
+    platforms: { exclude: [figma], reason: No component in Figma. }
+    steps:
+      - { do: render }
+      - { expect: state, name: compact, active: true }
+      - { expect: style, target: outerButton, property: height, value: "{density.compact.control.md.height}" }
+      - { expect: style, target: outerButton, property: paddingX, value: "{density.compact.control.md.paddingX}" }
+      - { expect: style, target: innerButton, property: height, value: "{density.spacious.control.md.height}" }
+
+  - id: switch
+    title: Switching the density changes the height and keeps focus.
+    covers: [controls-follow, switch-keeps-state]
+    given: { children: controls, density: spacious }
+    platforms: { exclude: [figma], reason: No component in Figma. }
+    steps:
+      - { do: render }
+      - { do: focus, target: outerButton }
+      - { expect: style, target: outerButton, property: height, value: "{density.spacious.control.md.height}" }
+      - { do: setProps, props: { density: compact } }
+      - { expect: style, target: outerButton, property: height, value: "{density.compact.control.md.height}" }
+      - { expect: focused, target: outerButton }
+
+  - id: inherit
+    title: By default the seed's density applies.
+    covers: [nested]
+    given: { children: controls }
+    platforms: { exclude: [figma], reason: No component in Figma. }
+    steps:
+      - { do: render }
+      - { expect: style, target: outerButton, property: height, value: "{size.control.md.height}" }
