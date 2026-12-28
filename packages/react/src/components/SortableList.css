@@ -1,0 +1,42 @@
+/* @morphical-generated DAT-21 SortableList 0.1.0 inputs:08597b1b1fcb0e24 output:dc8e9ea4ee3b4d4d */
+/* The handle's native reset, touches on it dragging instead of scrolling, and the shift of the rows in the preview. */
+@layer mf-reset {
+  .mf-SortableList .mf-SortableList__handle {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+    background: none;
+    outline: none;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+@layer mf-base {
+  .mf-SortableList .mf-SortableList__handle {
+    position: relative;
+    flex-shrink: 0;
+  }
+}
+@layer mf-states {
+  .mf-SortableList .mf-SortableList__item[data-sorting="shifted"],
+  .mf-SortableList .mf-SortableList__item[data-sorting="picked"] {
+    transition-property: background-color, box-shadow, transform;
+  }
+  .mf-SortableList .mf-SortableList__item[data-state~="dragging"] {
+    z-index: var(--mf-layer-raised);
+  }
+  .mf-SortableList .mf-SortableList__handle[data-state~="dragging"] {
+    cursor: grabbing;
+  }
+  .mf-SortableList .mf-SortableList__handle[data-state~="itemDisabled"] {
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mf-SortableList .mf-SortableList__item {
+      transition-duration: 0s;
+    }
+  }
+}

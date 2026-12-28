@@ -33,6 +33,8 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `19-app-bars.js` | NAV-01, NAV-02, NAV-04 |
 | `20-app-pages.js` | NAV-20, LAY-02, LAY-01 |
 | `21-quotes-meters.js` | TYP-08, TYP-10, FBK-06, FBK-07, VIZ-08, MED-10 |
+| `22-panes-lists.js` | LAY-04, DAT-21, DAT-20 |
+| `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
 from earlier ones (icons, Label, CloseButton, Option, Button, Checkbox, IconButton, Spinner, Image in Figure; within a group,
@@ -48,7 +50,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -198,6 +200,11 @@ diff marks it, a set without differences is only listed as "built from an older 
 
 ## Figma specifics
 
+- **A focus ring on a frame without a fill does not show:** the ring is a spread shadow, and Figma draws the spread
+  only around a visible fill (a transparent or missing one draws nothing, a stroke does not help). SortableListItem's
+  handle therefore draws its ring as an outside stroke bound to `focus/ring/*`. Known gap: the focusVisible variants of
+  Link, Tab, Segment, ListItem, NavItem, BottomNav Item, CloseButton, BackButton, CopyButton, Collapsible, ToggleButton,
+  FilterChip and the ghost and outline Button and IconButton have the bound ring in the layers, but it is not visible.
 - A variable bound to opacity is read in percent (0–100). The token generator therefore converts `opacity.*` to percent.
 - Text in a nested instance cannot be bound to a component property ("Cannot set component property references on instance
   sublayer"). The builder only overwrites the instance text.

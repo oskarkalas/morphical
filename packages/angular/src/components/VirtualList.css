@@ -1,0 +1,22 @@
+/* @morphical-generated DAT-20 VirtualList 0.1.0 inputs:527191768cf24320 output:6f8daaec2995bb6a */
+/* The list has the length of the whole collection, its rows are placed in it by transforms. */
+@layer mf-base {
+  .mf-VirtualList {
+    position: relative;
+    overflow-anchor: none;
+    outline: none;
+  }
+  .mf-VirtualList .mf-VirtualList__list {
+    position: relative;
+    display: block;
+  }
+  .mf-VirtualList .mf-VirtualList__list > .mf-VirtualList__item {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+  }
+  /* The first row in the tree is not the first of the collection. */
+  .mf-VirtualList .mf-VirtualList__item:first-child:not([aria-posinset="1"]) > .mf-ItemList__separator {
+    display: flex;
+  }
+}

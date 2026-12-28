@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 117 components (34 MVP, phase 1 and phase 2 up to session E1), 437 scenarios full, 33 partial, 7 N/A and 223 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 120 components (34 MVP, phase 1 and phase 2 up to session E2), 454 scenarios full, 36 partial, 7 N/A and 239 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -266,6 +266,21 @@ are hidden View layers (an SVG inside for the line and the area, a plain View pe
 named by the caption (`accessibilityLabel`, `aria-labelledby` to the caption's `nativeID`); it is not an accessibility
 element, so the Image inside keeps its own name.
 
+**E2.** Dragging, resizing and long lists, with no dependency besides core React Native. DragDrop (BHV-16), Sortable (BHV-17)
+and Resizable (BHV-18) put `PanResponder` handlers on a View around the handle's Pressable: the View takes the touch over
+once the finger moves past `gesture.slop`, which cancels the press, so a drag never counts as a press; the Pressable sets
+`blockNativeResponder` so that a ScrollView around it does not take the drag. The way without dragging is a press on the
+handle (SplitView: the next preset; SortableList: pick up, then a press on another row) plus `accessibilityActions`
+(`increment`, `decrement`, `activate`; Move up, Move down). Hardware keys are not ported; Android's back button cancels a
+picked up row. SplitView (LAY-04) sizes the first pane by `flexBasis` in percent; the panes only clip, scrolling content
+brings its own ScrollArea. SortableList (DAT-21) and VirtualList (DAT-20) reuse ItemList's row: `ItemListRow` with
+`ItemListRowExtra` (report, style, end slot, wrapper) and `mfRow` on ItemList are internal extension points, not public
+API. VirtualList is a FlatList that is the scrolling region itself; its cells go through `renderScrollComponent` into a
+View with the `list` role, so the footer stays outside the list. InfiniteLoading (BHV-21) works from the measured distance
+to the end instead of `onEndReached`, which fires once per content length and cannot tell when a batch ended. Jest has no
+layout and drives no drag, so the drag, scroll and near-end scenarios are untestable; those flows were checked once by a
+throwaway test that called the responder, layout and scroll handlers, and still need a device check.
+
 The harness models the covering Modal: `press` on an element outside the top open Modal presses its `mfBackdrop`
 instead, or nothing when it has none.
 
@@ -339,3 +354,7 @@ so these scenarios count as passed for ☑ but are not verified. They are the ga
 - Hermes ships `Intl.NumberFormat`, `DateTimeFormat` and `Collator`; `Intl.RelativeTimeFormat` only in newer engines.
   An app on an older one installs the `@formatjs/intl-relativetimeformat` polyfill (the package adds no dependency);
   without it RelativeTime falls back to the absolute date as its text. Jest runs in Node, which has it.
+- `PanResponder` counts `dx` and `dy` from the grant, not from the touch: with a slop before the grant the dragged thing lags
+  behind the finger by that distance. Remember the movement seen in `onMoveShouldSetPanResponder` and add it.
+- FlatList keeps the first `initialNumToRender` rows mounted for good (its scroll-to-top optimization). VirtualList lowers
+  the number to 0 once the list is measured, so the first rows leave the tree like any other.

@@ -1,0 +1,40 @@
+/* @morphical-generated LAY-04 SplitView 0.1.0 inputs:26d211b6fc8abb13 output:aee8c5d4f8dc805a */
+/* The share of the first pane comes from --mf-SplitView-size; the handle's pressable area reaches over the panes. */
+@layer mf-base {
+  .mf-SplitView > .mf-SplitView__startPane,
+  .mf-SplitView > .mf-SplitView__endPane {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+  }
+  .mf-SplitView > .mf-SplitView__startPane { flex: 0 1 var(--mf-SplitView-size); }
+  .mf-SplitView > .mf-SplitView__endPane { flex: 1 1 0; }
+  .mf-SplitView > .mf-SplitView__handle {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    cursor: col-resize;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-SplitView > .mf-SplitView__handle::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc((100% - max(100%, var(--mf-size-target-min))) / 2);
+  }
+  .mf-SplitView__handle > .mf-SplitView__grip { flex: none; }
+}
+@layer mf-variants {
+  .mf-SplitView[data-orientation="vertical"] > .mf-SplitView__handle { cursor: row-resize; }
+  .mf-SplitView[data-orientation="vertical"] > .mf-SplitView__handle::before {
+    inset-inline: 0;
+    inset-block: calc((100% - max(100%, var(--mf-size-target-min))) / 2);
+  }
+}
+@layer mf-states {
+  .mf-SplitView[data-state~="disabled"] > .mf-SplitView__handle { cursor: default; }
+}

@@ -13,6 +13,16 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- E2 implementations on React, Angular and React Native (catalog ☑ with Figma): SplitView (LAY-04), SortableList
+  (DAT-21) and VirtualList (DAT-20) with the behaviors DragDrop (BHV-16), Sortable (BHV-17), Resizable (BHV-18),
+  Virtualization (BHV-19) and InfiniteLoading (BHV-21), written on core platform APIs without new dependencies;
+  120 components, React and Angular 740 scenarios full, React Native 454 full, 36 partial, 7 N/A, 239 untestable in Node.
+  Not covered by the tests: scrolling while dragging, the long press that starts a touch drag, horizontal sorting,
+  right to left, reduced motion and screen readers; on React Native also real drags and scrolling, which need a device.
+- Icon `grip` (lucide GripVertical) in the brand set, for the handle of a sortable row.
+- Figma group 22 "Panes and long lists" (SplitView, SortableListItem with SortableList, VirtualListFooter with
+  VirtualList) built in the reference library, and `build/figma/icons.js`, which adds only the icons a library is
+  missing, so a new icon does not rebuild group 1. The scripts carry only the runtime sections they run.
 - E2 specs with guardrails (catalog ◐): behaviors DragDrop (BHV-16), Sortable (BHV-17), Resizable (BHV-18),
   Virtualization (BHV-19) and InfiniteLoading (BHV-21), and the components that use them: SplitView (LAY-04),
   VirtualList (DAT-20) and SortableList (DAT-21). Reordering and resizing always have a way with the keyboard and with
@@ -48,9 +58,22 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Changed
 
+- Sortable and SortableList before their first release: a drop past the ends of the list takes the nearest place, the
+  announcements carry the position ("Inbox, position 2 of 4"); VirtualList moves the focus to its region when a pressed
+  footer button disappears.
+- `npm run test:angular:idioms -- --variant N` repeats one variant.
+- ItemList (all three targets) and ScrollArea (React) have an internal extension point for the components composed from
+  their rows; their public API is the same.
 - React Native profile: a `separator` may also be `adjustable` (the movable handle of SplitView).
 - `docs/mcp.md`: setup for Codex (`~/.codex/config.toml`) and Gemini CLI, the project path for clients that start the
   server elsewhere, and which clients need a remote server (ChatGPT, claude.ai).
+
+### Fixed
+
+- RelativeTime on React Native: a refresh more than 24 days away overflowed the timer and fired at once, and the later
+  change of the text was missed.
+- RelativeTime scenario `future` sat exactly on the boundary of three days, so a test slowed down by a second failed;
+  it now has an hour to spare.
 
 ## [0.4.1] - 2026-12-21
 

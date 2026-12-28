@@ -1,0 +1,53 @@
+/* @morphical-generated LAY-04 SplitView 0.1.0 inputs:26d211b6fc8abb13 output:ce865f2a39c443c3 */
+/* The share of the panes, their own scrolling, and the handle's pressable area reaching over them (size.target.min). */
+@layer mf-base {
+  .mf-SplitView .mf-SplitView__startPane,
+  .mf-SplitView .mf-SplitView__endPane {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+  }
+  .mf-SplitView .mf-SplitView__startPane {
+    flex: 0 0 var(--mf-split-view-size);
+  }
+  .mf-SplitView .mf-SplitView__endPane {
+    flex: 1 1 0;
+  }
+  .mf-SplitView .mf-SplitView__handle {
+    position: relative;
+    z-index: var(--mf-layer-raised);
+    flex-shrink: 0;
+    outline: none;
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-SplitView .mf-SplitView__handle::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc((100% - var(--mf-size-target-min)) / 2);
+  }
+  .mf-SplitView .mf-SplitView__grip {
+    flex-shrink: 0;
+  }
+}
+@layer mf-variants {
+  .mf-SplitView[data-orientation="vertical"] .mf-SplitView__handle {
+    cursor: ns-resize;
+  }
+  .mf-SplitView[data-orientation="vertical"] .mf-SplitView__handle::before {
+    inset-inline: 0;
+    inset-block: calc((100% - var(--mf-size-target-min)) / 2);
+  }
+}
+@layer mf-states {
+  .mf-SplitView[data-state~="disabled"] .mf-SplitView__handle {
+    cursor: default;
+  }
+  .mf-SplitView[data-state~="disabled"] .mf-SplitView__handle::before {
+    content: none;
+  }
+}

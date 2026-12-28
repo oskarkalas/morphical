@@ -73,6 +73,11 @@ rules:
     rule: >
       The item takes the place of the item under the pointer and the items between the two positions shift by one toward
       the freed place. Moving the first item onto the third of [a, b, c, d] gives [b, c, a, d].
+  - id: nearest-place
+    rule: >
+      Only the position of the pointer along the orientation decides. Between two items the nearer one counts, before the
+      first and after the last item the first and the last place; leaving the items sideways cancels nothing.
+    rationale: People drop an item just past the end of the list to make it the last one.
   - id: resting-positions
     rule: The item under the pointer is found by the positions the items had when the item was picked up (adjusted for scrolling), not by the shifted preview.
     rationale: With shifted positions items of different heights flicker back and forth under a still pointer.
@@ -86,15 +91,17 @@ rules:
   - id: press-press
     rule: A press on a handle and then on another item moves the first to the second's place.
   - id: cancel
-    rule: Escape or a pointer canceled by the system returns the item and fires nothing.
+    rule: Escape, a pointer canceled by the system, a second press on the same handle or a press outside the items returns the item and fires nothing.
   - id: focus-follows
-    rule: After a drop or a cancel focus is on the handle of the moved item, at its new place.
+    rule: After a drop or a cancel focus is on the handle of the moved item, at its new place, unless the cancel was a press on another control, which then takes the focus.
   - id: disabled-keys
     rule: Disabled items cannot be picked up.
   - id: controlled
     rule: With order set from outside, after the drop the items show order again; the event only reports.
   - id: announce
-    rule: Every step is announced with the item's name, its position and the count ("Inbox, position 2 of 4").
+    rule: >
+      Every step is announced politely with the item's name, its position and the count: "Picked up Inbox, position 1 of 4",
+      "Inbox, position 2 of 4", "Dropped Inbox, position 2 of 4", "Canceled, Inbox, position 1 of 4".
   - id: reduced-motion
     rule: Items shift with {motion.transition.fast}; with reduced motion they change places at once.
     verifiedBy: review
@@ -146,6 +153,15 @@ conformance:
       - { expect: geometry, target: a, relation: below, of: c }
       - { expect: geometry, target: a, relation: above, of: d }
       - { expect: focused, target: handleA }
+
+  - id: past-the-end
+    title: Dropping past the last item makes the item the last one.
+    covers: [nearest-place]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleA, toward: down }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [b, c, d, a] } }
 
   - id: preview-and-cancel
     title: During the drag only the preview changes; Escape returns the item.

@@ -210,7 +210,7 @@ invariants:
   - id: list-semantics
     rule: The list has the list role, the rows the listItem role, and every row has a handle with the button role named by handleLabel and the row's title.
   - id: takes-place
-    rule: A dropped row takes the place of the row it is over, the rows between shift by one, and onOrderChange fires once with all keys.
+    rule: A dropped row takes the place of the row it is over (past the ends of the list the first or the last place), the rows between shift by one, and onOrderChange fires once with all keys.
   - id: three-ways
     rule: Dragging the handle, the keyboard, and pressing the handle and then another row all reorder with the same result.
     rationale: Dragging must not be the only way (WCAG 2.1.1, 2.5.7).
@@ -283,6 +283,16 @@ conformance:
       - { expect: geometry, target: itemInbox, relation: above, of: itemDocs }
       - { expect: focused, target: handleInbox }
       - { expect: state, target: itemInbox, name: dragging, active: false }
+
+  - id: drag-past-the-end
+    title: A row dropped below the list becomes the last one.
+    covers: [takes-place]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: handleInbox, toward: down }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [drafts, archive, docs, inbox] } }
 
   - id: touch-drag-up
     title: A touch drag moves a row up.
@@ -358,7 +368,7 @@ conformance:
 
   - id: press-handle-again
     title: A second press on the same handle puts the row back.
-    covers: [order-only-on-drop]
+    covers: [order-only-on-drop, position-announced]
     given: { children: items }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
@@ -366,6 +376,7 @@ conformance:
       - { do: press, target: handleInbox }
       - { do: press, target: handleInbox }
       - { expect: state, target: itemInbox, name: dragging, active: false }
+      - { expect: announced, text: "Canceled, Inbox, position 1 of 4", politeness: polite }
       - { expect: event, name: onOrderChange, times: 0 }
 
   - id: disabled-row
@@ -378,9 +389,11 @@ conformance:
       - { expect: attribute, target: handleDrafts, name: disabled, value: true }
       - { do: press, target: handleDrafts }
       - { expect: state, target: itemDrafts, name: dragging, active: false }
+      - { do: press, target: itemInbox }
+      - { expect: event, name: onOrderChange, times: 0 }
       - { do: press, target: handleInbox }
-      - { do: press, target: itemDrafts }
-      - { expect: event, name: onOrderChange, times: 1, with: { keys: [drafts, inbox, archive, docs] } }
+      - { do: press, target: itemArchive }
+      - { expect: event, name: onOrderChange, times: 1, with: { keys: [drafts, archive, inbox, docs] } }
 
   - id: disabled-list
     title: In a disabled list nothing can be picked up.

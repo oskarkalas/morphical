@@ -645,29 +645,45 @@ function mfStructure(spec, opts, set) {
 
 // --- library foundation: icons and placeholder slot ---------------------------------------------------------------------
 
+/** One Icon/<name> component in the icon row of the section. */
+function mfIcon(section, name, svg, x) {
+  mfRemove('Icon/' + name);
+  const frame = figma.createNodeFromSvg(svg);
+  const glyph = figma.flatten(frame.children, frame);
+  glyph.name = 'glyph';
+  glyph.strokes = [mfSolid('color.fg.default')];
+  glyph.setBoundVariable('strokeWeight', MF.vars['icon/strokeWidth']);
+  glyph.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
+  const comp = figma.createComponentFromNode(frame);
+  comp.name = 'Icon/' + name;
+  comp.fills = [];
+  comp.description = 'Icon ' + name + ' (lucide set, token icon.set). Generated, do not edit.';
+  section.appendChild(comp);
+  comp.x = x; comp.y = 80;
+  MF.sets[comp.name] = comp;
+  return comp.id;
+}
+
+/** Adds only the icons the library does not have yet, after the last one: the existing components and their instances stay. */
+function mfAddIcons(icons, sectionName) {
+  const section = mfSection(sectionName);
+  const added = {};
+  for (const [name, svg] of Object.entries(icons)) {
+    if (MF.sets['Icon/' + name]) continue;
+    const row = section.children.filter((n) => n.name.startsWith('Icon/'));
+    added[name] = mfIcon(section, name, svg, row.reduce((m, n) => Math.max(m, n.x + 48), 80));
+  }
+  section.resizeWithoutConstraints(Math.max(section.width, ...section.children.map((n) => n.x + n.width + 80)), section.height);
+  return { added };
+}
+
 /** Icons from the brand set (lucide) as Icon/<name> components: one vector, stroke bound to color/fg/default
  *  and icon/strokeWidth, it scales when the instance is resized. */
 function mfIcons(icons, sectionName) {
   const section = mfSection(sectionName);
   const out = [];
   let x = 80;
-  for (const [name, svg] of Object.entries(icons)) {
-    mfRemove('Icon/' + name);
-    const frame = figma.createNodeFromSvg(svg);
-    const glyph = figma.flatten(frame.children, frame);
-    glyph.name = 'glyph';
-    glyph.strokes = [mfSolid('color.fg.default')];
-    glyph.setBoundVariable('strokeWeight', MF.vars['icon/strokeWidth']);
-    glyph.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
-    const comp = figma.createComponentFromNode(frame);
-    comp.name = 'Icon/' + name;
-    comp.fills = [];
-    comp.description = 'Icon ' + name + ' (lucide set, token icon.set). Generated, do not edit.';
-    section.appendChild(comp);
-    comp.x = x; comp.y = 80; x += 48;
-    MF.sets[comp.name] = comp;
-    out.push(comp.id);
-  }
+  for (const [name, svg] of Object.entries(icons)) { out.push(mfIcon(section, name, svg, x)); x += 48; }
   mfRemove('_Slot');
   const slot = figma.createAutoLayout('HORIZONTAL');
   slot.name = '_Slot';

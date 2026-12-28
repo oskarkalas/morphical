@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(117 components after session E1, 704 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(120 components after session E2, 740 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -160,6 +160,19 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
     by a pointer). `mfBlocked` (Button loading) keeps the states and focus but fires nothing and prevents the click's
     default. Long press only when the component's `longPress` output has a listener (`hasListeners`, see Pitfalls).
     `MfHover` is the hover part alone (TextField's frame, where Enter and Space belong to the input).
+    `pointerDrag` is the drag part alone, for a handle: under the slop the release stays an ordinary click, past it the
+    pointer is captured and the click derived from the release is swallowed, also after a cancel by Escape.
+  - **DragDrop (BHV-16), Sortable (BHV-17)**, `behaviors/dragDrop.ts`, `behaviors/sortable.ts`: one operation for the
+    drag, the keys and press then press. Targets are found from the rectangles measured at pick up, moved with the
+    container while it scrolls. While a row waits for a press on a target, `pointerdown` and `click` on the targets are
+    stopped in the capture phase, because `MfInteractions` in a row would act before the click. The preview is a
+    transform per item (`shift(key)`), the order changes on the drop.
+  - **Resizable (BHV-18)**, `behaviors/resizable.ts`: the size in percent over `controllableState`; a drag remembers the
+    last size it reported, because a controlled value may not follow.
+  - **Virtualization (BHV-19)**, `behaviors/virtualization.ts`: the window from the native scroll position and measured
+    sizes. New rows are measured in the frame they appear in (`afterRenderEffect`), later changes by a ResizeObserver;
+    the scroll position is corrected when something before the first row in view changes (`overflow-anchor: none`).
+  - **InfiniteLoading (BHV-21)**, `behaviors/infiniteLoading.ts`: asks after render, once per batch.
   - **ControllableState (BHV-02)**, `behaviors/controllableState.ts`: `controllableState(this.<prop>Control, () => default)`
     returns the displayed `value` signal and `set(next)`; the mode is fixed on the first read, because signal inputs are not
     set yet in the constructor. It works the same with both `controllableValues` idioms (`MfControl`). A controlled
@@ -383,6 +396,21 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   components cannot match one element. In an interactive list the title is the row action (a button, or a link with
   href) whose `::after` covers the row, as Card's title; the trailing slot sits above it. The row actions are drawn by
   the row, so the fixture marks them after render (`actionX` from row `itemX`).
+  Components composed from the rows (SortableList, VirtualList) add to them through the internal `row` of
+  `ItemListOwner`: a class, states, a transform, a position and a template at the end of the row.
+- **SplitView (LAY-04):** the panes are `start` / `end` inputs or elements marked `mfStart` / `mfEnd` (idiom
+  namedContent). The size reaches `flex-basis` through `--mf-SplitView-size`; the pressable area is a `::before` over
+  the panes.
+- **SortableList (DAT-21):** the rows are ItemList's `li[mfItemListItem]`, found in the DOM. The list moves the app's own
+  elements when the committed order changes; a moved element loses focus, so it is focused again after the move. The
+  handles are drawn by the list, so the fixture marks them after render (`handleX` from row `itemX`).
+- **VirtualList (DAT-20):** items are templates with a row under the same key, a fixed selector:
+  `<ng-template mfVirtualItem="ann"><li mfItemListItem="ann" itemTitle="Ann"></li></ng-template>`. The list finds them by
+  the template's anchor comment (projected into a hidden holder) and hands itself to the rows through
+  `ngTemplateOutletInjector`, so a row is complete, and measured, in its first render. `[mfVirtualItem]` on an
+  `ng-template` needs the brackets for a bound key. Until the content was looked at, the list is not an empty one:
+  otherwise it would ask for a batch at once. When a focused footer button gives way to the spinner, the region takes
+  the focus (its tabindex is -1 while it does not overflow). Find in page and printing see only the rows in the tree.
 - **Table (DAT-15):** columns `th[mfColumn]` (key, `align` start / end), rows `tr[mfRow]` with `[mfCell]` cells (a cell
   finds its row through DI and its index through the row's `contentChildren`); Table moves them from a hidden holder
   into the header row and the body after render. The first cell of a row gets role rowheader with rowHeaders (the

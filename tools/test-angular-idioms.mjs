@@ -4,7 +4,7 @@
 // Each variant copies core/platforms into build/idioms/<n>/platforms with idioms.<name>.chosen set (as a project would in
 // its copy), regenerates the Angular template part, type checks and runs ng test. At the end the default generation is
 // restored (tools/generate/index.mjs).
-// Usage: node tools/test-angular-idioms.mjs   (needs npm ci --prefix packages/angular)
+// Usage: node tools/test-angular-idioms.mjs [--variant N]   (needs npm ci --prefix packages/angular; --variant repeats one)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -20,9 +20,13 @@ const VARIANTS = [
 
 const run = (cmd, args, env) => execFileSync(cmd, args, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...env } });
 
+const only = process.argv.includes('--variant') ? Number(process.argv[process.argv.indexOf('--variant') + 1]) : null;
+if (only !== null && !VARIANTS[only - 1]) { console.error(`--variant takes 1 to ${VARIANTS.length}`); process.exit(1); }
+
 let failed = 0;
 try {
   for (const [i, chosen] of VARIANTS.entries()) {
+    if (only !== null && only !== i + 1) continue;
     const dir = path.join(ROOT, 'build/idioms', String(i + 1), 'platforms');
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
@@ -55,4 +59,4 @@ try {
   execFileSync(process.execPath, ['tools/generate/index.mjs'], { cwd: ROOT, stdio: 'ignore' });
 }
 if (failed) process.exit(1);
-console.log(`\n✓ ${VARIANTS.length} idiom variants passed`);
+console.log(`\n✓ ${only ? `idiom variant ${only}` : `${VARIANTS.length} idiom variants`} passed`);

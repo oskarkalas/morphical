@@ -57,7 +57,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `npm run test:compose` – Compose conformance tests on the JVM (Robolectric); needs JDK 17 and the Android SDK with `platforms;android-37.1`
 - `npm run test:react-native` – React Native conformance tests in Node (Jest, React Native Testing Library); needs `npm ci --prefix packages/react-native`
 - `npm run test:angular` – Angular conformance tests in Chromium (generation with `--strict`, typecheck, `ng test` with Vitest browser mode); needs `npm ci --prefix packages/angular`
-- `npm run test:angular:idioms` – the same suite with non-default stack idioms (`tools/test-angular-idioms.mjs`, profile `idioms`)
+- `npm run test:angular:idioms` – the same suite with non-default stack idioms (`tools/test-angular-idioms.mjs`, profile `idioms`; `-- --variant N` repeats one of its variants)
 - `npm run test:one -- <ID|Name>… [--target react,react-native,angular] [--no-typecheck] [--max-failures N]` – conformance tests of selected components only, with a short report (`tools/test-one.mjs`); for the write-test-fix loop, the full suites still run before a commit
 
 ## Rules

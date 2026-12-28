@@ -251,7 +251,7 @@ the logic. It is LLM output with a header and hash.
   target; SkipLink takes `linkClassName`, so the AppShell part class is on the focusable link), the aside an explicit
   `role="complementary"`, the footer `role="contentinfo"`.
 - **Icons:** abstract name → lucide through a map in `Icon.tsx` (`close` → X, `alertCircle` → CircleExclamationPoint,
-  `alertTriangle`, `checkCircle`), others PascalCase.
+  `alertTriangle`, `checkCircle`, `grip` → GripVertical, because lucide's Grip is another icon), others PascalCase.
 - **Fill in a scenario:** a `width` or `height` `fill` check compares with an absolutely positioned probe, which sizes against the
   nearest positioned ancestor. When the target's parent is not positioned, the probe sits in an absolute holder of the
   parent's content-box size, so `fill` resolves against the same box as the target in flow (Sparkline `fullWidth`
@@ -279,6 +279,27 @@ the logic. It is LLM output with a header and hash.
   tokens the generated CSS writes as border and background, pads line plots by half a stroke, and mirrors the drawing
   with `:dir(rtl)`. Values outside a given range are held at its edge. Figure is a `figure` with `role="group"` and
   `aria-labelledby` to its `figcaption`, the picture an Image with the part class.
+- **Dragging, sorting and long lists (E2):** `usePointerDrag` (`src/behaviors/pointerDrag.ts`, part of BHV-01) tells a press
+  from a drag on one element: past `--mf-gesture-slop` a drag starts, the element captures the pointer, Escape and
+  `pointercancel` cancel. The browser fires a click after a drag as well (on the capturing element); `isDragClick()` tells it
+  apart, so every handle that also reacts to a press must ask it. `useResizable` and `useDragDrop` build on it, `useSortable`
+  on `useDragDrop`. Presses on handles come from the native `click`, which covers the pointer, Enter, Space and screen
+  readers alike (`detail` 0 = not a pointer). SplitView passes the size to the layout as `--mf-split-view-size`; the
+  pressable area is a `::before` of the handle, `size.target.min` across. With an item picked up without dragging,
+  capturing listeners on `document` take the next press, so a control inside the target row is not activated. Sortable
+  finds the row under the pointer by the rectangles measured at the pick up plus the scrolling since then, moves the preview
+  by transforms only, and clamps the dragged row to the list (its transform would otherwise extend the scroller and
+  autoscroll forever). Only the position along the list counts: past its ends the row takes the first or the last place. After a drop the
+  transforms go away without a transition in the same render in which the elements get their new order; React gives focus
+  back to a moved element itself. VirtualList's rows are in the flow, the rest of the length is the padding of the
+  list; a focused row outside the window is absolutely positioned at its offset, in its order in the DOM, so React
+  never moves its element (a move would blur it). The first row in view is the anchor that measured sizes and added
+  rows must not move (`overflow-anchor: none`); the estimate for unmeasured rows is fixed after the first measurement,
+  because a changing average would shift every row above. The window is rendered with `flushSync` in the scroll event,
+  before the frame is painted. With rows of very different heights, a correction during a smooth End scroll may stop it
+  short of the end; the next End finishes it. For composition ItemList takes `rootProps`, `ref` and `extendRow(key)`
+  (`rowProps` with className and `data-state` joined to the row's own, `end` for a control after the trailing element),
+  ScrollArea takes `rootProps`.
 - **Deviations from platform hints:** Checkbox has the `checkbox` role and focus on the root (spec contract and scenarios), not a native
   `input` in a `label`. For forms it submits a hidden field `name=value`. A trigger part that is a `button` inside the component
   (Collapsible) has a native appearance reset in the component's own CSS, the generator resets only the root.

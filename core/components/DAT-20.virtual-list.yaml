@@ -64,13 +64,13 @@ anatomy:
     role: control
     composes: ACT-01
     presentWhen: { hasMore: true, loadStatus: error }
-    description: Button that asks for the failed batch again.
+    description: Neutral outline Button in size sm that asks for the failed batch again.
   loadMore:
     parent: footer
     role: control
     composes: ACT-01
     presentWhen: { hasMore: true, loadTrigger: manual, loadStatus: idle }
-    description: Button that asks for the next batch.
+    description: Neutral outline Button in size sm that asks for the next batch.
 
 props:
   children:
@@ -182,6 +182,7 @@ a11y:
     The region has the group role and the name; the list inside has the list role and its rows the listItem role with
     their position and the size of the collection (all known items). The row with focus stays in the tree while
     the region scrolls away from it. The start of loading and a failure are announced politely, the loaded rows are not.
+    When the pressed Load more or Try again button leaves the tree, focus moves to the region, not to the start of the page.
 
 fixture:
   description: >
@@ -328,6 +329,11 @@ conformance:
       - { expect: event, name: onLoadMore, times: 0 }
       - { do: focus, target: before }
       - { do: tab }
+      - { do: keyDown, key: End }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadMore, times: 1 }
+      - { do: keyDown, key: Home }
+      - { do: wait, ms: 1000 }
       - { do: keyDown, key: End }
       - { do: wait, ms: 1000 }
       - { expect: event, name: onLoadMore, times: 1 }

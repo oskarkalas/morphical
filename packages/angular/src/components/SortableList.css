@@ -1,0 +1,34 @@
+/* @morphical-generated DAT-21 SortableList 0.1.0 inputs:08597b1b1fcb0e24 output:909ff61fe4fcd800 */
+/* The handle at the end of the row; the preview shifts rows by transforms, only while a row is picked up. */
+@layer mf-reset {
+  .mf-SortableList button.mf-SortableList__handle {
+    all: unset;
+  }
+}
+@layer mf-base {
+  .mf-SortableList .mf-SortableList__handle {
+    position: relative;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+@layer mf-states {
+  .mf-SortableList[data-sorting] .mf-SortableList__item {
+    transition-property: background-color, box-shadow, transform;
+  }
+  .mf-SortableList .mf-SortableList__item[data-state~="dragging"] {
+    z-index: 2;
+  }
+  .mf-SortableList[data-sorting="pointer"] .mf-SortableList__item[data-state~="dragging"] {
+    transition-property: background-color, box-shadow;
+  }
+  .mf-SortableList .mf-SortableList__handle[data-state~="dragging"] {
+    cursor: grabbing;
+  }
+  .mf-SortableList .mf-SortableList__handle[data-state~="itemDisabled"] {
+    cursor: default;
+  }
+}
