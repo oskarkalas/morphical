@@ -26,11 +26,18 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Eight form components on React, Angular, React Native and Figma, 139 in total (E4): PinInput (FRM-12), MaskedInput
   (FRM-13), PhoneInput (FRM-14, always an international number), CurrencyInput (FRM-15), TagsInput (FRM-16), InlineEdit
   (FRM-18), ImageUpload (FRM-23) and MultiSelect (SEL-07). Figma library groups 25 and 26.
+- Preparation for npm (not published yet): `npm run test:package` installs the packed archive into an empty project and
+  runs it on every platform, `tools/release-check.mjs` allows publishing only from a release tag, steps in CONTRIBUTING.
 - Scenario action `paste` with the capability `pasting` (React, Angular and React Native harness), visual property
   `minHeight`, tokens `size.imagePreview.*` and the abstract icon `pencil`.
 - `core/data/calling-codes.json`: calling codes and trunk prefixes by country for PhoneInput, vendored from the
   libphonenumber metadata with `tools/vendor-calling-codes.mjs` and generated as `callingCodes.ts` for
   React, Angular and React Native with the helpers `callingCodeOf` and `withoutTrunk`.
+
+### Changed
+
+- `yaml` 2.9.1 and `ajv` 8.21.0 (published advisories in the versions used before). The installed package no longer
+  contains the test and vendoring tools of the repository.
 
 ### Fixed
 

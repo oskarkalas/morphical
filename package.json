@@ -23,7 +23,10 @@
     "angular",
     "swiftui",
     "jetpack-compose",
-    "figma"
+    "figma",
+    "react-native",
+    "mcp",
+    "ai-agents"
   ],
   "type": "module",
   "bin": {
@@ -32,6 +35,8 @@
   "files": [
     "bin/",
     "tools/",
+    "!tools/test-*.mjs",
+    "!tools/vendor-*.mjs",
     "core/",
     "brand/",
     "skills/",
@@ -79,6 +84,9 @@
     "packages/angular/tsconfig.json",
     "packages/angular/tsconfig.spec.json"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -102,13 +110,15 @@
     "test:angular": "node tools/generate/index.mjs --strict && npm --prefix packages/angular run typecheck && npm --prefix packages/angular test",
     "test:one": "node tools/test-one.mjs",
     "test:mcp": "node --test tools/test-mcp.mjs",
+    "test:package": "node tools/test-package.mjs",
+    "prepublishOnly": "node tools/release-check.mjs && npm run check && npm run test:package",
     "test:angular:idioms": "node tools/test-angular-idioms.mjs",
     "icons:vendor": "node tools/vendor-icons.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
-    "ajv": "8.17.1",
-    "yaml": "2.6.1"
+    "ajv": "8.21.0",
+    "yaml": "2.9.1"
   },
   "workspaces": [
     "packages/react"

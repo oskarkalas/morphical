@@ -85,7 +85,14 @@ export function loadSpecDirs(dirs) {
   }
   return out;
 }
-export const coreSpecs = () => loadSpecDirs([path.join(ROOT, 'core/components'), path.join(ROOT, 'core/behaviors')]);
+const readCore = () => loadSpecDirs([path.join(ROOT, 'core/components'), path.join(ROOT, 'core/behaviors')]);
+let coreOnce = null;
+export const coreSpecs = () => coreOnce ?? readCore();
+// Reads the core manifests once for the duration of fn (a build that asks for every component), not for a running server.
+export function withCoreOnce(fn) {
+  coreOnce = readCore();
+  try { return fn(); } finally { coreOnce = null; }
+}
 const projectBase = (root) => path.join(root, DIR);
 const projectSpecs = (root) => loadSpecDirs([path.join(projectBase(root), 'components'), path.join(projectBase(root), 'behaviors')]);
 const readManifest = (root) => {

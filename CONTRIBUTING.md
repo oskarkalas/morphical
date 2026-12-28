@@ -70,7 +70,7 @@ Projects pin a release: `npm i -D github:oskarkalas/morphical#v0.5.0`. Upgrading
 
 ### Release checklist (maintainers)
 
-1. `npm run check` and the conformance tests of all targets pass (`test:react`, `test:angular`, `test:swift`, `test:compose`, `test:react-native`).
+1. `npm run check`, `test:mcp`, `test:package` and the conformance tests of all targets pass (`test:react`, `test:angular`, `test:swift`, `test:compose`, `test:react-native`).
 2. Pick the version by the rules above; set it in `package.json` (`npm version X.Y.Z --no-git-tag-version`).
 3. In `CHANGELOG.md` rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add an empty `[Unreleased]` and update the
    compare links at the bottom.
@@ -81,6 +81,19 @@ Projects pin a release: `npm i -D github:oskarkalas/morphical#v0.5.0`. Upgrading
 6. Commit (`Release X.Y.Z`), tag `git tag -a vX.Y.Z -m "Morphical X.Y.Z"`, push with tags.
 7. `gh release create vX.Y.Z` with the changelog section as notes. CI must be green on the tag.
 8. Update the pinned version in the install snippet on morphical.io (`../morphical_web/site/index.html`) and the numbers there if they changed (scenarios, components); rebuild and deploy the docs.
+
+### npm
+
+Not published yet. `npm run test:package` packs the archive, installs it into an empty project and runs its
+commands on every platform. `npm publish` first runs `tools/release-check.mjs`, which refuses anything but a clean checkout of the release tag.
+
+The first npm release, in this order:
+
+1. In the release commit change the install command from `github:oskarkalas/morphical#vX.Y.Z` to `morphical@X.Y.Z` in both
+   READMEs, `docs/cli.md`, `docs/guide.md`, `docs/mcp.md` (including the warning that the name is not registered), this
+   file, `skills/morphical/SKILL.md`, `bin/morphical.mjs`, `tools/project.mjs` and `tools/mcp-launch.mjs`. Find them with `git grep "github:oskarkalas/morphical"`.
+2. Tag the release and wait for CI, then `npm login` and `npm publish` from the tag (an account with two-factor sign-in).
+3. Check `npx -y morphical@X.Y.Z --version` in an empty folder.
 
 ## Developer Certificate of Origin (DCO)
 

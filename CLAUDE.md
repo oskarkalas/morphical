@@ -16,7 +16,8 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `tools/validate.mjs`, `tools/derive-tokens.mjs` – validator and token derivation
 - `tools/project.mjs` – manifests in the project (D9): `export` into `<project>/morphical/` (overwrites nothing), `check` of the local set, `generate` template parts from the local set (React, SwiftUI, Compose; through `configure` in `tools/generate/lib.mjs`), `stamp` hashes and lockfile in the project, `verify`, `upgrade` (proposals from the core into `morphical/upgrade/`)
 - `tools/project-lib.mjs` – the project tools as functions that return data (catalog, check, guardrails, verify, component context), shared by `tools/project.mjs` and the MCP server
-- `tools/mcp.mjs` – read-only MCP server behind `npx morphical mcp` (stdio; tools catalog, get_component, get_context, check, verify, get_doc; `docs/mcp.md`), `tools/mcp-launch.mjs` starts it for the plugin, `tools/test-mcp.mjs` tests it
+- `tools/mcp.mjs` – read-only MCP server behind `npx morphical mcp` (stdio; tools catalog, get_component, get_context, check, verify, get_doc; `docs/mcp.md`), `tools/mcp-common.mjs` its tool definitions without Node imports, `tools/mcp-launch.mjs` starts it for the plugin, `tools/test-mcp.mjs` tests it
+- `tools/release-check.mjs` (guard of `npm publish`: clean checkout of the release tag), `tools/test-package.mjs` (installs the packed archive into an empty project)
 - `tools/openui.mjs` – lossy export of the manifests (core or `<project>/morphical/components`) to an OpenUI spec file `openui.yaml` (`docs/targets.md`, Export formats)
 - `tools/docs-data.mjs` – data export for the documentation website (`npm run docs:data`)
 - `tools/badge/` – "Built with Morphical" badge (`docs/brand.md`): `badge.mjs` options and renderers per stack (no Node imports, the website can import it), `mark.mjs` the butterfly outline (generated, `--import-mark`), `build.mjs` (`npm run badge` → `build/badge/`), `cli.mjs` behind `morphical badge`
@@ -27,7 +28,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `packages/angular/` – Angular 22 package (own `package-lock.json`, not a workspace: Angular needs TypeScript 6.0): `src/components/`, `src/behaviors/`, `src/fixtures/` (LLM), `src/generated/` (the same token and component CSS as React, contracts), `src/index.ts` and `test/conformance/` (template, gitignored), `src/runtime.ts`, `test/harness.ts` and `test/providers.ts` by hand; `angular.json` runs the tests through `@angular/build:unit-test`
 - `packages/react-native/` – React Native package (own `package-lock.json`, not a workspace): `src/components/`, `src/behaviors/`, `src/fixtures/` (LLM), `src/generated/` and `test/conformance/` (template, gitignored), `src/runtime.ts` and `test/harness.tsx` by hand
 - `build/` – output (gitignored, do not edit)
-- `.github/workflows/check.yml` – CI: `npm run check`, `test:mcp`, `test:react`, `test:react-native` and `test:angular` on push, pull request and `v*` tags
+- `.github/workflows/check.yml` – CI: `npm run check`, `test:mcp`, `test:package`, `test:react`, `test:react-native` and `test:angular` on push, pull request and `v*` tags
 - Versioning and the release checklist are in `CONTRIBUTING.md` (Versioning and releases); releases are git tags `vX.Y.Z` with a GitHub Release, docs pin the install to the latest tag
 - `README.md` (English) and `README.cs.md` (Czech translation) – introduction for visitors (what it is, the flow, status, commands); when
   the status or commands change, update both versions
@@ -50,6 +51,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `npm run stamp [-- --reviewed ID…] [--target react,angular] [--model <id>] [--via <skill>]` / `npm run verify` – input and output hashes in LLM file headers and `morphical.lock.json` / check that nothing was edited after stamping and nothing is stale (D12)
 - `npm run project -- export --to <project> [ID…]` / `check <project>` / `generate <project> --into <folder>` / `stamp <project>` / `verify <project>` / `upgrade <project>` – manifests in the project (D9): transfer, check with guardrails (D11), generation (`--target react|swiftui|compose`), hash and lockfile, verification (D12), core upgrade proposals (D13)
 - `npm run test:mcp` – tests of the MCP server (in-memory client on a temporary exported project, `node --test`; also in CI)
+- `npm run test:package` – packs Morphical, installs it into an empty project and runs its commands on every platform
 - `npm run openui [-- ID…] [--out <file>]` – OpenUI spec file from the core manifests into `build/openui/openui.yaml` (`npx morphical openui` in a project)
 - `npm run badge` – badge SVGs, `badges.json` with every snippet and `preview.html` into `build/badge/` (contrast check)
 - `npm run docs:data` – one JSON with specs, catalog and conformance results for the documentation website (`build/docs/morphical-docs.json`, read by `../morphical_web`); run `npm run generate` first
