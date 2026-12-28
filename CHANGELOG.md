@@ -11,6 +11,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
+Ten new components, 120 in total on React, Angular and React Native: quotes, progress and small charts (Blockquote,
+Mark, RelativeTime, ProgressCircle, Meter, Sparkline, Figure) and panes and long lists (SplitView, SortableList,
+VirtualList), with behaviors for dragging, sorting, resizing, virtualization and infinite loading. New tokens for
+imagery and data visualization. No existing spec changed and the schema only gained optional values, so projects need no
+action; `npx morphical upgrade` proposes the new schemas, profiles and recipes.
+
 ### Added
 
 - E2 implementations on React, Angular and React Native (catalog ☑ with Figma): SplitView (LAY-04), SortableList
@@ -1176,7 +1184,8 @@ private history before it.
 - `TODO.md`: BHV-04, BHV-10 and PRI-12 in state ◐. The BHV-04 item renamed to "Positioning / Floating" to match the name in the spec (`78dd653`).
 - `docs/component-spec.md`: fixed a sentence about schemas (behaviors now have their own schema). The hardcoded MVP layer order replaced with a reference to `npm run validate` (`78dd653`).
 
-[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/oskarkalas/morphical/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/oskarkalas/morphical/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/oskarkalas/morphical/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/oskarkalas/morphical/compare/v0.3.1...v0.3.2

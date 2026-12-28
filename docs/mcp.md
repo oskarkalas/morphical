@@ -49,7 +49,7 @@ with the CLI or a local client. Codex cloud tasks run in a container with the re
 `AGENTS.md` (written by `export`) and run the CLI.
 
 Use `npx morphical mcp` only where Morphical is installed in the project: then npx runs the local copy. Without an
-installation use the pinned release, `npx -y github:oskarkalas/morphical#v0.4.1 mcp`, never a bare `npx morphical`
+installation use the pinned release, `npx -y github:oskarkalas/morphical#v0.5.0 mcp`, never a bare `npx morphical`
 (the name is not registered on npm, so npx would fetch whatever might be published under it).
 
 ## Tools
