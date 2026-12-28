@@ -1,0 +1,79 @@
+/* @morphical-generated OVL-10 BottomSheet 0.1.0 inputs:5f520bbf7c69e965 output:81fb03150607b99f */
+/* The sheet sits at the bottom edge in the middle, above the on-screen keyboard (--mf-sheet-keyboard) and clear of the
+   system's insets, with only the top corners rounded. Its height comes from the detent; the handle and the header take the
+   whole touch, the body scrolls. It slides in from below (PRI-17 slide, BHV-10 curves). */
+@layer mf-reset {
+  .mf-BottomSheet .mf-BottomSheet__handle {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+}
+@layer mf-base {
+  .mf-BottomSheet__positioner {
+    position: fixed;
+    inset: 0;
+    inset-block-end: var(--mf-sheet-keyboard, 0px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .mf-BottomSheet {
+    pointer-events: auto;
+    flex-shrink: 0;
+    max-block-size: 100%;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding-block-end: max(var(--mf-space-inset-md), env(safe-area-inset-bottom, 0px));
+    outline: none;
+    interpolate-size: allow-keywords;
+    transition-property: translate, block-size;
+  }
+  .mf-BottomSheet > * {
+    interpolate-size: numeric-only;
+    flex-shrink: 0;
+  }
+  .mf-BottomSheet .mf-BottomSheet__title,
+  .mf-BottomSheet .mf-BottomSheet__description {
+    margin: 0;
+  }
+  .mf-BottomSheet .mf-BottomSheet__handle,
+  .mf-BottomSheet .mf-BottomSheet__header {
+    touch-action: none;
+    cursor: grab;
+  }
+  .mf-BottomSheet .mf-BottomSheet__handle {
+    outline: none;
+  }
+  .mf-BottomSheet .mf-BottomSheet__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@layer mf-variants {
+  .mf-BottomSheet[data-detent="half"] {
+    block-size: min(50dvh, 100%);
+  }
+  .mf-BottomSheet[data-detent="full"] {
+    block-size: 100%;
+    padding-block-start: max(var(--mf-space-inset-md), env(safe-area-inset-top, 0px));
+  }
+  .mf-BottomSheet[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-BottomSheet[data-shown="false"] {
+    translate: 0 100%;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-BottomSheet[data-reduced] {
+    transition: none;
+  }
+}

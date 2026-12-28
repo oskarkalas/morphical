@@ -7,10 +7,11 @@
 // Token values are bound to Figma variables (token name with "/" instead of "."), typography to text styles,
 // shadow to effect styles.
 
-const MF = { vars: {}, text: {}, effect: {}, sets: {}, page: null, section: {} };
+const MF = { vars: {}, text: {}, effect: {}, sets: {}, page: null, section: {}, theme: null };
 
 async function mfInit(pageName) {
   for (const v of await figma.variables.getLocalVariablesAsync()) MF.vars[v.name] = v;
+  MF.theme = (await figma.variables.getLocalVariableCollectionsAsync()).find((c) => c.name === 'Theme'); // for a component in a fixed mode (Lightbox)
   for (const s of await figma.getLocalTextStylesAsync()) { MF.text[s.name] = s; await figma.loadFontAsync(s.fontName); }
   for (const s of await figma.getLocalEffectStylesAsync()) MF.effect[s.name] = s;
   await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
@@ -116,7 +117,7 @@ function mfStyle(spec, props, active) {
 
 function mfVariants(spec, builder) {
   const axes = mfAxes(spec, builder);
-  const states = ['default', ...(spec.figma.stateAxis || [])];
+  const states = ['default', ...(builder.states || spec.figma.stateAxis || [])]; // builder.states: states of a repeated part (RatingStar)
   let combos = [{}];
   for (const a of axes) combos = combos.flatMap((c) => (spec.props[a].values || [false, true]).map((v) => ({ ...c, [a]: v }))); // boolean axis: false, true
   const out = [];
@@ -250,7 +251,10 @@ function mfApply(node, st, inh) {
 function mfRecolor(node, color) {
   if (!color || !('findAllWithCriteria' in node)) return;
   for (const v of node.findAllWithCriteria({ types: ['VECTOR', 'ELLIPSE'] })) {
-    if (v.strokes.length) v.strokes = [mfSolid(mfTok(color))];
+    if (v.strokes.length) {
+      v.strokes = [mfSolid(mfTok(color))];
+      if (v.type === 'VECTOR' && v.fills.length) v.fills = [mfSolid(mfTok(color))]; // a filled icon (starFilled)
+    }
     else if (v.type === 'ELLIPSE' && v.fills.length) v.fills = [mfSolid(mfTok(color))];
   }
 }
@@ -693,6 +697,7 @@ function mfIcon(section, name, svg, x) {
   const glyph = figma.flatten(frame.children, frame);
   glyph.name = 'glyph';
   glyph.strokes = [mfSolid('color.fg.default')];
+  if (svg.includes('fill="currentColor"')) glyph.fills = [mfSolid('color.fg.default')]; // a filled icon (starFilled)
   glyph.setBoundVariable('strokeWeight', MF.vars['icon/strokeWidth']);
   glyph.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
   const comp = figma.createComponentFromNode(frame);

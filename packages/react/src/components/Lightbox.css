@@ -1,0 +1,59 @@
+/* @morphical-generated OVL-11 Lightbox 0.1.0 inputs:27aa7ca793b61a0f output:951a20549629fc76 */
+/* The window covers the viewport and keeps clear of the system's insets. The picture takes the room between the buttons and
+   is drawn whole, never above its own size. A horizontal stroke is the swipe, the browser keeps vertical movement and the
+   pinch. The chevrons point to the start and the end of the line. */
+@layer mf-base {
+  .mf-Lightbox {
+    position: fixed;
+    inset: 0;
+    padding-block-start: max(var(--mf-space-inset-md), env(safe-area-inset-top, 0px));
+    padding-block-end: max(var(--mf-space-inset-md), env(safe-area-inset-bottom, 0px));
+    padding-inline: max(var(--mf-space-inset-md), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    outline: none;
+    transition-property: opacity;
+  }
+  .mf-Lightbox .mf-Lightbox__close {
+    margin-inline-start: auto;
+  }
+  .mf-Lightbox .mf-Lightbox__stage {
+    flex: 1 1 0;
+    min-block-size: 0;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+  .mf-Lightbox .mf-Lightbox__previous,
+  .mf-Lightbox .mf-Lightbox__next {
+    flex-shrink: 0;
+  }
+  .mf-Lightbox .mf-Lightbox__previous:dir(rtl) svg,
+  .mf-Lightbox .mf-Lightbox__next:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+  .mf-Lightbox .mf-Lightbox__picture {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    background-color: transparent;
+  }
+  .mf-Lightbox .mf-Lightbox__picture .mf-Image__picture {
+    object-fit: scale-down;
+  }
+  .mf-Lightbox .mf-Lightbox__picture .mf-Image__fallback {
+    block-size: 100%;
+  }
+  .mf-Lightbox .mf-Lightbox__caption {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@layer mf-variants {
+  .mf-Lightbox[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-Lightbox[data-shown="false"] {
+    opacity: 0;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-Lightbox[data-reduced] {
+    transition: none;
+  }
+}

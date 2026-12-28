@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 139 components (34 MVP, phase 1 and phase 2 up to session E4), 551 scenarios full, 43 partial, 10 N/A and 299 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 147 components (34 MVP, phase 1 and phase 2 up to session E5), 594 scenarios full, 45 partial, 14 N/A and 329 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -306,6 +306,16 @@ saved. ImageUpload shows the picker's `uri`; nothing needs releasing. A composin
 The harness models the covering Modal: `press` on an element outside the top open Modal presses its `mfBackdrop`
 instead, or nothing when it has none.
 
+**E5.** RangeSlider shares Slider's `useSliderTrack`: the finger's page position against the measured track, because
+`locationX` is relative to the view under the finger. Two thumbs on one value are told apart by the first movement that
+changes a value. ChoiceCard, ColorSwatch and Lightbox take markers (`ChoiceCardItem`, `ColorSwatchItem`, `LightboxItem`).
+HoverCard is no Modal: it renders through the Portal into the popover layer and opens only for a pointer or keyboard
+focus. ContextMenu catches the long press on its child, on Morphical controls inside (`LongPressAreaContext`) and on the
+rest of the area; a plain React Native Pressable nested deeper keeps its own long press. Gestures (BHV-24) uses
+`PanResponder`, without pinch. BottomSheet's body is a ScrollView, so do not put a FlatList in it. An uncontrolled detent
+or index starts again at its default with every opening. Lightbox nests ThemeProvider dark inside its Modal; high contrast
+stays.
+
 ## Fields
 
 React Native has no `<label for>`. A label names a field through `aria-labelledby` (read by Android) pointing at the
@@ -380,3 +390,10 @@ so these scenarios count as passed for ☑ but are not verified. They are the ga
   behind the finger by that distance. Remember the movement seen in `onMoveShouldSetPanResponder` and add it.
 - FlatList keeps the first `initialNumToRender` rows mounted for good (its scroll-to-top optimization). VirtualList lowers
   the number to 0 once the list is measured, so the first rows leave the tree like any other.
+- `fill="currentColor"` in `react-native-svg` resolves to the `color` of the `Svg`, not to its stroke (starFilled).
+- Tooltip's wrapper is `alignSelf: 'flex-start'`, so an IconButton in a centered row needs a wrapper with
+  `alignSelf: 'center'`.
+- The velocity of `PanResponder` is that of the last move: treat it as 0 when the finger rested before the release.
+- In tests, state updates inside one long `act` are applied only at its end: wait in short steps when timers follow each
+  other.
+- Numbers in names follow the device locale (a Czech system reads "3,4"): wrap such a test in LocaleProvider.

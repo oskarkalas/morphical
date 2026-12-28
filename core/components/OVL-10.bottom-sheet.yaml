@@ -111,7 +111,7 @@ props:
     default: [content]
     description: >
       Heights the sheet can have, from the lowest: content (as high as its content, at most full), half (half of the
-      window) and full (the window without a gap at the top). One or more of them, each once.
+      window) and full (the whole height of the window, the content below the status bar). One or more of them, each once.
   detent:
     type: enum
     values: [content, half, full]
@@ -375,6 +375,7 @@ conformance:
       - { expect: accessibleName, target: handle, value: Resize }
       - { do: press, target: handle }
       - { expect: event, name: onDetentChange, times: 1, with: { detent: full } }
+      - { do: wait, ms: 1000 }
       - { do: press, target: handle }
       - { expect: event, name: onDetentChange, times: 2, with: { detent: half } }
 

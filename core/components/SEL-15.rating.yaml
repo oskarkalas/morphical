@@ -66,7 +66,7 @@ anatomy:
     role: text
     a11yHidden: true
     presentWhen: { showValue: true }
-    description: The value as a number in the user's format, one decimal place at most.
+    description: The value as a number in the user's format, one decimal place at most; a dash for 0 (not rated).
 
 props:
   label:
@@ -175,6 +175,12 @@ visual:
     valueText:
       typography: "{typography.label.$size}"
       foreground: "{color.fg.default}"
+  variants:
+    # Small stars stand farther apart, so that each has a press area of the minimum target size.
+    - when: { size: sm }
+      parts:
+        row:
+          gap: "{space.inline.md}"
   states:
     focusVisible:
       star:
@@ -194,9 +200,9 @@ a11y:
     indicator: "{focus.ring.default}"
   keyboard:
     - keys: [ArrowRight, ArrowUp]
-      action: Moves to the next star and chooses it.
+      action: Moves to the next star and chooses it (ArrowRight to the previous one in right-to-left text).
     - keys: [ArrowLeft, ArrowDown]
-      action: Moves to the previous star and chooses it.
+      action: Moves to the previous star and chooses it (ArrowLeft to the next one in right-to-left text).
     - keys: [Space]
       action: Chooses the focused star; with clearable on the chosen one clears the value.
   attributes:
@@ -207,8 +213,9 @@ a11y:
   notes: >
     As an input the root is a radioGroup named by the label and each star a radio named "1 star", "2 stars" (localized
     with the plural), only the star equal to the value is checked. Read-only the root is one image named by the label and
-    the exact value ("Average rating, 4.3 out of 5 stars"), without focus and without the stars in the tree. The press
-    area of a small star reaches the minimum target size.
+    the exact value ("Average rating, 4.3 out of 5 stars"), without focus and without the stars in the tree. A
+    read-only value of 0 is named by the label and "not rated" ("Average rating, not rated", localized) and its value
+    text is a dash. The press area of a small star reaches the minimum target size.
 
 fixture:
   description: A rating with a focusable element before and after it.
@@ -329,7 +336,7 @@ conformance:
       - { expect: focused, target: after }
 
   - id: read-only
-    title: Read-only is one image with the exact value, drawn in halves and not focusable.
+    title: Read-only is one image with the exact value, drawn in halves.
     covers: [read-only-is-image, halves-read-only]
     given: { label: Average rating, value: 3.4, readOnly: true }
     platforms: { exclude: [figma] }
@@ -340,6 +347,25 @@ conformance:
       - { expect: state, target: star3, name: filled, active: true }
       - { expect: state, target: star4, name: half, active: true }
       - { expect: state, target: star5, name: filled, active: false }
+
+  - id: read-only-unrated
+    title: A read-only value of 0 says that nothing was rated.
+    covers: [read-only-is-image]
+    given: { label: Average rating, value: 0, readOnly: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, value: image }
+      - { expect: accessibleName, value: "Average rating, not rated" }
+      - { expect: state, target: star1, name: filled, active: false }
+
+  - id: read-only-not-focusable
+    title: Nothing in a read-only rating takes focus.
+    covers: [read-only-is-image]
+    given: { label: Average rating, value: 3.4, readOnly: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
       - { do: focus, target: before }
       - { do: tab }
       - { expect: focused, target: after }

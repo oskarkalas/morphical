@@ -62,7 +62,9 @@ anatomy:
     parent: swatch
     role: decoration
     presentWhen: { $state: disabled }
-    description: A diagonal line over an unavailable color.
+    description: >
+      A diagonal line over an unavailable color, with a thin edge (border.width.thin) in color.bg.default, so that it
+      stays visible on a color close to its own.
 
 props:
   legend:
@@ -333,6 +335,7 @@ conformance:
       - { do: press, target: itemB }
       - { expect: event, name: onValueChange, times: 0 }
       - { expect: attribute, target: itemB, name: disabled, value: true }
+      - { expect: present, target: strike, value: true }
 
   - id: name-shown
     title: The name of the chosen color is shown unless showName is off.

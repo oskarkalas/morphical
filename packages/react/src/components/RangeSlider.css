@@ -1,0 +1,56 @@
+/* @morphical-generated SEL-14 RangeSlider 0.1.0 inputs:e6bafcb71c160f7d output:cd05b2b950023402 */
+/* Track, range and thumbs as in Slider: a thumb is centered on its value (inline start in percent), the control takes the
+   pointer. The held or focused thumb lies above the other one. Hover, focus and dragging belong to one thumb, so they are
+   drawn from the thumb's own data-state with the tokens of the spec. */
+@layer mf-base {
+  .mf-RangeSlider .mf-RangeSlider__control {
+    position: relative;
+    isolation: isolate;
+    touch-action: none;
+    user-select: none;
+    cursor: pointer;
+  }
+  .mf-RangeSlider .mf-RangeSlider__track {
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+  .mf-RangeSlider .mf-RangeSlider__range {
+    display: block;
+    position: absolute;
+    inset-block-start: 0;
+  }
+  .mf-RangeSlider .mf-RangeSlider__thumbStart,
+  .mf-RangeSlider .mf-RangeSlider__thumbEnd {
+    position: absolute;
+    inset-block-start: 50%;
+    box-sizing: border-box;
+    translate: -50% -50%;
+    outline: none;
+  }
+  .mf-RangeSlider .mf-RangeSlider__thumbStart:dir(rtl),
+  .mf-RangeSlider .mf-RangeSlider__thumbEnd:dir(rtl) {
+    translate: 50% -50%;
+  }
+  .mf-RangeSlider .mf-RangeSlider__control > :focus {
+    z-index: 1;
+  }
+  .mf-RangeSlider .mf-RangeSlider__control > [data-state~="dragging"] {
+    z-index: 2;
+  }
+  .mf-RangeSlider[data-state~="disabled"] .mf-RangeSlider__control {
+    cursor: default;
+  }
+}
+@layer mf-states {
+  .mf-RangeSlider .mf-RangeSlider__control > [data-state~="hover"],
+  .mf-RangeSlider .mf-RangeSlider__control > [data-state~="dragging"] {
+    box-shadow: var(--mf-shadow-md);
+  }
+  .mf-RangeSlider .mf-RangeSlider__control > [data-state~="focusVisible"] {
+    outline-style: solid;
+    outline-color: var(--mf-focus-ring-default-color);
+    outline-width: var(--mf-focus-ring-default-width);
+    outline-offset: var(--mf-focus-ring-default-offset);
+  }
+}

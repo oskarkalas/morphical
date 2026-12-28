@@ -1,0 +1,48 @@
+/* @morphical-generated SEL-12 ChoiceCard 0.1.0 inputs:3c47cb7f96fe9ea9 output:f544dbf0900d46d0 */
+/* The whole card is the control; the mark, the media and the detail keep their size, the texts take the rest. Side by
+   side the cards share the width equally, in a compact window they stack. */
+@layer mf-base {
+  .mf-ChoiceCard .mf-ChoiceCard__card {
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__card[aria-disabled="true"] {
+    cursor: default;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__check {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__media {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__content {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__detail {
+    flex-shrink: 0;
+  }
+}
+@layer mf-variants {
+  .mf-ChoiceCard[data-orientation="horizontal"] .mf-ChoiceCard__card {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-ChoiceCard[data-orientation="horizontal"][data-stacked] .mf-ChoiceCard__options {
+    flex-direction: column;
+  }
+  .mf-ChoiceCard[data-orientation="horizontal"][data-stacked] .mf-ChoiceCard__card {
+    flex: 0 0 auto;
+  }
+}

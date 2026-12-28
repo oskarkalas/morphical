@@ -1,0 +1,30 @@
+/* @morphical-generated SEL-19 ColorSwatch 0.1.0 inputs:df0e4ef31faba920 output:64ceccfc33658e31 */
+/* The item is the control and its border the ring of the chosen color, separated from the color by the padding. The color is
+   data, so forced colors leave it alone. The strike is a diagonal clipped to the round swatch; its thin edge in the
+   background color keeps it visible on a color close to the line's own. */
+@layer mf-base {
+  .mf-ColorSwatch .mf-ColorSwatch__item {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+  .mf-ColorSwatch .mf-ColorSwatch__item[aria-disabled="true"] {
+    cursor: default;
+  }
+  .mf-ColorSwatch .mf-ColorSwatch__swatch {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    forced-color-adjust: none;
+  }
+  .mf-ColorSwatch .mf-ColorSwatch__strike {
+    flex-shrink: 0;
+    rotate: -45deg;
+    box-shadow: 0 0 0 var(--mf-border-width-thin) var(--mf-color-bg-default);
+  }
+}

@@ -13,11 +13,21 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
-- Specs of eight components (E5), not implemented yet: ChoiceCard (SEL-12), RangeSlider (SEL-14), Rating (SEL-15),
-  ColorSwatch (SEL-19), HoverCard (OVL-03), ContextMenu (OVL-05), BottomSheet (OVL-10) and Lightbox (OVL-11).
+- Eight components on React, Angular, React Native and Figma, 147 in total (E5): ChoiceCard (SEL-12, options drawn as
+  cards, one or several), RangeSlider (SEL-14), Rating (SEL-15, whole stars as an input, halves read-only), ColorSwatch
+  (SEL-19), HoverCard (OVL-03), ContextMenu (OVL-05, secondary press, long press or Shift+F10), BottomSheet (OVL-10, with
+  detents) and Lightbox (OVL-11). Behavior Gestures (BHV-24) on the three code targets, pan and swipe without pinch. Figma
+  library groups 27 and 28.
 - Scenario action `secondaryPress` with the capability `secondaryPointer`; the React and Angular harness also translate
   `longPress` and the `modifiers` of `keyDown`, which they ignored before.
 - Tokens `size.hoverCard.maxWidth` and `size.sheet.*`, abstract icons `star` and `starFilled`.
+- Figma runtime: filled icons, `states` of a builder for a repeated part, a component in a fixed mode of the variables.
+
+### Fixed
+
+- Angular: the close button in Alert, Banner, Dialog, Drawer, ActionBar and AppShell had no hover look and no focus ring.
+- React Native Slider: a touch on the thumb was measured from the thumb instead of the track, handlers kept the callbacks of
+  the first render, the position ignored right-to-left text and decimal steps gave values such as 0.30000000000000004.
 
 ## [0.6.0] - 2026-12-28
 

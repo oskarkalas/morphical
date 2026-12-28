@@ -1,0 +1,71 @@
+/* @morphical-generated OVL-10 BottomSheet 0.1.0 inputs:5f520bbf7c69e965 output:087b4b96c3383d9b */
+/* The sheet lies on the bottom edge in the middle, above the on-screen keyboard (--mf-sheet-inset) and clear of the
+   system's bottom inset; only its top corners are rounded. It slides in whole from below. While it is dragged it follows
+   the finger without a transition; the content scrolls inside. */
+@layer mf-reset {
+  .mf-BottomSheet button.mf-BottomSheet__handle {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-BottomSheet {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: var(--mf-sheet-inset, 0px);
+    margin-inline: auto;
+    max-block-size: calc(100dvh - var(--mf-sheet-inset, 0px));
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding-block-end: calc(var(--mf-space-inset-md) + env(safe-area-inset-bottom, 0px));
+    outline: none;
+    interpolate-size: allow-keywords;
+  }
+  .mf-BottomSheet[data-height="half"] {
+    block-size: 50dvh;
+  }
+  .mf-BottomSheet[data-height="full"] {
+    block-size: 100dvh;
+    padding-block-start: calc(var(--mf-space-inset-md) + env(safe-area-inset-top, 0px));
+  }
+  .mf-BottomSheet .mf-BottomSheet__handle,
+  .mf-BottomSheet .mf-BottomSheet__header {
+    flex-shrink: 0;
+    cursor: grab;
+    user-select: none;
+  }
+  .mf-BottomSheet .mf-BottomSheet__title,
+  .mf-BottomSheet .mf-BottomSheet__description {
+    margin: 0;
+  }
+  .mf-BottomSheet .mf-BottomSheet__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-BottomSheet .mf-BottomSheet__footer {
+    flex-shrink: 0;
+  }
+}
+@layer mf-variants {
+  .mf-Transition.mf-BottomSheet[data-effect="slideUp"][data-shown="false"] {
+    opacity: 1;
+    translate: 0 100%;
+  }
+}
+@layer mf-states {
+  .mf-BottomSheet[data-state~="dragging"] {
+    transition: none;
+  }
+  .mf-BottomSheet[data-state~="dragging"] .mf-BottomSheet__handle,
+  .mf-BottomSheet[data-state~="dragging"] .mf-BottomSheet__header {
+    cursor: grabbing;
+  }
+}

@@ -38,6 +38,8 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `24-results-loading.js` | FBK-04, FBK-10, FBK-13, FBK-17, SYS-04 |
 | `25-codes-amounts.js` | FRM-12, FRM-13, FRM-14, FRM-15 |
 | `26-tags-edits.js` | FRM-16, SEL-07, FRM-18, FRM-23 |
+| `27-choices-ratings.js` | SEL-12, SEL-14, SEL-15, SEL-19 |
+| `28-previews-sheets.js` | OVL-03, OVL-05, OVL-10, OVL-11 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -54,7 +56,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -96,6 +98,8 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   column in FileUpload) gets that spec's tokens bound by the builder.
 - **Axes beyond the spec:** a builder may list `axes` itself when a scenario needs a prop the spec does not make an
   axis (CheckboxGroup `orientation`, PasswordInput `strength`); otherwise the scenario would be skipped.
+- **States of a repeated part:** when the set of a repeated part has states the spec's `stateAxis` does not list, the builder
+  lists them in `states` (RatingStar: half, filled).
 - **A repeated part with a composite:** for a set of a repeated part (`rootPart`) with a `composite`, a scenario step
   on `root` is read from the composite (SegmentedControl's track), steps on the repeated part from the set's variant
   (`verifyState`). The composite places its instances under a part name without style (`item`) and renames them, so
@@ -103,6 +107,10 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
 - **Instance properties from the composing spec:** `h.instance(…, { props })` skips a property whose value is
   `undefined` (a prop the composing spec does not define, Label's `required` in SearchInput), so the instance keeps its
   default; Figma's `setProperties` rejects `undefined`.
+- **A component in a fixed mode:** Lightbox is always dark, its builder sets the Dark mode of the Theme collection
+  (`MF.theme`) on the root with `setExplicitVariableModeForCollection`; its tokens stay the ordinary ones.
+  An instance override keeps the stored light color and Figma draws that one: the builder stores the resolved dark color
+  in the paint (the arrows).
 - **Swapping an icon drops its recolor:** setting an INSTANCE_SWAP property of a composed instance (Button's
   `trailingIcon`), even to the icon it already shows, resets the icon's color to the icon component's own. Only turn on
   an icon that is already the default (MenuButton's chevronDown); a swapped icon needs its color set again.

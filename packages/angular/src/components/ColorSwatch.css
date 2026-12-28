@@ -1,0 +1,31 @@
+/* @morphical-generated SEL-19 ColorSwatch 0.1.0 inputs:df0e4ef31faba920 output:6f8e4bcbec4942ba */
+/* The ring of the item is separated from the color by its padding. The color is data: it stays in forced colors. The name
+   keeps its line while nothing is chosen. */
+@layer mf-base {
+  .mf-ColorSwatch .mf-ColorSwatch__selectedName {
+    min-block-size: 1lh;
+  }
+  .mf-ColorSwatch .mf-ColorSwatch__item {
+    display: inline-block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+  .mf-ColorSwatch .mf-ColorSwatch__item[aria-disabled="true"] {
+    cursor: default;
+  }
+  .mf-ColorSwatch .mf-ColorSwatch__swatch {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: hidden;
+    forced-color-adjust: none;
+  }
+  .mf-ColorSwatch .mf-ColorSwatch__strike {
+    flex-shrink: 0;
+    rotate: -45deg;
+    box-shadow: 0 0 0 var(--mf-border-width-thin) var(--mf-color-bg-default);
+  }
+}

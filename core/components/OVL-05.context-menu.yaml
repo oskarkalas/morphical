@@ -255,7 +255,7 @@ conformance:
     steps:
       - { do: render }
       - { do: longPress, target: card, pointer: touch }
-      - { do: pressOutside }
+      - { do: press, target: outside }
       - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
       - { expect: event, name: onAction, times: 0 }
 
@@ -269,6 +269,16 @@ conformance:
       - { do: render }
       - { do: secondaryPress, target: card }
       - { expect: geometry, target: root, relation: inside, of: viewport }
+
+  - id: disabled-touch
+    title: A disabled menu does not open by touch.
+    given: { children: card, items: items, label: Actions for photo.jpg, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: longPress, target: card, pointer: touch }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: present, target: root, value: false }
 
   - id: disabled
     title: A disabled menu does not open.

@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(139 components after session E4, 907 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(147 components after session E5, 986 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -653,6 +653,18 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
   output of that name.
 - Text fields must not reformat or split text while `isComposing`; do it on `compositionend`. Android sends no usable
   `keydown`, so separators are read from the `input` event.
+- `mf-close-button-part` styles its own hover, focus ring and disabled look; `data-state` in `partAttributes` overrides them.
+  Until 2026-12-28 the composing component had to pass it, and close buttons that did not had no focus ring while every
+  scenario passed.
+- A component that draws another component's markup also sets that component's data attributes (ContextMenu sets Menu's
+  `data-size`). Its own contract emits only the attributes its own `visual` uses.
+- A tooltip opened by keyboard focus is the top dismissable layer and takes the first Escape. A modal that puts focus on an
+  icon button handles Escape on its root (Lightbox).
+- A controlled value changes only after change detection. In a drag keep the last reported value and commit that one, not
+  the bound value.
+- Item directives must not be named like an attribute-idiom selector of their component: `[mfChoiceCardItem]`, not
+  `[mfChoiceCard]`.
+- The harness resolves test image names only in given props. A fixture with projected pictures embeds the data URLs itself.
 
 ## In the project (D9)
 

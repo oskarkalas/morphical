@@ -1,0 +1,24 @@
+/* @morphical-generated OVL-03 HoverCard 0.1.0 inputs:4b3f4eed0e69c48e output:788dd93cc34c9937 */
+/* The panel of a Popover without focus inside: it stays in the available space (BHV-04) and enters with a fade and scale. */
+@layer mf-base {
+  .mf-HoverCard {
+    box-sizing: border-box;
+    max-inline-size: min(var(--mf-size-hover-card-max-width), var(--mf-available-width, var(--mf-size-hover-card-max-width)));
+    max-block-size: var(--mf-available-height, none);
+    overflow: hidden;
+    transition-property: opacity, scale;
+  }
+}
+@layer mf-variants {
+  .mf-HoverCard[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-HoverCard[data-shown="false"] {
+    opacity: 0;
+    scale: 0.96;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-HoverCard[data-reduced] {
+    transition: none;
+  }
+}

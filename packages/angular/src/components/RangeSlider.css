@@ -1,0 +1,47 @@
+/* @morphical-generated SEL-14 RangeSlider 0.1.0 inputs:e6bafcb71c160f7d output:ae2cc52d571b4c7b */
+/* As Slider: the thumbs sit on the track at their values, centered, the range between them; the control is the pressable
+   area. The states belong to one thumb: the generated rules on the root would show them on both, so they are taken back
+   from the thumb that is not in the state. */
+@layer mf-base {
+  .mf-RangeSlider .mf-RangeSlider__control {
+    position: relative;
+    isolation: isolate;
+    touch-action: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mf-RangeSlider .mf-RangeSlider__track {
+    position: relative;
+    overflow: hidden;
+  }
+  .mf-RangeSlider .mf-RangeSlider__range {
+    position: absolute;
+    inset-block-start: 0;
+  }
+  .mf-RangeSlider .mf-RangeSlider__thumbStart,
+  .mf-RangeSlider .mf-RangeSlider__thumbEnd {
+    position: absolute;
+    inset-block-start: 50%;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    outline: none;
+  }
+  .mf-RangeSlider .mf-RangeSlider__thumbStart:dir(rtl),
+  .mf-RangeSlider .mf-RangeSlider__thumbEnd:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+  .mf-RangeSlider .mf-RangeSlider__control > [data-top] {
+    z-index: 1;
+  }
+  .mf-RangeSlider[data-state~="disabled"] .mf-RangeSlider__control {
+    cursor: default;
+  }
+}
+@layer mf-states {
+  .mf-RangeSlider[data-state] .mf-RangeSlider__control > [role="slider"]:not([data-state~="focusVisible"]) {
+    outline-style: none;
+  }
+  .mf-RangeSlider[data-state] .mf-RangeSlider__control > [role="slider"]:not([data-state~="hover"], [data-state~="dragging"]) {
+    box-shadow: var(--mf-shadow-sm);
+  }
+}

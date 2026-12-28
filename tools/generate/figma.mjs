@@ -395,6 +395,9 @@ export const FIGMA_GROUPS = [
   // E4 components. TagsInput and MultiSelect instance RemovableChip (group 11), InlineEdit uses Icon/pencil (icons.js adds it to an older library).
   { file: '25-codes-amounts', section: 'Codes, phones and amounts', ids: ['FRM-12', 'FRM-13', 'FRM-14', 'FRM-15'] },
   { file: '26-tags-edits', section: 'Tags, edits and images', ids: ['FRM-16', 'SEL-07', 'FRM-18', 'FRM-23'] },
+  // E5 components. Rating uses Icon/star and Icon/starFilled (icons.js), ContextMenu MenuItem (group 16), Lightbox Image (group 10).
+  { file: '27-choices-ratings', section: 'Choices, ranges and ratings', ids: ['SEL-12', 'SEL-14', 'SEL-15', 'SEL-19'] },
+  { file: '28-previews-sheets', section: 'Previews, sheets and lightbox', ids: ['OVL-03', 'OVL-05', 'OVL-10', 'OVL-11'] },
 ];
 
 

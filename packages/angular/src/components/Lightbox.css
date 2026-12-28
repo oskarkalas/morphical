@@ -1,0 +1,63 @@
+/* @morphical-generated OVL-11 Lightbox 0.1.0 inputs:27aa7ca793b61a0f output:f6765129a9f405db */
+/* The window over everything, clear of the system's insets. The stage takes the height that is left; the picture is shown
+   whole in it and never larger than it is. Chevrons follow the text direction. */
+@layer mf-base {
+  .mf-Lightbox {
+    position: fixed;
+    inset: 0;
+    padding-block: calc(var(--mf-space-inset-md) + env(safe-area-inset-top, 0px)) calc(var(--mf-space-inset-md) + env(safe-area-inset-bottom, 0px));
+    outline: none;
+  }
+  .mf-Lightbox .mf-Lightbox__bar,
+  .mf-Lightbox .mf-Lightbox__caption {
+    flex-shrink: 0;
+  }
+  .mf-Lightbox .mf-Lightbox__close {
+    margin-inline-start: auto;
+  }
+  .mf-Lightbox .mf-Lightbox__stage {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    user-select: none;
+  }
+  .mf-Lightbox .mf-Lightbox__previous,
+  .mf-Lightbox .mf-Lightbox__next {
+    flex-shrink: 0;
+  }
+  .mf-Lightbox .mf-Lightbox__previous .mf-Icon:dir(rtl),
+  .mf-Lightbox .mf-Lightbox__next .mf-Icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
+  .mf-Lightbox .mf-Lightbox__caption {
+    max-block-size: 30%;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+}
+@layer mf-variants {
+  .mf-Lightbox .mf-Lightbox__picture {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-Lightbox .mf-Lightbox__picture .mf-Image__picture {
+    position: absolute;
+    inset: 0;
+    object-fit: scale-down;
+  }
+  .mf-Lightbox[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-Lightbox[data-shown="false"] {
+    opacity: 0;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-Lightbox[data-reduced] {
+    transition: none;
+  }
+}
+@layer mf-states {
+  /* The stage is a dark window already, a loading picture has no box of its own. */
+  .mf-Lightbox .mf-Lightbox__picture[data-state~="loading"] {
+    background-color: transparent;
+  }
+}

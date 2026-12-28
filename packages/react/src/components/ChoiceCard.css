@@ -1,0 +1,43 @@
+/* @morphical-generated SEL-12 ChoiceCard 0.1.0 inputs:3c47cb7f96fe9ea9 output:1a023115f90f24fa */
+/* The card is the control (cursor, no text selection), the indicator centers the dot or the check. Side by side the cards
+   share the width equally and are equally high; on a compact window (data-narrow, BHV-23) they stack. */
+@layer mf-base {
+  .mf-ChoiceCard .mf-ChoiceCard__card {
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    min-inline-size: 0;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__card[aria-disabled="true"] {
+    cursor: default;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__media {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__content {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-ChoiceCard .mf-ChoiceCard__detail {
+    flex-shrink: 0;
+    max-inline-size: 50%;
+  }
+}
+@layer mf-variants {
+  .mf-ChoiceCard[data-orientation="horizontal"]:not([data-narrow]) .mf-ChoiceCard__card {
+    flex: 1 1 0;
+  }
+  .mf-ChoiceCard[data-orientation="horizontal"][data-narrow] .mf-ChoiceCard__options {
+    flex-direction: column;
+  }
+}

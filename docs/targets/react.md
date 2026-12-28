@@ -321,6 +321,26 @@ the logic. It is LLM output with a header and hash.
 - **Deviations from platform hints:** Checkbox has the `checkbox` role and focus on the root (spec contract and scenarios), not a native
   `input` in a `label`. For forms it submits a hidden field `name=value`. A trigger part that is a `button` inside the component
   (Collapsible) has a native appearance reset in the component's own CSS, the generator resets only the root.
+- **Selection (E5):** the items of ChoiceCard, ColorSwatch and Rating use `useRadioItem` from RadioGroup. A group's tab stop
+  is the chosen item, not the last focused one. Up raises a Rating, the opposite of a list, and its horizontal arrows
+  follow the text direction. RangeSlider keeps hover, focus and dragging on each thumb: the generated CSS puts these
+  states on the root, so `RangeSlider.css` repeats the rules per thumb with the same tokens. When both thumbs lie on one
+  spot, the first move that can change a value picks the thumb.
+- **Gestures (BHV-24):** `useGestures` builds on `usePointerDrag` with `capture: 'start'`, without pinch. It listens for
+  pointerdown in the capture phase, because react-aria stops it on buttons inside, and follows the pointer on the document
+  until the slop, because a fast mouse leaves a low handle before its first move. An image inside needs `dragstart`
+  prevented.
+- **Native and React enter and leave:** React fires `onPointerEnter` before the native `pointerleave` of the other element.
+  Do not mix them on a trigger and its card. HoverCard uses native listeners on both, which also works with Link, because
+  Link forwards no handlers.
+- **Focus on a button that becomes disabled:** Chromium blurs it during the commit, so `activeElement` is already `body`
+  in a layout effect. Remember the last focused element (the arrows of Lightbox).
+- **Escape and tooltips:** the tooltip of a focused IconButton is the top dismissable layer and takes the first Escape, so
+  Lightbox handles Escape on its root. Any overlay whose initial focus is an IconButton has the same problem.
+- **ContextMenu:** a long press dispatches `pointercancel` to the element beneath, as react-aria does. The click,
+  `contextmenu` and emulated mouse events of that touch are ignored until 400 ms after the release.
+- **BottomSheet:** while dragging, the height and offset are inline styles. Clearing them in the same task as the state
+  change lets the CSS transition continue from there.
 
 ## Conformance tests
 

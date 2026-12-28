@@ -1,0 +1,36 @@
+/* @morphical-generated SEL-15 Rating 0.1.0 inputs:a8985ebef904c853 output:f16a62d4a71d31a0 */
+/* The filled star lies over the outline; a half star shows only its first half from the start of the line. The press area
+   of a star reaches size.target.min around a smaller drawing; the gap of small stars leaves room for it. */
+@layer mf-base {
+  .mf-Rating .mf-Rating__star {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    outline: none;
+  }
+  .mf-Rating .mf-Rating__empty,
+  .mf-Rating .mf-Rating__fill {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .mf-Rating .mf-Rating__star[role="radio"] {
+    cursor: pointer;
+    user-select: none;
+  }
+  .mf-Rating .mf-Rating__star[role="radio"]::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--mf-size-target-min)) / 2));
+  }
+  .mf-Rating .mf-Rating__star[aria-disabled="true"] {
+    cursor: default;
+  }
+  .mf-Rating .mf-Rating__star[data-state~="half"] .mf-Rating__fill {
+    clip-path: inset(0 50% 0 0);
+  }
+  .mf-Rating .mf-Rating__star[data-state~="half"] .mf-Rating__fill:dir(rtl) {
+    clip-path: inset(0 0 0 50%);
+  }
+}

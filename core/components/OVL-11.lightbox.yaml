@@ -190,7 +190,7 @@ a11y:
     - keys: [Home, End]
       action: First or last picture.
     - keys: [Escape]
-      action: Closes the preview and returns focus to the element that opened it.
+      action: Closes the preview and returns focus to the element that opened it, also while the tooltip of a focused button is open.
     - keys: [Tab, Shift+Tab]
       action: Cycles only among the buttons.
   attributes:
@@ -238,7 +238,6 @@ invariants:
     verifiedBy: review
   - id: swipe
     rule: A horizontal swipe shows the neighbouring picture, a pinch is left to the system.
-    verifiedBy: review
   - id: controlled-respected
     rule: A controlled preview only reports open and index and changes only from outside.
 
@@ -326,6 +325,18 @@ conformance:
       - { expect: event, name: onIndexChange, times: 2, with: { index: 2 } }
       - { do: keyDown, key: Home }
       - { expect: event, name: onIndexChange, times: 3, with: { index: 0 } }
+
+  - id: swipe
+    title: A swipe toward the start shows the next picture, a swipe back the previous one.
+    covers: [swipe, navigation]
+    given: { items: pictures, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: picture, toward: start, pointer: touch }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 1 } }
+      - { do: drag, target: picture, toward: end, pointer: touch }
+      - { expect: event, name: onIndexChange, times: 2, with: { index: 0 } }
 
   - id: focus-trap
     title: Tab stays among the buttons of the preview.
