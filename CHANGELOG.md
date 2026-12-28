@@ -11,6 +11,13 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Fixed
+
+- Figma: the focus ring shows on layers without a fill (ghost and outline Button and IconButton, CloseButton, Link, Tab,
+  Collapsible, CopyButton, BackButton, NavItem, ToggleButton, FilterChip, Segment, ListItem, BottomNav Item). It is a
+  stroked layer `focusRing` bound to `focus/ring/*`, because Figma draws no spread shadow around a transparent frame.
+  SortableListItem uses the same layer. The reference library is updated in place, node IDs and links stay.
+
 ## [0.5.0] - 2026-12-28
 
 Ten new components, 120 in total on React, Angular and React Native: quotes, progress and small charts (Blockquote,

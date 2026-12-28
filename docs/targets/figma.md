@@ -153,7 +153,7 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   (`node` props) → INSTANCE_SWAP on `_Slot`. A part with `presentWhen` depending on such a prop gets a BOOLEAN
   `show <prop>` (or the boolean prop directly).
 - **Values:** tokens are always bound variables (colors, dimensions, spacing, radius, stroke width, opacity) or styles
-  (typography, shadow). The focus ring is a shadow with the `focus/ring/*` variables. `fill` → FILL in auto layout, `hug` → HUG.
+  (typography, shadow). The focus ring is a shadow with the `focus/ring/*` variables, on a frame without a fill a stroked layer (Figma specifics). `fill` → FILL in auto layout, `hug` → HUG.
 - **Description:** the element's identity is the layer name (anatomy part) and the variant, the component set description carries `ID Name version`.
   MCP does not support plugin data.
 
@@ -200,11 +200,11 @@ diff marks it, a set without differences is only listed as "built from an older 
 
 ## Figma specifics
 
-- **A focus ring on a frame without a fill does not show:** the ring is a spread shadow, and Figma draws the spread
-  only around a visible fill (a transparent or missing one draws nothing, a stroke does not help). SortableListItem's
-  handle therefore draws its ring as an outside stroke bound to `focus/ring/*`. Known gap: the focusVisible variants of
-  Link, Tab, Segment, ListItem, NavItem, BottomNav Item, CloseButton, BackButton, CopyButton, Collapsible, ToggleButton,
-  FilterChip and the ghost and outline Button and IconButton have the bound ring in the layers, but it is not visible.
+- **A focus ring on a frame without a fill does not show as a shadow:** Figma draws the spread only around a visible
+  fill (a transparent or missing one draws nothing, a stroke does not help). The runtime (`mfRing`) therefore draws the
+  ring of such a frame (ghost and outline Button, Tab, Link, NavItem, a sortable row's handle …) as an absolute layer
+  `focusRing` stretched over it, with an outside stroke bound to `focus/ring/*`; the frame keeps its own border and
+  its parents stop clipping. Filled frames keep the shadow.
 - A variable bound to opacity is read in percent (0–100). The token generator therefore converts `opacity.*` to percent.
 - Text in a nested instance cannot be bound to a component property ("Cannot set component property references on instance
   sublayer"). The builder only overwrites the instance text.

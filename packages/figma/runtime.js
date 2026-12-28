@@ -153,6 +153,35 @@ function mfSize(node, axis, v) {
 
 const MF_TEXT_ALIGN = { start: 'LEFT', center: 'CENTER', end: 'RIGHT' };
 
+/**
+ * Figma draws a spread shadow only around a visible fill. A frame without one (a ghost button, a tab) gets its focus ring
+ * as an absolute layer stretched over it: an outside stroke with the ring's variables, so the frame keeps its own border.
+ */
+function mfRing(node, ring) {
+  if (!('layoutMode' in node) || node.layoutMode === 'NONE' || node.type === 'INSTANCE') return null;
+  const alpha = (p) => { const v = mfPaintVar([p]); const a = v ? (v.resolveForConsumer(node).value || {}).a : undefined; return typeof a === 'number' ? a : p.opacity ?? 1; };
+  if (node.fills.some((p) => p.visible !== false && alpha(p) > 0)) return null;
+  for (const n of node.children.filter((c) => c.name === 'focusRing')) n.remove();
+  node.effects = [];
+  for (let p = node; p && 'layoutMode' in p; p = p.parent) p.clipsContent = false; // the ring lies outside the frame
+  const r = figma.createRectangle();
+  r.name = 'focusRing';
+  r.fills = [];
+  r.strokes = [mfSolid(ring + '.color')];
+  r.strokeAlign = 'OUTSIDE';
+  r.setBoundVariable('strokeWeight', mfVar(ring + '.width'));
+  node.appendChild(r);
+  r.layoutPositioning = 'ABSOLUTE';
+  r.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+  r.x = 0; r.y = 0;
+  r.resize(node.width, node.height);
+  for (const c of ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) {
+    const v = mfBound(node, c);
+    if (v) r.setBoundVariable(c, v); else r[c] = node[c];
+  }
+  return r;
+}
+
 /** Part style onto a node. inh = inherited foreground and typography (CSS inherits them, Figma does not). Returns the new inherited values. */
 function mfApply(node, st, inh) {
   inh = inh || {};
@@ -197,6 +226,7 @@ function mfApply(node, st, inh) {
     }
   }
   if (effects.length) node.effects = effects;
+  if (mfIsTok(st.focusRing)) mfRing(node, mfTok(st.focusRing));
   const out = { fg: mfIsTok(st.foreground) ? st.foreground : inh.fg, type: mfIsTok(st.typography) ? st.typography : inh.type, align: st.textAlign || inh.align };
   if (node.type === 'TEXT') {
     if (out.align) node.textAlignHorizontal = MF_TEXT_ALIGN[out.align];
