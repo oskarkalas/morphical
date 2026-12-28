@@ -1,0 +1,6 @@
+/* @morphical-generated FRM-15 CurrencyInput 0.1.0 inputs:a05bd0fded13957c output:b5ad46db2afea8bb */
+@layer mf-base {
+  .mf-CurrencyInput :is(.mf-CurrencyInput__divider, .mf-CurrencyInput__currencyCode) {
+    flex-shrink: 0;
+  }
+}

@@ -311,7 +311,7 @@ export function adaptersTs(spec, nodeType, filesType = 'readonly File[]') {
 export function writeDataModules(pkg, specName) {
   if (specName !== 'PhoneInput') return [];
   const { source, countries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/data/calling-codes.json'), 'utf8'));
-  const rows = Object.entries(countries).map(([c, v]) => `  ${c}: ${v.trunk ? `{ code: '${v.code}', trunk: '${v.trunk}' }` : `{ code: '${v.code}' }`},`);
+  const rows = Object.entries(countries).map(([c, v]) => `  ${c}: { ${Object.entries(v).map(([k, x]) => `${k}: ${typeof x === 'string' ? `'${x}'` : x}`).join(', ')} },`);
   return [writeFile(`${pkg}/src/generated/callingCodes.ts`, `// ${GENERATED_HEADER('core/data/calling-codes.json')}
 // Source: ${source}
 
@@ -320,11 +320,26 @@ export interface CallingCode {
   code: string;
   /** National prefix dropped in the international format (0 in 07911). */
   trunk?: string;
+  /** Digits of a whole national number, where one can start with the trunk digit (8 in +7). */
+  length?: number;
 }
 
 /** By ISO 3166-1 alpha-2 country. */
 export const CALLING_CODES: Readonly<Record<string, CallingCode>> = {
 ${rows.join('\n')}
 };
+
+const CODES = new Set(Object.values(CALLING_CODES).map((c) => c.code));
+
+/** The calling code an international number (digits without the plus) starts with, undefined while it is not complete. */
+export const callingCodeOf = (digits: string): string | undefined => [1, 2, 3].map((n) => digits.slice(0, n)).find((c) => CODES.has(c));
+
+/** National digits without the trunk prefix, also while the prefix itself is being typed. */
+export function withoutTrunk(country: string, digits: string): string {
+  const { trunk, length } = CALLING_CODES[country] ?? {};
+  if (!trunk || (length && digits.length <= length)) return digits;
+  if (trunk.startsWith(digits)) return '';
+  return digits.startsWith(trunk) ? digits.slice(trunk.length) : digits;
+}
 `)];
 }

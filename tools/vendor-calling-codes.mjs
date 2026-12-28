@@ -12,21 +12,26 @@ if (!dir) {
   process.exit(1);
 }
 const require = createRequire(path.resolve(dir, 'package.json'));
-const { Metadata, getCountries, getCountryCallingCode } = require(path.resolve(dir));
+const { Metadata, getCountries, getCountryCallingCode } = require(path.resolve(dir, 'core'));
+// The full metadata: the default one has no lengths by type of number.
+const metadata = require(path.resolve(dir, 'metadata.max.json'));
 const countries = {};
-for (const country of getCountries().sort()) {
+for (const country of getCountries(metadata).sort()) {
   if (!/^[A-Z]{2}$/.test(country)) continue;
-  const m = new Metadata();
+  const m = new Metadata(metadata);
   m.selectNumberingPlan(country);
   const trunk = m.numberingPlan.nationalPrefix();
-  countries[country] = trunk ? { code: getCountryCallingCode(country), trunk } : { code: getCountryCallingCode(country) };
+  const code = getCountryCallingCode(country, metadata);
+  countries[country] = trunk ? { code, trunk } : { code };
+  // A national number can start with the same 8 (Russia): the prefix is told apart by the length of a whole number.
+  if (trunk === '8') countries[country].length = Math.max(...m.numberingPlan.type('MOBILE').possibleLengths());
 }
 const out = {
-  about: 'Calling code and national trunk prefix (dropped in the international format) by ISO 3166-1 alpha-2 country, used by PhoneInput (FRM-14). Regenerate with tools/vendor-calling-codes.mjs.',
+  about: 'Calling code and national trunk prefix (dropped in the international format; length = digits of a whole national number where one can start with the same digit) by ISO 3166-1 alpha-2 country, used by PhoneInput (FRM-14). Regenerate with tools/vendor-calling-codes.mjs.',
   source: `libphonenumber-js ${require(path.resolve(dir, 'package.json')).version} (metadata of Google libphonenumber, Apache License 2.0)`,
   countries,
 };
 fs.mkdirSync(path.join(ROOT, 'core/data'), { recursive: true });
-const body = JSON.stringify(out, null, 2).replace(/\{\n\s+"code": ("\d+")(?:,\n\s+"trunk": ("\d+"))?\n\s+\}/g, (_, c, t) => `{ "code": ${c}${t ? `, "trunk": ${t}` : ''} }`);
+const body = JSON.stringify(out, null, 2).replace(/\{\n\s+("code"[^}]*?)\n\s+\}/g, (_, fields) => `{ ${fields.replace(/\n\s+/g, ' ')} }`);
 fs.writeFileSync(path.join(ROOT, 'core/data/calling-codes.json'), `${body}\n`);
 console.log(`core/data/calling-codes.json: ${Object.keys(countries).length} countries from ${out.source}`);

@@ -1,0 +1,27 @@
+/* @morphical-generated FRM-18 InlineEdit 0.1.0 inputs:c0104fdb59db5971 output:128a5c4b39b9d3d4 */
+/* Save and Cancel stand beside the field's frame, also with an error below it. */
+@layer mf-base {
+  .mf-InlineEdit {
+    position: relative;
+  }
+  .mf-InlineEdit .mf-InlineEdit__display {
+    max-inline-size: 100%;
+  }
+  .mf-InlineEdit:not([data-read-only="true"]) .mf-InlineEdit__display {
+    cursor: text;
+  }
+  .mf-InlineEdit .mf-InlineEdit__text {
+    overflow-wrap: anywhere;
+  }
+  .mf-InlineEdit .mf-InlineEdit__field {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  .mf-InlineEdit :is(.mf-InlineEdit__save, .mf-InlineEdit__cancel) {
+    align-self: flex-start;
+    flex-shrink: 0;
+  }
+  .mf-InlineEdit .mf-InlineEdit__edit {
+    flex-shrink: 0;
+  }
+}

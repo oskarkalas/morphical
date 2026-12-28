@@ -295,7 +295,7 @@ platforms:
       - { library: Android, api: "ActivityResultContracts.PickVisualMedia(ImageOnly)" }
   figma:
     componentSetName: ImageUpload
-    stateAxis: [empty, filled, dragOver, uploading, invalid, disabled]
+    stateAxis: [filled, dragOver, uploading, invalid, disabled]
     textProps: [label, description, errorMessage]
     unsupportedProps: [src, accept, maxSize, uploading, required]
 
@@ -409,6 +409,28 @@ conformance:
       - { expect: attribute, target: choose, name: disabled, value: true }
       - { do: tab }
       - { expect: focused, target: after }
+
+  - id: reject-keeps-chosen
+    title: A refused file leaves the image chosen before.
+    covers: [same-checks]
+    given: { label: Profile photo }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: chooseFiles, target: choose, files: [test-file-image] }
+      - { do: chooseFiles, target: choose, files: [test-file-text] }
+      - { expect: event, name: onImageReject, times: 1, with: { reason: type } }
+      - { expect: state, name: filled, active: true }
+
+  - id: uploading-drop
+    title: A drop while uploading is ignored.
+    covers: [uploading-waits]
+    given: { label: Profile photo, src: test-image-ok, uploading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drop, target: preview, files: [test-file-image] }
+      - { expect: event, name: onImageSelect, times: 0 }
 
   - id: tokens-square
     title: The preview is a square with the control radius (also applies to Figma).

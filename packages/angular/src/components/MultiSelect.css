@@ -1,0 +1,62 @@
+/* @morphical-generated SEL-07 MultiSelect 0.1.0 inputs:df6dc6674b32d593 output:bee850cbbfdda2d9 */
+/* The chips wrap in the space left by the trigger, which keeps at least its chevron and fills the rest of the row. */
+@layer mf-base {
+  .mf-MultiSelect .mf-MultiSelect__field {
+    cursor: pointer;
+  }
+  .mf-MultiSelect[data-state~="disabled"] .mf-MultiSelect__field,
+  .mf-MultiSelect .mf-MultiSelect__trigger:disabled {
+    cursor: default;
+  }
+  .mf-MultiSelect .mf-MultiSelect__tagList {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+  .mf-MultiSelect .mf-MultiSelect__item {
+    display: flex;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .mf-MultiSelect .mf-MultiSelect__trigger {
+    position: relative;
+    flex: 1 1 0;
+    align-self: stretch;
+    min-inline-size: var(--mf-size-icon-lg);
+  }
+  .mf-MultiSelect .mf-MultiSelect__chevron {
+    flex: none;
+  }
+  .mf-MultiSelect .mf-MultiSelect__valueText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* The chosen texts as the trigger's value for screen readers (VisuallyHidden's clipping). */
+  .mf-MultiSelect .mf-MultiSelect__chosenTexts {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* A long text is cut off with an ellipsis, its remove button stays in the frame. */
+@layer mf-variants {
+  .mf-MultiSelect .mf-MultiSelect__tag {
+    max-inline-size: 100%;
+  }
+  .mf-MultiSelect .mf-RemovableChip__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+/* The disabled look belongs to the whole frame; the chips would fade twice. */
+@layer mf-states {
+  .mf-MultiSelect .mf-MultiSelect__tag[data-state~="disabled"] {
+    opacity: 1;
+  }
+}

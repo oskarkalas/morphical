@@ -140,18 +140,18 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FRM-09 | PasswordInput | Password with show/hide, password strength | FRM-07, ACT-02 | 1 | ☑ |
 | FRM-10 | NumberInput | Number with stepping, min/max, format | FRM-07, TYP-13, ACT-02 | 1 | ☑ |
 | FRM-11 | SearchInput | Search field with clear and loading | FRM-07, FBK-08, ACT-02, PRI-15 | 1 | ☑ |
-| FRM-12 | PinInput / OTP | Per-character code, paste from clipboard, auto-fill | FRM-06 | 2 | ◐ |
-| FRM-13 | MaskedInput | Masked input (IBAN, postal code, card) | FRM-06 | 2 | ◐ |
-| FRM-14 | PhoneInput | Phone with country code selection | FRM-07, SEL-05 | 2 | ◐ |
-| FRM-15 | CurrencyInput | Amount with currency and localization | FRM-10 | 2 | ◐ |
-| FRM-16 | TagsInput | Entering multiple values as tags | FRM-06, DAT-05 | 2 | ◐ |
+| FRM-12 | PinInput / OTP | Per-character code, paste from clipboard, auto-fill | FRM-06 | 2 | ☑ |
+| FRM-13 | MaskedInput | Masked input (IBAN, postal code, card) | FRM-06 | 2 | ☑ |
+| FRM-14 | PhoneInput | Phone with country code selection | FRM-07, SEL-05 | 2 | ☑ |
+| FRM-15 | CurrencyInput | Amount with currency and localization | FRM-10 | 2 | ☑ |
+| FRM-16 | TagsInput | Entering multiple values as tags | FRM-06, DAT-05 | 2 | ☑ |
 | FRM-17 | MentionInput | Text with @mentions and suggestions | FRM-08, OVL-01, SEL-09 | 3 | ☐ |
-| FRM-18 | InlineEdit / Editable | Text editable in place | FRM-06, TYP-01 | 2 | ◐ |
+| FRM-18 | InlineEdit / Editable | Text editable in place | FRM-06, TYP-01 | 2 | ☑ |
 | FRM-19 | RichTextEditor | WYSIWYG editor with a toolbar | ACT-11, TYP-12 | 3 | ☐ |
 | FRM-20 | MarkdownEditor | Markdown editor with preview | FRM-08, TYP-17, NAV-05 | 3 | ☐ |
 | FRM-21 | CodeEditor | Code editor (highlighting, line numbers) | DAT-17 | 3 | ☐ |
 | FRM-22 | FileUpload / Dropzone | File upload, dragging files from the computer (native file drop), validation; file list with progress (FBK-05) as a minor version | FRM-02, ACT-01 | 1 | ☑ |
-| FRM-23 | ImageUpload / AvatarUpload | Image upload with preview (cropping from phase 3 via MED-11) | FRM-22 | 2 | ◐ |
+| FRM-23 | ImageUpload / AvatarUpload | Image upload with preview (cropping from phase 3 via MED-11) | FRM-22 | 2 | ☑ |
 | FRM-24 | SignaturePad | Signature drawing | PRI-01 | 3 | ☐ |
 | FRM-25 | AddressInput | Structured address with autocomplete | FRM-06, SEL-09 | 3 | ☐ |
 
@@ -165,7 +165,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | SEL-04 | Switch | On/off switch | PRI-12, BHV-02 | 1 | ☑ |
 | SEL-05 | Select | Selection from a dropdown list (custom) | FRM-02, OVL-01, SEL-08, PRI-12, PRI-15, BHV-08, FND-01, FND-02, FND-03, FND-04, FND-05, FND-06, FND-08, FND-16 | MVP | ☑ |
 | SEL-06 | NativeSelect | Platform native select | FRM-02, BHV-01, BHV-02, PRI-15 | 1 | ☑ |
-| SEL-07 | MultiSelect | Multiple value selection, shown as tags | SEL-05, DAT-05 | 2 | ◐ |
+| SEL-07 | MultiSelect | Multiple value selection, shown as tags | SEL-05, DAT-05 | 2 | ☑ |
 | SEL-08 | Listbox | List of selectable items (basis for Select/Combobox) | BHV-01, BHV-07, BHV-08, BHV-09, FND-01, FND-02, FND-03, FND-04, FND-05, FND-08, FND-16 | MVP | ☑ |
 | SEL-09 | Combobox / Autocomplete | Input with filtered suggestions, async data | FRM-06, OVL-01, SEL-08 | 1 | ☑ |
 | SEL-10 | SegmentedControl | Switching between several options | ACT-05 | 1 | ☑ |

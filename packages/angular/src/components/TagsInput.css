@@ -1,0 +1,48 @@
+/* @morphical-generated FRM-16 TagsInput 0.1.0 inputs:4c24104d682532d1 output:9a6cfb54097b58c9 */
+/* The input takes the rest of the last line of tags, or a line of its own when only a few characters would fit. */
+@layer mf-reset {
+  .mf-TagsInput .mf-TagsInput__input {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-TagsInput .mf-TagsInput__inputWrapper {
+    cursor: text;
+  }
+  .mf-TagsInput[data-state~="disabled"] .mf-TagsInput__inputWrapper {
+    cursor: default;
+  }
+  .mf-TagsInput .mf-TagsInput__tagList,
+  .mf-TagsInput .mf-TagsInput__item {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .mf-TagsInput .mf-TagsInput__item {
+    display: flex;
+  }
+  .mf-TagsInput .mf-TagsInput__input {
+    flex: 1 1 8ch;
+    min-inline-size: 0;
+  }
+}
+/* A long tag is cut off with an ellipsis, its remove button stays in the frame. */
+@layer mf-variants {
+  .mf-TagsInput .mf-TagsInput__tag {
+    max-inline-size: 100%;
+  }
+  .mf-TagsInput .mf-RemovableChip__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+/* The disabled look belongs to the whole frame; the chips would fade twice. */
+@layer mf-states {
+  .mf-TagsInput .mf-TagsInput__tag[data-state~="disabled"] {
+    opacity: 1;
+  }
+}

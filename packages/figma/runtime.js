@@ -234,6 +234,8 @@ function mfApply(node, st, inh) {
     }
   }
   if (effects.length) node.effects = effects;
+  // The ring lies outside the node: no parent may cut it off.
+  if (mfIsTok(st.focusRing)) for (let p = node.parent; p && 'layoutMode' in p; p = p.parent) p.clipsContent = false;
   if (mfIsTok(st.focusRing)) mfRing(node, mfTok(st.focusRing));
   const out = { fg: mfIsTok(st.foreground) ? st.foreground : inh.fg, type: mfIsTok(st.typography) ? st.typography : inh.type, align: st.textAlign || inh.align };
   if (node.type === 'TEXT') {

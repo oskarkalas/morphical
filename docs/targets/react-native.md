@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 131 components (34 MVP, phase 1 and phase 2 up to session E3), 499 scenarios full, 38 partial, 7 N/A and 267 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 139 components (34 MVP, phase 1 and phase 2 up to session E4), 551 scenarios full, 43 partial, 10 N/A and 299 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -290,6 +290,18 @@ through `MorphicalDensityContext`, which `useMorphicalTokens` applies. Not porte
 (BHV-07) and the return of focus from ActionBar. Pitfalls: the wrapper of a Tooltip or Menu trigger needs
 `alignSelf: 'flex-start'`, otherwise it stretches in a column; a Toast without ToastProvider inside AppShell reads zero
 safe area insets.
+
+**E4.** PinInput is one TextInput with transparent text over hidden cells (not opacity 0: iOS gives no touches to an
+invisible view). React Native reports only the whole new text, so MaskedInput and PhoneInput work out the edit from the old
+and new text and put the caret back with `setSelection` (`useCaretAfterFormat` in TextField). A text keyboard on Android uses
+`visible-password`, so letters are not held in a composition; React Native does not expose IME composition. TagsInput is
+multiline with `submitBehavior="submit"`, because a single-line field loses pasted line breaks. Backspace reaches only the
+TextInput: the first marks the last chip, the second removes it, a held key does neither. PhoneInput and CurrencyInput use
+Select's internal frameless trigger (`mfTrigger`); names need `Intl.DisplayNames`, without it the rows show codes.
+InlineEdit saves `motion.duration.slow` after a blur unless a press or focus lands on Save or Cancel. A ScrollView around it
+needs `keyboardShouldPersistTaps="handled"`, otherwise the first tap on Cancel only hides the keyboard and the text is
+saved. ImageUpload shows the picker's `uri`; nothing needs releasing. A composing field gives a Form its value through
+`mfValidation`; without it a required field never passes. The testing library's `paste` ends with a blur.
 
 The harness models the covering Modal: `press` on an element outside the top open Modal presses its `mfBackdrop`
 instead, or nothing when it has none.

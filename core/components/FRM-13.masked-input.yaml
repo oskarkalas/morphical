@@ -261,15 +261,14 @@ conformance:
   - id: backspace-over-separator
     title: Backspace deletes the character before the separator.
     covers: [delete-over-separator]
-    given: { label: Postal code, mask: "### ##", defaultValue: "1100" }
+    given: { label: Postal code, mask: "### ##", defaultValue: "1234" }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
       - { do: render }
       - { do: focus, target: input }
+      - { do: keyDown, key: ArrowLeft }
       - { do: keyDown, key: Backspace }
-      - { expect: event, name: onChange, times: 1, with: { value: "110", complete: false } }
-      - { do: keyDown, key: Backspace }
-      - { expect: event, name: onChange, times: 2, with: { value: "11", complete: false } }
+      - { expect: event, name: onChange, times: 1, with: { value: "124", complete: false } }
 
   - id: controlled
     title: A controlled field keeps the value from outside.
@@ -295,6 +294,16 @@ conformance:
       - { do: keyDown, key: Backspace }
       - { expect: event, name: onChange, times: 0 }
       - { expect: attribute, target: input, name: readOnly, value: true }
+
+  - id: paste-with-prefix
+    title: Digits that belong to the separators are skipped when they are pasted with the value.
+    covers: [paste-any-form]
+    given: { label: Phone, mask: "+420 ### ###" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "+420777123" }
+      - { expect: event, name: onChange, times: 1, with: { value: "777123", complete: true } }
 
   - id: tokens
     title: The text has the body typography of the size (also applies to Figma).

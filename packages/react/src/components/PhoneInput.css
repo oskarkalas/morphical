@@ -1,0 +1,10 @@
+/* @morphical-generated FRM-14 PhoneInput 0.1.0 inputs:dd4680b7f8922461 output:bc5294e12b1e60f2 */
+/* The number is written left to right, in a right-to-left field it still stands at its start. */
+@layer mf-base {
+  .mf-PhoneInput .mf-PhoneInput__divider {
+    flex-shrink: 0;
+  }
+  .mf-PhoneInput:dir(rtl) .mf-PhoneInput__input {
+    text-align: right;
+  }
+}

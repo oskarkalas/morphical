@@ -36,6 +36,8 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `22-panes-lists.js` | LAY-04, DAT-21, DAT-20 |
 | `23-action-bars.js` | ACT-06, ACT-08, ACT-11, ACT-12, ACT-14 |
 | `24-results-loading.js` | FBK-04, FBK-10, FBK-13, FBK-17, SYS-04 |
+| `25-codes-amounts.js` | FRM-12, FRM-13, FRM-14, FRM-15 |
+| `26-tags-edits.js` | FRM-16, SEL-07, FRM-18, FRM-23 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -52,7 +54,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -208,7 +210,8 @@ diff marks it, a set without differences is only listed as "built from an older 
   fill (a transparent or missing one draws nothing, a stroke does not help). The runtime (`mfRing`) therefore draws the
   ring of such a frame (ghost and outline Button, Tab, Link, NavItem, a sortable row's handle …) as an absolute layer
   `focusRing` stretched over it, with an outside stroke bound to `focus/ring/*`; the frame keeps its own border and
-  its parents stop clipping. Filled frames keep the shadow.
+  its parents stop clipping. Filled frames keep the shadow. The ring lies outside the frame either way, so the runtime turns
+  off `clipsContent` on every parent of a frame with a focus ring.
 - A variable bound to opacity is read in percent (0–100). The token generator therefore converts `opacity.*` to percent.
 - Text in a nested instance cannot be bound to a component property ("Cannot set component property references on instance
   sublayer"). The builder only overwrites the instance text.

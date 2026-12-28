@@ -1,0 +1,27 @@
+/* @morphical-generated FRM-18 InlineEdit 0.1.0 inputs:c0104fdb59db5971 output:0029e8d8acd69902 */
+/* The text has the border and height of the field that replaces it, so nothing moves when editing starts. */
+@layer mf-base {
+  .mf-InlineEdit .mf-InlineEdit__display {
+    min-inline-size: 0;
+    border: var(--mf-border-width-control) solid transparent;
+    cursor: text;
+  }
+  .mf-InlineEdit[data-read-only="true"] .mf-InlineEdit__display {
+    cursor: auto;
+  }
+  .mf-InlineEdit .mf-InlineEdit__text {
+    overflow-wrap: anywhere;
+  }
+  .mf-InlineEdit .mf-IconButton {
+    flex: none;
+  }
+  .mf-InlineEdit .mf-InlineEdit__edit {
+    margin-block: calc(-1 * var(--mf-border-width-control));
+  }
+}
+/* An error under the field does not move the buttons away from it. */
+@layer mf-variants {
+  .mf-InlineEdit[data-state~="editing"] {
+    align-items: flex-start;
+  }
+}

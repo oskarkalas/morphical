@@ -108,6 +108,8 @@ for (const t of targets) {
     : run('npx', ['ng', 'test', ...list.flatMap((f) => ['--include', f]), '--reporters', 'json', '--output-file', json], path.join(ROOT, pkg));
   if (!fs.existsSync(json)) { console.log(`✗ ${t.padEnd(12)} runner failed (exit ${res.code})\n${tail(res.out, 20)}`); failed = true; continue; }
   const report = JSON.parse(fs.readFileSync(json, 'utf8'));
+  // An error outside a test (an unhandled rejection, an Angular effect) fails the run although every test passed.
+  const unhandled = res.code && !report.testResults.some((r) => r.status === 'failed');
   for (const s of present) {
     const file = report.testResults.find((r) => r.name.includes(`${s.id}.${s.name}.test.`));
     const tests = file?.assertionResults ?? [];
@@ -129,6 +131,10 @@ for (const t of targets) {
     }
     if (bad.length > maxFailures) console.log(`    … ${bad.length - maxFailures} more (--max-failures)`);
     if (bad.length) failed = true;
+  }
+  if (unhandled) {
+    console.log(`✗ ${t.padEnd(12)} errors outside the tests (exit ${res.code})\n${tail(strip(res.out), 20)}`);
+    failed = true;
   }
 }
 process.exit(failed ? 1 : 0);

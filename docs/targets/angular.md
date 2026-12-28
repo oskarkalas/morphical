@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(131 components after session E3, 815 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(139 components after session E4, 907 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -637,6 +637,22 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
   `background-color` of an SVG part are what the style scenarios read, so both must name the same token (Sparkline).
 - `hidden-but-present` (PRI-14) passes even with `display: none`, because the name is computed from the DOM;
   `reachable-by-tab` is the scenario that catches it (same on React).
+
+- Rows that a component draws with `@for` and then moves into a popover must be tracked by key (`track o.key`), never by
+  object. A recomputed options array otherwise recreates the rows, and Angular inserts them before a node that has moved
+  away (NG05106).
+- Replacing a focused element during rendering fires `focusout` while the state has already changed. A `focusout` handler
+  that means "the user left" must ignore the element being replaced (InlineEdit's pencil).
+- `focusout` without `relatedTarget` also fires when the window loses focus. `document.activeElement` is then still inside
+  the component, and this is not leaving the field.
+- A value reported through an output is followed by new inputs only in the next pass. To react to what the app set in its
+  handler (`saving`, `errorMessage`), set a signal and decide in an `effect`, not right after `emit`.
+- The native `change` event of an inner input bubbles to a listener of an output named `change`. Stop it on the internal
+  part (MaskedInput, PhoneInput).
+- A method must not be named like an event without its `on` (`save` for `onSave`): with some stack idioms the contract has an
+  output of that name.
+- Text fields must not reformat or split text while `isComposing`; do it on `compositionend`. Android sends no usable
+  `keydown`, so separators are read from the `input` event.
 
 ## In the project (D9)
 

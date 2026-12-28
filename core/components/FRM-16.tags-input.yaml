@@ -231,7 +231,7 @@ invariants:
   - id: blur-adds
     rule: Text left in the field becomes a tag when the field is left.
   - id: no-duplicates
-    rule: A value already in the list (ignoring case) is not added; onReject reports it with the reason duplicate.
+    rule: A value already in the list (ignoring case) is not added and its text leaves the field; onReject reports it with the reason duplicate.
   - id: max
     rule: Over maxTags nothing is added; onReject reports it with the reason max and the text stays in the field.
   - id: backspace-in-two-steps

@@ -1,0 +1,46 @@
+/* @morphical-generated FRM-12 PinInput 0.1.0 inputs:492b519db499ee37 output:f27e8b28199add7d */
+/* The one input lies transparent over the drawn cells; the caret is drawn in the active empty cell. */
+@layer mf-reset {
+  .mf-PinInput .mf-PinInput__input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    opacity: 0;
+    cursor: text;
+  }
+}
+@layer mf-base {
+  .mf-PinInput .mf-PinInput__field {
+    position: relative;
+    max-inline-size: 100%;
+  }
+  .mf-PinInput .mf-PinInput__cell {
+    min-inline-size: 0;
+  }
+  .mf-PinInput .mf-PinInput__cell[data-state~="active"]:not([data-state~="filled"])::after {
+    content: '';
+    inline-size: var(--mf-border-width-thin);
+    block-size: 50%;
+    background-color: var(--mf-color-fg-default);
+    animation: mf-PinInput-caret 1s step-end infinite;
+  }
+  .mf-PinInput[data-state~="disabled"] .mf-PinInput__input {
+    cursor: default;
+  }
+}
+@keyframes mf-PinInput-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-PinInput .mf-PinInput__cell::after {
+    animation: none !important;
+  }
+}

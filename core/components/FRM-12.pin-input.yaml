@@ -363,6 +363,17 @@ conformance:
       - { do: tab }
       - { expect: focused, target: after }
 
+  - id: paste-replaces
+    title: A whole pasted code replaces a partial one.
+    covers: [paste-whole, complete-once]
+    given: { label: Sign-in code, defaultValue: "12" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "407319" }
+      - { expect: event, name: onChange, times: 1, with: { value: "407319" } }
+      - { expect: event, name: onComplete, times: 1, with: { value: "407319" } }
+
   - id: tokens
     title: The cells are squares of the control height (also applies to Figma).
     covers: [cell-look]

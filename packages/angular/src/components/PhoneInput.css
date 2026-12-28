@@ -1,0 +1,6 @@
+/* @morphical-generated FRM-14 PhoneInput 0.1.0 inputs:dd4680b7f8922461 output:f4c2072f1e25ee4d */
+@layer mf-base {
+  .mf-PhoneInput .mf-PhoneInput__divider {
+    flex: none;
+  }
+}

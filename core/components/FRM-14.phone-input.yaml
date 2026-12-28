@@ -108,7 +108,7 @@ props:
 events:
   onChange:
     payload: { value: string, country: string }
-    description: The international number and its country after every change of the digits or the country; an empty string without digits.
+    description: The international number and its country after every change of the digits or the country; an empty string without digits or while the calling code is not complete. country is an empty string for a number of a country outside countries.
     suppressedWhen: { disabled: true }
     change: fixed
 
@@ -198,13 +198,15 @@ invariants:
   - id: names
     rule: The number is a text field named by the label, the country a comboBox named Country code or countryLabel.
   - id: international-value
-    rule: onChange gives the plus, the calling code and the digits without spaces, or an empty string without digits.
+    rule: onChange gives the plus, the calling code and the digits without spaces, or an empty string without digits or while the calling code is not complete.
   - id: country-changes-value
     rule: Choosing a country keeps the digits and reports the number with the new code.
   - id: paste-international
     rule: A number pasted with a plus or 00 switches to its country when it is in countries, and the code is not repeated in the number.
   - id: trunk-prefix
-    rule: A national trunk prefix (the leading 0 in 07911) is not part of the value where the country drops it.
+    rule: A national trunk prefix (the leading 0 in 07911) is not part of the value where the country drops it. Where national numbers can start with the same digit (8 in Russia), it is a prefix only in front of a whole number.
+  - id: country-not-offered
+    rule: A number with the calling code of a country outside countries stays whole in the field and is reported with an empty country; choosing a country then replaces its code.
   - id: controlled-from-outside
     rule: A controlled field shows the country and the number of the value from outside.
   - id: disabled-inert
@@ -334,6 +336,50 @@ conformance:
       - { expect: geometry, target: country, relation: before, of: input }
       - { expect: geometry, target: country, relation: inside, of: inputWrapper }
       - { expect: geometry, target: input, relation: inside, of: inputWrapper }
+
+  - id: country-not-offered
+    title: A number of a country outside the list is reported whole, without a country.
+    covers: [country-not-offered]
+    given: { label: Phone, countries: [CZ, SK] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "+49 30 123456" }
+      - { expect: event, name: onChange, times: 1, with: { value: "+4930123456", country: "" } }
+      - { do: press, target: country }
+      - { do: press, target: optSK }
+      - { expect: event, name: onChange, times: 2, with: { value: "+42130123456", country: SK } }
+
+  - id: trunk-digit-national
+    title: A national number that starts with the digit of the trunk prefix keeps it.
+    covers: [trunk-prefix]
+    given: { label: Phone, countries: [RU] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "843 234-56-78" }
+      - { expect: event, name: onChange, times: 1, with: { value: "+78432345678", country: RU } }
+
+  - id: trunk-digit-prefix
+    title: The same digit in front of a whole number is the prefix.
+    covers: [trunk-prefix]
+    given: { label: Phone, countries: [RU] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: input, text: "8 912 345-67-89" }
+      - { expect: event, name: onChange, times: 1, with: { value: "+79123456789", country: RU } }
+
+  - id: choose-empty
+    title: Choosing a country in an empty field reports the country.
+    covers: [country-changes-value]
+    given: { label: Phone, countries: [CZ, SK] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: country }
+      - { do: press, target: optSK }
+      - { expect: event, name: onChange, times: 1, with: { value: "", country: SK } }
 
   - id: tokens
     title: The country and the number share the body typography of the size (also applies to Figma).

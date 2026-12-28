@@ -1,0 +1,7 @@
+/* @morphical-generated FRM-13 MaskedInput 0.1.0 inputs:36a4592f3e669f9c output:ac89525c976d51a2 */
+/* Digits are written left to right, in a right-to-left field they still stand at its start. */
+@layer mf-base {
+  .mf-MaskedInput:dir(rtl) .mf-MaskedInput__input[dir="ltr"] {
+    text-align: right;
+  }
+}

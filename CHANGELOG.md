@@ -23,14 +23,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Figma: a boolean prop in `variants.axes` is a variant axis (false, true); builders and library groups 23 and 24 for E3.
 - Abstract role `toolbar` (web and React Native toolbar; not applicable on iOS and Android).
 - Tokens `density.<density>.control.*` (control sizes of all three densities, for DensityProvider) and `size.fab.*`.
-
-- E4 specs with guardrails (catalog ◐): PinInput (FRM-12), MaskedInput (FRM-13), PhoneInput (FRM-14), CurrencyInput
-  (FRM-15), TagsInput (FRM-16), InlineEdit (FRM-18), ImageUpload (FRM-23) and MultiSelect (SEL-07).
+- Eight form components on React, Angular, React Native and Figma, 139 in total (E4): PinInput (FRM-12), MaskedInput
+  (FRM-13), PhoneInput (FRM-14, always an international number), CurrencyInput (FRM-15), TagsInput (FRM-16), InlineEdit
+  (FRM-18), ImageUpload (FRM-23) and MultiSelect (SEL-07). Figma library groups 25 and 26.
 - Scenario action `paste` with the capability `pasting` (React, Angular and React Native harness), visual property
   `minHeight`, tokens `size.imagePreview.*` and the abstract icon `pencil`.
 - `core/data/calling-codes.json`: calling codes and trunk prefixes by country for PhoneInput, vendored from the
   libphonenumber metadata with `tools/vendor-calling-codes.mjs` and generated as `callingCodes.ts` for
-  React, Angular and React Native.
+  React, Angular and React Native with the helpers `callingCodeOf` and `withoutTrunk`.
 
 ### Fixed
 
@@ -46,6 +46,10 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   Collapsible, CopyButton, BackButton, NavItem, ToggleButton, FilterChip, Segment, ListItem, BottomNav Item). It is a
   stroked layer `focusRing` bound to `focus/ring/*`, because Figma draws no spread shadow around a transparent frame.
   SortableListItem uses the same layer. The reference library is updated in place, node IDs and links stay.
+- React Native: Select, NativeSelect, Combobox and TextArea give their value to a Form (a required one never passed the
+  validation); Select's trigger fills its row; RemovableChip's remove button shows the keyboard focus ring.
+- `npm run test:one` fails when the runner reports errors outside the tests, which it passed over before.
+- Figma: the focus ring of fields is no longer cut off at the edges of the component (22 sets, updated in place).
 
 ## [0.5.0] - 2026-12-28
 

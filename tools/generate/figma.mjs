@@ -392,6 +392,9 @@ export const FIGMA_GROUPS = [
   // E3 components. ActionBar instances Toolbar, so it comes after it.
   { file: '23-action-bars', section: 'Split actions and bars', ids: ['ACT-06', 'ACT-08', 'ACT-11', 'ACT-12', 'ACT-14'] },
   { file: '24-results-loading', section: 'Results and loading', ids: ['FBK-04', 'FBK-10', 'FBK-13', 'FBK-17', 'SYS-04'] },
+  // E4 components. TagsInput and MultiSelect instance RemovableChip (group 11), InlineEdit uses Icon/pencil (icons.js adds it to an older library).
+  { file: '25-codes-amounts', section: 'Codes, phones and amounts', ids: ['FRM-12', 'FRM-13', 'FRM-14', 'FRM-15'] },
+  { file: '26-tags-edits', section: 'Tags, edits and images', ids: ['FRM-16', 'SEL-07', 'FRM-18', 'FRM-23'] },
 ];
 
 

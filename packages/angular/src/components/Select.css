@@ -1,0 +1,47 @@
+/* @morphical-generated SEL-05 Select 0.2.0 inputs:0f536c26ad749f20 output:a89a36501bcda7d8 */
+/* The trigger without a frame (PhoneInput's country, CurrencyInput's currency): as high as the field, only the text and
+   the chevron. Its focus ring is its own, the frame's ring belongs to the input. */
+@layer mf-reset {
+  .mf-Select__frameless {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: inherit;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-Select__frameless {
+    position: relative;
+    flex: none;
+    align-self: stretch;
+    white-space: nowrap;
+    border-radius: var(--mf-radius-sm);
+  }
+  .mf-Select__frameless[data-state~="focusVisible"] {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: 0;
+  }
+  .mf-Select__frameless:disabled {
+    cursor: default;
+  }
+  .mf-Select__framelessChevron {
+    flex: none;
+    color: var(--mf-color-fg-muted);
+  }
+  /* The chosen row's text for screen readers (VisuallyHidden's clipping), the short text is hidden from them. */
+  .mf-Select__fullText {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

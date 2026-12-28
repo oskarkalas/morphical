@@ -1,0 +1,58 @@
+/* @morphical-generated SEL-07 MultiSelect 0.1.0 inputs:df6dc6674b32d593 output:9483d180c460d2bc */
+/* The trigger takes the rest of the row beside the chips, without an appearance of its own; the frame draws its focus. */
+@layer mf-reset {
+  .mf-MultiSelect .mf-MultiSelect__trigger {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-MultiSelect .mf-MultiSelect__field {
+    cursor: pointer;
+  }
+  .mf-MultiSelect .mf-MultiSelect__tagList {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mf-MultiSelect .mf-MultiSelect__tagList > li {
+    display: contents;
+  }
+  .mf-MultiSelect .mf-MultiSelect__tag {
+    max-inline-size: 100%;
+    cursor: default;
+  }
+  .mf-MultiSelect .mf-MultiSelect__tag .mf-RemovableChip__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mf-MultiSelect .mf-MultiSelect__trigger {
+    position: relative;
+    flex: 1 1 0;
+    inline-size: auto;
+    min-inline-size: var(--mf-size-target-min);
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-MultiSelect .mf-MultiSelect__chevron {
+    margin-inline-start: auto;
+  }
+  .mf-MultiSelect[data-state~="disabled"] :is(.mf-MultiSelect__field, .mf-MultiSelect__trigger) {
+    cursor: default;
+  }
+}
+@layer mf-states {
+  /* The frame is already dimmed. */
+  .mf-MultiSelect .mf-RemovableChip.mf-MultiSelect__tag[data-state~="disabled"] {
+    opacity: 1;
+  }
+}

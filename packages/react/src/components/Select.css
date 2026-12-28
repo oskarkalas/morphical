@@ -1,0 +1,47 @@
+/* @morphical-generated SEL-05 Select 0.2.0 inputs:0f536c26ad749f20 output:9cba7c6a571e84ef */
+/* The trigger inside another field's frame (PhoneInput, CurrencyInput): no frame of its own, only the focus ring. An
+   invisible hit area keeps the minimum target size. */
+@layer mf-reset {
+  .mf-Select--embedded {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-Select--embedded {
+    position: relative;
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-radius: var(--mf-radius-sm);
+  }
+  .mf-Select--embedded::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: max(100%, var(--mf-size-target-min));
+    translate: 0 -50%;
+  }
+  .mf-Select--embedded .mf-Select__chevron {
+    color: var(--mf-color-fg-muted);
+  }
+  .mf-Select--embedded[data-state~="disabled"] {
+    cursor: default;
+  }
+}
+@layer mf-states {
+  .mf-Select--embedded[data-state~="focusVisible"] {
+    outline-style: solid;
+    outline-color: var(--mf-focus-ring-default-color);
+    outline-width: var(--mf-focus-ring-default-width);
+    outline-offset: var(--mf-focus-ring-default-offset);
+  }
+}

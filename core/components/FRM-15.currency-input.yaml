@@ -232,6 +232,8 @@ invariants:
     rule: The amount has the spinButton role, the label as its name and the amount as valueNow.
   - id: decimals-by-currency
     rule: A committed amount is rounded to the decimals of the currency (EUR 2, JPY 0).
+  - id: limits
+    rule: A committed amount outside min and max becomes the nearest limit.
   - id: commit-not-keystroke
     rule: Typing does not call onChange; leaving the field or Enter does, once.
   - id: never-converts
@@ -241,7 +243,7 @@ invariants:
   - id: controlled-currency
     rule: A controlled currency changes only from outside.
   - id: disabled-inert
-    rule: A disabled field disables the amount and the list, Tab skips both.
+    rule: A disabled field disables the amount and the list, Tab skips both. A read-only field disables only the list.
   - id: locale-format
     rule: The amount is shown and parsed in the locale, a pasted currency sign or code is ignored.
     verifiedBy: review
@@ -381,6 +383,18 @@ conformance:
       - { expect: attribute, target: currencySelect, name: disabled, value: true }
       - { do: tab }
       - { expect: focused, target: after }
+
+  - id: limit
+    title: An amount over the maximum becomes the maximum.
+    covers: [limits]
+    given: { label: Price, max: 100, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "150" }
+      - { do: blur, target: input }
+      - { expect: event, name: onChange, times: 1, with: { value: 100 } }
 
   - id: tokens
     title: The amount is aligned to the end and the code is muted (also applies to Figma).

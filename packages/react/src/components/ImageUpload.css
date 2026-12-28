@@ -1,0 +1,25 @@
+/* @morphical-generated FRM-23 ImageUpload 0.1.0 inputs:0e09d2089bb61e12 output:8700b78c5d6995da */
+/* The image fills the frame and is cut by its shape, the Spinner stands over it. */
+@layer mf-base {
+  .mf-ImageUpload .mf-ImageUpload__preview {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .mf-ImageUpload .mf-ImageUpload__image {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .mf-ImageUpload .mf-ImageUpload__image .mf-Image__fallback {
+    block-size: 100%;
+    color: var(--mf-color-fg-muted);
+  }
+  .mf-ImageUpload .mf-ImageUpload__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+  .mf-ImageUpload .mf-ImageUpload__actions {
+    flex-wrap: wrap;
+  }
+}

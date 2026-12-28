@@ -254,7 +254,7 @@ platforms:
       - { library: Compose Foundation, api: "Text / BasicTextField with FocusRequester, ImeAction.Done, BackHandler" }
   figma:
     componentSetName: InlineEdit
-    stateAxis: [reading, hover, editing]
+    stateAxis: [hover, editing]
     textProps: [value]
     unsupportedProps: [label, defaultValue, editing, defaultEditing, placeholder, required, saving, errorMessage, readOnly]
 
@@ -423,6 +423,20 @@ conformance:
       - { do: render }
       - { expect: present, target: edit, value: false }
       - { do: press, target: text }
+      - { expect: present, target: field, value: false }
+
+  - id: failed-save
+    title: An error after saving keeps the field open; Cancel still closes it.
+    covers: [stays-open, cancel-restores]
+    given: { label: Project name, defaultValue: Atlas, defaultEditing: true, saving: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { saving: false, errorMessage: This name is taken } }
+      - { expect: present, target: field, value: true }
+      - { expect: attribute, target: input, name: invalid, value: true }
+      - { do: press, target: cancel }
+      - { expect: event, name: onSave, times: 0 }
       - { expect: present, target: field, value: false }
 
   - id: tokens

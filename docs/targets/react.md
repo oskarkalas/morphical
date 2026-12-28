@@ -288,6 +288,15 @@ the logic. It is LLM output with a header and hash.
   press of a projected button (Toast) listens in the capture phase and on the key release. React events bubble through
   portals: a handler on a component with a menu checks `currentTarget.contains(target)`. Focus leaves an area that becomes
   inert in the layout effect of the same commit, before the browser drops it (LoadingOverlay).
+- **Form fields (E4):** fields that rewrite what is typed share `src/components/textEditing.ts`: `useTextEditing` reports each
+  edit once and leaves the text alone while an IME composes, `splitEdit` reads an edit as the user's characters before it,
+  the inserted text and the characters after it (a deleted separator deletes its neighbor), `useDataCaret` restores the
+  caret by the number of the user's characters, also after a refused edit. PinInput is one transparent input over
+  `aria-hidden` cells. Groups of digits need `dir="ltr"` on the input, otherwise they change order in right-to-left text.
+  Select has an `embedded` trigger for another field's frame, NumberInput an `amount` mode, FileUpload exports its checks,
+  drop and picker, RemovableChip `useChipRemoval`. React events of a Popover opened from a field frame bubble to the frame
+  through the portal: check `currentTarget.contains(target)`. ImageUpload turns off the project's `imageSource` adapter for
+  object URLs. Parts without a role or a name (PinInput cells, tags) are tagged by the fixture's Scene with a MutationObserver.
 - **Dragging, sorting and long lists (E2):** `usePointerDrag` (`src/behaviors/pointerDrag.ts`, part of BHV-01) tells a press
   from a drag on one element: past `--mf-gesture-slop` a drag starts, the element captures the pointer, Escape and
   `pointercancel` cancel. The browser fires a click after a drag as well (on the capturing element); `isDragClick()` tells it

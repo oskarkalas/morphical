@@ -1,0 +1,45 @@
+/* @morphical-generated FRM-16 TagsInput 0.1.0 inputs:4c24104d682532d1 output:782a590e4aa0d940 */
+/* The tags and the input wrap in one flow: the list and its items have no box of their own, the input takes the rest of
+   the last line. */
+@layer mf-reset {
+  .mf-TagsInput .mf-TagsInput__input {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-TagsInput .mf-TagsInput__inputWrapper {
+    cursor: text;
+  }
+  .mf-TagsInput .mf-TagsInput__tagList,
+  .mf-TagsInput .mf-TagsInput__tagList > li {
+    display: contents;
+    list-style: none;
+  }
+  .mf-TagsInput .mf-TagsInput__tag {
+    max-inline-size: 100%;
+    cursor: default;
+  }
+  .mf-TagsInput .mf-TagsInput__tag .mf-RemovableChip__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mf-TagsInput .mf-TagsInput__input {
+    flex: 1 1 6em;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+  .mf-TagsInput[data-state~="disabled"] .mf-TagsInput__inputWrapper {
+    cursor: default;
+  }
+}
+@layer mf-states {
+  /* The frame is already dimmed. */
+  .mf-TagsInput .mf-RemovableChip.mf-TagsInput__tag[data-state~="disabled"] {
+    opacity: 1;
+  }
+}

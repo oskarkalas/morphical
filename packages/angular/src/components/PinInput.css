@@ -1,0 +1,39 @@
+/* @morphical-generated FRM-12 PinInput 0.1.0 inputs:492b519db499ee37 output:87d47a1a03107ec4 */
+/* The input lies transparent over the row of cells; the caret is drawn in the active empty cell. */
+@layer mf-reset {
+  .mf-PinInput .mf-PinInput__input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+    opacity: 0;
+    cursor: text;
+  }
+}
+@layer mf-base {
+  .mf-PinInput .mf-PinInput__field {
+    position: relative;
+    max-inline-size: 100%;
+  }
+  /* In a narrow container the cells give way together. */
+  .mf-PinInput .mf-PinInput__cell {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+  .mf-PinInput .mf-PinInput__input:disabled {
+    cursor: default;
+  }
+  .mf-PinInput .mf-PinInput__cell[data-state~="active"]:not([data-state~="filled"])::after {
+    content: '';
+    inline-size: var(--mf-border-width-thin);
+    block-size: 50%;
+    background: var(--mf-color-fg-default);
+  }
+}
