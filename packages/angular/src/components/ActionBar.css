@@ -1,0 +1,41 @@
+/* @morphical-generated ACT-12 ActionBar 0.1.0 inputs:618e50b67c3cf906 output:71c9fe21957aaeec */
+/* With placement bottom the bar is held at the bottom of the window above the safe area, centered up to its maximum width.
+   The count and the clear button keep their size, the toolbar takes the rest and moves what does not fit into its menu.
+   Enters and exits with a fade and a short slide (BHV-10 curves). */
+@layer mf-base {
+  .mf-ActionBar {
+    transition-property: opacity, translate;
+  }
+  .mf-ActionBar .mf-ActionBar__count {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .mf-ActionBar .mf-ActionBar__clear {
+    flex-shrink: 0;
+  }
+  .mf-ActionBar .mf-ActionBar__toolbar {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+}
+@layer mf-variants {
+  .mf-ActionBar[data-placement="bottom"] {
+    position: fixed;
+    z-index: var(--mf-layer-sticky);
+    inset-block-end: calc(var(--mf-space-inset-md) + env(safe-area-inset-bottom, 0px));
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: calc(100% - 2 * var(--mf-space-inset-md));
+  }
+  .mf-ActionBar[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-ActionBar[data-shown="false"] {
+    opacity: 0;
+    translate: 0 var(--mf-motion-distance-sm);
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-ActionBar[data-reduced] {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+/* @morphical-generated FBK-13 ResultPage 0.1.0 inputs:b484bb7201145aea output:d2348c0e9f14e5ea */
+/* The code is a paragraph without browser margins; the title focused programmatically (focusOnMount) shows no focus ring. */
+@layer mf-base {
+  .mf-ResultPage .mf-ResultPage__code {
+    margin: 0;
+  }
+  .mf-ResultPage .mf-ResultPage__title:focus {
+    outline: none;
+  }
+}

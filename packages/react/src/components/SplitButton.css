@@ -1,0 +1,7 @@
+/* @morphical-generated ACT-06 SplitButton 0.1.0 inputs:ff9687f804cf3e68 output:126b3b7085f8167a */
+/* The trigger keeps its width next to a long label. */
+@layer mf-base {
+  .mf-SplitButton .mf-SplitButton__trigger {
+    flex-shrink: 0;
+  }
+}

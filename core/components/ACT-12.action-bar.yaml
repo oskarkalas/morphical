@@ -257,7 +257,6 @@ conformance:
     given: { selectedCount: 3, items: items }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { do: press, target: itemArchive }
       - { expect: event, name: onAction, times: 1, with: { key: archive } }

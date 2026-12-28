@@ -18,6 +18,8 @@ Composite tokens have several variables with a suffix:
 | `shadow` | one variable with a `box-shadow` value |
 
 The mode is selected by the `data-theme` attribute (`light`, `dark`, `highContrast`), the default is light on `:root` (SYS-01).
+`:root` has every token, `[data-theme]` only the ones that differ between modes. `[data-density]` (`compact`, `comfortable`,
+`spacious`, SYS-08) puts that density's values in place of `size.control` and `space.control`, so the two attributes nest in any order.
 The file declares the layer order `@layer mf-reset, mf-base, mf-variants, mf-states`.
 
 ## Component contract
@@ -136,7 +138,7 @@ the logic. It is LLM output with a header and hash.
   NumberInput passes its own through InputGroup's `field`). Built-in messages are English (`Fill in this field`,
   `Enter an email address`).
 - **Portal (BHV-03, `Portal`):** a `data-mf-layer` container at the end of `body` with the z-index of its layer token (`--mf-layer-*`, FND-10:
-  dropdown < sticky < overlay < modal < popover < toast < tooltip; Popover uses `popover`, so it shows above a Dialog). It takes over `data-theme`, `data-brand`, `dir` and `lang` from the nearest
+  dropdown < sticky < overlay < modal < popover < toast < tooltip; Popover uses `popover`, so it shows above a Dialog). It takes over `data-theme`, `data-brand`, `data-density`, `dir` and `lang` from the nearest
   ancestor of the place where the portal stands (a hidden marker element) and follows their changes. Inside an
   OverlayProvider (SYS-06, `OverlayHostContext`) the container goes into the provider's layer host (its last child)
   instead of `body`, and waits for the host on the first render. A modal layer makes inert every sibling on the way from
@@ -279,6 +281,13 @@ the logic. It is LLM output with a header and hash.
   tokens the generated CSS writes as border and background, pads line plots by half a stroke, and mirrors the drawing
   with `:dir(rtl)`. Values outside a given range are held at its edge. Figure is a `figure` with `role="group"` and
   `aria-labelledby` to its `figcaption`, the picture an Image with the part class.
+- **Actions, overflow and loading (E3):** `useOverflowDetection` (`src/behaviors/overflowDetection.ts`, BHV-20) measures the
+  items of a row and says which do not fit; Toolbar and ActionBar draw those in a More menu. Items are `ToolbarItem` (id,
+  label, icon, disabled) and `ToolbarSeparator`: data, because the same action is drawn in the row and in the menu.
+  react-aria stops `click`, `pointerdown` and Enter from bubbling out of a Morphical Button, so a parent that reacts to a
+  press of a projected button (Toast) listens in the capture phase and on the key release. React events bubble through
+  portals: a handler on a component with a menu checks `currentTarget.contains(target)`. Focus leaves an area that becomes
+  inert in the layout effect of the same commit, before the browser drops it (LoadingOverlay).
 - **Dragging, sorting and long lists (E2):** `usePointerDrag` (`src/behaviors/pointerDrag.ts`, part of BHV-01) tells a press
   from a drag on one element: past `--mf-gesture-slop` a drag starts, the element captures the pointer, Escape and
   `pointercancel` cancel. The browser fires a click after a drag as well (on the capturing element); `isDragClick()` tells it

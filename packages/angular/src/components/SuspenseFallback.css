@@ -1,0 +1,7 @@
+/* @morphical-generated SYS-04 SuspenseFallback 0.1.0 inputs:d5796ce666bab4a4 output:801fd905780f0cfa */
+/* The last line of the built-in placeholder is shorter, like the end of a paragraph. */
+@layer mf-variants {
+  .mf-SuspenseFallback .mf-SuspenseFallback__skeleton:nth-child(3) {
+    inline-size: 60%;
+  }
+}

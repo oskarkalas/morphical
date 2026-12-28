@@ -1,0 +1,19 @@
+/* @morphical-generated FBK-04 Snackbar 0.1.0 inputs:962190cc5b5fc161 output:e2701bdba8a51be4 */
+/* No border of the Toast. The action takes the inverse text color in every state: the ghost look of Button is made for the
+   page background, on the inverse surface its hover would hide the text, so hover and press underline the label instead. */
+@layer mf-base {
+  .mf-Snackbar {
+    border-width: 0;
+    transition-property: opacity, translate;
+  }
+}
+@layer mf-states {
+  .mf-Snackbar .mf-Snackbar__action.mf-Button[data-intent][data-emphasis] {
+    background-color: transparent;
+    color: var(--mf-color-fg-inverse);
+    outline-color: var(--mf-color-fg-inverse);
+  }
+  .mf-Snackbar .mf-Snackbar__action:is([data-state~="hover"], [data-state~="pressed"]) {
+    text-decoration-line: underline;
+  }
+}

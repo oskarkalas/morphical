@@ -34,6 +34,8 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `20-app-pages.js` | NAV-20, LAY-02, LAY-01 |
 | `21-quotes-meters.js` | TYP-08, TYP-10, FBK-06, FBK-07, VIZ-08, MED-10 |
 | `22-panes-lists.js` | LAY-04, DAT-21, DAT-20 |
+| `23-action-bars.js` | ACT-06, ACT-08, ACT-11, ACT-12, ACT-14 |
+| `24-results-loading.js` | FBK-04, FBK-10, FBK-13, FBK-17, SYS-04 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -50,7 +52,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -123,7 +125,9 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   inside a component yet when `build()` runs), so a composed control's labels are text overrides on the instance.
 - **Children of a hidden instance cannot be found:** `findOne` and `findAll` return nothing inside an instance that is
   hidden (behind a BOOLEAN toggle). Show it while working on it, then restore its visibility (TopBar's menu button).
-- **No boolean or builder state axes:** a boolean prop cannot be a variant axis and a builder cannot add a state axis,
+- **Boolean axes only from the spec, no builder state axes:** a boolean prop listed in `variants.axes` is an axis with the
+  values false and true (FAB `extended`, LoadingOverlay `loading`); one that only shows a part stays a BOOLEAN property.
+  A builder cannot add a state axis,
   so TopBar `menu` and PageHeader's slots are BOOLEAN toggles, BottomNav builds its own "BottomNav Item" set with the
   item states, and AppShell's narrow size class is a composite ("AppShell narrow") next to the wide component.
 - **iconSize on a composed control:** Figma does not let an instance override the size of a layer inside it (binding

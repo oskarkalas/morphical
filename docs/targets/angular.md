@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(120 components after session E2, 740 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(131 components after session E3, 815 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -180,7 +180,7 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   - **Portal (BHV-03)**, `behaviors/portal.ts`: the directive `MfPortal` on the floating element
     (`<div mfPortal="tooltip">`). After the first render (`afterNextRender`, write phase: the view is inserted into the DOM
     after the directive is created) the element moves into a `div[data-mf-layer]` container at the end of body
-    (`z-index: var(--mf-layer-<layer>)`) that copies `data-theme`, `data-brand`, `dir` and `lang` from where it was
+    (`z-index: var(--mf-layer-<layer>)`) that copies `data-theme`, `data-brand`, `data-density`, `dir` and `lang` from where it was
     rendered and tracks them; the container is removed with the directive. Bindings and listeners stay with the node.
     Inside an OverlayProvider (SYS-06) the element goes into the provider's container for its layer instead (the provider
     registers its host with `provideLayerHost`; the portal finds it by DOM ancestry from where the element was rendered)
@@ -411,6 +411,17 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   `ng-template` needs the brackets for a bound key. Until the content was looked at, the list is not an empty one:
   otherwise it would ask for a batch at once. When a focused footer button gives way to the spinner, the region takes
   the focus (its tabindex is -1 while it does not overflow). Find in page and printing see only the rows in the tree.
+- **Toolbar (ACT-11) and ActionBar (ACT-12):** items are the project's own buttons with fixed selectors,
+  `<button mfToolbarItem="key" label="…" icon="…">` and `<span mfToolbarSeparator>`. The label and the icon are data, because
+  the same action is also drawn in the More menu. Disabled items use `aria-disabled`, not the native attribute, so they
+  keep focus. Both components share `mf-toolbar-part`.
+- **Snackbar (FBK-04) and ConfirmButton (ACT-14)** create Toast and AlertDialog by class and pass their part classes through
+  `@internal` signals, because there is no `class` input with the `hostAttributes` idiom `none`.
+- **SuspenseFallback (SYS-04)** keeps its content out of the document while loading, but Angular still creates projected
+  content with the parent's view. Content that must not be created early belongs in `@defer` or `@if`.
+- **Components moved into `projectableNodes`** of another one must not be created through the `ViewContainerRef` around
+  it: Angular re-inserts the container's own views and takes them back out. Use `createComponent` and
+  `ApplicationRef.attachView` (the DensityProvider and LocaleProvider fixtures).
 - **Table (DAT-15):** columns `th[mfColumn]` (key, `align` start / end), rows `tr[mfRow]` with `[mfCell]` cells (a cell
   finds its row through DI and its index through the row's `contentChildren`); Table moves them from a hidden holder
   into the header row and the body after render. The first cell of a row gets role rowheader with rowHeaders (the

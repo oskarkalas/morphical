@@ -1,0 +1,42 @@
+/* @morphical-generated FBK-10 LoadingOverlay 0.1.0 inputs:809c98ab4ea32722 output:cf40598ece51b0a7 */
+/* The scrim and the indicator are positioned in the area; the content keeps its own stacking (a sticky header inside
+   stays under the scrim). Both fade (BHV-10 curves). The shadow of the panel wins over Surface's raised one. */
+@layer mf-base {
+  .mf-LoadingOverlay {
+    position: relative;
+    isolation: isolate;
+  }
+  .mf-LoadingOverlay .mf-LoadingOverlay__content {
+    isolation: isolate;
+  }
+  .mf-LoadingOverlay .mf-LoadingOverlay__scrim {
+    position: absolute;
+    inset: 0;
+    cursor: progress;
+  }
+  .mf-LoadingOverlay .mf-LoadingOverlay__positioner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .mf-LoadingOverlay .mf-LoadingOverlay__indicator {
+    max-inline-size: 100%;
+    outline: none;
+    transition: opacity var(--mf-motion-transition-fast-duration) var(--mf-motion-easing-enter);
+  }
+}
+@layer mf-variants {
+  .mf-LoadingOverlay .mf-LoadingOverlay__indicator.mf-Surface {
+    box-shadow: var(--mf-shadow-md);
+  }
+  .mf-LoadingOverlay :is(.mf-LoadingOverlay__scrim, .mf-LoadingOverlay__indicator)[data-shown="false"] {
+    opacity: 0;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-LoadingOverlay :is(.mf-LoadingOverlay__scrim, .mf-LoadingOverlay__indicator)[data-reduced] {
+    transition: none;
+  }
+}

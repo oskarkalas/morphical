@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 120 components (34 MVP, phase 1 and phase 2 up to session E2), 454 scenarios full, 36 partial, 7 N/A and 239 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 131 components (34 MVP, phase 1 and phase 2 up to session E3), 499 scenarios full, 38 partial, 7 N/A and 267 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -280,6 +280,16 @@ View with the `list` role, so the footer stays outside the list. InfiniteLoading
 to the end instead of `onEndReached`, which fires once per content length and cannot tell when a batch ended. Jest has no
 layout and drives no drag, so the drag, scroll and near-end scenarios are untestable; those flows were checked once by a
 throwaway test that called the responder, layout and scroll handlers, and still need a device check.
+
+**E3.** OverflowDetection (BHV-20) measures the items with `onLayout`; Toolbar and ActionBar put those that do not fit in a
+More menu, and a separator goes with its group. FAB and ActionBar are absolute in their parent, so they belong next to the
+ScrollView, not inside it. An icon-only action shows its tooltip on a long press. Android's back button stands for Escape.
+ConfirmButton is disarmed by a press on another Morphical control (`subscribePressStart` of Pressable), not by a press on
+the bare screen. LoadingOverlay blurs the field that had focus and gives focus back afterwards. DensityProvider goes
+through `MorphicalDensityContext`, which `useMorphicalTokens` applies. Not ported: one tab stop with arrows in Toolbar
+(BHV-07) and the return of focus from ActionBar. Pitfalls: the wrapper of a Tooltip or Menu trigger needs
+`alignSelf: 'flex-start'`, otherwise it stretches in a column; a Toast without ToastProvider inside AppShell reads zero
+safe area insets.
 
 The harness models the covering Modal: `press` on an element outside the top open Modal presses its `mfBackdrop`
 instead, or nothing when it has none.

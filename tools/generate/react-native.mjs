@@ -11,6 +11,7 @@ import {
   CTX, MODES, loadSpecs, inputHash, tokenIndex, flattenTokens, loadTokens, camel, writeFile, GENERATED_HEADER,
   getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs } from './lib.mjs';
 import { ICONS, lucideNodes } from './icons.mjs';
+import { densityTokens } from './tokens.mjs';
 
 export const TARGET = 'react-native';
 const PKG = CTX.pkg[TARGET];
@@ -57,6 +58,11 @@ export function tokensTs() {
     for (const t of byMode[m]) s += `    ${J(t.path.join('.'))}: ${J(tokenValue(t))},\n`;
     s += `  },\n`;
   }
+  s += `};\n\n/** Tokens a density replaces (DensityProvider, SYS-08): token components read → token with the density's value. */\n`;
+  const densities = densityTokens();
+  s += `export type MorphicalDensity = ${Object.keys(densities).map(J).join(' | ') || 'never'};\n`;
+  s += `export const MORPHICAL_DENSITIES: Record<MorphicalDensity, Partial<Record<keyof MorphicalTokens, keyof MorphicalTokens>>> = {\n`;
+  for (const [d, pairs] of Object.entries(densities)) s += `  ${J(d)}: ${J(Object.fromEntries(pairs))},\n`;
   return s + `};\n`;
 }
 

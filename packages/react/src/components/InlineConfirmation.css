@@ -1,0 +1,11 @@
+/* @morphical-generated FBK-17 InlineConfirmation 0.1.0 inputs:1092a0fb6a6785e3 output:d7501541a1fc64b6 */
+/* The row stands in a line next to its control; the text takes the success color of the row instead of Text's own. */
+@layer mf-base {
+  .mf-InlineConfirmation {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+  .mf-InlineConfirmation .mf-InlineConfirmation__message.mf-Text {
+    color: inherit;
+  }
+}

@@ -32,7 +32,14 @@ function mfVar(ref) {
   if (!v) throw new Error('Missing variable ' + ref + ' (run build/figma/tokens.js first).');
   return v;
 }
-const mfSolid = (ref) => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', mfVar(ref));
+// The paint carries the variable's own color, not a placeholder: assigning a paint bound to the variable the layer already
+// has does not resolve it again, and the placeholder would stay visible.
+function mfColor(v) {
+  let x = Object.values(v.valuesByMode)[0];
+  while (x && x.type === 'VARIABLE_ALIAS') { const id = x.id; x = Object.values(Object.values(MF.vars).find((w) => w.id === id).valuesByMode)[0]; }
+  return { r: x.r, g: x.g, b: x.b };
+}
+const mfSolid = (ref) => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: mfColor(mfVar(ref)) }, 'color', mfVar(ref));
 
 // --- conditions, variants, style ------------------------------------------------------------------------------------
 
@@ -111,7 +118,7 @@ function mfVariants(spec, builder) {
   const axes = mfAxes(spec, builder);
   const states = ['default', ...(spec.figma.stateAxis || [])];
   let combos = [{}];
-  for (const a of axes) combos = combos.flatMap((c) => spec.props[a].values.map((v) => ({ ...c, [a]: v })));
+  for (const a of axes) combos = combos.flatMap((c) => (spec.props[a].values || [false, true]).map((v) => ({ ...c, [a]: v }))); // boolean axis: false, true
   const out = [];
   for (const c of combos) for (const state of states) {
     const props = { ...mfDefaults(spec), ...(builder.preview || {}), ...c };

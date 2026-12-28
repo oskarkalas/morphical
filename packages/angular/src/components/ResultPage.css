@@ -1,0 +1,10 @@
+/* @morphical-generated FBK-13 ResultPage 0.1.0 inputs:b484bb7201145aea output:b780609fc8a455b2 */
+/* The programmatic focus of focusOnMount shows no ring; long titles and codes wrap. */
+@layer mf-base {
+  .mf-ResultPage .mf-ResultPage__title {
+    outline: none;
+  }
+  .mf-ResultPage :is(.mf-ResultPage__title, .mf-ResultPage__code, .mf-ResultPage__description) {
+    overflow-wrap: anywhere;
+  }
+}

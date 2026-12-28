@@ -1,0 +1,26 @@
+/* @morphical-generated ACT-08 FAB 0.1.0 inputs:99d5a99e0b60f0af output:4c1b9c8910db9b19 */
+/* A placement holds the button in its corner of the window, above the scrolling content and inside the safe area. */
+@layer mf-base {
+  .mf-FAB {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+@layer mf-variants {
+  .mf-FAB:not([data-placement="none"]) {
+    --mf-fab-inset-inline: calc(var(--mf-space-inset-lg) + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+    position: fixed;
+    z-index: var(--mf-layer-sticky);
+    inset-block-end: calc(var(--mf-space-inset-lg) + env(safe-area-inset-bottom, 0px));
+  }
+  .mf-FAB[data-placement="bottomStart"] {
+    inset-inline-start: var(--mf-fab-inset-inline);
+  }
+  .mf-FAB[data-placement="bottomEnd"] {
+    inset-inline-end: var(--mf-fab-inset-inline);
+  }
+  .mf-FAB[data-placement="bottomCenter"] {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+}

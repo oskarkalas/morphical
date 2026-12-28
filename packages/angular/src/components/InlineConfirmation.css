@@ -1,0 +1,9 @@
+/* @morphical-generated FBK-17 InlineConfirmation 0.1.0 inputs:1092a0fb6a6785e3 output:be009998c715bbd3 */
+/* The row stands in the line of text next to the control it confirms. */
+@layer mf-base {
+  .mf-InlineConfirmation {
+    display: inline-flex;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+}

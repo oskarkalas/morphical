@@ -1,0 +1,25 @@
+/* @morphical-generated FBK-04 Snackbar 0.1.0 inputs:962190cc5b5fc161 output:366baba1b3cb17ab */
+/* Alone the snackbar is centered at the bottom of the window above the safe area; in a ToastProvider the region places it.
+   Toast's border and the ghost Button's hover colors belong to a light surface: on the inverse one the action is
+   underlined and its focus ring takes the text color. */
+@layer mf-base {
+  .mf-Toast.mf-Snackbar {
+    border-width: 0;
+  }
+  [data-mf-layer] > .mf-Toast.mf-Snackbar {
+    inset-block-end: calc(var(--mf-space-inset-md) + env(safe-area-inset-bottom, 0px));
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: calc(100% - 2 * var(--mf-space-inset-md));
+  }
+}
+@layer mf-states {
+  .mf-Snackbar .mf-Snackbar__action.mf-Button[data-intent][data-emphasis] {
+    background-color: transparent;
+    color: var(--mf-color-fg-inverse);
+    outline-color: currentColor;
+  }
+  .mf-Snackbar .mf-Snackbar__action:is([data-state~="hover"], [data-state~="pressed"]) {
+    text-decoration: underline;
+  }
+}

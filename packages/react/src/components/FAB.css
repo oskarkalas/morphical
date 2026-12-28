@@ -1,0 +1,32 @@
+/* @morphical-generated ACT-08 FAB 0.1.0 inputs:99d5a99e0b60f0af output:0d04b0a8d05c15ff */
+/* A placement holds the button at the bottom of the window, space.inset.lg from the safe area; start and end are logical,
+   the safe-area insets are physical, so they swap in right-to-left. */
+@layer mf-base {
+  .mf-FAB {
+    --mf-fab-safe-start: env(safe-area-inset-left, 0px);
+    --mf-fab-safe-end: env(safe-area-inset-right, 0px);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .mf-FAB:dir(rtl) {
+    --mf-fab-safe-start: env(safe-area-inset-right, 0px);
+    --mf-fab-safe-end: env(safe-area-inset-left, 0px);
+  }
+}
+@layer mf-variants {
+  .mf-FAB:not([data-placement="none"]) {
+    position: fixed;
+    inset-block-end: calc(var(--mf-space-inset-lg) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--mf-layer-sticky);
+  }
+  .mf-FAB[data-placement="bottomStart"] {
+    inset-inline-start: calc(var(--mf-space-inset-lg) + var(--mf-fab-safe-start));
+  }
+  .mf-FAB[data-placement="bottomEnd"] {
+    inset-inline-end: calc(var(--mf-space-inset-lg) + var(--mf-fab-safe-end));
+  }
+  .mf-FAB[data-placement="bottomCenter"] {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+}

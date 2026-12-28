@@ -2,7 +2,7 @@
 // Part of the generator, not its output: changed by hand together with tools/generate/react-native.mjs.
 import { createContext, createElement, useContext, type ReactNode } from 'react';
 import { Platform, type TextStyle, type ViewStyle } from 'react-native';
-import { MORPHICAL_TOKENS, type MorphicalMode, type MorphicalTokens } from './generated/tokens';
+import { MORPHICAL_DENSITIES, MORPHICAL_TOKENS, type MorphicalDensity, type MorphicalMode, type MorphicalTokens } from './generated/tokens';
 
 export type { MorphicalMode, MorphicalTokens };
 export type PointerType = 'mouse' | 'touch' | 'pen' | 'keyboard' | 'virtual';
@@ -51,8 +51,22 @@ export function textStyle(t: Typography): TextStyle {
 
 export interface MorphicalTheme { mode: MorphicalMode; tokens: MorphicalTokens }
 export const MorphicalThemeContext = createContext<MorphicalTheme>({ mode: 'light', tokens: MORPHICAL_TOKENS.light });
-/** Tokens of the nearest theme (ThemeProvider), light without one. */
-export const useMorphicalTokens = () => useContext(MorphicalThemeContext).tokens;
+/** Density of the nearest DensityProvider (SYS-08), undefined = the seed's. Independent of the theme, so the two nest in any order. */
+export const MorphicalDensityContext = createContext<MorphicalDensity | undefined>(undefined);
+const densityCache = new WeakMap<MorphicalTokens, Map<MorphicalDensity, MorphicalTokens>>();
+function withDensity(tokens: MorphicalTokens, density: MorphicalDensity | undefined): MorphicalTokens {
+  if (!density) return tokens;
+  let byDensity = densityCache.get(tokens);
+  if (!byDensity) densityCache.set(tokens, (byDensity = new Map()));
+  let out = byDensity.get(density);
+  if (!out) {
+    const replaced = Object.entries(MORPHICAL_DENSITIES[density]).map(([to, from]) => [to, tokens[from as keyof MorphicalTokens]]);
+    byDensity.set(density, (out = { ...tokens, ...Object.fromEntries(replaced) } as MorphicalTokens));
+  }
+  return out;
+}
+/** Tokens of the nearest theme (ThemeProvider), light without one, with the control sizes of the nearest density. */
+export const useMorphicalTokens = () => withDensity(useContext(MorphicalThemeContext).tokens, useContext(MorphicalDensityContext));
 export const useMorphicalTheme = () => useContext(MorphicalThemeContext);
 export { MORPHICAL_TOKENS };
 

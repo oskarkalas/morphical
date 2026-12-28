@@ -389,6 +389,9 @@ export const FIGMA_GROUPS = [
   { file: '21-quotes-meters', section: 'Quotes, meters and figures', ids: ['TYP-08', 'TYP-10', 'FBK-06', 'FBK-07', 'VIZ-08', 'MED-10'] },
   // E2 components. SortableListItem uses Icon/grip (icons.js adds it to an older library), VirtualList ListItem (group 17).
   { file: '22-panes-lists', section: 'Panes and long lists', ids: ['LAY-04', 'DAT-21', 'DAT-20'] },
+  // E3 components. ActionBar instances Toolbar, so it comes after it.
+  { file: '23-action-bars', section: 'Split actions and bars', ids: ['ACT-06', 'ACT-08', 'ACT-11', 'ACT-12', 'ACT-14'] },
+  { file: '24-results-loading', section: 'Results and loading', ids: ['FBK-04', 'FBK-10', 'FBK-13', 'FBK-17', 'SYS-04'] },
 ];
 
 
@@ -457,7 +460,7 @@ export async function generateFigmaComponents() {
   // Icons added to the brand set after the library was built: only the missing ones, group 1 and its instances stay.
   const allIcons = Object.fromEntries(Object.entries(ICONS).map(([k, v]) => [k, lucideSvg(v)]));
   const foundation = FIGMA_GROUPS.find((g) => g.foundation).section;
-  const addRuntime = await minify(coreSrc.match(/^const MF = .*$/m)[0] + '\n' + ['mfInit', 'mfVar', 'mfSection', 'mfRemove'].map((n) => fn(coreSrc, n)).join('\n') +
+  const addRuntime = await minify(coreSrc.match(/^const MF = .*$/m)[0] + '\n' + ['mfInit', 'mfVar', 'mfColor', 'mfSection', 'mfRemove'].map((n) => fn(coreSrc, n)).join('\n') +
     '\n' + coreSrc.match(/^const mfSolid = .*$/m)[0] + '\n' + ['mfIcon', 'mfAddIcons'].map((n) => fn(iconsSrc, n)).join('\n'));
   written.push(writeFile('build/figma/icons.js', `// ${GENERATED_HEADER('Figma: icons missing in the library')}\n${addRuntime}\n` +
     `await mfInit(${JSON.stringify(PAGE)});\nreturn mfAddIcons(${JSON.stringify(allIcons)}, ${JSON.stringify(foundation)});\n`));

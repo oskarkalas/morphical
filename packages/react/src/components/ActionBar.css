@@ -1,0 +1,36 @@
+/* @morphical-generated ACT-12 ActionBar 0.1.0 inputs:618e50b67c3cf906 output:a57c3e54d64d7d93 */
+/* With placement bottom the bar is held in the middle of the bottom edge, space.inset.md from the window and the safe
+   area. The toolbar takes the space the count and the clear button leave. It enters and leaves with a fade and a short
+   slide (PRI-17 slideUp, BHV-10 curves). */
+@layer mf-base {
+  .mf-ActionBar {
+    transition-property: opacity, translate;
+  }
+  .mf-ActionBar :is(.mf-ActionBar__clear, .mf-ActionBar__count) {
+    flex-shrink: 0;
+  }
+  .mf-ActionBar .mf-ActionBar__toolbar {
+    flex: 1 1 0;
+  }
+}
+@layer mf-variants {
+  .mf-ActionBar[data-placement="bottom"] {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: calc(var(--mf-space-inset-md) + env(safe-area-inset-bottom, 0px));
+    inline-size: calc(100% - 2 * var(--mf-space-inset-md));
+    margin-inline: auto;
+    z-index: var(--mf-layer-sticky);
+  }
+  .mf-ActionBar[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-ActionBar[data-shown="false"] {
+    opacity: 0;
+    translate: 0 var(--mf-motion-distance-sm);
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-ActionBar[data-reduced] {
+    transition: none;
+  }
+}

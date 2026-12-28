@@ -124,8 +124,8 @@ a11y:
       when: { $state: loading }
   notes: >
     The area is busy while loading and its content is out of the focus order and hidden from assistive technology. When
-    the content held focus, focus moves to the indicator, and after loading returns to the element that had it (if it
-    is still there and enabled). Focus outside the area never moves. The start is announced politely; the end is up to
+    the content held focus, focus moves to the indicator, and after loading returns to the element that had it, or to the
+    area itself when that element is gone or disabled (a Save button of a saved form). Focus outside the area never moves. The start is announced politely; the end is up to
     the app, which knows the result.
 
 invariants:
@@ -136,7 +136,7 @@ invariants:
   - id: announced
     rule: The start of loading is announced politely with the label or the localized Loading.
   - id: focus-kept
-    rule: Focus inside the content moves to the indicator while loading and returns to the same element after; focus elsewhere does not move.
+    rule: Focus inside the content moves to the indicator while loading and returns to the same element after, or to the area when that element is gone or disabled; focus elsewhere does not move.
   - id: own-area
     rule: The scrim and the indicator stay inside the area.
   - id: not-for-window
@@ -156,6 +156,8 @@ fixture:
   parts:
     form: The covered content with the field.
     field: Text field “Name” in the content.
+    formOnce: Content with a text field “Code” (part once) that gets disabled when it loses focus.
+    once: The text field “Code”.
     after: Focusable element after the area.
 
 platforms:
@@ -165,7 +167,7 @@ platforms:
   angular:
     notes: inert on the content wrapper through a host binding.
   react-native:
-    notes: pointerEvents none and importantForAccessibility no-hide-descendants (accessibilityElementsHidden on iOS) on the content View; accessibilityState busy on the root.
+    notes: pointerEvents none and importantForAccessibility no-hide-descendants (accessibilityElementsHidden on iOS) on the content View; accessibilityState busy on the root. Whether the element can take focus back is not known there, a request to a missing one does nothing.
   swiftui:
     implementation:
       - { library: SwiftUI, api: ".overlay { … } + .disabled(loading) + .accessibilityHidden(loading) on the content" }
@@ -218,6 +220,20 @@ conformance:
       - { do: wait, ms: 1000 }
       - { expect: focused, target: field }
       - { expect: present, target: scrim, value: false }
+
+  - id: focus-falls-back
+    title: When the element cannot take focus back, focus goes to the area.
+    covers: [focus-kept]
+    given: { children: formOnce, loading: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: once }
+      - { do: setProps, props: { loading: true } }
+      - { expect: focused, target: indicator }
+      - { do: setProps, props: { loading: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: root }
 
   - id: own-area
     title: The indicator is inside the area.

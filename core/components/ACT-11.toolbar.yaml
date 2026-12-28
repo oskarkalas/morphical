@@ -180,7 +180,7 @@ fixture:
     Eight actions, Download (key download, icon file), Upload (upload, icon upload), Duplicate (duplicate, icon copy),
     Preview (preview, icon eye, disabled), Calendar (calendar, icon calendar), Information (information, icon info),
     Search (search, icon search) and Archive (archive, icon inbox), a separator after Duplicate, and focusable elements
-    before and after the toolbar. With display text and size lg they do not fit in a narrow window and fit in a wide one.
+    before and after the toolbar. With display text and size md they do not fit in a narrow window and fit in a wide one.
   parts:
     items: The eight actions and the separator.
     itemDownload: Action Download, the first in the row.
@@ -221,7 +221,6 @@ conformance:
     given: { items: items, label: Document actions }
     platforms: { exclude: [figma], reason: Runtime semantics. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { expect: role, value: toolbar }
       - { expect: accessibleName, value: Document actions }
@@ -234,7 +233,6 @@ conformance:
     given: { items: items, label: Document actions }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { do: press, target: itemUpload }
       - { expect: event, name: onAction, times: 1, with: { key: upload } }
@@ -245,7 +243,6 @@ conformance:
     given: { items: items, label: Document actions }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { do: focus, target: before }
       - { do: tab }
@@ -261,7 +258,7 @@ conformance:
   - id: all-fit
     title: In a wide window everything is in the row and there is no More button.
     covers: [nothing-lost]
-    given: { items: items, label: Document actions, display: text, size: lg }
+    given: { items: items, label: Document actions, display: text, size: md }
     platforms: { exclude: [figma], reason: Runtime layout. }
     steps:
       - { do: resize, width: wide }
@@ -272,7 +269,7 @@ conformance:
   - id: overflow
     title: In a narrow window the last action is in the More menu and fires the same event.
     covers: [nothing-lost, same-event]
-    given: { items: items, label: Document actions, display: text, size: lg }
+    given: { items: items, label: Document actions, display: text, size: md }
     platforms: { exclude: [figma], reason: Runtime layout. }
     steps:
       - { do: resize, width: narrow }
@@ -289,7 +286,7 @@ conformance:
   - id: focus-survives-resize
     title: When the focused action moves into the menu, focus goes to the More button.
     covers: [focus-survives-resize]
-    given: { items: items, label: Document actions, display: text, size: lg }
+    given: { items: items, label: Document actions, display: text, size: md }
     platforms: { exclude: [figma], reason: Runtime layout. }
     steps:
       - { do: resize, width: wide }
@@ -306,7 +303,6 @@ conformance:
     given: { items: items, label: Document actions }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { expect: attribute, target: itemPreview, name: disabled, value: true }
       - { do: press, target: itemPreview }
@@ -322,4 +318,11 @@ conformance:
       - { do: render }
       - { expect: style, property: direction, value: horizontal }
       - { expect: style, property: gap, value: "{space.1}" }
+
+  - id: item-tokens
+    title: The actions have the control height.
+    given: { items: items, label: Document actions, size: md }
+    platforms: { exclude: [figma], reason: The sample actions of the library are not the fixture's. }
+    steps:
+      - { do: render }
       - { expect: style, target: itemDownload, property: height, value: "{size.control.md.height}" }

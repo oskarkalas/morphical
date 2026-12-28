@@ -1,0 +1,7 @@
+/* @morphical-generated SYS-08 DensityProvider 0.1.0 inputs:c9f4a32ad499354f output:f721db36df29adb5 */
+/* The provider has no box of its own and takes no part in the layout. */
+@layer mf-base {
+  .mf-DensityProvider {
+    display: contents;
+  }
+}

@@ -13,15 +13,26 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
-- E3 specs with guardrails (catalog ◐): SplitButton (ACT-06), FAB (ACT-08), Toolbar (ACT-11, one tab stop, hidden
-  actions in a More menu), ActionBar (ACT-12, actions for a selection), ConfirmButton (ACT-14, a second press or an
-  AlertDialog), Snackbar (FBK-04), LoadingOverlay (FBK-10), ResultPage (FBK-13), InlineConfirmation (FBK-17),
-  SuspenseFallback (SYS-04) and DensityProvider (SYS-08).
+- Density at runtime: `[data-density]` in the generated token CSS (React, Angular), `MORPHICAL_DENSITIES` and
+  `MorphicalDensityContext` on React Native; portals carry the density of their opener.
+- Eleven components on React, Angular, React Native and Figma, 131 in total (E3): SplitButton (ACT-06), FAB (ACT-08),
+  Toolbar (ACT-11, one tab stop, hidden actions in a More menu), ActionBar (ACT-12, actions for a selection),
+  ConfirmButton (ACT-14, a second press or an AlertDialog), Snackbar (FBK-04), LoadingOverlay (FBK-10), ResultPage
+  (FBK-13), InlineConfirmation (FBK-17), SuspenseFallback (SYS-04) and DensityProvider (SYS-08). Behavior
+  OverflowDetection (BHV-20) on the three code targets.
+- Figma: a boolean prop in `variants.axes` is a variant axis (false, true); builders and library groups 23 and 24 for E3.
 - Abstract role `toolbar` (web and React Native toolbar; not applicable on iOS and Android).
 - Tokens `density.<density>.control.*` (control sizes of all three densities, for DensityProvider) and `size.fab.*`.
 
 ### Fixed
 
+- React: a Toast whose action is a Morphical Button closes after the action. The button stops the click from bubbling, so
+  the toast stayed open.
+- React Native: Toast and ToastProvider respect the safe area; the icon of EmptyState and ErrorState is drawn in the size
+  the spec gives.
+- Figma: paints carry the color of their variable instead of a black placeholder, which stayed visible when the same
+  variable was assigned again.
+- Token CSS: `[data-theme]` sets only the tokens that differ between modes, a nested theme no longer resets the rest.
 - Figma: the focus ring shows on layers without a fill (ghost and outline Button and IconButton, CloseButton, Link, Tab,
   Collapsible, CopyButton, BackButton, NavItem, ToggleButton, FilterChip, Segment, ListItem, BottomNav Item). It is a
   stroked layer `focusRing` bound to `focus/ring/*`, because Figma draws no spread shadow around a transparent frame.

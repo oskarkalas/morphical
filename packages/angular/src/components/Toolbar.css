@@ -1,0 +1,21 @@
+/* @morphical-generated ACT-11 Toolbar 0.1.0 inputs:32c749e6fd58537b output:bc5db9a6bf7b3f90 */
+/* The row never wraps, scrolls or shrinks its actions: OverflowDetection (BHV-20) measures them at their natural size and
+   hides what does not fit. A separator is as tall as the row. A wrapper of projected items has no box of its own. */
+@layer mf-base {
+  .mf-Toolbar {
+    min-inline-size: 0;
+  }
+  .mf-Toolbar > [mfItems] {
+    display: contents;
+  }
+  .mf-Toolbar :is(.mf-Toolbar__item, .mf-Toolbar__overflow, .mf-Toolbar__separator) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+@layer mf-variants {
+  .mf-Toolbar .mf-Toolbar__separator.mf-Divider {
+    align-self: stretch;
+    block-size: auto;
+  }
+}

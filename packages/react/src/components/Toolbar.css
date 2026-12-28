@@ -1,0 +1,18 @@
+/* @morphical-generated ACT-11 Toolbar 0.1.0 inputs:32c749e6fd58537b output:bd6e4663840cd0f3 */
+/* The row may get narrower than its actions (the ones that do not fit leave it), the actions themselves never shrink or
+   wrap, so their measured size is their real one. A separator is as tall as the row. */
+@layer mf-base {
+  .mf-Toolbar {
+    min-inline-size: 0;
+  }
+  .mf-Toolbar :is(.mf-Toolbar__item, .mf-Toolbar__separator, .mf-Toolbar__overflow) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+@layer mf-variants {
+  .mf-Toolbar .mf-Toolbar__separator.mf-Divider {
+    align-self: stretch;
+    block-size: auto;
+  }
+}

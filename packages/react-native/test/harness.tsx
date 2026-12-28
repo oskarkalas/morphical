@@ -10,7 +10,7 @@ import {
 } from '@testing-library/react-native/dist/helpers/accessibility';
 import type { TestInstance } from 'test-renderer';
 
-import { MorphicalAdapters, type AdapterImplementations, type Fixture, type MorphicalAdapterMap } from '../src/runtime';
+import { MORPHICAL_TOKENS, MorphicalAdapters, type AdapterImplementations, type Fixture, type MorphicalAdapterMap } from '../src/runtime';
 
 interface ComponentUnderTest {
   Component: ComponentType<any>;
@@ -318,8 +318,20 @@ export async function mount(
         if (states().includes(name) !== active) throw new Error(`${idOf(c, t)}: states [${states().join(' ')}], ${name} expected ${active}`);
       });
     },
-    // Style: the token (or literal value) the part reports for the property (runtime PartStyle.tokens).
+    // Style: the token (or literal value) the part reports for the property (runtime PartStyle.tokens). A component never
+    // reads density.* itself (a DensityProvider puts the value in place of size.control and space.control), so for these
+    // the rendered number is compared with the token's value.
     async expectStyle(t: Target, property: string, value: string) {
+      if (value.startsWith('density.')) {
+        const prop = ({ height: 'height', paddingX: 'paddingHorizontal' } as Record<string, string>)[property];
+        const expected = (MORPHICAL_TOKENS.light as unknown as Record<string, unknown>)[value];
+        if (!prop || expected === undefined) throw new Error(`${property} cannot be compared with ${value}`);
+        await waitFor(() => {
+          const v = (StyleSheet.flatten(el(t).props.style) as Record<string, unknown> | undefined)?.[prop];
+          if (v !== expected) throw new Error(`${idOf(c, t)}: ${property} = ${String(v)}, expected ${String(expected)} (${value})`);
+        });
+        return;
+      }
       const tokens = () => (el(t).props.mfTokens ?? {}) as Record<string, string>;
       await waitFor(() => {
         const v = tokens()[property] ?? 'none';

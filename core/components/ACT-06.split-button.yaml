@@ -160,7 +160,7 @@ invariants:
   - id: alternatives
     rule: Choosing an item fires onAction with its key, closes the menu and returns focus to the trigger; onPress does not fire.
   - id: loading-blocks
-    rule: While loading the main action is busy and keeps focus, and neither button reacts.
+    rule: While loading the main action is busy and keeps focus, neither button reacts and an open menu closes.
   - id: disabled-both
     rule: Disabled disables both buttons.
   - id: main-stays
@@ -280,6 +280,20 @@ conformance:
       - { do: press, target: trigger }
       - { expect: event, name: onPress, times: 0 }
       - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: loading-closes-menu
+    title: An open menu closes when loading starts.
+    covers: [loading-blocks]
+    given: { label: Save, items: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: present, target: menu, value: true }
+      - { do: setProps, props: { loading: true } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: menu, value: false }
+      - { expect: attribute, target: trigger, name: disabled, value: true }
 
   - id: disabled
     title: Disabled disables both buttons.

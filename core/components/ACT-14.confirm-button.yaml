@@ -67,6 +67,7 @@ props:
     type: enum
     values: [neutral, primary, danger]
     default: danger
+    description: Of the button and of the dialog. AlertDialog has no neutral intent, a neutral button opens a primary one.
   emphasis:
     type: enum
     values: [soft, outline, ghost]
@@ -236,6 +237,21 @@ conformance:
       - { expect: event, name: onConfirm, times: 1 }
       - { expect: state, name: armed, active: false }
       - { expect: event, name: onCancel, times: 0 }
+
+  - id: press-confirms
+    title: Two presses with a pause between them confirm once.
+    covers: [two-steps, second-press-confirms]
+    given: { label: Remove, confirmLabel: Remove item? }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { expect: event, name: onConfirm, times: 0 }
+      - { expect: state, name: armed, active: true }
+      - { do: wait, ms: 1000 }
+      - { do: press }
+      - { expect: event, name: onConfirm, times: 1 }
+      - { expect: state, name: armed, active: false }
 
   - id: double-press
     title: A quick second press does not confirm.

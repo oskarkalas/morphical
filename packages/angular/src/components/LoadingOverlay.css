@@ -1,0 +1,34 @@
+/* @morphical-generated FBK-10 LoadingOverlay 0.1.0 inputs:809c98ab4ea32722 output:ede77d17469aeee6 */
+/* The scrim and the panel are positioned to the area, never to the window. The content is a stacking context of its own,
+   so nothing in it rises above the scrim. Fade per BHV-10. */
+@layer mf-base {
+  .mf-LoadingOverlay {
+    position: relative;
+  }
+  .mf-LoadingOverlay .mf-LoadingOverlay__content {
+    isolation: isolate;
+  }
+  .mf-LoadingOverlay .mf-LoadingOverlay__scrim {
+    position: absolute;
+    inset: 0;
+    transition-property: opacity;
+  }
+  .mf-LoadingOverlay .mf-LoadingOverlay__indicator {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: fit-content;
+    block-size: fit-content;
+    max-inline-size: 100%;
+    outline: none;
+    transition: opacity var(--mf-motion-transition-fast-duration) var(--mf-motion-transition-fast-timing-function);
+  }
+}
+@layer mf-variants {
+  .mf-LoadingOverlay :is(.mf-LoadingOverlay__scrim, .mf-LoadingOverlay__indicator)[data-shown="false"] {
+    opacity: 0;
+  }
+  .mf-LoadingOverlay :is(.mf-LoadingOverlay__scrim, .mf-LoadingOverlay__indicator)[data-reduced] {
+    transition: none;
+  }
+}

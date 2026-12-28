@@ -1,0 +1,19 @@
+/* @morphical-generated ACT-14 ConfirmButton 0.1.0 inputs:a971528d6f6feafa output:b4c02352c8fbc1eb */
+/* The armed look has a higher priority than hover and pressed, whose Button rules are more specific than the generated ones. */
+@layer mf-states {
+  .mf-ConfirmButton.mf-Button[data-state~="armed"][data-emphasis][data-intent="neutral"] {
+    background-color: var(--mf-color-intent-neutral-solid-bg);
+    color: var(--mf-color-intent-neutral-solid-fg);
+    border-color: var(--mf-color-intent-neutral-solid-border);
+  }
+  .mf-ConfirmButton.mf-Button[data-state~="armed"][data-emphasis][data-intent="primary"] {
+    background-color: var(--mf-color-intent-primary-solid-bg);
+    color: var(--mf-color-intent-primary-solid-fg);
+    border-color: var(--mf-color-intent-primary-solid-border);
+  }
+  .mf-ConfirmButton.mf-Button[data-state~="armed"][data-emphasis][data-intent="danger"] {
+    background-color: var(--mf-color-intent-danger-solid-bg);
+    color: var(--mf-color-intent-danger-solid-fg);
+    border-color: var(--mf-color-intent-danger-solid-border);
+  }
+}

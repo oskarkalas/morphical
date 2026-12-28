@@ -55,15 +55,35 @@ export function cssDecls(t) {
 const block = (selector, tokens) =>
   `${selector} {\n${tokens.flatMap(cssDecls).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n`;
 
+// Tokens a density replaces (SYS-08), for every density: [[token components read, token with the density's value]].
+// density.<density>.control.<size>.height → size.control.<size>.height, .paddingX → space.control.<size>.paddingX.
+export function densityTokens() {
+  const out = {};
+  for (const t of flattenTokens(loadTokens('light'))) {
+    const [root, density, group, size, prop] = t.path;
+    if (root !== 'density' || group !== 'control') continue;
+    (out[density] ??= []).push([`${prop === 'height' ? 'size' : 'space'}.control.${size}.${prop}`, t.path.join('.')]);
+  }
+  return out;
+}
+
 export function tokensCss() {
   const byMode = Object.fromEntries(MODES.map((m) => [m, flattenTokens(loadTokens(m))]));
   const scheme = { light: 'light', dark: 'dark', highContrast: 'light' };
   let css = `/* ${GENERATED_HEADER('build/tokens')} */\n`;
   css += `@layer mf-reset, mf-base, mf-variants, mf-states;\n\n`;
-  // The default mode is light. The data-theme attribute selects the mode (SYS-01 ThemeProvider).
-  css += block(`:root,\n[data-theme="light"]`, byMode.light).replace('{\n', `{\n  color-scheme: light;\n`);
-  for (const m of MODES.filter((m) => m !== 'light')) {
-    css += '\n' + block(`[data-theme="${m}"]`, byMode[m]).replace('{\n', `{\n  color-scheme: ${scheme[m]};\n`);
+  // :root has every token of the default mode, light. The data-theme attribute selects the mode (SYS-01 ThemeProvider)
+  // and sets only the tokens that differ between modes, so a theme nested in a DensityProvider keeps its density.
+  css += block(':root', byMode.light).replace('{\n', `{\n  color-scheme: light;\n`);
+  const value = (m) => new Map(byMode[m].map((t) => [t.path.join('.'), JSON.stringify(t.value)]));
+  const values = MODES.map(value);
+  const varies = (t) => values.some((v) => v.get(t.path.join('.')) !== values[0].get(t.path.join('.')));
+  for (const m of MODES) {
+    css += '\n' + block(`[data-theme="${m}"]`, byMode[m].filter(varies)).replace('{\n', `{\n  color-scheme: ${scheme[m]};\n`);
+  }
+  // The data-density attribute puts the control sizes of another density in place (SYS-08 DensityProvider).
+  for (const [density, pairs] of Object.entries(densityTokens())) {
+    css += `\n[data-density="${density}"] {\n${pairs.map(([to, from]) => `  ${cssVar(to.split('.'))}: var(${cssVar(from.split('.'))});`).join('\n')}\n}\n`;
   }
   return css;
 }
