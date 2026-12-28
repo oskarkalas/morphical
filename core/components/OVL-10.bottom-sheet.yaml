@@ -1,0 +1,480 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: OVL-10
+name: BottomSheet
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A modal sheet at the bottom of a phone screen with one or more heights, resized and closed by dragging or by its buttons.
+description: >
+  For a short task within the thumb's reach: filters, options of an item, details over a list. It follows the contract
+  of a modal bottom Drawer (OVL-09), title, close button, focus and scroll lock, and adds heights (detents) and a
+  handle. The sheet opens at one of the detents, dragging the handle or the header moves it between them, and dragging
+  it below the lowest closes it. Pressing the handle does the same without a gesture. On a wide window the sheet keeps
+  a maximum width in the middle; an app that has a wide layout rather shows a Dialog or a side Drawer there.
+rationale: >
+  Sheets are the native modal of phones and people drag them without thinking, but dragging alone excludes everyone who
+  cannot. Fixed detents, a handle that is a button and a close button give each gesture an equal.
+
+dependsOn:
+  - OVL-09   # Drawer – the contract of a modal panel at the edge
+  - OVL-06   # Overlay
+  - PRI-17   # Transition
+  - PRI-12   # Pressable – handle
+  - ACT-09   # CloseButton
+  - TYP-01   # Text – description
+  - TYP-02   # Heading – title
+  - BHV-02   # ControllableState – open, detent
+  - BHV-24   # Gestures – pan between detents
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.sheet.*
+  - FND-05   # Radius
+  - FND-07   # Elevation
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  overlay:
+    parent: none
+    role: decoration
+    composes: OVL-06
+  root:
+    role: container
+    composes: PRI-17
+    description: The sheet at the bottom edge, as high as the current detent. Only its top corners are rounded.
+  handle:
+    role: control
+    composes: PRI-12
+    description: Full-width press area with the grip. A button when there are more detents, otherwise only a drawing.
+    change: fixed
+    rationale: Every height must be reachable without dragging.
+  grip:
+    parent: handle
+    role: decoration
+    description: The short bar.
+  header:
+    role: container
+    description: Row with the heading group and the close button. Dragging it moves the sheet too.
+  heading:
+    parent: header
+    role: container
+    description: Title and description stacked.
+  title:
+    parent: heading
+    role: text
+    composes: TYP-02
+  description:
+    parent: heading
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null } }
+  close:
+    parent: header
+    role: control
+    composes: ACT-09
+    presentWhen: { dismissible: true }
+  body:
+    role: slot
+    description: Content, scrolls inside the sheet when it is taller.
+  footer:
+    role: slot
+    description: Actions, always visible at the bottom of the sheet.
+    presentWhen: { footer: { not: null } }
+
+props:
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+  title:
+    type: string
+    required: true
+    change: fixed
+    rationale: The title is the sheet's accessible name.
+  description:
+    type: string
+    default: null
+  children:
+    type: node
+    required: true
+  footer:
+    type: node
+    default: null
+  detents:
+    type: list
+    items: string
+    default: [content]
+    description: >
+      Heights the sheet can have, from the lowest: content (as high as its content, at most full), half (half of the
+      window) and full (the window without a gap at the top). One or more of them, each once.
+  detent:
+    type: enum
+    values: [content, half, full]
+    description: Current height (controlled), one of detents.
+    controllable: { defaultProp: defaultDetent, changeEvent: onDetentChange }
+  defaultDetent:
+    type: enum
+    values: [content, half, full]
+    description: Height after opening. Without it the first of detents.
+  dismissible:
+    type: boolean
+    default: true
+    description: Escape, the close button, a press on the overlay and dragging down close the sheet. false = only the app closes it.
+    change: fixed
+
+events:
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+  onDetentChange:
+    payload: { detent: string }
+    change: fixed
+    description: The sheet settled at another height after a drag, a press on the handle or a key.
+
+states:
+  focusVisible:
+    from: PRI-12
+    priority: 15
+    description: The handle has keyboard focus.
+  dragging:
+    from: BHV-24
+    priority: 20
+    description: The sheet follows the finger (isPanning).
+
+behaviors:
+  - id: BHV-24
+    config: { pan: true, axis: vertical }
+    description: On the handle and the header. On release the sheet settles at the nearest detent, a quick stroke at the next one in its direction.
+  - id: BHV-02
+    description: open and detent.
+  - id: BHV-03
+    config: { layer: modal }
+  - id: BHV-05
+    config: { closeOnEscape: $dismissible, closeOnInteractOutside: $dismissible }
+  - id: BHV-06
+    config: { contain: true, autoFocus: true, restoreFocus: true }
+  - id: BHV-10
+    config: { present: $open, speed: normal }
+  - id: BHV-11
+    description: Locks page scroll while the sheet is open.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      radius: "{radius.xl}"
+      shadow: "{shadow.xl}"
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      width: fill
+      maxWidth: "{size.sheet.maxWidth}"
+      transition: "{motion.transition.normal}"
+    handle:
+      height: "{size.target.min}"
+      direction: horizontal
+      align: center
+      justify: center
+      width: fill
+      radius: "{radius.sm}"
+    grip:
+      width: "{size.sheet.grip.width}"
+      height: "{size.sheet.grip.height}"
+      radius: "{radius.full}"
+      background: "{color.border.strong}"
+    header:
+      direction: horizontal
+      justify: between
+      align: start
+      gap: "{space.inline.md}"
+    heading:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    title:
+      typography: "{typography.heading.sm}"
+    description:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+    body:
+      width: fill
+    footer:
+      direction: horizontal
+      justify: end
+      gap: "{space.inline.md}"
+  states:
+    focusVisible:
+      handle:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Escape]
+      action: Closes the sheet (with dismissible) and returns focus to the element that opened it.
+    - keys: [Tab, Shift+Tab]
+      action: Cycles only among the sheet's elements.
+    - keys: [Enter, Space]
+      action: On the handle, moves to the next detent, from the highest to the lowest.
+    - keys: [ArrowUp, ArrowDown]
+      action: On the handle, moves to the next higher or lower detent. Never closes the sheet.
+  attributes:
+    - name: modal
+      value: true
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A modal dialog named by the title and described by the description, as Drawer. With more detents the handle is a
+    button named "Resize" (localized) with the current height as its description; with a single one it is hidden and not
+    a tab stop. On open focus goes to the first focusable element of the content, not to the handle. The sheet and
+    its footer keep clear of the system's bottom inset and of the on-screen keyboard.
+
+fixture:
+  description: >
+    A button that opens the sheet, content with a text field as the first focusable element, a footer with an Apply
+    button, and a small element in the middle of the page. Closing waits 1000 ms.
+  parts:
+    opener: "“Filters” button on the page."
+    content: Content with a text field as the first focusable element.
+    field: Text field in the content.
+    actions: Footer with the Apply button.
+    apply: "“Apply” button, the last focusable element."
+
+invariants:
+  - id: modal-dialog
+    rule: An open sheet is a modal dialog named by its title, with the overlay beneath, and Tab stays inside.
+  - id: focus-in-and-back
+    rule: On open focus moves to the first focusable element of the content; after closing it returns to the element that opened the sheet.
+  - id: dismiss-respects-dismissible
+    rule: With dismissible Escape, the overlay, the close button and dragging down past the lowest detent request closing once; without it none does.
+  - id: drag-between-detents
+    rule: Dragging the handle or the header moves the sheet with the finger and on release settles at one of the detents, reported once.
+  - id: handle-without-drag
+    rule: With more detents the handle is a named button; a press moves to the next detent and after the highest to the lowest.
+    rationale: WCAG 2.5.7, no function may need dragging.
+  - id: handle-keys
+    rule: Arrow Up and Arrow Down on the handle move by one detent, stop at the ends and never close the sheet.
+  - id: single-detent
+    rule: With one detent the handle is not a button and not a tab stop, and the sheet can only be dragged down.
+  - id: controlled-respected
+    rule: A controlled sheet only reports the request; open and detent change only from outside, and a drag returns to the current height.
+  - id: at-the-bottom
+    rule: The sheet sits at the bottom edge inside the viewport, at most size.sheet.maxWidth wide in the middle.
+  - id: content-scrolls
+    rule: Dragging in the content scrolls the content and never moves the sheet.
+    rationale: One gesture with two meanings closes sheets by accident.
+    verifiedBy: review
+  - id: safe-area
+    rule: The content and the footer keep clear of the system's bottom inset and of the on-screen keyboard.
+    verifiedBy: review
+
+mustNot:
+  - Make a height or closing reachable only by dragging.
+  - Close a sheet that is not dismissible by a drag.
+  - Move the sheet by dragging its content.
+  - Open a sheet without a title or on top of another sheet.
+  - Settle between detents.
+
+platforms:
+  react:
+    notes: Shares the parts and behaviors of Drawer; pointer events with capture on the handle and the header, touch-action none there, height through a transform while dragging. dvh units and env(safe-area-inset-bottom).
+  angular:
+    notes: As React, with the behaviors of Drawer and the gestures directive.
+  react-native:
+    notes: A transparent Modal with the sheet animated by Animated and a PanResponder on the handle and the header; KeyboardAvoidingView and the safe area insets.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".sheet + .presentationDetents([.medium, .large], selection:) + .presentationDragIndicator(.visible) + .interactiveDismissDisabled" }
+    notes: content = .height of the measured content. The system handle is adjustable by VoiceOver.
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "ModalBottomSheet + rememberModalBottomSheetState" }
+  figma:
+    componentSetName: BottomSheet
+    stateAxis: [focusVisible]
+    textProps: [title, description]
+    booleanProps: [dismissible]
+    unsupportedProps: [open, defaultOpen, detents, detent, defaultDetent]
+    notes: The sheet at the height of its content.
+
+conformance:
+  - id: open
+    title: An open sheet is a named modal dialog with the overlay and focus in the content.
+    covers: [modal-dialog, focus-in-and-back]
+    given: { title: Filters, children: content, footer: actions, open: true, detents: [half, full] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: dialog }
+      - { expect: accessibleName, value: Filters }
+      - { expect: attribute, name: modal, value: true }
+      - { expect: present, target: overlay, value: true }
+      - { expect: focused, target: field }
+
+  - id: focus-trap
+    title: Tab from the last element goes to the handle, the first one.
+    covers: [modal-dialog]
+    given: { title: Filters, children: content, footer: actions, open: true, detents: [half, full] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: apply }
+      - { do: tab }
+      - { expect: focused, target: handle }
+
+  - id: escape-restores
+    title: Escape requests closing and focus returns to the opener.
+    covers: [dismiss-respects-dismissible, focus-in-and-back]
+    given: { title: Filters, children: content, open: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: opener }
+      - { do: setProps, props: { open: true } }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: setProps, props: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: opener }
+
+  - id: overlay-and-close
+    title: The overlay and the close button request closing.
+    covers: [dismiss-respects-dismissible, controlled-respected]
+    given: { title: Filters, children: content, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: overlay }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { expect: present, target: root, value: true }
+      - { do: press, target: close }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+
+  - id: handle-press
+    title: A press on the handle moves through the detents and back to the lowest.
+    covers: [handle-without-drag]
+    given: { title: Filters, children: content, defaultOpen: true, detents: [half, full] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, target: handle, value: button }
+      - { expect: accessibleName, target: handle, value: Resize }
+      - { do: press, target: handle }
+      - { expect: event, name: onDetentChange, times: 1, with: { detent: full } }
+      - { do: press, target: handle }
+      - { expect: event, name: onDetentChange, times: 2, with: { detent: half } }
+
+  - id: handle-keys
+    title: Arrow keys on the handle move by one detent and stop at the ends.
+    covers: [handle-keys]
+    given: { title: Filters, children: content, defaultOpen: true, detents: [half, full] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: handle }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onDetentChange, times: 1, with: { detent: full } }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onDetentChange, times: 1 }
+      - { do: keyDown, key: ArrowDown }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onDetentChange, times: 2, with: { detent: half } }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: drag-up
+    title: Dragging the handle up settles at the highest detent.
+    covers: [drag-between-detents]
+    given: { title: Filters, children: content, defaultOpen: true, detents: [half, full] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: drag, target: handle, toward: up, pointer: touch }
+      - { expect: event, name: onDetentChange, times: 1, with: { detent: full } }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: drag-down-closes
+    title: Dragging the handle to the bottom requests closing.
+    covers: [dismiss-respects-dismissible]
+    given: { title: Filters, children: content, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: drag, target: handle, toward: down, pointer: touch }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: not-dismissible
+    title: Nothing closes a sheet that is not dismissible, and it has no close button.
+    covers: [dismiss-respects-dismissible]
+    given: { title: Filters, children: content, defaultOpen: true, dismissible: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: overlay }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: present, target: close, value: false }
+      - { expect: present, target: root, value: true }
+
+  - id: not-dismissible-drag
+    title: A sheet that is not dismissible ignores Escape and returns after a drag down.
+    covers: [dismiss-respects-dismissible]
+    given: { title: Filters, children: content, defaultOpen: true, dismissible: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: keyDown, key: Escape }
+      - { do: drag, target: handle, toward: down, pointer: touch }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: present, target: root, value: true }
+
+  - id: single-detent
+    title: With one detent the handle is not a tab stop.
+    covers: [single-detent]
+    given: { title: Filters, children: content, footer: actions, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: handle, name: hidden, value: true }
+      - { do: focus, target: apply }
+      - { do: tab }
+      - { expect: focused, target: close }
+
+  - id: at-bottom
+    title: The sheet is inside the viewport on a narrow window.
+    covers: [at-the-bottom]
+    given: { title: Filters, children: content, open: true, detents: [half] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: root, relation: inside, of: viewport }
+
+  - id: tokens
+    title: The sheet has its maximum width, shadow and grip from tokens (applies to Figma too).
+    covers: [at-the-bottom]
+    given: { title: Filters, children: content, open: true }
+    steps:
+      - { do: render }
+      - { expect: style, property: maxWidth, value: "{size.sheet.maxWidth}" }
+      - { expect: style, property: shadow, value: "{shadow.xl}" }
+      - { expect: style, target: grip, property: width, value: "{size.sheet.grip.width}" }
+      - { expect: style, target: grip, property: background, value: "{color.border.strong}" }

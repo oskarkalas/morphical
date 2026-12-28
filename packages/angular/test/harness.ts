@@ -383,6 +383,22 @@ export async function mount(
       }
       await stable();
     },
+    // Held longer than the long press threshold (500 ms) without moving. A click after the release is what some browsers send;
+    // a component that took the long press must not take it for a press.
+    async longPress(t: Target, pointer: Pointer = 'touch') {
+      const e = el(t);
+      firePointer('pointerdown', e, pointer);
+      await new Promise((r) => setTimeout(r, 700));
+      firePointer('pointerup', e, pointer);
+      if (e.isConnected) e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...center(e) }));
+      await new Promise((r) => setTimeout(r, 500));
+      await stable();
+    },
+    // The real right button, the browser then asks for a context menu.
+    async secondaryPress(t: Target) {
+      await userEvent.click(el(t), { button: 'right', force: true });
+      await stable();
+    },
     async focus(t: Target) {
       el(t).focus();
       await stable();
@@ -397,9 +413,11 @@ export async function mount(
       await userEvent.tab({ shift });
       await stable();
     },
-    async key(key: string) {
+    async key(key: string, modifiers: ('shift' | 'ctrl' | 'alt' | 'meta')[] = []) {
       const k = key === 'Space' ? '[Space]' : key.length === 1 ? key : `{${key}}`;
-      await userEvent.keyboard(k);
+      const mac = navigator.platform.startsWith('Mac');
+      const held = modifiers.map((m) => ({ shift: 'Shift', ctrl: mac ? 'Meta' : 'Control', alt: 'Alt', meta: 'Meta' })[m]);
+      await userEvent.keyboard(held.map((m) => `{${m}>}`).join('') + k + held.reverse().map((m) => `{/${m}}`).join(''));
       await stable();
     },
     async type(text: string) {

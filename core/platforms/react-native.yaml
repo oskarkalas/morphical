@@ -18,6 +18,7 @@ capabilities:
   scrolling: { support: supported, testable: false, reason: "Without layout, scroll position and visibility in a ScrollView cannot be verified." }
   dragging: { support: supported, testable: false, reason: "Without layout there are no positions to drag between; PanResponder and gesture recognizers cannot be driven against real elements in Jest." }
   fileDrop: { support: unsupported, reason: "React Native has no drop target for files from the operating system; files come only from the picker." }
+  secondaryPointer: { support: unsupported, reason: "React Native reports no press of a secondary button; a context menu opens by a long press." }
 semantics:
   roles:
     button: button

@@ -11,6 +11,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Added
+
+- Specs of eight components (E5), not implemented yet: ChoiceCard (SEL-12), RangeSlider (SEL-14), Rating (SEL-15),
+  ColorSwatch (SEL-19), HoverCard (OVL-03), ContextMenu (OVL-05), BottomSheet (OVL-10) and Lightbox (OVL-11).
+- Scenario action `secondaryPress` with the capability `secondaryPointer`; the React and Angular harness also translate
+  `longPress` and the `modifiers` of `keyDown`, which they ignored before.
+- Tokens `size.hoverCard.maxWidth` and `size.sheet.*`, abstract icons `star` and `starFilled`.
+
 ## [0.6.0] - 2026-12-28
 
 Morphical installs from npm: `npm i -D morphical@0.6.0`. Nineteen new components, 139 in total on React, Angular and

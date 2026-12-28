@@ -1,0 +1,399 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: OVL-11
+name: Lightbox
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Fullscreen preview of one or more pictures on a dark background, with previous and next, a counter and captions.
+description: >
+  For looking at pictures that are small on the page (a product, an attachment, a gallery). The app opens it at a
+  picture and it shows the whole picture, never cropped, on the whole window. More pictures have the buttons previous
+  and next, arrow keys, a swipe and a counter. It is always dark, whatever the mode of the app. It only shows pictures:
+  zoom, video and actions such as download come in later versions; a grid of thumbnails that opens it is ImageGallery
+  (MED-04).
+rationale: >
+  A fullscreen preview takes the page away, so it owes people the contract of a dialog, a visible way out and to know
+  which picture of how many they are looking at. Swiping and arrow keys alone show none of that.
+
+dependsOn:
+  - OVL-07   # Dialog – the contract of a modal window
+  - PRI-16   # Image
+  - ACT-02   # IconButton – previous and next
+  - ACT-09   # CloseButton
+  - TYP-01   # Text – caption, counter
+  - SYS-01   # ThemeProvider – always dark
+  - BHV-02   # ControllableState – open, index
+  - BHV-24   # Gestures – swipe
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    description: The window over the whole viewport, in the dark mode of the brand.
+  bar:
+    role: container
+    description: The row at the top with the counter and the close button.
+  counter:
+    parent: bar
+    role: text
+    composes: TYP-01
+    a11yHidden: true
+    presentWhen: { $state: several }
+    description: The position ("2 / 5").
+  close:
+    parent: bar
+    role: control
+    composes: ACT-09
+    description: Closes the preview. Always there, at the end of the bar.
+    change: fixed
+    rationale: A fullscreen window without a visible way out is a trap.
+  stage:
+    role: container
+    description: The rest of the window with the buttons and the picture.
+  previous:
+    parent: stage
+    role: control
+    composes: ACT-02
+    presentWhen: { $state: several }
+    description: IconButton with chevronLeft, disabled at the first picture.
+  picture:
+    parent: stage
+    role: container
+    composes: PRI-16
+    description: The current picture, whole (fit contain), not larger than its own size.
+  next:
+    parent: stage
+    role: control
+    composes: ACT-02
+    presentWhen: { $state: several }
+    description: IconButton with chevronRight, disabled at the last picture.
+  caption:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: captioned }
+    description: Caption of the current picture under it.
+
+props:
+  items:
+    type: node
+    required: true
+    description: The pictures (LightboxItem), src, alt (required, an empty text is not allowed here) and optionally caption.
+  label:
+    type: string
+    default: null
+    description: Accessible name of the window. Without it the localized "Image preview".
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+  index:
+    type: integer
+    description: Current picture (controlled), from 0.
+    controllable: { defaultProp: defaultIndex, changeEvent: onIndexChange }
+  defaultIndex:
+    type: integer
+    default: 0
+    description: The picture shown first.
+
+events:
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+  onIndexChange:
+    payload: { index: integer }
+    change: fixed
+    description: Another picture is shown. A gallery beneath can scroll its thumbnail into view.
+
+states:
+  several:
+    from: OVL-11
+    priority: 1
+    description: There is more than one picture.
+  captioned:
+    from: OVL-11
+    priority: 2
+    description: The current picture has a caption.
+
+behaviors:
+  - id: BHV-02
+    description: open and index.
+  - id: BHV-24
+    config: { swipe: true, axis: horizontal }
+    description: A swipe on the stage shows the next or the previous picture, by the text direction.
+  - id: BHV-03
+    config: { layer: modal }
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: false }
+  - id: BHV-06
+    config: { contain: true, autoFocus: true, restoreFocus: true }
+  - id: BHV-10
+    config: { present: $open, speed: normal }
+  - id: BHV-11
+    description: Locks page scroll while the preview is open.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      width: fill
+      height: fill
+      transition: "{motion.transition.normal}"
+    bar:
+      direction: horizontal
+      align: center
+      justify: between
+      width: fill
+    counter:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.muted}"
+    stage:
+      direction: horizontal
+      align: center
+      justify: center
+      gap: "{space.inline.md}"
+      width: fill
+      height: fill
+    picture:
+      width: fill
+      height: fill
+    caption:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+      textAlign: center
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [ArrowRight]
+      action: Next picture (previous in right-to-left text).
+    - keys: [ArrowLeft]
+      action: Previous picture (next in right-to-left text).
+    - keys: [Home, End]
+      action: First or last picture.
+    - keys: [Escape]
+      action: Closes the preview and returns focus to the element that opened it.
+    - keys: [Tab, Shift+Tab]
+      action: Cycles only among the buttons.
+  attributes:
+    - name: modal
+      value: true
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A modal dialog named by label. On open focus goes to the close button. The current picture is an image named by its
+    alt, the others are not in the tree; the caption is read after it. The counter is hidden because the announcement
+    says the position. A change of the picture announces the position and the alt text politely ("2 of 5, Harbor at
+    night"). The buttons are named "Previous image" and "Next image" (localized).
+
+fixture:
+  description: >
+    A button that opens the preview and three pictures, "Harbor at night" (test-image-ok, with the caption "Hamburg,
+    2024"), "Lighthouse" (test-image-ok) and "Old map" (test-image-missing). Closing and loading wait 1000 ms.
+  parts:
+    opener: Button on the page.
+    pictures: The three pictures described above.
+    onePicture: Only the picture "Lighthouse".
+
+invariants:
+  - id: modal-dialog
+    rule: The open preview is a named modal dialog over the whole window, and Tab stays among its buttons.
+  - id: focus-in-and-back
+    rule: On open focus goes to the close button, after closing back to the element that opened the preview.
+  - id: always-closable
+    rule: The close button is always present and Escape closes the preview; a press beside the picture does not.
+  - id: current-only
+    rule: The picture is an image named by its alt, and only the current one is in the tree.
+  - id: navigation
+    rule: The buttons, the arrow keys, Home and End change the picture and report its index once.
+  - id: no-wrap
+    rule: At the ends the button in that direction is disabled and nothing wraps around; when a focused button becomes disabled, focus moves to the other one.
+    rationale: Wrapping hides that the end was reached, a lost focus closes the way for the keyboard.
+  - id: single-picture
+    rule: One picture has no previous and next buttons and no counter.
+  - id: change-announced
+    rule: A change announces the position and the alt text politely.
+  - id: whole-picture
+    rule: The picture is never cropped, stretched or enlarged over its own size.
+    verifiedBy: review
+  - id: always-dark
+    rule: The preview uses the brand's dark mode in the light mode of the app too; the high contrast mode stays.
+    verifiedBy: review
+  - id: swipe
+    rule: A horizontal swipe shows the neighbouring picture, a pinch is left to the system.
+    verifiedBy: review
+  - id: controlled-respected
+    rule: A controlled preview only reports open and index and changes only from outside.
+
+mustNot:
+  - Show a picture without an alternative text.
+  - Hide the buttons and leave only the swipe, or hide them after a while.
+  - Close the preview on a press beside the picture.
+  - Load all pictures at once; only the current one and its neighbours.
+  - Put forms or other tasks into the preview.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useModalOverlay + useDialog" }
+    notes: A portal with data-theme dark on the root; the neighbours are preloaded with Image().
+  angular:
+    notes: Reuses the Dialog behaviors and ThemeProvider on the panel.
+  react-native:
+    notes: A full screen Modal inside ThemeProvider mode dark; PanResponder for the swipe, safe area insets.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".fullScreenCover + TabView(.page) + .preferredColorScheme(.dark)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Dialog(usePlatformDefaultWidth = false) + HorizontalPager" }
+  figma:
+    componentSetName: Lightbox
+    unsupportedProps: [label, open, defaultOpen, index, defaultIndex]
+    notes: One frame with the dark mode of the variables set on it, with a placeholder picture.
+
+conformance:
+  - id: open
+    title: The open preview is a named modal dialog with focus on the close button and the first picture.
+    covers: [modal-dialog, focus-in-and-back, current-only]
+    given: { items: pictures, open: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: dialog }
+      - { expect: accessibleName, value: Image preview }
+      - { expect: attribute, name: modal, value: true }
+      - { expect: focused, target: close }
+      - { expect: role, target: picture, value: image }
+      - { expect: accessibleName, target: picture, value: Harbor at night }
+      - { expect: present, target: caption, value: true }
+
+  - id: buttons
+    title: Next shows the next picture and announces it, at the end the button is disabled.
+    covers: [navigation, no-wrap, change-announced]
+    given: { items: pictures, defaultOpen: true, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: next, value: Next image }
+      - { do: press, target: next }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 2 } }
+      - { expect: accessibleName, target: picture, value: Old map }
+      - { expect: announced, text: "3 of 3, Old map", politeness: polite }
+      - { expect: attribute, target: next, name: disabled, value: true }
+
+  - id: focus-at-end
+    title: When the focused button becomes disabled, focus moves to the other one.
+    covers: [no-wrap]
+    given: { items: pictures, defaultOpen: true, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: next }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 2 } }
+      - { expect: focused, target: previous }
+
+  - id: keys
+    title: Arrow keys, Home and End change the picture and stop at the ends.
+    covers: [navigation, no-wrap]
+    given: { items: pictures, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: event, name: onIndexChange, times: 0 }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 1 } }
+      - { do: keyDown, key: End }
+      - { expect: event, name: onIndexChange, times: 2, with: { index: 2 } }
+      - { do: keyDown, key: Home }
+      - { expect: event, name: onIndexChange, times: 3, with: { index: 0 } }
+
+  - id: focus-trap
+    title: Tab stays among the buttons of the preview.
+    covers: [modal-dialog]
+    given: { items: pictures, open: true, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: next }
+      - { do: tab }
+      - { expect: focused, target: close }
+
+  - id: escape-restores
+    title: Escape closes the preview and focus returns to the opener.
+    covers: [always-closable, focus-in-and-back]
+    given: { items: pictures, open: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: opener }
+      - { do: setProps, props: { open: true } }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: setProps, props: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: opener }
+
+  - id: close-button
+    title: The close button closes, a press on the picture does not.
+    covers: [always-closable]
+    given: { items: pictures, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: picture }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: press, target: close }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+
+  - id: single
+    title: One picture has neither buttons nor a counter.
+    covers: [single-picture]
+    given: { items: onePicture, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: previous, value: false }
+      - { expect: present, target: next, value: false }
+      - { expect: present, target: counter, value: false }
+      - { expect: present, target: caption, value: false }
+
+  - id: controlled
+    title: A controlled index changes only from outside.
+    covers: [controlled-respected]
+    given: { items: pictures, open: true, index: 0 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 1 } }
+      - { expect: accessibleName, target: picture, value: Harbor at night }
+      - { do: setProps, props: { index: 1 } }
+      - { expect: accessibleName, target: picture, value: Lighthouse }
+
+  - id: tokens
+    title: The caption and the counter have their typography from tokens (applies to Figma too).
+    given: { items: pictures, open: true }
+    steps:
+      - { do: render }
+      - { expect: style, target: caption, property: typography, value: "{typography.body.md}" }
+      - { expect: style, target: counter, property: typography, value: "{typography.label.md}" }

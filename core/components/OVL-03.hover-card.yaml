@@ -1,0 +1,297 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: OVL-03
+name: HoverCard
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A preview of what a link leads to, shown after a moment of pointing at it or focusing it.
+description: >
+  For a link to a person, an article or a record: the card shows a picture, a name and a few facts without leaving the
+  page. Everything in it is also at the link's destination, so whoever never sees the card (touch, screen readers)
+  misses nothing. It contains nothing to press. A few words about a control are a Tooltip (OVL-02); content to work
+  with, or that is not available elsewhere, is a Popover (OVL-01) opened by a press.
+rationale: >
+  Content that appears on hover is unreachable for many people and in the way of the others. The card is therefore only
+  a shortcut to information that is one press away, waits before opening and can always be dismissed.
+
+dependsOn:
+  - OVL-01   # Popover – the look and position of the panel
+  - BHV-01   # Interactions – hover and focus of the trigger
+  - BHV-04   # Positioning
+  - BHV-05   # DismissableLayer – Escape
+  - BHV-10   # Presence
+  - PRI-10   # Surface
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.hoverCard.width
+  - FND-05   # Radius
+  - FND-07   # Elevation
+  - FND-09   # Motion
+
+anatomy:
+  trigger:
+    parent: none
+    role: slot
+    description: The link (children). Its own behavior does not change.
+  root:
+    role: container
+    composes: PRI-10
+    description: The floating card, the Popover's panel without focus inside.
+  content:
+    role: slot
+    description: The preview.
+
+props:
+  children:
+    type: node
+    required: true
+    description: Trigger, one focusable link that leads to what the card shows.
+  content:
+    type: node
+    required: true
+    description: Texts and pictures. Nothing focusable.
+    change: fixed
+    rationale: The card never takes focus, so a control inside could not be reached by keyboard.
+  delay:
+    type: number
+    default: 700
+    description: Delay in ms before opening, for the pointer and for keyboard focus alike.
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: false
+  side:
+    type: enum
+    values: [top, bottom, start, end]
+    default: bottom
+  align:
+    type: enum
+    values: [start, center, end]
+    default: start
+  disabled:
+    type: boolean
+    default: false
+    description: The card is not shown, the link still works.
+
+events:
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+    description: The card opened or closed. On opening load the content if it is not ready.
+    suppressedWhen: { disabled: true }
+
+behaviors:
+  - id: BHV-01
+    description: Hover and focusVisible on the trigger, hover on the card.
+  - id: BHV-04
+    config: { side: $side, align: $align, offset: sm }
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: true }
+  - id: BHV-10
+    config: { present: $open, speed: fast }
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      shadow: "{shadow.lg}"
+      radius: "{radius.md}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      transition: "{motion.transition.fast}"
+      width: hug
+      maxWidth: "{size.hoverCard.maxWidth}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Escape]
+      action: Closes the card, focus stays on the link.
+    - keys: [Enter]
+      action: Follows the link as usual.
+  attributes:
+    - name: hidden
+      value: true
+  notes: >
+    The card is hidden from screen readers: it repeats what the link leads to, and an announcement on every focused
+    link would be noise. The link must therefore be named well on its own and says nothing about a popup. WCAG 1.4.13:
+    the card stays while the pointer is on the link or on the card, and Escape closes it. It is not shown on touch.
+
+fixture:
+  description: A link as the trigger, a card with a name and a short text, and an element outside.
+  parts:
+    link: Link "Ada Lovelace".
+    preview: Preview content with a name and a text.
+    outside: Focusable element after the link.
+
+invariants:
+  - id: waits
+    rule: The card opens only after the pointer has rested on the link, or the link has kept keyboard focus, for the delay.
+    rationale: Moving across a text full of links must not flash cards.
+  - id: focus-stays
+    rule: Focus never moves into the card; it stays on the link and Tab goes on in the page.
+  - id: dismissible
+    rule: Escape closes the card without moving focus, and it stays closed until the pointer or focus comes again.
+  - id: closes-on-leave
+    rule: The card closes shortly after the pointer leaves both the link and the card, or after the link loses focus.
+  - id: hoverable
+    rule: The card stays open while the pointer moves onto it and rests there.
+    verifiedBy: review
+  - id: never-on-touch
+    rule: Touch never opens the card, a tap follows the link.
+  - id: hidden-from-readers
+    rule: The card is hidden from assistive technologies and the link carries no expanded state.
+  - id: nothing-only-here
+    rule: The card shows nothing that the link's destination does not have, and nothing focusable.
+    verifiedBy: review
+  - id: stays-in-viewport
+    rule: The card stays at the link and inside the viewport.
+
+mustNot:
+  - Put buttons, links or fields in the card.
+  - Show information that is available only in the card.
+  - Open the card without a delay or on a tap.
+  - Move focus into the card.
+  - Use a HoverCard on an element that leads nowhere.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useTooltipTrigger pattern (delay, warm-up) + useOverlayPosition" }
+    notes: Rendered in a portal with aria-hidden. A short grace time lets the pointer cross the gap.
+  angular:
+    notes: Shares the trigger logic with Tooltip.
+  react-native:
+    notes: Only with a pointer (iPad, Android tablet, ChromeOS); on a phone the link stays without a card.
+  swiftui:
+    notes: Only with a pointer, .onHover with a .popover; nothing on iPhone.
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Modifier.hoverable + Popup" }
+  figma:
+    componentSetName: HoverCard
+    unsupportedProps: [delay, open, defaultOpen, side, align, disabled]
+    notes: The panel with a content slot. In the prototype While hovering → Open overlay.
+
+conformance:
+  - id: hover-delay
+    title: The card opens after the delay, not at once, and hidden from screen readers.
+    covers: [waits, hidden-from-readers]
+    given: { children: link, content: preview }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: hover, target: link, pointer: mouse }
+      - { expect: present, target: root, value: false }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: root, value: true }
+      - { expect: attribute, target: root, name: hidden, value: true }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+
+  - id: short-hover
+    title: A pointer that leaves before the delay opens nothing.
+    covers: [waits]
+    given: { children: link, content: preview }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: link, pointer: mouse }
+      - { do: unhover, target: link }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: leave-closes
+    title: Leaving the link closes the card.
+    covers: [closes-on-leave]
+    given: { children: link, content: preview }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: link, pointer: mouse }
+      - { do: wait, ms: 1000 }
+      - { do: unhover, target: link }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { expect: present, target: root, value: false }
+
+  - id: keyboard
+    title: Keyboard focus opens the card after the delay, focus stays on the link and Tab goes on.
+    covers: [waits, focus-stays, closes-on-leave]
+    given: { children: link, content: preview }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: present, target: root, value: false }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: true }
+      - { expect: focused, target: link }
+      - { do: tab }
+      - { expect: focused, target: outside }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: escape
+    title: Escape closes the card and focus stays on the link.
+    covers: [dismissible]
+    given: { children: link, content: preview }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { do: wait, ms: 1000 }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+      - { expect: focused, target: link }
+
+  - id: no-touch
+    title: Touch does not open the card.
+    covers: [never-on-touch]
+    given: { children: link, content: preview }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: link, pointer: touch }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: disabled
+    title: A disabled card is never shown.
+    given: { children: link, content: preview, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: link, pointer: mouse }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: placement
+    title: The card sits below the link and stays in a narrow viewport.
+    covers: [stays-in-viewport]
+    given: { children: link, content: preview, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: root, relation: below, of: link }
+      - { do: resize, width: narrow }
+      - { expect: geometry, target: root, relation: inside, of: viewport }
+
+  - id: tokens
+    title: The card is an overlay surface with a maximum width (applies to Figma too).
+    given: { children: link, content: preview, open: true }
+    steps:
+      - { do: render }
+      - { expect: style, property: shadow, value: "{shadow.lg}" }
+      - { expect: style, property: maxWidth, value: "{size.hoverCard.maxWidth}" }

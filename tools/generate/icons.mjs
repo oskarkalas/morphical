@@ -7,6 +7,7 @@ export const ICONS = {
   check: 'check', close: 'x', chevronDown: 'chevron-down', chevronUp: 'chevron-up', chevronLeft: 'chevron-left',
   chevronRight: 'chevron-right', externalLink: 'external-link', info: 'info', alertCircle: 'circle-exclamation-point',
   alertTriangle: 'triangle-exclamation-point', checkCircle: 'circle-check', minus: 'minus', plus: 'plus', search: 'search', eye: 'eye', eyeOff: 'eye-off', copy: 'copy', inbox: 'inbox', upload: 'upload', file: 'file', ellipsis: 'ellipsis', calendar: 'calendar', menu: 'menu', grip: 'grip-vertical', pencil: 'pencil',
+  star: 'star', starFilled: 'star-filled',
 };
 
 // Icon elements: [[tag, attributes]], tags path, circle, line, rect, polyline, polygon, ellipse (viewBox 24×24, stroke 2, round caps). Read from the vendored
@@ -22,6 +23,8 @@ export function lucideNodes(file) {
   return lucidePackageNodes(file);
 }
 function lucidePackageNodes(file) {
+  // lucide has outlines only: <name>-filled is the same outline filled with the icon color (Rating, SEL-15).
+  if (file.endsWith('-filled')) return lucidePackageNodes(file.slice(0, -'-filled'.length)).map(([t, a]) => [t, { ...a, fill: 'currentColor' }]);
   const src = fs.readFileSync(path.join(ROOT, 'node_modules/lucide-react/dist/esm/icons', `${file}.mjs`), 'utf8');
   const m = src.match(/const __iconData = (\{[\s\S]*?\n\});/);
   if (!m) throw new Error(`Icon ${file} has no readable data in lucide-react.`);

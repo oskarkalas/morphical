@@ -1,0 +1,462 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-14
+name: RangeSlider
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A range chosen with two thumbs on one track, a start and an end that never cross, with keyboard steps and visible values.
+description: >
+  For a from–to filter where the approximate position matters more than the exact number (price, distance, year). It is a
+  Slider (SEL-13) with two thumbs: the filled part lies between them, each thumb has the Slider's keyboard and both
+  report the whole range. A thumb stops at the other one, or minDistance before it; they never swap. A press on the
+  track moves the nearer thumb. Exact limits are two NumberInputs (FRM-10), which an app can show next to it. One value is a Slider.
+  Horizontal only, without marks, like Slider.
+rationale: >
+  Two thumbs on one track are easy to draw and hard to operate: which thumb is this, how far may it go. Fixed names, a
+  fixed order and the limits announced on each thumb answer that the same way everywhere.
+
+dependsOn:
+  - SEL-13   # Slider – look, steps and keyboard of a thumb
+  - BHV-01   # Interactions – press, drag, hover, focus
+  - BHV-02   # ControllableState – value
+  - TYP-04   # Label – the visible label
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-07   # Elevation
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The group, the label row above the control.
+  header:
+    role: container
+    description: The label and the value output in a row.
+  label:
+    parent: header
+    role: text
+    composes: TYP-04
+    description: The visible label, the group's accessible name.
+  output:
+    parent: header
+    role: text
+    presentWhen: { showValue: true }
+    a11yHidden: true
+    description: The range as text ("20 – 80"), at the end of the header.
+  control:
+    role: container
+    description: The pressable area around the track, at least the target size high.
+  track:
+    parent: control
+    role: decoration
+    description: The full value range.
+  range:
+    parent: track
+    role: decoration
+    description: The filled part between the thumbs. Computed at runtime.
+  thumbStart:
+    parent: control
+    role: control
+    description: The handle of the lower value.
+    change: fixed
+    rationale: Each thumb is a slider of its own, with its own name and limits.
+  thumbEnd:
+    parent: control
+    role: control
+    description: The handle of the higher value.
+    change: fixed
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+    rationale: The label names the group and starts the name of each thumb.
+  startLabel:
+    type: string
+    default: null
+    description: Name of the lower thumb after the label. Without it the localized "minimum".
+  endLabel:
+    type: string
+    default: null
+    description: Name of the higher thumb after the label. Without it the localized "maximum".
+  value:
+    type: list
+    items: number
+    description: Controlled range, exactly two numbers, the lower first.
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: list
+    items: number
+    description: Initial range. Without it min and max.
+  min:
+    type: number
+    default: 0
+  max:
+    type: number
+    default: 100
+  step:
+    type: number
+    default: 1
+    description: Both values snap to min plus a whole number of steps.
+  minDistance:
+    type: number
+    default: 0
+    description: Smallest allowed difference between the values, a multiple of step. 0 = both may be equal.
+  showValue:
+    type: boolean
+    default: true
+  valueTexts:
+    type: list
+    items: string
+    default: null
+    description: Texts of the two values (shown and announced), e.g. "$20" and "$80". Without them the numbers in the user's format.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  disabled:
+    type: boolean
+    default: false
+  name:
+    type: string
+    description: Field name in the form, submitted twice, the lower value first (web only).
+
+events:
+  onValueChange:
+    payload: { value: value }
+    change: fixed
+    description: One of the values changed (every step while dragging); both values, the lower first.
+    suppressedWhen: { disabled: true }
+  onValueCommit:
+    payload: { value: value }
+    description: The final range after a drag, a track press or a key press.
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+    description: The pointer is over this thumb.
+  focusVisible:
+    from: BHV-01
+    priority: 15
+  dragging:
+    from: BHV-01
+    priority: 20
+    description: This thumb is held. It lies above the other one.
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focusVisible, dragging]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onValueChange over the pair.
+  - id: BHV-01
+    description: Press and drag on the track and the thumbs, hover, focus.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      gap: "{space.2}"
+      align: stretch
+      width: fill
+    header:
+      direction: horizontal
+      justify: between
+      align: baseline
+      width: fill
+    output:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.muted}"
+    control:
+      height: "{size.target.min}"
+      direction: horizontal
+      align: center
+      width: fill
+    track:
+      height: "{size.track.sm}"
+      radius: "{radius.full}"
+      background: "{color.bg.muted}"
+      width: fill
+    range:
+      height: "{size.track.sm}"
+      radius: "{radius.full}"
+      background: "{color.intent.primary.solid.bg}"
+    thumbStart:
+      width: "{size.icon.$size}"
+      height: "{size.icon.$size}"
+      radius: "{radius.full}"
+      background: "{color.bg.default}"
+      borderColor: "{color.intent.primary.solid.bg}"
+      borderWidth: "{border.width.thick}"
+      shadow: "{shadow.sm}"
+      transition: "{motion.transition.fast}"
+    thumbEnd:
+      width: "{size.icon.$size}"
+      height: "{size.icon.$size}"
+      radius: "{radius.full}"
+      background: "{color.bg.default}"
+      borderColor: "{color.intent.primary.solid.bg}"
+      borderWidth: "{border.width.thick}"
+      shadow: "{shadow.sm}"
+      transition: "{motion.transition.fast}"
+  states:
+    hover:
+      thumbStart: { shadow: "{shadow.md}" }
+      thumbEnd: { shadow: "{shadow.md}" }
+    focusVisible:
+      thumbStart: { focusRing: "{focus.ring.default}" }
+      thumbEnd: { focusRing: "{focus.ring.default}" }
+    dragging:
+      thumbStart: { shadow: "{shadow.md}" }
+      thumbEnd: { shadow: "{shadow.md}" }
+    disabled:
+      root:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowRight, ArrowUp]
+      action: Increases the focused thumb by one step, at most to the other thumb.
+    - keys: [ArrowLeft, ArrowDown]
+      action: Decreases the focused thumb by one step, at most to the other thumb.
+    - keys: [PageUp, PageDown]
+      action: Moves the focused thumb by ten steps.
+    - keys: [Home, End]
+      action: Moves the focused thumb to its lower or upper limit (min, max or the other thumb).
+    - keys: [Tab]
+      action: From the lower thumb to the higher one, then on.
+  attributes:
+    - name: orientation
+      value: horizontal
+      target: thumbStart
+    - name: orientation
+      value: horizontal
+      target: thumbEnd
+    - name: disabled
+      value: true
+      target: thumbStart
+      when: { disabled: true }
+    - name: disabled
+      value: true
+      target: thumbEnd
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The root is a group named by the label. Each thumb is a slider named by the label and its own name ("Price
+    minimum"), because a group is not announced everywhere, and carries valueNow. Its announced limits are the ones it
+    can really reach: the lower thumb ends at the higher value and the other way round. In right-to-left text the lower
+    value is on the right and the horizontal arrows follow. The output text is hidden, the thumbs announce the values.
+
+fixture:
+  description: A range slider and a focusable element before and after it.
+  parts:
+    before: Focusable element before the slider.
+    after: Focusable element after the slider.
+
+invariants:
+  - id: two-named-sliders
+    rule: The root is a group named by the label with two sliders, named by the label and minimum or maximum (or startLabel, endLabel), each with its current value.
+  - id: whole-range-reported
+    rule: Every change reports both values, the lower first, whichever thumb moved.
+  - id: never-cross
+    rule: A thumb stops at the other thumb, or minDistance before it; the thumbs never swap or push each other.
+    rationale: A thumb that changes its meaning while being dragged cannot be followed by ear.
+  - id: keyboard-per-thumb
+    rule: Arrow keys, Page Up, Page Down, Home and End move only the focused thumb, by the Slider's steps, inside its limits.
+  - id: edge-silent
+    rule: A key at a limit changes nothing and fires no event.
+  - id: commit-after-change
+    rule: onValueCommit is called once with the final range after a key press, a track press or the end of a drag.
+  - id: both-stops
+    rule: Both thumbs are tab stops, the lower first.
+  - id: controlled-from-outside
+    rule: A controlled slider only reports onValueChange and moves only when value changes from outside.
+  - id: disabled-inert
+    rule: A disabled slider cannot be changed and both thumbs are skipped in the focus order.
+  - id: nearest-thumb
+    rule: >
+      A press on the track moves the nearer thumb there and focuses it; at the same distance the one on the side of the
+      press. When both thumbs lie on the same value, the direction of the drag decides which one moves.
+    verifiedBy: review
+  - id: range-from-tokens
+    rule: The track is bg.muted and the range between the thumbs primary, both size.track.sm high.
+
+mustNot:
+  - Let the thumbs cross, swap or push each other.
+  - Give both thumbs the same accessible name.
+  - Report only the value that changed.
+  - Leave two thumbs on the same value where neither can be moved away.
+  - Use a RangeSlider where exact limits matter without number fields next to it.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useSlider + two useSliderThumb (react-stately useSliderState with two values)" }
+    notes: Two visually hidden inputs type=range; min and max of each input from the other value.
+  angular:
+    notes: Shares the pointer and key handling with Slider; ControlValueAccessor with the pair.
+  react-native:
+    notes: Two Views with role adjustable and their own accessibilityValue and increment and decrement actions; one PanResponder on the control picks the thumb.
+  swiftui:
+    notes: No system control; two handles with .accessibilityAdjustableAction on one track.
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: RangeSlider }
+  figma:
+    componentSetName: RangeSlider
+    stateAxis: [hover, focusVisible, dragging, disabled]
+    textProps: [label]
+    booleanProps: [showValue]
+    unsupportedProps: [startLabel, endLabel, value, defaultValue, min, max, step, minDistance, valueTexts, name]
+
+conformance:
+  - id: roles-names-values
+    title: A group with two named sliders, by default at min and max.
+    covers: [two-named-sliders]
+    given: { label: Price }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Price }
+      - { expect: role, target: thumbStart, value: slider }
+      - { expect: accessibleName, target: thumbStart, value: Price minimum }
+      - { expect: accessibleName, target: thumbEnd, value: Price maximum }
+      - { expect: attribute, target: thumbStart, name: valueNow, value: 0 }
+      - { expect: attribute, target: thumbEnd, name: valueNow, value: 100 }
+
+  - id: custom-names
+    title: The names of the thumbs can be set.
+    covers: [two-named-sliders]
+    given: { label: Year, startLabel: from, endLabel: to }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: thumbStart, value: Year from }
+      - { expect: accessibleName, target: thumbEnd, value: Year to }
+
+  - id: arrows
+    title: An arrow key moves only the focused thumb and reports the whole range.
+    covers: [whole-range-reported, keyboard-per-thumb, commit-after-change]
+    given: { label: Price, defaultValue: [20, 80] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: thumbEnd }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [20, 79] } }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: [20, 79] } }
+      - { do: focus, target: thumbStart }
+      - { do: keyDown, key: PageUp }
+      - { expect: event, name: onValueChange, times: 2, with: { value: [30, 79] } }
+
+  - id: stops-at-other
+    title: End on the lower thumb stops at the higher value, and a further key does nothing.
+    covers: [never-cross, edge-silent]
+    given: { label: Price, defaultValue: [20, 80] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: thumbStart }
+      - { do: keyDown, key: End }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [80, 80] } }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onValueChange, times: 1 }
+      - { expect: attribute, target: thumbEnd, name: valueNow, value: 80 }
+
+  - id: min-distance
+    title: With minDistance the thumb stops before the other one.
+    covers: [never-cross]
+    given: { label: Price, defaultValue: [20, 80], step: 5, minDistance: 10 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: thumbEnd }
+      - { do: keyDown, key: Home }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [20, 30] } }
+
+  - id: drag-stops
+    title: A thumb dragged past the other one stops there, and the drag commits once.
+    covers: [never-cross, commit-after-change]
+    given: { label: Price, defaultValue: [20, 80] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: thumbEnd, toward: start }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: [20, 20] } }
+      - { expect: attribute, target: thumbStart, name: valueNow, value: 20 }
+
+  - id: tab-order
+    title: Tab goes through the lower and the higher thumb.
+    covers: [both-stops]
+    given: { label: Price }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: thumbStart }
+      - { do: tab }
+      - { expect: focused, target: thumbEnd }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: controlled
+    title: A controlled range moves only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Price, value: [20, 80] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: thumbStart }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [21, 80] } }
+      - { expect: attribute, target: thumbStart, name: valueNow, value: 20 }
+      - { do: setProps, props: { value: [21, 80] } }
+      - { expect: attribute, target: thumbStart, name: valueNow, value: 21 }
+
+  - id: disabled
+    title: Tab skips a disabled range slider.
+    covers: [disabled-inert]
+    given: { label: Price, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: after }
+      - { expect: attribute, target: thumbStart, name: disabled, value: true }
+
+  - id: tokens
+    title: Track, range and thumbs are bound to tokens (applies to Figma too).
+    covers: [range-from-tokens]
+    given: { label: Price, defaultValue: [20, 80], size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: track, property: background, value: "{color.bg.muted}" }
+      - { expect: style, target: range, property: background, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: track, property: height, value: "{size.track.sm}" }
+      - { expect: style, target: thumbEnd, property: width, value: "{size.icon.md}" }

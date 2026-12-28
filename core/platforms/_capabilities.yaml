@@ -38,3 +38,6 @@ dragging:
 pasting:
   description: Text pasted from the clipboard into a field in one step.
   actions: [paste]
+secondaryPointer:
+  description: Press with the secondary button of a pointer (right button, two fingers on a trackpad), which asks for a context menu.
+  actions: [secondaryPress]

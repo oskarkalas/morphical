@@ -1,0 +1,369 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-19
+name: ColorSwatch
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: One color chosen from a set of named swatches, with the name of the chosen color visible.
+description: >
+  For choosing from a few given colors (a product variant, a label color, a theme). The component is the group: a
+  Fieldset (FRM-05) with a legend and round swatches as items, each with a value, a color and a name; an unavailable one
+  is crossed out. The name of the chosen color is shown next to the legend. Any color at all is a ColorPicker (SEL-20,
+  phase 3), which uses this component for its presets. A color that is only information is a drawing of the app.
+rationale: >
+  A color says nothing to people who do not see it or cannot tell it from the next one, so every swatch has a name, the
+  chosen name is always written out and the choice is marked by a ring, not by the color itself.
+
+dependsOn:
+  - PRI-12   # Pressable – each swatch
+  - FRM-05   # Fieldset – legend, helper text, group error
+  - BHV-02   # ControllableState – value
+  - BHV-07   # RovingFocus – one tab stop, arrow keys
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-05
+    description: The Fieldset with the legend, the swatches, the group error and the helper text.
+    change: fixed
+    rationale: The fieldset gives the group its name.
+  selectedName:
+    role: text
+    a11yHidden: true
+    presentWhen: { showName: true }
+    description: Name of the chosen color, in the fieldset's content above the swatches. Empty space is kept when nothing is chosen.
+  options:
+    role: container
+    description: The swatches in a wrapping row.
+  item:
+    parent: options
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: One swatch with the ring of the chosen one around it, the press target.
+    change: fixed
+    rationale: The item carries the radio role and the name of the color.
+  swatch:
+    parent: item
+    role: decoration
+    description: The round area filled with the item's color, data of the app and not a token.
+  strike:
+    parent: swatch
+    role: decoration
+    presentWhen: { $state: disabled }
+    description: A diagonal line over an unavailable color.
+
+props:
+  legend:
+    type: string
+    required: true
+    change: fixed
+    rationale: The legend is the group's accessible name.
+  children:
+    type: node
+    required: true
+    description: >
+      The items (ColorSwatchItem): value, color (a hex value #RRGGBB, or #RRGGBBAA), label (the name of the color,
+      required) and optionally disabled (unavailable).
+  value:
+    type: string
+    description: Value of the chosen color (controlled). null = nothing chosen yet.
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: string
+    description: Initially chosen value. Without it nothing is chosen.
+  showName:
+    type: boolean
+    default: true
+    description: Shows the name of the chosen color above the swatches. Turn it off only when the app writes the name elsewhere.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+    description: Disables the whole group.
+  name:
+    type: string
+    description: Field name in the form (web only).
+
+events:
+  onValueChange:
+    payload: { value: value }
+    change: fixed
+    description: Another color was chosen.
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  checked:
+    from: BHV-02
+    priority: 30
+    change: fixed
+    description: The item's value is the chosen value.
+  disabled:
+    from: PRI-12
+    priority: 40
+    suppresses: [hover, focusVisible]
+    description: The color is unavailable, or the group is disabled.
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onValueChange.
+  - id: BHV-07
+    config: { orientation: both, loop: true }
+    description: As in RadioGroup, arrows move among the available colors and choose.
+
+visual:
+  base:
+    selectedName:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.muted}"
+    options:
+      direction: horizontal
+      gap: "{space.inline.md}"
+      wrap: wrap
+      align: center
+      width: fill
+    item:
+      width: "{size.control.$size.height}"
+      height: "{size.control.$size.height}"
+      paddingX: "{space.1}"
+      paddingY: "{space.1}"
+      radius: "{radius.full}"
+      borderColor: none
+      borderWidth: "{border.width.thick}"
+      transition: "{motion.transition.fast}"
+    swatch:
+      width: fill
+      height: fill
+      radius: "{radius.full}"
+      borderColor: "{color.border.strong}"
+      borderWidth: "{border.width.thin}"
+    strike:
+      width: fill
+      height: "{border.width.thick}"
+      background: "{color.fg.default}"
+  states:
+    hover:
+      item:
+        borderColor: "{color.border.default}"
+    focusVisible:
+      item:
+        focusRing: "{focus.ring.default}"
+    checked:
+      item:
+        borderColor: "{color.intent.primary.solid.bg}"
+    disabled:
+      item:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: radioGroup
+  accessibleName:
+    required: true
+    sources: [legend]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowDown, ArrowRight]
+      action: Moves to the next available color and chooses it (from the last to the first).
+    - keys: [ArrowUp, ArrowLeft]
+      action: Moves to the previous available color and chooses it (from the first to the last).
+    - keys: [Space]
+      action: Chooses the focused color when none is chosen yet.
+  attributes:
+    - name: checked
+      value: true
+      target: item
+      when: { $state: checked }
+    - name: disabled
+      value: true
+      target: item
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The contract of RadioGroup: a radioGroup named by the legend, each swatch a radio named by its color name, one tab
+    stop. The written name of the chosen color is hidden, the checked radio already announces it. A pointer shows the
+    name of a swatch in the system tooltip where there is one.
+
+fixture:
+  description: Three swatches, a focusable element before the group and one after it.
+  parts:
+    items: Swatches "Forest green" (forest, #2F6B3C), "White" (white, #FFFFFF, disabled) and "Navy" (navy, #1F2A5A).
+    itemA: Swatch "Forest green" (forest).
+    itemB: Swatch "White" (white), disabled.
+    itemC: Swatch "Navy" (navy).
+    before: Focusable element before the group.
+    after: Focusable element after the group.
+
+invariants:
+  - id: named-radios
+    rule: The group is a radioGroup named by the legend and every swatch a radio named by its color name.
+  - id: press-chooses
+    rule: A press chooses the color and replaces the previous one, reported once; a press on the chosen one changes nothing.
+  - id: arrows-choose
+    rule: The group is one tab stop, arrow keys move to the next available color and choose it.
+  - id: name-visible
+    rule: With showName the name of the chosen color is visible as text.
+  - id: ring-marks-choice
+    rule: The chosen swatch has a primary ring separated from the color, so the mark does not depend on contrast with that color.
+  - id: edge-always-visible
+    rule: Every swatch has a border.strong edge, so a color close to the background stays visible.
+  - id: controlled-from-outside
+    rule: A controlled group only reports onValueChange and changes only when value changes from outside.
+  - id: unavailable
+    rule: An unavailable color is crossed out, exposed as disabled and cannot be chosen.
+
+mustNot:
+  - Accept a swatch without a name, or name it by its hex value.
+  - Draw the mark of the chosen color on top of the color.
+  - Bind the color of a swatch to a token or adjust it to the theme; it is data.
+  - Show unavailability by opacity alone.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useRadioGroup + useRadio" }
+    element: fieldset
+    notes: The color as an inline style with forced-color-adjust none; title with the color name.
+  angular:
+    notes: Items read the group through DI; ControlValueAccessor on the group.
+  react-native:
+    notes: Pressables with role radio; the color in the style.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Buttons with Circle().fill(color) and .accessibilityAddTraits(.isSelected)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "FlowRow with Modifier.selectableGroup(), Modifier.selectable (Role.RadioButton)" }
+  figma:
+    componentSetName: ColorSwatch
+    stateAxis: [hover, focusVisible, checked, disabled]
+    textProps: [legend, description, errorMessage]
+    booleanProps: [showName, required]
+    unsupportedProps: [value, defaultValue, invalid, name]
+    notes: A ColorSwatchItem component set (size, state) whose fill the designer overrides, and a ColorSwatch with instances inside the Fieldset structure.
+
+conformance:
+  - id: roles
+    title: The group is a radioGroup with radios named by their colors.
+    covers: [named-radios]
+    given: { legend: Color, children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: radioGroup }
+      - { expect: accessibleName, value: Color }
+      - { expect: role, target: itemA, value: radio }
+      - { expect: accessibleName, target: itemA, value: Forest green }
+      - { expect: attribute, target: itemA, name: checked, value: false }
+
+  - id: press
+    title: A press chooses the color, a press on the chosen one changes nothing.
+    covers: [press-chooses]
+    given: { legend: Color, children: items, defaultValue: forest }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: itemC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: navy } }
+      - { expect: attribute, target: itemC, name: checked, value: true }
+      - { expect: attribute, target: itemA, name: checked, value: false }
+      - { do: press, target: itemC }
+      - { expect: event, name: onValueChange, times: 1 }
+
+  - id: arrows
+    title: One tab stop; an arrow key skips the unavailable color.
+    covers: [arrows-choose, unavailable]
+    given: { legend: Color, children: items, defaultValue: forest }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: itemA }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: itemC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: navy } }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: unavailable
+    title: An unavailable color cannot be chosen.
+    covers: [unavailable]
+    given: { legend: Color, children: items }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: itemB }
+      - { expect: event, name: onValueChange, times: 0 }
+      - { expect: attribute, target: itemB, name: disabled, value: true }
+
+  - id: name-shown
+    title: The name of the chosen color is shown unless showName is off.
+    covers: [name-visible]
+    given: { legend: Color, children: items, defaultValue: navy }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: visible, target: selectedName, value: true }
+      - { do: setProps, props: { showName: false } }
+      - { expect: present, target: selectedName, value: false }
+
+  - id: controlled
+    title: A controlled group changes only from outside.
+    covers: [controlled-from-outside]
+    given: { legend: Color, children: items, value: forest }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: itemC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: navy } }
+      - { expect: attribute, target: itemA, name: checked, value: true }
+      - { do: setProps, props: { value: navy } }
+      - { expect: attribute, target: itemC, name: checked, value: true }
+
+  - id: tokens
+    title: The chosen swatch has the primary ring and every color a visible edge (applies to Figma too).
+    covers: [ring-marks-choice, edge-always-visible]
+    given: { legend: Color, children: items, defaultValue: forest }
+    steps:
+      - { do: render }
+      - { expect: style, target: item, property: borderColor, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: swatch, property: borderColor, value: "{color.border.strong}" }
+      - { expect: style, target: item, property: width, value: "{size.control.md.height}" }

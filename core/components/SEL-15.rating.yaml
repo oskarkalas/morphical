@@ -1,0 +1,394 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-15
+name: Rating
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A rating in stars, chosen in whole stars or shown read-only with halves.
+description: >
+  For rating something (a product, a delivery) and for showing an average. As an input it is a group of radios, one per
+  star, and only whole stars can be chosen. Read-only it is one image with a text such as "4.5 out of 5 stars" and
+  rounds the drawing to half a star. The number of reviews next to it is a separate text. A scale with a meaning per
+  step ("Disagree" to "Agree") is a RadioGroup (SEL-03) or a SegmentedControl (SEL-10).
+rationale: >
+  Stars mean two different things, a question and a fact. As a question they need the radio contract, as a fact one
+  sentence; five focusable images or a slider of halves serve neither.
+
+dependsOn:
+  - PRI-15   # Icon – star, starFilled
+  - PRI-12   # Pressable – each star of the input
+  - BHV-02   # ControllableState – value
+  - BHV-07   # RovingFocus – one tab stop, arrow keys
+  - TYP-04   # Label – the visible label
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The label above the row of stars. It carries the role and the name.
+  label:
+    role: text
+    composes: TYP-04
+    presentWhen: { hideLabel: false }
+    description: The visible label.
+  row:
+    role: container
+    description: The stars and the value text.
+  star:
+    parent: row
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: One star. As an input a radio; read-only a drawing without a role.
+  empty:
+    parent: star
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    description: Icon star, the outline, always drawn.
+  fill:
+    parent: star
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { $state: [filled, half] }
+    description: Icon starFilled over the outline; in the state half only its first half (from the start of the line) is visible.
+  valueText:
+    parent: row
+    role: text
+    a11yHidden: true
+    presentWhen: { showValue: true }
+    description: The value as a number in the user's format, one decimal place at most.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+    rationale: The label is the accessible name; stars alone do not say what is rated.
+  hideLabel:
+    type: boolean
+    default: false
+    description: Keeps the label as the accessible name only (a rating in a product card).
+  value:
+    type: number
+    description: Controlled value, 0 to max; 0 = not rated.
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: number
+    default: 0
+  max:
+    type: integer
+    default: 5
+    description: Number of stars, 3 to 10.
+  readOnly:
+    type: boolean
+    default: false
+    description: Shows the value, halves included. Not focusable.
+    change: fixed
+    rationale: The two forms have different roles.
+  clearable:
+    type: boolean
+    default: false
+    description: Choosing the chosen star again returns to 0.
+  showValue:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  disabled:
+    type: boolean
+    default: false
+  name:
+    type: string
+    description: Field name in the form (web only).
+
+events:
+  onValueChange:
+    payload: { value: number }
+    change: fixed
+    description: Another whole number of stars was chosen, or 0 when cleared.
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [size]
+
+states:
+  filled:
+    from: SEL-15
+    priority: 5
+    description: The star is within the value, or within the previewed value while a pointer is over the stars.
+  half:
+    from: SEL-15
+    priority: 6
+    description: Read-only, the value rounded to halves ends in the middle of this star.
+  hover:
+    from: PRI-12
+    priority: 10
+    description: The stars up to this one are drawn filled as a preview.
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focusVisible]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onValueChange.
+  - id: BHV-07
+    config: { orientation: both, loop: false }
+    description: One tab stop, the chosen star or the first one. Arrows move and choose; at the ends they stop, a scale does not wrap.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      gap: "{space.1}"
+      align: start
+      width: hug
+    row:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+    star:
+      width: "{size.icon.$size}"
+      height: "{size.icon.$size}"
+      radius: "{radius.sm}"
+    empty:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.border.strong}"
+    fill:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.intent.primary.solid.bg}"
+    valueText:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+  states:
+    focusVisible:
+      star:
+        focusRing: "{focus.ring.default}"
+    disabled:
+      root:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: radioGroup
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowRight, ArrowUp]
+      action: Moves to the next star and chooses it.
+    - keys: [ArrowLeft, ArrowDown]
+      action: Moves to the previous star and chooses it.
+    - keys: [Space]
+      action: Chooses the focused star; with clearable on the chosen one clears the value.
+  attributes:
+    - name: disabled
+      value: true
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    As an input the root is a radioGroup named by the label and each star a radio named "1 star", "2 stars" (localized
+    with the plural), only the star equal to the value is checked. Read-only the root is one image named by the label and
+    the exact value ("Average rating, 4.3 out of 5 stars"), without focus and without the stars in the tree. The press
+    area of a small star reaches the minimum target size.
+
+fixture:
+  description: A rating with a focusable element before and after it.
+  parts:
+    star1: The first star.
+    star3: The third star.
+    star4: The fourth star.
+    star5: The fifth star.
+    before: Focusable element before the rating.
+    after: Focusable element after the rating.
+
+invariants:
+  - id: input-is-radios
+    rule: As an input it is a radioGroup named by the label with one radio per star, named by its number of stars.
+  - id: read-only-is-image
+    rule: Read-only it is one image named by the label and the exact value out of max, and nothing in it is focusable.
+  - id: whole-stars-chosen
+    rule: Choosing a star reports its whole number once; choosing the chosen star again changes nothing unless clearable, then it reports 0.
+  - id: arrows-choose
+    rule: The input is one tab stop, arrow keys move by one star and choose it, and stop at the ends.
+  - id: halves-read-only
+    rule: Read-only the drawing is rounded to the nearest half star, while the name says the exact value.
+  - id: filled-by-shape
+    rule: A counted star is a filled shape and an uncounted one an outline, so they differ without color.
+  - id: controlled-from-outside
+    rule: A controlled rating only reports onValueChange and changes only when value changes from outside.
+  - id: disabled-inert
+    rule: A disabled rating cannot be changed and is skipped in the focus order.
+  - id: preview-only-pointer
+    rule: Pointing at a star only previews it, nothing is reported before the press; touch shows no preview.
+
+mustNot:
+  - Offer choosing half stars.
+  - Expose a read-only rating as disabled radios.
+  - Show the value by the color of the stars alone.
+  - Treat a value of 0 as a rating of zero stars; it means not rated.
+  - Report the previewed star.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useRadioGroup + useRadio" }
+    notes: Read-only role img with aria-label. Half star through a clipped wrapper, mirrored in RTL.
+  angular:
+    notes: ControlValueAccessor on the input form.
+  react-native:
+    notes: Stars are Pressables with role radio, hitSlop up to the target size; read-only one accessible View with role img.
+  swiftui:
+    notes: "Symbols star and star.fill; read-only .accessibilityElement(children: .ignore) with the label."
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Row with Modifier.selectableGroup(), each star Modifier.selectable (Role.RadioButton)" }
+  figma:
+    componentSetName: Rating
+    stateAxis: [focusVisible, disabled]
+    textProps: [label]
+    booleanProps: [showValue, hideLabel]
+    unsupportedProps: [value, defaultValue, max, readOnly, clearable, name]
+    notes: A RatingStar component set (size; empty, half, filled) and a Rating with five instances.
+
+conformance:
+  - id: input-roles
+    title: The input is a radioGroup with a named radio per star.
+    covers: [input-is-radios]
+    given: { label: Your rating, defaultValue: 3 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: radioGroup }
+      - { expect: accessibleName, value: Your rating }
+      - { expect: role, target: star1, value: radio }
+      - { expect: accessibleName, target: star1, value: 1 star }
+      - { expect: accessibleName, target: star3, value: 3 stars }
+      - { expect: attribute, target: star3, name: checked, value: true }
+      - { expect: attribute, target: star1, name: checked, value: false }
+
+  - id: press
+    title: A press chooses a star, a second press on it changes nothing.
+    covers: [whole-stars-chosen]
+    given: { label: Your rating }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: star4 }
+      - { expect: event, name: onValueChange, times: 1, with: { value: 4 } }
+      - { expect: state, target: star1, name: filled, active: true }
+      - { expect: state, target: star5, name: filled, active: false }
+      - { do: press, target: star4 }
+      - { expect: event, name: onValueChange, times: 1 }
+
+  - id: clearable
+    title: With clearable a press on the chosen star returns to not rated.
+    covers: [whole-stars-chosen]
+    given: { label: Your rating, defaultValue: 4, clearable: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: star4 }
+      - { expect: event, name: onValueChange, times: 1, with: { value: 0 } }
+      - { expect: state, target: star1, name: filled, active: false }
+
+  - id: arrows
+    title: Arrow keys choose the next star and stop at the last one.
+    covers: [arrows-choose]
+    given: { label: Your rating, defaultValue: 4 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: star4 }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: star5 }
+      - { expect: event, name: onValueChange, times: 1, with: { value: 5 } }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onValueChange, times: 1 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: read-only
+    title: Read-only is one image with the exact value, drawn in halves and not focusable.
+    covers: [read-only-is-image, halves-read-only]
+    given: { label: Average rating, value: 3.4, readOnly: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, value: image }
+      - { expect: accessibleName, value: "Average rating, 3.4 out of 5 stars" }
+      - { expect: state, target: star3, name: filled, active: true }
+      - { expect: state, target: star4, name: half, active: true }
+      - { expect: state, target: star5, name: filled, active: false }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: hover-preview
+    title: Pointing at a star previews it without a change.
+    covers: [preview-only-pointer]
+    given: { label: Your rating, defaultValue: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: star4, pointer: mouse }
+      - { expect: state, target: star3, name: filled, active: true }
+      - { expect: event, name: onValueChange, times: 0 }
+      - { do: unhover, target: star4 }
+      - { expect: state, target: star3, name: filled, active: false }
+
+  - id: controlled
+    title: A controlled rating changes only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Your rating, value: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: star3 }
+      - { expect: event, name: onValueChange, times: 1, with: { value: 3 } }
+      - { expect: attribute, target: star1, name: checked, value: true }
+      - { do: setProps, props: { value: 3 } }
+      - { expect: attribute, target: star3, name: checked, value: true }
+
+  - id: disabled
+    title: A disabled rating cannot be changed and Tab skips it.
+    covers: [disabled-inert]
+    given: { label: Your rating, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: star3 }
+      - { expect: event, name: onValueChange, times: 0 }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: A counted star is a filled primary icon, the outline is border strong (applies to Figma too).
+    covers: [filled-by-shape]
+    given: { label: Your rating, defaultValue: 3, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: empty, property: foreground, value: "{color.border.strong}" }
+      - { expect: style, target: fill, property: foreground, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: star, property: width, value: "{size.icon.md}" }

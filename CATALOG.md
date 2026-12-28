@@ -170,14 +170,14 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | SEL-09 | Combobox / Autocomplete | Input with filtered suggestions, async data | FRM-06, OVL-01, SEL-08 | 1 | ☑ |
 | SEL-10 | SegmentedControl | Switching between several options | ACT-05 | 1 | ☑ |
 | SEL-11 | FilterChip / Chip (filter/choice) | Selectable chip for filters | PRI-12, BHV-02, PRI-15 | 1 | ☑ |
-| SEL-12 | ChoiceCard | Card as radio/checkbox (plans, options) | DAT-06, SEL-01, SEL-03 | 2 | ☐ |
+| SEL-12 | ChoiceCard | Choice drawn as cards, one or several (plans, options) | DAT-06, SEL-01, SEL-03 | 2 | ◐ |
 | SEL-13 | Slider | Value selection with a slider | BHV-01, BHV-02, TYP-04 | 1 | ☑ |
-| SEL-14 | RangeSlider | Range selection with two thumbs | SEL-13 | 2 | ☐ |
-| SEL-15 | Rating | Star rating (also read-only, halves) | PRI-15, BHV-07 | 2 | ☐ |
+| SEL-14 | RangeSlider | Range selection with two thumbs | SEL-13 | 2 | ◐ |
+| SEL-15 | Rating | Star rating, read-only with halves | PRI-15, BHV-07 | 2 | ◐ |
 | SEL-16 | TreeSelect | Selection from a hierarchy | SEL-05, DAT-12 | 3 | ☐ |
 | SEL-17 | Cascader | Step-by-step selection across levels | OVL-01, SEL-08 | 3 | ☐ |
 | SEL-18 | TransferList | Moving items between two lists | SEL-08, ACT-01 | 3 | ☐ |
-| SEL-19 | ColorSwatch | Color swatch (selectable) | PRI-12 | 2 | ☐ |
+| SEL-19 | ColorSwatch | One color of a set of named swatches | PRI-12 | 2 | ◐ |
 | SEL-20 | ColorPicker | Color picker (area, hue, alpha, format) | SEL-13, FRM-06, SEL-19, OVL-01 | 3 | ☐ |
 | SEL-21 | EmojiPicker | Emoji picker with search and categories | OVL-01, FRM-11, NAV-05 | 3 | ☐ |
 | SEL-22 | IconPicker | Icon picker from the set | OVL-01, FRM-11, PRI-15 | 3 | ☐ |
@@ -231,15 +231,15 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 |---|---|---|---|---|---|
 | OVL-01 | Popover | Floating panel anchored to an element | BHV-04, BHV-05, BHV-06, BHV-10, PRI-10, FND-01, FND-03, FND-05, FND-07, FND-09 | MVP | ☑ |
 | OVL-02 | Tooltip | Short description on hover/focus, delay | BHV-01, BHV-04, BHV-05, BHV-10, FND-01, FND-02, FND-03, FND-05, FND-07, FND-09 | MVP | ☑ |
-| OVL-03 | HoverCard | Content preview on hover (profile, link) | OVL-01 | 2 | ☐ |
+| OVL-03 | HoverCard | Content preview on hover (profile, link) | OVL-01 | 2 | ◐ |
 | OVL-04 | Menu / DropdownMenu | Action menu: items, groups, checkbox/radio items, submenu | OVL-01, PRI-07, PRI-15, BHV-07, BHV-08, BHV-09 | 1 | ☑ |
-| OVL-05 | ContextMenu | Right-click / long-press menu | OVL-04 | 2 | ☐ |
+| OVL-05 | ContextMenu | Right-click / long-press menu | OVL-04 | 2 | ◐ |
 | OVL-06 | Overlay / Backdrop | Background dimming (scrim) | BHV-10, FND-01, FND-08, FND-09 | MVP | ☑ |
 | OVL-07 | Dialog / Modal | Modal window: header, body, footer, sizes | OVL-06, BHV-03, BHV-05, BHV-06, BHV-10, BHV-11, ACT-09, PRI-10, TYP-01, TYP-02, FND-01, FND-03, FND-04, FND-05, FND-07, FND-09 | MVP | ☑ |
 | OVL-08 | AlertDialog | Confirmation dialog with a required choice | OVL-07, ACT-01 | 1 | ☑ |
 | OVL-09 | Drawer / Sheet | Panel sliding in from an edge | OVL-06, PRI-17, BHV-06, BHV-11, ACT-09 | 1 | ☑ |
-| OVL-10 | BottomSheet | Bottom sheet with detents and gestures (mobile) | OVL-09, BHV-24 | 2 | ☐ |
-| OVL-11 | Lightbox | Fullscreen media preview with navigation | OVL-07, PRI-16 | 2 | ☐ |
+| OVL-10 | BottomSheet | Bottom sheet with detents and gestures (mobile) | OVL-09, BHV-24 | 2 | ◐ |
+| OVL-11 | Lightbox | Fullscreen media preview with navigation | OVL-07, PRI-16 | 2 | ◐ |
 | OVL-12 | Tour / Spotlight | Product tour with step-by-step highlighting | OVL-01, OVL-06, NAV-08 | 3 | ☐ |
 | OVL-13 | Coachmark | One-time hint for an element | OVL-01 | 3 | ☐ |
 | OVL-14 | FullscreenView | Fullscreen mode for content | OVL-07 | 3 | ☐ |

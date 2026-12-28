@@ -255,6 +255,18 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 80, md: 100, lg: 140 } }
 
+  # Maximum width of a HoverCard (OVL-03). Independent of density.
+  - type: dimension
+    set:
+      size.hoverCard.maxWidth: { fn: grid, units: 80 }
+
+  # BottomSheet (OVL-10): maximum width on a wide window and the grip of its handle. Independent of density.
+  - type: dimension
+    set:
+      size.sheet.maxWidth: { fn: grid, units: 160 }
+      size.sheet.grip.width: { fn: grid, units: 10 }
+      size.sheet.grip.height: { fn: grid, units: 1 }
+
   # App frame (D10): TopBar height (NAV-01), the width of a permanent SideNav (NAV-02) and the BottomNav height
   # (NAV-04, without the system safe area inset). Independent of density.
   - type: dimension

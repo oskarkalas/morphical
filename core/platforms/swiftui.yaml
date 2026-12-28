@@ -13,6 +13,7 @@ capabilities:
   announcements: { support: supported, testable: false, reason: "XCUITest does not read VoiceOver announcements." }
   fileDrop: { support: supported, testable: false, reason: "iPadOS accepts dropped files (.onDrop / .dropDestination), XCUITest cannot drag from another app." }
   pasting: { support: supported, testable: false, reason: "Not translated yet, catch-up in block S (target paused since 2026-12-14)." }
+  secondaryPointer: { support: supported, testable: false, reason: "Not translated yet, catch-up in block S (target paused since 2026-12-14)." }
   filePicker: { support: supported, testable: false, reason: "XCUITest cannot drive the system document picker (.fileImporter)." }
 semantics:
   roles:

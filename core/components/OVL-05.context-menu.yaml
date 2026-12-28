@@ -1,0 +1,282 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: OVL-05
+name: ContextMenu
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A menu of actions for an area, opened at the pointer by a secondary press, by a long press or from the keyboard.
+description: >
+  A faster way to the actions of a thing on screen (a file, a row, a picture) for people who know it. The panel and the
+  items are those of a Menu (OVL-04) with actions only; what differs is how it opens and where: at the pointer, at the
+  finger, or at the focused element. Because nothing shows that it exists, the same actions must also be reachable
+  visibly, usually from a MenuButton (ACT-07) on the item. Submenus and destructive styling come together with Menu.
+rationale: >
+  A context menu replaces something the system does by itself, so it has to work with every way the system offers it
+  (right button, long press, menu key) and must never be the only way to an action.
+
+dependsOn:
+  - OVL-04   # Menu – the panel, the items and their keyboard
+  - BHV-01   # Interactions – long press
+  - BHV-04   # Positioning – at a point
+  - BHV-05   # DismissableLayer
+  - FND-07   # Elevation
+
+anatomy:
+  area:
+    parent: none
+    role: slot
+    description: The area the menu belongs to (children). It gets no role, no name and no tab stop of its own.
+    change: fixed
+    rationale: The area is the app's content, the menu only listens on it.
+  root:
+    role: container
+    composes: OVL-04
+    description: The menu panel at the point of the press, with the Menu's items.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The area. Something in it must be focusable, otherwise the keyboard cannot open the menu.
+  items:
+    type: node
+    required: true
+    description: The items, sections and separators of a Menu (OVL-04).
+  label:
+    type: string
+    required: true
+    description: Accessible name of the menu, what the actions apply to ("Actions for photo.jpg").
+    change: fixed
+    rationale: There is no trigger to name the menu.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  disabled:
+    type: boolean
+    default: false
+    description: The menu does not open and the system's own menu is available again.
+
+events:
+  onAction:
+    payload: { key: key }
+    change: fixed
+    description: An item was activated.
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+    description: The menu opened or closed. The app marks what the menu applies to while it is open (a selected row).
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [size]
+
+behaviors:
+  - id: BHV-01
+    description: Long press with a touch on the area.
+  - id: BHV-04
+    config: { side: bottom, align: start, offset: none }
+    description: The anchor is the point of the press; from the keyboard the focused element.
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: true }
+
+visual:
+  base:
+    root:
+      shadow: "{shadow.lg}"
+
+a11y:
+  role: menu
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Shift+F10, ContextMenu]
+      action: In the area, opens the menu at the focused element with focus on the first enabled item.
+    - keys: [ArrowDown, ArrowUp, Home, End, "letter"]
+      action: In the menu as in Menu.
+    - keys: [Enter, Space]
+      action: Activates the item and closes the menu.
+    - keys: [Escape, Tab]
+      action: Closes the menu and returns focus where it was.
+  notes: >
+    The panel is a menu named by label, with menuItem items, and focus moves to its first enabled item. After closing
+    focus returns to the element that had it before. The area does not announce that it has a menu, that is why the
+    actions have a visible way too; on touch screen readers the area's focusable element offers opening the menu as a
+    custom action.
+
+fixture:
+  description: >
+    An area with a focusable card, the menu items Open (key open), Rename (key rename, disabled) and Delete (key
+    delete), and a focusable element after the area. Closing waits 1000 ms for the exit transition.
+  parts:
+    card: The area with a focusable card "photo.jpg".
+    items: The menu items described above.
+    itemOpen: Item Open, the first.
+    itemRename: Item Rename, disabled.
+    itemDelete: Item Delete, the last.
+    outside: Focusable element after the area.
+
+invariants:
+  - id: opens-every-way
+    rule: A secondary press, a long touch, Shift+F10 and the menu key open the menu; an ordinary press does not.
+  - id: named-menu
+    rule: The panel is a menu named by label with menuItem items, and opening moves focus to the first enabled one.
+  - id: at-the-pointer
+    rule: The menu opens with its corner at the point of the press, or at the focused element from the keyboard, flipped where there is no room.
+    verifiedBy: review
+  - id: inside-viewport
+    rule: The menu never leaves the viewport.
+  - id: action-once
+    rule: Activating an item fires onAction once, closes the menu and returns focus where it was.
+  - id: long-press-does-not-press
+    rule: Releasing the finger after a long press activates neither the element beneath nor an item of the menu.
+  - id: dismiss
+    rule: Escape and a press outside close the menu without an action.
+  - id: replaces-system-menu
+    rule: The system's menu does not appear with it; with disabled, and in text fields and on selected text inside the area, the system's menu stays.
+    verifiedBy: review
+  - id: second-press-moves
+    rule: A secondary press elsewhere in the area moves the open menu there.
+    verifiedBy: review
+  - id: never-the-only-way
+    rule: Every action of the menu is also available visibly elsewhere.
+    verifiedBy: review
+
+mustNot:
+  - Offer an action only in a context menu.
+  - Make the whole area a tab stop or a button.
+  - Take the system menu away from text fields and selected text.
+  - Open the menu on an ordinary press or on hover.
+  - Put form choices or navigation in it.
+
+platforms:
+  react:
+    notes: >
+      The contextmenu event with a virtual anchor at clientX and clientY; iOS Safari fires none, so the long press of
+      Interactions opens it there. Shift+F10 is handled as a key, macOS has no system shortcut for it.
+  angular:
+    notes: The same events on the host of the area; the panel and items reuse the directives of Menu.
+  react-native:
+    notes: onLongPress opens the Menu's panel at the touch; accessibilityActions with longpress on the focusable element.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".contextMenu { Button } on the area" }
+    unsupportedProps: [size, label]
+    notes: The system draws the menu and a preview of the area.
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "Modifier.combinedClickable(onLongClick) + DropdownMenu with an offset" }
+  figma:
+    componentSetName: ContextMenu
+    unsupportedProps: [label, disabled]
+    notes: The panel is an instance of Menu. In the prototype Mouse right click → Open overlay.
+
+conformance:
+  - id: secondary-press
+    title: A secondary press opens a named menu with focus on the first item, an ordinary press does not.
+    covers: [opens-every-way, named-menu]
+    given: { children: card, items: items, label: Actions for photo.jpg }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: card }
+      - { expect: present, target: root, value: false }
+      - { do: secondaryPress, target: card }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: role, target: root, value: menu }
+      - { expect: accessibleName, target: root, value: Actions for photo.jpg }
+      - { expect: role, target: itemOpen, value: menuItem }
+      - { expect: focused, target: itemOpen }
+
+  - id: long-press
+    title: A long touch opens the menu, and lifting the finger activates nothing.
+    covers: [opens-every-way, long-press-does-not-press]
+    given: { children: card, items: items, label: Actions for photo.jpg }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: longPress, target: card, pointer: touch }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: present, target: root, value: true }
+      - { expect: event, name: onAction, times: 0 }
+
+  - id: keyboard-open
+    title: Shift+F10 opens the menu from the focused element, Escape returns there.
+    covers: [opens-every-way, dismiss]
+    given: { children: card, items: items, label: Actions for photo.jpg }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: card }
+      - { do: keyDown, key: F10, modifiers: [shift] }
+      - { expect: focused, target: itemOpen }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { expect: event, name: onAction, times: 0 }
+      - { expect: focused, target: card }
+
+  - id: action
+    title: An item fires onAction once, closes the menu and focus returns.
+    covers: [action-once]
+    given: { children: card, items: items, label: Actions for photo.jpg }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: card }
+      - { do: secondaryPress, target: card }
+      - { do: press, target: itemDelete }
+      - { expect: event, name: onAction, times: 1, with: { key: delete } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+      - { expect: focused, target: card }
+
+  - id: long-press-action
+    title: An item works after opening by touch.
+    covers: [action-once]
+    given: { children: card, items: items, label: Actions for photo.jpg }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: longPress, target: card, pointer: touch }
+      - { do: press, target: itemOpen, pointer: touch }
+      - { expect: event, name: onAction, times: 1, with: { key: open } }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+
+  - id: outside-closes
+    title: A press outside closes the menu without an action.
+    covers: [dismiss]
+    given: { children: card, items: items, label: Actions for photo.jpg }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: longPress, target: card, pointer: touch }
+      - { do: pressOutside }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { expect: event, name: onAction, times: 0 }
+
+  - id: in-viewport
+    title: The menu stays inside a narrow viewport.
+    covers: [inside-viewport]
+    given: { children: card, items: items, label: Actions for photo.jpg }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: secondaryPress, target: card }
+      - { expect: geometry, target: root, relation: inside, of: viewport }
+
+  - id: disabled
+    title: A disabled menu does not open.
+    given: { children: card, items: items, label: Actions for photo.jpg, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: longPress, target: card, pointer: touch }
+      - { do: secondaryPress, target: card }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: present, target: root, value: false }

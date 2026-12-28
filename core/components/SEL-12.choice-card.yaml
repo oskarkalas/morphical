@@ -1,0 +1,502 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-12
+name: ChoiceCard
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A named group of cards to choose from, one (radio) or several (checkbox), each with a title, a description and optional media.
+description: >
+  For a choice where each option needs explaining: a plan, a delivery method, add-ons. The component is the group: a
+  Fieldset (FRM-05) with a legend and the cards as items, each with a value, a title and optionally a description,
+  media, a detail at the end (a price) and a disabled flag. The whole card is the target and a visible circle or box
+  says whether one or several can be chosen. Options that need only a label are a RadioGroup (SEL-03) or a
+  CheckboxGroup (SEL-02); a card that opens something is an interactive Card (DAT-06).
+rationale: >
+  A choice drawn as cards is still a radio or checkbox group, but hand-made ones usually lose the role, the arrow keys
+  or the visible mark. The group owns the choice, so a card can never be a lone radio.
+
+dependsOn:
+  - DAT-06   # Card – the look of a card
+  - SEL-01   # Checkbox – the box and check of mode multiple
+  - SEL-03   # RadioGroup – the contract and the circle of mode single
+  - FRM-05   # Fieldset – legend, helper text, group error
+  - PRI-12   # Pressable – each card
+  - PRI-15   # Icon – check mark
+  - BHV-02   # ControllableState – value
+  - BHV-07   # RovingFocus – mode single
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-05
+    description: The Fieldset with the legend, the cards, the group error and the helper text.
+    change: fixed
+    rationale: The fieldset gives the group its name and the error and hint their order.
+  options:
+    role: container
+    description: The cards, inside the fieldset's content, stacked or side by side by orientation.
+  card:
+    parent: options
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: One option, pressable as a whole.
+    change: fixed
+    rationale: The card itself carries the radio or checkbox role, so there is one target and one name.
+  indicator:
+    parent: card
+    role: decoration
+    a11yHidden: true
+    description: The circle (single) or the box (multiple), before the texts.
+    change: fixed
+    rationale: The mark says that this is a choice and whether one or several are possible.
+  dot:
+    parent: indicator
+    role: indicator
+    a11yHidden: true
+    presentWhen: { $state: checked, selectionMode: single }
+    description: The dot of the chosen card.
+  check:
+    parent: indicator
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { $state: checked, selectionMode: multiple }
+    description: Icon check of a chosen card.
+  media:
+    parent: card
+    role: slot
+    a11yHidden: true
+    description: An icon or a small picture of the item, when it has one. Decorative, the title says the same.
+  content:
+    parent: card
+    role: container
+    description: Title and description stacked.
+  title:
+    parent: content
+    role: text
+    description: The item's title, the card's accessible name.
+  cardDescription:
+    parent: content
+    role: text
+    description: The item's description, when it has one. Describes the card.
+  detail:
+    parent: card
+    role: text
+    description: Short text at the end of the card (a price), when the item has one. Part of the card's description.
+
+props:
+  legend:
+    type: string
+    required: true
+    change: fixed
+    rationale: The legend is the group's accessible name.
+    description: The question the cards answer ("Choose a plan").
+  children:
+    type: node
+    required: true
+    description: >
+      The items (ChoiceCardItem): value, title, optionally description, media, detail and disabled. Nothing interactive
+      belongs inside a card.
+  selectionMode:
+    type: enum
+    values: [single, multiple]
+    default: single
+    description: single = radios, exactly one; multiple = checkboxes, any number.
+    change: fixed
+    rationale: Each mode has its own roles and keyboard.
+  value:
+    type: list
+    items: string
+    description: Chosen values (controlled), in the order of the cards. In mode single at most one.
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: list
+    items: string
+    description: Initially chosen values. Without it nothing is chosen.
+  orientation:
+    type: enum
+    values: [vertical, horizontal]
+    default: vertical
+    description: A column, or cards of equal width side by side that become a column on a narrow window.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+    description: Disables every card.
+  name:
+    type: string
+    description: Field name in the form (web only).
+
+events:
+  onValueChange:
+    payload: { value: value }
+    change: fixed
+    description: The choice changed; the new list of values in the order of the cards.
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [selectionMode, size]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  checked:
+    from: BHV-02
+    priority: 30
+    change: fixed
+    description: The card's value is among the chosen values.
+  checkedMultiple:
+    when: { $state: checked, selectionMode: multiple }
+    priority: 31
+  invalid:
+    when: { invalid: true }
+    priority: 35
+  disabled:
+    from: PRI-12
+    priority: 40
+    suppresses: [hover, pressed, focusVisible]
+    description: The card is disabled, on its own or because the group is.
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onValueChange.
+  - id: BHV-07
+    config: { orientation: both, loop: true }
+    description: Only in mode single, as in RadioGroup. In mode multiple every card is its own tab stop.
+
+visual:
+  base:
+    options:
+      direction: vertical
+      gap: "{space.inline.lg}"
+      align: stretch
+      width: fill
+    card:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      borderColor: "{color.border.strong}"
+      borderWidth: "{border.width.control}"
+      radius: "{radius.lg}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      gap: "{space.inline.lg}"
+      direction: horizontal
+      align: start
+      width: fill
+      transition: "{motion.transition.fast}"
+    indicator:
+      width: "{size.icon.$size}"
+      height: "{size.icon.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.strong}"
+      borderWidth: "{border.width.control}"
+    dot:
+      width: "{size.dot.$size}"
+      height: "{size.dot.$size}"
+      radius: "{radius.full}"
+      background: "{color.intent.primary.solid.bg}"
+    check:
+      foreground: "{color.intent.primary.solid.fg}"
+    content:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    title:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+    cardDescription:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    detail:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+  variants:
+    - when: { orientation: horizontal }
+      parts:
+        options:
+          direction: horizontal
+          align: stretch
+    - when: { selectionMode: single }
+      parts:
+        indicator:
+          radius: "{radius.full}"
+    - when: { selectionMode: multiple }
+      parts:
+        indicator:
+          radius: "{radius.sm}"
+  states:
+    hover:
+      card:
+        background: "{color.bg.subtle}"
+    pressed:
+      card:
+        background: "{color.bg.muted}"
+    focusVisible:
+      card:
+        focusRing: "{focus.ring.default}"
+    checked:
+      card:
+        borderColor: "{color.intent.primary.solid.bg}"
+      indicator:
+        borderColor: "{color.intent.primary.solid.bg}"
+    checkedMultiple:
+      indicator:
+        background: "{color.intent.primary.solid.bg}"
+    invalid:
+      card:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      card:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: radioGroup
+  accessibleName:
+    required: true
+    sources: [legend]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowDown, ArrowRight]
+      action: Mode single, moves to the next enabled card and chooses it (from the last to the first).
+    - keys: [ArrowUp, ArrowLeft]
+      action: Mode single, moves to the previous enabled card and chooses it (from the first to the last).
+    - keys: [Space]
+      action: Mode multiple, toggles the focused card; mode single, chooses it.
+  attributes:
+    - name: checked
+      value: true
+      target: card
+      when: { $state: checked }
+    - name: disabled
+      value: true
+      target: card
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    Mode single: the group is a radioGroup of radios with one tab stop. Mode multiple: a group of checkboxes, each its
+    own tab stop. A card is named by its title only; the description and the detail describe it, so the name stays short.
+    The circle, the box and the media are hidden. The error and helper text describe the group as in Fieldset.
+
+fixture:
+  description: Three cards, a focusable element before the group and one after it.
+  parts:
+    items: >
+      Cards "Basic" (basic, description "For one person", detail "Free"), "Team" (team, disabled) and "Business"
+      (business, description "For the whole company").
+    cardA: Card "Basic" (basic).
+    cardB: Card "Team" (team), disabled.
+    cardC: Card "Business" (business).
+    before: Focusable element before the group.
+    after: Focusable element after the group.
+
+invariants:
+  - id: roles-by-mode
+    rule: Mode single is a radioGroup of radios, mode multiple a group of checkboxes; the group is named by the legend.
+  - id: named-by-title
+    rule: A card's accessible name is its title alone; the description and the detail describe it.
+    rationale: Hearing the whole card on every arrow key hides the difference between the options.
+  - id: whole-card-target
+    rule: A press anywhere on a card chooses it, once.
+  - id: single-replaces
+    rule: In mode single choosing a card replaces the previous one, and a press on the chosen card changes nothing.
+  - id: multiple-toggles
+    rule: In mode multiple a press toggles the card, and the value lists the chosen cards in the order of the cards.
+  - id: single-keyboard
+    rule: In mode single the group is one tab stop, and arrow keys move to the next enabled card and choose it.
+  - id: multiple-stops
+    rule: In mode multiple every enabled card is its own tab stop and Space toggles it.
+  - id: controlled-from-outside
+    rule: A controlled group only reports onValueChange and changes only when value changes from outside.
+  - id: disabled-inert
+    rule: A disabled card cannot be chosen by a press or the keyboard.
+  - id: marked-by-shape
+    rule: A chosen card shows the dot or the check in its indicator, not only a different border color.
+  - id: equal-side-by-side
+    rule: Side by side the cards have equal width and height; on a narrow window they stack.
+    verifiedBy: review
+
+mustNot:
+  - Put a link, a button or a field inside a card; the whole card is one control.
+  - Offer a single ChoiceCard outside a group.
+  - Show the choice by the border or the background alone.
+  - Read the description or the price as part of the card's name.
+  - Hide the circle or box.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useRadioGroup + useRadio, useCheckboxGroup + useCheckboxGroupItem" }
+    element: fieldset
+    notes: A visually hidden native input in a label per card; aria-labelledby the title, aria-describedby the description and the detail.
+  angular:
+    notes: ChoiceCardItem reads the group through DI; ControlValueAccessor on the group.
+  react-native:
+    notes: Each card a Pressable with role radio or checkbox and accessibilityState checked; the description in accessibilityHint.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Button per card with .accessibilityAddTraits(.isSelected), .accessibilityLabel(title), .accessibilityHint(description)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Modifier.selectable (Role.RadioButton) in selectableGroup, Modifier.toggleable (Role.Checkbox)" }
+  figma:
+    componentSetName: ChoiceCard
+    stateAxis: [hover, pressed, focusVisible, checked, invalid, disabled]
+    textProps: [legend, description, errorMessage]
+    booleanProps: [required]
+    unsupportedProps: [value, defaultValue, name]
+    notes: A ChoiceCardItem component set (mode, size, state) and a ChoiceCard with its instances inside the Fieldset structure.
+
+conformance:
+  - id: single-roles
+    title: Mode single is a radioGroup of radios named by their titles.
+    covers: [roles-by-mode, named-by-title]
+    given: { legend: Choose a plan, children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: radioGroup }
+      - { expect: accessibleName, value: Choose a plan }
+      - { expect: role, target: cardA, value: radio }
+      - { expect: accessibleName, target: cardA, value: Basic }
+      - { expect: attribute, target: cardA, name: checked, value: false }
+
+  - id: multiple-roles
+    title: Mode multiple is a group of checkboxes.
+    covers: [roles-by-mode, named-by-title]
+    given: { legend: Choose add-ons, children: items, selectionMode: multiple }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: role, target: cardA, value: checkbox }
+      - { expect: accessibleName, target: cardC, value: Business }
+
+  - id: single-press
+    title: A press chooses one card, a press on the chosen one changes nothing.
+    covers: [whole-card-target, single-replaces]
+    given: { legend: Choose a plan, children: items, defaultValue: [basic] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: cardC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [business] } }
+      - { expect: attribute, target: cardC, name: checked, value: true }
+      - { expect: attribute, target: cardA, name: checked, value: false }
+      - { do: press, target: cardC }
+      - { expect: event, name: onValueChange, times: 1 }
+
+  - id: multiple-press
+    title: In mode multiple presses toggle and the value keeps the order of the cards.
+    covers: [multiple-toggles, whole-card-target]
+    given: { legend: Choose add-ons, children: items, selectionMode: multiple }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: cardC }
+      - { do: press, target: cardA }
+      - { expect: event, name: onValueChange, times: 2, with: { value: [basic, business] } }
+      - { do: press, target: cardC }
+      - { expect: event, name: onValueChange, times: 3, with: { value: [basic] } }
+
+  - id: single-arrows
+    title: One tab stop; an arrow key skips the disabled card and chooses the next one.
+    covers: [single-keyboard, disabled-inert]
+    given: { legend: Choose a plan, children: items, defaultValue: [basic] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: cardA }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: cardC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [business] } }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: multiple-tab
+    title: In mode multiple Tab visits every enabled card and Space toggles it.
+    covers: [multiple-stops]
+    given: { legend: Choose add-ons, children: items, selectionMode: multiple }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: cardA }
+      - { do: tab }
+      - { expect: focused, target: cardC }
+      - { do: keyDown, key: Space }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [business] } }
+
+  - id: disabled-card
+    title: A disabled card cannot be chosen.
+    covers: [disabled-inert]
+    given: { legend: Choose a plan, children: items }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: cardB }
+      - { expect: event, name: onValueChange, times: 0 }
+      - { expect: attribute, target: cardB, name: disabled, value: true }
+
+  - id: controlled
+    title: A controlled group changes only from outside.
+    covers: [controlled-from-outside]
+    given: { legend: Choose a plan, children: items, value: [basic] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: cardC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: [business] } }
+      - { expect: attribute, target: cardA, name: checked, value: true }
+      - { do: setProps, props: { value: [business] } }
+      - { expect: attribute, target: cardC, name: checked, value: true }
+
+  - id: checked-tokens
+    title: The chosen card has the primary border and dot (applies to Figma too).
+    covers: [marked-by-shape]
+    given: { legend: Choose a plan, children: items, defaultValue: [basic] }
+    steps:
+      - { do: render }
+      - { expect: style, target: card, property: borderColor, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: dot, property: background, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: card, property: radius, value: "{radius.lg}" }
