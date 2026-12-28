@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -136,6 +137,7 @@ class MorphicalPartStyle {
     var height: MorphicalLength? = null
     var minWidth: Dp? = null
     var maxWidth: Dp? = null
+    var minHeight: Dp? = null
     var iconSize: Dp? = null
     var opacity: Float? = null
     var shadow: MorphicalShadow? = null
@@ -217,6 +219,7 @@ fun Modifier.morphicalStyle(s: MorphicalPartStyle): Modifier {
         else -> s.iconSize?.let { m.height(it) } ?: m
     }
     if (s.minWidth != null || s.maxWidth != null) m = m.widthIn(min = s.minWidth ?: Dp.Unspecified, max = s.maxWidth ?: Dp.Unspecified)
+    s.minHeight?.let { m = m.heightIn(min = it) }
     s.shadow?.let { sh -> m = m.shadow(sh.blur / 2, shape, ambientColor = sh.color, spotColor = sh.color) }
     s.focusRing?.let { ring -> m = m.morphicalFocusRing(ring, s.radius ?: 0.dp) }
     s.background?.let { m = m.background(it, shape) }

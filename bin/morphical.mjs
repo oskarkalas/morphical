@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Morphical CLI: the project tools (D9–D13) behind one command, for a project that installs Morphical as a dev dependency
-// (npm i -D github:oskarkalas/morphical) or runs it with npx. The project folder defaults to the current folder.
+// (npm i -D morphical) or runs it with npx. The project folder defaults to the current folder.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

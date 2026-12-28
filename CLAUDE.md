@@ -10,7 +10,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `core/behaviors/<ID>.<kebab-name>.yaml` – headless behaviors (BHV)
 - `core/tokens/recipes.yaml` – recipes deriving tokens from the seed
 - `brand/seed.yaml` – brand input
-- `bin/morphical.mjs` – CLI of the installable package (`npm i -D github:oskarkalas/morphical`, `npx morphical <command>`): project commands, `catalog`, `tokens`, `badge`, `openui`; `files` in `package.json` decides what ships (no reference implementations)
+- `bin/morphical.mjs` – CLI of the installable package (`npm i -D morphical`, `npx morphical <command>`): project commands, `catalog`, `tokens`, `badge`, `openui`; `files` in `package.json` decides what ships (no reference implementations)
 - `core/icons/lucide.json` – vendored icon data (`npm run icons:vendor`), so an installed Morphical needs no lucide-react
 - `core/data/calling-codes.json` – calling codes and trunk prefixes by country for PhoneInput (`tools/vendor-calling-codes.mjs`)
 - `tools/validate.mjs`, `tools/derive-tokens.mjs` – validator and token derivation

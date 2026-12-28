@@ -117,6 +117,7 @@ public struct MorphicalPartStyle: Sendable {
     public var height: MorphicalLength?
     public var minWidth: CGFloat?
     public var maxWidth: CGFloat?
+    public var minHeight: CGFloat?
     public var iconSize: CGFloat?
     public var opacity: Double?
     public var shadow: MorphicalShadow?
@@ -243,6 +244,7 @@ public struct MorphicalStyleModifier: ViewModifier {
             .frame(
                 minWidth: s.minWidth,
                 maxWidth: s.width == .fill ? .infinity : s.maxWidth,
+                minHeight: s.minHeight,
                 maxHeight: s.height == .fill ? .infinity : nil,
                 alignment: alignment
             )

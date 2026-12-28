@@ -2,8 +2,7 @@
 // Starts the Morphical MCP server for the Claude Code plugin (.claude-plugin/plugin.json, mcpServers). It picks, in order:
 //   1. the Morphical the project installed (node_modules/morphical): the same version as its CLI and manifests
 //   2. this copy, when its dependencies are installed (a checkout with npm install)
-//   3. the release of this copy from GitHub (npx github:oskarkalas/morphical#v<version>), pinned to the tag
-// Never a bare `npx morphical`: the name is not taken on npm, so npx would fetch whatever someone publishes under it.
+//   3. the release of this copy from npm (npx morphical@<version>), pinned: a bare `npx morphical` could be another version
 // stdio is inherited: the server speaks the protocol directly to the client.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +19,7 @@ const [cmd, cmdArgs, how] = fs.existsSync(installed)
   ? [process.execPath, [installed, 'mcp', ...args], `project's node_modules/morphical`]
   : fs.existsSync(path.join(ROOT, 'node_modules/@modelcontextprotocol/sdk'))
     ? [process.execPath, [path.join(ROOT, 'bin/morphical.mjs'), 'mcp', ...args], ROOT]
-    : [process.platform === 'win32' ? 'npx.cmd' : 'npx', ['-y', `github:oskarkalas/morphical#v${version}`, 'mcp', ...args], `github:oskarkalas/morphical#v${version}`];
+    : [process.platform === 'win32' ? 'npx.cmd' : 'npx', ['-y', `morphical@${version}`, 'mcp', ...args], `morphical@${version}`];
 
 console.error(`morphical mcp launcher: ${how}`);
 const child = spawn(cmd, cmdArgs, { stdio: 'inherit', cwd: project, shell: process.platform === 'win32' && cmd.endsWith('.cmd') });

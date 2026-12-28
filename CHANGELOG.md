@@ -11,6 +11,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
+Morphical installs from npm: `npm i -D morphical@0.6.0`. Nineteen new components, 139 in total on React, Angular and
+React Native: actions and loading (SplitButton, FAB, Toolbar, ActionBar, ConfirmButton, Snackbar, LoadingOverlay,
+ResultPage, InlineConfirmation, SuspenseFallback, DensityProvider) and form fields (PinInput, MaskedInput, PhoneInput,
+CurrencyInput, TagsInput, InlineEdit, ImageUpload, MultiSelect). No existing spec changed and the schema only gained
+optional values, so projects need no action; `npx morphical upgrade` proposes the new schemas, profiles and recipes.
+
 ### Added
 
 - Density at runtime: `[data-density]` in the generated token CSS (React, Angular), `MORPHICAL_DENSITIES` and
@@ -26,8 +34,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Eight form components on React, Angular, React Native and Figma, 139 in total (E4): PinInput (FRM-12), MaskedInput
   (FRM-13), PhoneInput (FRM-14, always an international number), CurrencyInput (FRM-15), TagsInput (FRM-16), InlineEdit
   (FRM-18), ImageUpload (FRM-23) and MultiSelect (SEL-07). Figma library groups 25 and 26.
-- Preparation for npm (not published yet): `npm run test:package` installs the packed archive into an empty project and
-  runs it on every platform, `tools/release-check.mjs` allows publishing only from a release tag, steps in CONTRIBUTING.
+- Morphical is an npm package. `npm run test:package` installs the packed archive into an empty project and runs it on
+  every platform, `tools/release-check.mjs` allows publishing only from a release tag. The install commands in the docs,
+  the project README and the MCP launcher of the plugin use npm instead of GitHub.
 - Scenario action `paste` with the capability `pasting` (React, Angular and React Native harness), visual property
   `minHeight`, tokens `size.imagePreview.*` and the abstract icon `pencil`.
 - `core/data/calling-codes.json`: calling codes and trunk prefixes by country for PhoneInput, vendored from the
@@ -56,6 +65,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - React Native: Select, NativeSelect, Combobox and TextArea give their value to a Form (a required one never passed the
   validation); Select's trigger fills its row; RemovableChip's remove button shows the keyboard focus ring.
 - `npm run test:one` fails when the runner reports errors outside the tests, which it passed over before.
+- SwiftUI and Compose: the generated contracts of InlineEdit and TagsInput compile (`minHeight` was missing in the part
+  style of both runtimes).
 - Figma: the focus ring of fields is no longer cut off at the edges of the component (22 sets, updated in place).
 
 ## [0.5.0] - 2026-12-28
@@ -1231,7 +1242,8 @@ private history before it.
 - `TODO.md`: BHV-04, BHV-10 and PRI-12 in state ◐. The BHV-04 item renamed to "Positioning / Floating" to match the name in the spec (`78dd653`).
 - `docs/component-spec.md`: fixed a sentence about schemas (behaviors now have their own schema). The hardcoded MVP layer order replaced with a reference to `npm run validate` (`78dd653`).
 
-[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/oskarkalas/morphical/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/oskarkalas/morphical/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/oskarkalas/morphical/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/oskarkalas/morphical/compare/v0.3.2...v0.4.0

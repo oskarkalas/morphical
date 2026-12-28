@@ -20,7 +20,7 @@ either a command of the Morphical tools or an edit the user confirms. The proces
 ## Locate Morphical
 
 `<morphical>` is the Morphical root. If the project has Morphical installed (`node_modules/morphical`, e.g. after
-`npm i -D github:oskarkalas/morphical`), that is `<morphical>` and every command below can be `npx morphical <command>`
+`npm i -D morphical`), that is `<morphical>` and every command below can be `npx morphical <command>`
 (project folder defaults to `.`). `morphical/manifest.json` (`source.path`) records where the manifests came from.
 If this skill was installed as a plugin from the Morphical repository,
 it is two directories above this file (`<morphical>/skills/morphical/SKILL.md`). Otherwise use `$MORPHICAL_HOME`, or ask
