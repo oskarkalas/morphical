@@ -1,0 +1,419 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-09
+name: MonthPicker
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Grid for choosing a month of a year, or a year, without days.
+description: >
+  For values that have no day (a card expiry, a billing month, a year of manufacture). It stands in the page or in a
+  panel of the app, like Calendar (DTM-01), and works like it: a heading, Previous and Next, and a grid with one tab
+  stop. granularity month shows the twelve months of a year and the value is YYYY-MM; granularity year shows twelve
+  years at once and the value is YYYY. A single date is a Calendar, a long list of years (a year of birth) is better
+  typed in a NumberInput (FRM-10). A field with this grid in a popover is not in 0.1.
+rationale: >
+  A month picked in a day calendar forces people to choose a day that means nothing, and the app to guess what the day
+  was for. A value without a day says exactly what was chosen.
+
+dependsOn:
+  - DTM-01   # Calendar – header, keyboard model, constraints
+  - ACT-02   # IconButton – Previous and Next
+  - PRI-12   # Pressable – cells
+  - TYP-01   # Text – heading
+  - BHV-02   # ControllableState – value
+  - BHV-07   # RovingFocus – one tab stop in the grid
+  - BHV-12   # LiveAnnouncer – the heading when the page turns
+  - BHV-14   # I18n – month names, digits, direction
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The picker, a group named by label.
+  header:
+    role: container
+    description: Row with Previous, the heading and Next.
+  previous:
+    parent: header
+    role: control
+    composes: ACT-02
+    description: IconButton chevronLeft; mirrored in right-to-left text.
+  heading:
+    parent: header
+    role: text
+    description: The visible year ("2026"), or the first and last visible year ("2016 – 2027").
+  next:
+    parent: header
+    role: control
+    composes: ACT-02
+    description: IconButton chevronRight; mirrored in right-to-left text.
+  grid:
+    role: container
+    description: Four rows of three cells of the same width, named by the heading.
+    change: fixed
+    rationale: The grid carries the grid role and the single tab stop of the cells.
+  cell:
+    parent: grid
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: A month with its short name ("Dec"), named by the full month and year, or a year.
+    change: fixed
+    rationale: A short name alone does not say the year.
+
+props:
+  granularity:
+    type: enum
+    values: [month, year]
+    default: month
+    description: What is chosen. It decides the format of value, minValue and maxValue.
+    change: fixed
+    rationale: The format of the value depends on it.
+  value:
+    type: string
+    description: Chosen month (YYYY-MM) or year (YYYY).
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+    change: fixed
+  defaultValue:
+    type: string
+  defaultFocusedValue:
+    type: string
+    description: Month or year whose page is shown first when there is no value. Without it the current one.
+  minValue:
+    type: string
+    description: Earliest selectable month or year, in the format of value.
+  maxValue:
+    type: string
+    description: Latest selectable month or year, in the format of value.
+  label:
+    type: string
+    default: null
+    description: Accessible name of the picker ("Billing month").
+  previousLabel:
+    type: string
+    default: null
+    description: Accessible name of Previous. Without it the localized "Previous year" or "Previous years".
+  nextLabel:
+    type: string
+    default: null
+    description: Accessible name of Next. Without it the localized "Next year" or "Next years".
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+
+events:
+  onChange:
+    description: A month or year was chosen; the payload is YYYY-MM or YYYY.
+    payload: { value: string }
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  today:
+    from: DTM-09
+    priority: 25
+    description: The cell is the current month or year.
+  selected:
+    from: DTM-09
+    priority: 30
+    description: The cell is the value.
+  unavailable:
+    from: DTM-09
+    priority: 35
+    description: The cell is before minValue or after maxValue.
+    suppresses: [hover, pressed]
+  readOnly:
+    when: { readOnly: true }
+    priority: 38
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, pressed, focusVisible]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange.
+  - id: BHV-07
+    config: { orientation: both, loop: false }
+    description: The grid is one tab stop on the focused cell; past the edge of the page the page turns.
+  - id: BHV-12
+    description: Announces the heading politely when the page turns.
+  - id: BHV-14
+    config: { locale: $locale }
+    description: Month names, digits and direction.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: hug
+    header:
+      direction: horizontal
+      justify: between
+      align: center
+      gap: "{space.inline.sm}"
+    heading:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    grid:
+      gap: "{space.1}"
+    cell:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      radius: "{radius.control.$size}"
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      textAlign: center
+      width: fill
+  states:
+    hover:
+      cell:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    pressed:
+      cell:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focusVisible:
+      cell:
+        focusRing: "{focus.ring.default}"
+    today:
+      cell:
+        borderColor: "{color.border.strong}"
+        borderWidth: "{border.width.thin}"
+    selected:
+      cell:
+        background: "{color.intent.primary.solid.bg}"
+        foreground: "{color.intent.primary.solid.fg}"
+    unavailable:
+      cell:
+        foreground: "{color.fg.disabled}"
+    disabled:
+      root:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowLeft, ArrowRight]
+      action: Previous / next month or year (swapped in right-to-left text); past the edge the page turns.
+    - keys: [ArrowUp, ArrowDown]
+      action: The cell above / below; past the edge the page turns.
+    - keys: [Home, End]
+      action: First / last cell of the row.
+    - keys: [PageUp, PageDown]
+      action: The same cell on the previous / next page.
+    - keys: [Enter, Space]
+      action: Chooses the focused cell unless it is unavailable.
+  attributes:
+    - name: selected
+      value: true
+      target: cell
+      when: { $state: selected }
+    - name: current
+      value: true
+      target: cell
+      when: { $state: today }
+    - name: disabled
+      value: true
+      target: cell
+      when: { $state: unavailable }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The grid has the grid role named by the heading; each cell is a gridCell named by its month and year ("December
+    2026") or its year. Tab enters the grid on the value, otherwise the current month or year when it is visible,
+    otherwise the first cell. Unavailable cells stay focusable. Previous and Next are disabled when their page has
+    nothing to choose.
+
+invariants:
+  - id: named-cells
+    rule: The page is a grid named by the heading with twelve gridCells; a month is named by its full name and year.
+  - id: select
+    rule: Pressing or pressing Enter on an available cell fires onChange with YYYY-MM or YYYY and marks it selected.
+  - id: year-pages
+    rule: Years come in fixed pages of twelve that start at a multiple of twelve, whatever year is chosen.
+    rationale: A year keeps its place in the grid.
+  - id: keyboard-moves
+    rule: Arrows move by a cell and a row, Page Up and Page Down by a page, and moving past the edge turns the page.
+  - id: page-buttons
+    rule: Previous and Next turn the page without changing the value.
+  - id: page-announced
+    rule: When the page turns, the heading is announced politely.
+  - id: unavailable
+    rule: Cells before minValue or after maxValue are disabled and never fire onChange.
+  - id: controlled-respected
+    rule: A controlled picker only reports the choice and shows the value it is given.
+
+mustNot:
+  - Report a full date, a platform date object or a localized text.
+  - Hard-code month names or their short forms.
+  - Make every cell a tab stop.
+  - Start the page of years at the chosen or the current year.
+
+fixture:
+  description: The picker alone with locale en-US and values around 2026. Cells are found by their accessible name.
+  parts:
+    mar2026: The month March 2026.
+    jun2026: The month June 2026.
+    nov2026: The month November 2026.
+    dec2026: The month December 2026.
+    jan2027: The month January 2027.
+    dec2027: The month December 2027.
+    year2016: The year 2016.
+    year2027: The year 2027.
+
+platforms:
+  react:
+    notes: Shares the header, the roving grid and the announcements with Calendar; month names from Intl.DateTimeFormat.
+  angular:
+    notes: Shares the header and grid handling of the calendar part.
+  react-native:
+    notes: A View grid of Pressables, like Calendar.
+  swiftui:
+    notes: No system month picker with a grid; composed from Buttons in a Grid.
+  compose:
+    notes: No system month picker; composed from the calendar's cells.
+  figma:
+    componentSetName: MonthPicker
+    stateAxis: [hover, today, selected, unavailable]
+    unsupportedProps: [granularity, value, defaultValue, defaultFocusedValue, minValue, maxValue, label, previousLabel, nextLabel, locale]
+    notes: A MonthPickerCell component by size and state; MonthPicker is a composed year.
+
+conformance:
+  - id: structure
+    title: The year is a grid named by its heading and a month is named with its year.
+    covers: [named-cells]
+    given: { value: "2026-12", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: grid, value: grid }
+      - { expect: accessibleName, target: grid, value: "2026" }
+      - { expect: role, target: dec2026, value: gridCell }
+      - { expect: accessibleName, target: dec2026, value: December 2026 }
+      - { expect: attribute, target: dec2026, name: selected, value: true }
+      - { expect: accessibleName, target: next, value: Next year }
+
+  - id: select
+    title: Pressing a month reports it without a day.
+    covers: [select]
+    given: { defaultValue: "2026-12", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: mar2026 }
+      - { expect: event, name: onChange, times: 1, with: { value: "2026-03" } }
+      - { expect: attribute, target: mar2026, name: selected, value: true }
+      - { expect: attribute, target: dec2026, name: selected, value: false }
+
+  - id: years
+    title: Years are shown in fixed pages of twelve and reported as YYYY.
+    covers: [year-pages, select]
+    given: { granularity: year, defaultValue: "2026", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: grid, value: "2016 – 2027" }
+      - { expect: present, target: year2016, value: true }
+      - { do: press, target: year2027 }
+      - { expect: event, name: onChange, times: 1, with: { value: "2027" } }
+
+  - id: keyboard
+    title: Arrows move by cell and row and turn the year, Enter chooses.
+    covers: [keyboard-moves, page-announced, select]
+    given: { defaultValue: "2026-12", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: dec2026 }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: focused, target: nov2026 }
+      - { do: keyDown, key: End }
+      - { expect: focused, target: dec2026 }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: jan2027 }
+      - { expect: announced, text: "2027", politeness: polite }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 1, with: { value: "2027-01" } }
+
+  - id: page-buttons
+    title: Next turns the year without changing the value.
+    covers: [page-buttons]
+    given: { defaultValue: "2026-12", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: accessibleName, target: heading, value: "2027" }
+      - { expect: present, target: dec2027, value: true }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: limits
+    title: Months outside minValue and maxValue cannot be chosen.
+    covers: [unavailable]
+    given: { defaultValue: "2026-12", minValue: "2026-06", maxValue: "2026-12", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: mar2026, name: disabled, value: true }
+      - { expect: attribute, target: jun2026, name: disabled, value: false }
+      - { do: press, target: mar2026 }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: attribute, target: next, name: disabled, value: true }
+
+  - id: controlled
+    title: A controlled picker only reports the choice.
+    covers: [controlled-respected]
+    given: { value: "2026-12", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: mar2026 }
+      - { expect: event, name: onChange, times: 1, with: { value: "2026-03" } }
+      - { expect: attribute, target: dec2026, name: selected, value: true }
+
+  - id: tokens
+    title: Cells are control-sized and the chosen one is solid primary (applies to Figma too).
+    given: { value: "2026-12", locale: en-US, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: cell, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: dec2026, property: background, value: "{color.intent.primary.solid.bg}" }

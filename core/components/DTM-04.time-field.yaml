@@ -1,0 +1,405 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-04
+name: TimeField
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Time input split into editable segments (hour, minute, AM/PM) in the locale's order, each stepped with the arrow keys or typed.
+description: >
+  For entering a known time quickly (an opening hour, a start of a meeting). It is the DateField (DTM-03) for time: a
+  FormField (FRM-02) whose box holds spin-button segments. The clock follows the locale (2:05 PM in en-US, 14:05 in
+  cs-CZ) unless hourCycle says otherwise. The value is always a 24 hour wall-clock time (HH:mm) without a date, a time
+  zone or seconds, reported when every segment is filled. A time outside minValue and maxValue is shown and marked
+  invalid; a span over midnight cannot be given as limits in 0.1. With a list of times it is a TimePicker (DTM-07); a
+  duration ("1 h 30 min") is not a time of day and does not belong here.
+rationale: >
+  A free text time breaks on 12 and 24 hour clocks. Segments leave the clock to the locale, and one 24 hour value keeps
+  "2:05" from ever being ambiguous in the data.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - BHV-14   # I18n – clock, segment order, separators, names
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+    description: Label, the field, description and error message.
+  field:
+    role: container
+    description: The input box holding the segments, a group named by the label.
+    change: fixed
+    rationale: The group gives the segments a common name.
+  segment:
+    parent: field
+    role: control
+    repeat: true
+    description: One editable part of the time (hour, minute or AM/PM), a spin button named by its unit.
+    change: fixed
+    rationale: Each segment is a spin button with its own value and name.
+  literal:
+    parent: field
+    role: decoration
+    repeat: true
+    a11yHidden: true
+    description: Separator between segments by the locale (":", ".", a space).
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: string
+    description: The time as HH:mm on the 24 hour clock ("14:05").
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+    change: fixed
+    rationale: One unambiguous format on every platform, whatever clock is shown.
+  defaultValue:
+    type: string
+  minValue:
+    type: string
+    description: Earliest valid time (HH:mm).
+  maxValue:
+    type: string
+    description: Latest valid time (HH:mm), not before minValue.
+  minuteStep:
+    type: integer
+    default: 1
+    description: What an arrow key adds to the minutes, a divisor of 60. It stops on multiples of the step; typed minutes are not rounded.
+  hourCycle:
+    type: enum
+    values: [auto, h12, h23]
+    default: auto
+    description: auto = the locale's clock; h12 or h23 force it, as in FormattedDate.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    description: The time changed; fired when every segment is filled (HH:mm) and when a complete time loses a segment (null).
+    payload: { value: string }
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  focusVisible:
+    from: DTM-04
+    priority: 15
+    description: A segment has focus.
+  placeholder:
+    from: DTM-04
+    priority: 18
+    description: The segment is empty and shows its placeholder.
+  outOfRange:
+    from: DTM-04
+    priority: 28
+    description: The complete time is before minValue or after maxValue.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  readOnly:
+    when: { readOnly: true }
+    priority: 35
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [focusVisible]
+
+behaviors:
+  - id: BHV-14
+    config: { locale: $locale }
+    description: Clock, segment order, separators, segment names, AM and PM and digits of the locale.
+
+visual:
+  base:
+    field:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      direction: horizontal
+      align: center
+      width: fill
+    segment:
+      radius: "{radius.sm}"
+    literal:
+      foreground: "{color.fg.muted}"
+  states:
+    focusVisible:
+      segment:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    placeholder:
+      segment:
+        foreground: "{color.fg.subtle}"
+    outOfRange:
+      field:
+        borderColor: "{color.intent.danger.solid.bg}"
+    invalid:
+      field:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      field:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowUp, ArrowDown]
+      action: Steps the focused segment, minutes by minuteStep, wrapping within its range; switches AM and PM. An empty segment starts at the current time's part.
+    - keys: [ArrowLeft, ArrowRight]
+      action: Previous / next segment (in visual order, swapped in right-to-left text).
+    - keys: ["digit"]
+      action: Types into the segment; when no further digit can fit, focus moves to the next segment.
+    - keys: ["letter"]
+      action: On AM/PM, the first letter of the locale's name chooses it (a, p).
+    - keys: [Backspace]
+      action: Clears the last digit, then the segment; clears AM/PM at once.
+    - keys: [Tab]
+      action: Moves through the segments in order, then out of the field.
+  attributes:
+    - name: invalid
+      value: true
+      target: field
+      when: { $state: [invalid, outOfRange] }
+    - name: required
+      value: true
+      target: field
+      when: { required: true }
+    - name: disabled
+      value: true
+      target: segment
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The field is a group named by the label and described by description and the error. Each segment is a spin button
+    named by its unit in the locale ("hour", "minute", "AM/PM"). valueNow is the number shown (2 for 14:05 on the 12
+    hour clock); AM/PM reads its text. An empty segment has no valueNow and reads its placeholder. Literals are hidden.
+
+invariants:
+  - id: clock-by-locale
+    rule: The segments follow the locale's clock, AM/PM exists only on the 12 hour one; hourCycle h12 or h23 forces it.
+  - id: segment-spin-buttons
+    rule: Every segment is a spin button named by its unit; hour and minute carry the shown number as valueNow.
+  - id: typing-advances
+    rule: Typing a full segment moves focus to the next one; filling the last reports the time through onChange.
+  - id: arrows-step
+    rule: ArrowUp and ArrowDown change only the focused segment and wrap within its range; an hour never switches AM and PM and minutes never carry into the hour.
+  - id: minute-step
+    rule: With minuteStep an arrow key moves the minutes to the next multiple of the step; typed minutes stay as typed.
+  - id: iso-value
+    rule: The value is always HH:mm on the 24 hour clock, whatever clock is shown.
+  - id: cleared-segment
+    rule: Clearing a segment of a complete time reports null once.
+  - id: out-of-range-invalid
+    rule: A complete time before minValue or after maxValue marks the field invalid; the value is still reported.
+  - id: disabled-inert
+    rule: A disabled field cannot be edited and fires nothing.
+
+mustNot:
+  - Use one free text input with a format mask instead of segments.
+  - Hard-code a 12 or 24 hour clock, or the texts AM and PM.
+  - Report a partial time, a time in the display format or a time with a time zone.
+  - Round typed minutes to minuteStep or clamp a time outside the limits silently.
+  - Accept or emit platform date objects.
+
+fixture:
+  description: The field alone with label "Start time". Segments are found by their accessible name (hour, minute, AM/PM).
+  parts:
+    segHour: The hour segment.
+    segMinute: The minute segment.
+    segPeriod: The AM/PM segment.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useTimeField + useDateSegment (react-stately useTimeFieldState, @internationalized/date parseTime)" }
+  angular:
+    notes: Shares the segment part of DateField; order and clock from Intl.DateTimeFormat formatToParts and resolvedOptions.
+  react-native:
+    notes: A row of small TextInputs (number pad) with role adjustable, like DateField; AM/PM is an adjustable Pressable that switches on press.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "DatePicker(displayedComponents: .hourAndMinute).datePickerStyle(.compact) (the system field)" }
+    unsupportedProps: [minuteStep]
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "TimeInput(rememberTimePickerState(is24Hour))" }
+  figma:
+    componentSetName: TimeField
+    stateAxis: [focusVisible, invalid, disabled]
+    textProps: [label, description, errorMessage]
+    unsupportedProps: [value, defaultValue, minValue, maxValue, minuteStep, hourCycle, locale]
+
+conformance:
+  - id: structure
+    title: The field is a group named by the label with spin-button segments on the locale's clock.
+    covers: [segment-spin-buttons, clock-by-locale]
+    given: { label: Start time, value: "14:05", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: field, value: group }
+      - { expect: accessibleName, target: field, value: Start time }
+      - { expect: role, target: segHour, value: spinButton }
+      - { expect: attribute, target: segHour, name: valueNow, value: 2 }
+      - { expect: attribute, target: segMinute, name: valueNow, value: 5 }
+      - { expect: present, target: segPeriod, value: true }
+      - { expect: geometry, target: segHour, relation: before, of: segMinute }
+
+  - id: clock
+    title: hourCycle h23 removes AM/PM and shows the 24 hour clock.
+    covers: [clock-by-locale]
+    given: { label: Start time, value: "14:05", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: segHour, name: valueNow, value: 14 }
+      - { expect: present, target: segPeriod, value: false }
+
+  - id: typing
+    title: Typing fills the segments in order and reports the 24 hour time.
+    covers: [typing-advances, iso-value]
+    given: { label: Start time, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segHour }
+      - { do: type, text: "2" }
+      - { expect: focused, target: segMinute }
+      - { do: type, text: "30" }
+      - { expect: focused, target: segPeriod }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: type, text: p }
+      - { expect: event, name: onChange, times: 1, with: { value: "14:30" } }
+
+  - id: arrows
+    title: The hour wraps at the end of the day and leaves the minutes alone.
+    covers: [arrows-step]
+    given: { label: Start time, defaultValue: "23:59", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segHour }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 1, with: { value: "00:59" } }
+      - { do: focus, target: segMinute }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 2, with: { value: "00:00" } }
+
+  - id: hour-keeps-period
+    title: On the 12 hour clock the hour wraps within AM or PM.
+    covers: [arrows-step]
+    given: { label: Start time, defaultValue: "11:30", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segHour }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 1, with: { value: "00:30" } }
+      - { expect: attribute, target: segHour, name: valueNow, value: 12 }
+
+  - id: minute-step
+    title: An arrow key goes to the next multiple of minuteStep, typing does not round.
+    covers: [minute-step]
+    given: { label: Start time, defaultValue: "14:05", minuteStep: 15, locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segMinute }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 1, with: { value: "14:15" } }
+      - { do: type, text: "07" }
+      - { expect: attribute, target: segMinute, name: valueNow, value: 7 }
+
+  - id: cleared
+    title: Clearing AM/PM of a complete time reports null.
+    covers: [cleared-segment]
+    given: { label: Start time, defaultValue: "14:05", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segPeriod }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: null } }
+      - { expect: state, target: segPeriod, name: placeholder, active: true }
+
+  - id: out-of-range
+    title: A time after maxValue marks the field invalid.
+    covers: [out-of-range-invalid]
+    given: { label: Start time, value: "18:30", minValue: "08:00", maxValue: "17:00", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, name: outOfRange, active: true }
+      - { expect: attribute, target: field, name: invalid, value: true }
+
+  - id: disabled
+    title: A disabled field cannot be stepped.
+    covers: [disabled-inert]
+    given: { label: Start time, value: "14:05", locale: en-US, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: segHour, name: disabled, value: true }
+      - { do: press, target: segHour }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: tokens
+    title: The field has the control height and border (applies to Figma too).
+    given: { label: Start time, value: "14:05", locale: en-US, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: field, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: field, property: borderColor, value: "{color.border.default}" }

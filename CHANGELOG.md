@@ -13,6 +13,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- Specs of six date and time components (E6), not implemented yet: RangeCalendar (DTM-02, one or two months, no range over
+  an unavailable day), TimeField (DTM-04, the clock of the locale, value always HH:mm), DateRangePicker (DTM-06, two date
+  fields, one calendar, presets from the app), TimePicker (DTM-07, a list of times or the system picker through the
+  adapter `timePicker`), DateTimePicker (DTM-08, a DatePicker and a TimePicker with one value without a time zone) and
+  MonthPicker (DTM-09, months or years). Convention for date, time and range values in `docs/component-spec.md`, abstract
+  icon `clock`.
 - Eight components on React, Angular, React Native and Figma, 147 in total (E5): ChoiceCard (SEL-12, options drawn as
   cards, one or several), RangeSlider (SEL-14), Rating (SEL-15, whole stars as an input, halves read-only), ColorSwatch
   (SEL-19), HoverCard (OVL-03), ContextMenu (OVL-05, secondary press, long press or Shift+F10), BottomSheet (OVL-10, with

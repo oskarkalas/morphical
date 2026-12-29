@@ -49,6 +49,12 @@ Its `default` and values in `given` are YAML lists (`value: [email, sms]`); a co
 Contracts type it as a read-only array (`readonly string[]`, Kotlin `List<String>`, Swift `[String]`), never as a
 joined string.
 
+**Dates and times** are strings in an ISO 8601 format without a time zone, never platform date objects: a date
+`YYYY-MM-DD` (Calendar, DTM-01), a time `HH:mm` on the 24 hour clock (TimeField, DTM-04), a wall-clock moment
+`YYYY-MM-DDTHH:mm` (DateTimePicker, DTM-08), a month `YYYY-MM` and a year `YYYY` (MonthPicker, DTM-09). Only an instant
+that is shown (FormattedDate, TYP-14) carries an offset. A range (RangeCalendar, DTM-02; DateRangePicker, DTM-06) is a
+`list` of two values, the start first, like the pair of numbers in RangeSlider (SEL-14); an empty list is no range.
+
 **Conditions** (`presentWhen`, `when`, `suppressedWhen`, `skipWhen`, `exclude`): an object in which all keys must hold.
 
 ```yaml
@@ -286,8 +292,8 @@ A project copy adds `implementations: { react: custom/brand-icon.tsx }`; the fil
 The adapter interface is part of the component interface (a change makes dependents stale, D12). The generated contract
 types it (`<Name>Adapters`) and the app plugs implementations in once near its root (`MorphicalAdapters`,
 `provideMorphicalAdapters`, see the platform documents); every adapter is optional and the component uses the `fallback`
-without it. Core adapters: `iconArtwork` (Icon), `logoArtwork` (Logo), `imageSource` (Image), `filePicker` (FileUpload) and
-`datePicker` (DatePicker, the system date picker on React Native). An app-wide setting the
+without it. Core adapters: `iconArtwork` (Icon), `logoArtwork` (Logo), `imageSource` (Image), `filePicker` (FileUpload),
+`datePicker` (DatePicker, the system date picker on React Native) and `timePicker` (TimePicker, the system time picker there). An app-wide setting the
 project supplies as code is an adapter of the component that uses it, not a provider component (SYS-07 IconProvider was
 dropped for `iconArtwork`).
 

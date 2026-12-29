@@ -1,0 +1,558 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-02
+name: RangeCalendar
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Calendar for choosing a start and an end date with two presses, over one or two visible months.
+description: >
+  For picking a period when seeing the days matters (a stay, a leave, a report period). It is a Calendar (DTM-01) whose
+  value is a pair of ISO calendar dates. The first press starts a range, the days up to the pointer or the focus show
+  what the range would be, the second press completes it. The two presses may come in any order, the earlier day is
+  always the start, and pressing one day twice chooses a range of that day. A range never contains an unavailable day:
+  once it is started, the days behind the nearest unavailable day on either side cannot be chosen. Two months are shown
+  side by side when the window has room, otherwise one. With typed dates and presets it is a DateRangePicker (DTM-06).
+  Shortest and longest length and ranges over unavailable days are not in 0.1.
+rationale: >
+  Range calendars differ in what a third press does, whether the order matters and what happens over a booked day. One
+  spec answers these questions once, and it reports only complete ranges, so an app never sees half of one.
+
+dependsOn:
+  - DTM-01   # Calendar – grid, day names, keyboard, month buttons
+  - ACT-02   # IconButton – Previous and Next month
+  - PRI-12   # Pressable – day cells
+  - TYP-01   # Text – headings and weekdays
+  - BHV-02   # ControllableState – value
+  - BHV-07   # RovingFocus – one tab stop over all grids
+  - BHV-12   # LiveAnnouncer – the month and the completed range
+  - BHV-14   # I18n – first day of the week, names, direction
+  - BHV-23   # MediaQuery – room for the second month
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – day cells
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-11   # Breakpoints
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The calendar, a group named by label.
+  header:
+    role: container
+    description: Row with Previous, the heading of each visible month and Next.
+  previous:
+    parent: header
+    role: control
+    composes: ACT-02
+    description: IconButton chevronLeft named by previousLabel; mirrored in right-to-left text.
+  heading:
+    parent: header
+    role: text
+    repeat: true
+    description: Month and year of a visible month ("December 2026"), centered over its grid.
+  next:
+    parent: header
+    role: control
+    composes: ACT-02
+    description: IconButton chevronRight named by nextLabel; mirrored in right-to-left text.
+  months:
+    role: container
+    description: The grids of the visible months side by side.
+  grid:
+    parent: months
+    role: container
+    repeat: true
+    description: One month, named by its heading.
+    change: fixed
+    rationale: Each month is a grid of its own, so its weekday headers belong to its days.
+  weekday:
+    parent: grid
+    role: text
+    repeat: true
+    description: Weekday header showing the short name, named by the full name.
+  day:
+    parent: grid
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: A day of the month, showing its number and named by its full date. Days of the neighbouring months are not shown.
+    change: fixed
+    rationale: Every day is named by its full date and carries selected, current and disabled.
+
+props:
+  value:
+    type: list
+    items: string
+    description: The range as two ISO 8601 calendar dates, the start first. An empty list is no range.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+    change: fixed
+    rationale: The same pair as in RangeSlider; the order carries which date is the start.
+  defaultValue:
+    type: list
+    items: string
+  defaultFocusedValue:
+    type: string
+    description: Date whose month is shown first when there is no value. Without it the month of today.
+  minValue:
+    type: string
+    description: Earliest selectable date (ISO).
+  maxValue:
+    type: string
+    description: Latest selectable date (ISO).
+  unavailableDates:
+    type: list
+    items: string
+    description: Dates no range may contain (booked days), ISO calendar dates.
+  visibleMonths:
+    type: enum
+    values: [one, two]
+    default: one
+    description: two shows the following month as well, from the window size class medium up; a narrower window shows one.
+  label:
+    type: string
+    default: null
+    description: Accessible name of the calendar ("Stay").
+  previousLabel:
+    type: string
+    default: Previous month
+    description: Accessible name of Previous (localized by the app).
+  nextLabel:
+    type: string
+    default: Next month
+    description: Accessible name of Next (localized by the app).
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+
+events:
+  onChange:
+    description: A range was completed; the payload is its two ISO dates, the start first.
+    payload: { value: value }
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  today:
+    from: DTM-02
+    priority: 25
+    description: The day is today.
+  inRange:
+    from: DTM-02
+    priority: 28
+    description: The day lies between the start and the end, or between a started range and the day under the pointer or the focus.
+  rangeStart:
+    from: DTM-02
+    priority: 30
+    description: The day is the start of the range, or the only chosen day of a started one.
+  rangeEnd:
+    from: DTM-02
+    priority: 31
+    description: The day is the end of the range.
+  unavailable:
+    from: DTM-02
+    priority: 35
+    description: The day is outside minValue and maxValue, in unavailableDates, or behind an unavailable day while a range is started.
+    suppresses: [hover, pressed]
+  readOnly:
+    when: { readOnly: true }
+    priority: 38
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, pressed, focusVisible]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange over the pair; a started range is internal until it is complete.
+  - id: BHV-07
+    config: { orientation: both, loop: false }
+    description: All visible grids are one tab stop on the focused day; the arrows move by date, across the grids.
+  - id: BHV-12
+    description: Announces the headings when the visible months change, and the start and end of a completed range.
+  - id: BHV-14
+    config: { locale: $locale }
+    description: Month and weekday names, the first day of the week, number formatting and direction.
+  - id: BHV-23
+    description: Tells whether the window has room for the second month.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: hug
+    header:
+      direction: horizontal
+      justify: between
+      align: center
+      gap: "{space.inline.sm}"
+    heading:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+      textAlign: center
+      width: fill
+    months:
+      direction: horizontal
+      align: start
+      gap: "{space.6}"
+    weekday:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      width: "{size.control.$size.height}"
+    day:
+      width: "{size.control.$size.height}"
+      height: "{size.control.$size.height}"
+      radius: "{radius.control.$size}"
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+  states:
+    hover:
+      day:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    pressed:
+      day:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focusVisible:
+      day:
+        focusRing: "{focus.ring.default}"
+    today:
+      day:
+        borderColor: "{color.border.strong}"
+        borderWidth: "{border.width.thin}"
+    inRange:
+      day:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    rangeStart:
+      day:
+        background: "{color.intent.primary.solid.bg}"
+        foreground: "{color.intent.primary.solid.fg}"
+    rangeEnd:
+      day:
+        background: "{color.intent.primary.solid.bg}"
+        foreground: "{color.intent.primary.solid.fg}"
+    unavailable:
+      day:
+        foreground: "{color.fg.disabled}"
+    disabled:
+      root:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowLeft, ArrowRight]
+      action: Previous / next day (swapped in right-to-left text), across the visible months; past them the months turn by one.
+    - keys: [ArrowUp, ArrowDown]
+      action: Same weekday in the previous / next week.
+    - keys: [Home, End]
+      action: First / last day of the week.
+    - keys: [PageUp, PageDown]
+      action: Same day in the previous / next month (the last day when it does not exist).
+    - keys: [Shift+PageUp, Shift+PageDown]
+      action: Same day in the previous / next year.
+    - keys: [Enter, Space]
+      action: Starts a range on the focused day, or completes the started one.
+    - keys: [Escape]
+      action: Drops a started range and shows the value again. Without a started range the key is left to the surroundings (a popover closes).
+  attributes:
+    - name: multiSelectable
+      value: true
+      target: grid
+    - name: selected
+      value: true
+      target: day
+      when: { $state: [rangeStart, inRange, rangeEnd] }
+    - name: current
+      value: true
+      target: day
+      when: { $state: today }
+    - name: disabled
+      value: true
+      target: day
+      when: { $state: unavailable }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The grids, weekday headers and day names are those of Calendar. Each grid is multi-selectable and every day of the
+    range is selected. Completing a range announces its start and its end politely as two long dates; starting one is
+    heard from the day itself, which becomes selected. Tab enters the grids on the start of the range, otherwise today
+    when it is visible, otherwise the first day, and leaves them in one step. Unavailable days stay focusable.
+
+invariants:
+  - id: named-days
+    rule: Every visible month is a multi-selectable grid named by its heading; every day is named by its full date and every day of the range is selected.
+  - id: two-presses
+    rule: The first press starts a range and fires nothing; the second completes it and fires onChange once with both dates.
+  - id: start-first
+    rule: The reported range has the earlier date first, whichever day was pressed first; the same day twice is a range of one day.
+  - id: third-press-restarts
+    rule: A press after a completed range starts a new one; the value stays until the new range is complete.
+  - id: escape-drops-start
+    rule: Escape drops a started range, fires nothing and shows the value again.
+  - id: no-unavailable-inside
+    rule: A range never contains an unavailable day; while a range is started, the days behind the nearest unavailable day are disabled.
+  - id: keyboard-moves
+    rule: The keyboard moves through the days as in Calendar, across the visible months, and Enter works as a press.
+  - id: months-keep-start
+    rule: Turning the month with Previous, Next or the keyboard keeps a started range, so a range may span months.
+  - id: two-months-when-room
+    rule: visibleMonths two shows two consecutive months from the window size class medium up and one month below it.
+  - id: range-announced
+    rule: Completing a range announces its start and end politely.
+  - id: controlled-respected
+    rule: A controlled calendar only reports the range and goes back to the value it is given.
+  - id: disabled-inert
+    rule: A disabled calendar cannot start or complete a range.
+  - id: calendar-date-unshifted
+    rule: Dates are calendar dates; no time zone shifts a day to its neighbour.
+    verifiedBy: review
+
+mustNot:
+  - Report a range with only one date, or the start before the end is chosen.
+  - Require the start to be pressed first.
+  - Let a range run over an unavailable day, or split it around one.
+  - Show the range by color alone; every day in it carries selected.
+  - Show a day twice, once in its month and once as a leading day of the next one.
+  - Drop a started range when the month turns or the pointer leaves the calendar.
+
+fixture:
+  description: >
+    The calendar alone. Scenarios give locale en-US and dates around December 2026, so the result does not depend on
+    today. Days are found by their accessible name.
+  parts:
+    day5: Day December 5, 2026.
+    day16: Day December 16, 2026.
+    day17: Day December 17, 2026.
+    day18: Day December 18, 2026.
+    day20: Day December 20, 2026.
+    day22: Day December 22, 2026.
+    jan5: Day January 5, 2027.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useRangeCalendar + useCalendarGrid + useCalendarCell (react-stately useRangeCalendarState)" }
+    notes: Shares the grid and the date math with Calendar.
+  angular:
+    notes: Shares the calendar part and the date functions of Calendar; the range logic is an own state next to it.
+  react-native:
+    notes: No hover, so the days between the start and the finger are not previewed; the start is shown and the range fills on the second press. One month on a phone.
+  swiftui:
+    notes: No system range calendar; MultiDatePicker selects single days, so the grid is composed like the other targets.
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "DateRangePicker(state, selectableDates) with rememberDateRangePickerState" }
+  figma:
+    componentSetName: RangeCalendar
+    stateAxis: [hover, today, inRange, rangeStart, rangeEnd, unavailable]
+    unsupportedProps: [value, defaultValue, defaultFocusedValue, minValue, maxValue, unavailableDates, label, locale]
+    notes: A RangeDay component by size and state; RangeCalendar is a composed pair of months with a range.
+
+conformance:
+  - id: structure
+    title: The month is a named multi-selectable grid and all days of the range are selected.
+    covers: [named-days]
+    given: { value: ["2026-12-16", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: grid, value: grid }
+      - { expect: accessibleName, target: grid, value: December 2026 }
+      - { expect: attribute, target: grid, name: multiSelectable, value: true }
+      - { expect: accessibleName, target: day16, value: "Wednesday, December 16, 2026" }
+      - { expect: state, target: day16, name: rangeStart, active: true }
+      - { expect: state, target: day18, name: inRange, active: true }
+      - { expect: state, target: day20, name: rangeEnd, active: true }
+      - { expect: attribute, target: day18, name: selected, value: true }
+      - { expect: attribute, target: day22, name: selected, value: false }
+
+  - id: two-presses
+    title: The first press starts the range, the second one reports and announces it.
+    covers: [two-presses, range-announced]
+    given: { defaultFocusedValue: "2026-12-01", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day16 }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: attribute, target: day16, name: selected, value: true }
+      - { do: press, target: day20 }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-20"] } }
+      - { expect: attribute, target: day18, name: selected, value: true }
+      - { expect: announced, text: "December 16, 2026 – December 20, 2026", politeness: polite }
+
+  - id: reversed-presses
+    title: Pressing the later day first reports the earlier one as the start.
+    covers: [start-first]
+    given: { defaultFocusedValue: "2026-12-01", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day20 }
+      - { do: press, target: day16 }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-20"] } }
+
+  - id: one-day
+    title: Pressing one day twice chooses a range of that day.
+    covers: [start-first]
+    given: { defaultFocusedValue: "2026-12-01", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day16 }
+      - { do: press, target: day16 }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-16"] } }
+
+  - id: restart-and-escape
+    title: A press after a complete range starts a new one, and Escape brings the old one back.
+    covers: [third-press-restarts, escape-drops-start]
+    given: { defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day5 }
+      - { expect: attribute, target: day5, name: selected, value: true }
+      - { expect: attribute, target: day20, name: selected, value: false }
+      - { do: keyDown, key: Escape }
+      - { expect: attribute, target: day5, name: selected, value: false }
+      - { expect: attribute, target: day20, name: selected, value: true }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: unavailable-inside
+    title: With a booked day in between, the days behind it cannot end the range.
+    covers: [no-unavailable-inside]
+    given: { defaultFocusedValue: "2026-12-01", unavailableDates: ["2026-12-18"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: day20, name: disabled, value: false }
+      - { do: press, target: day16 }
+      - { expect: attribute, target: day20, name: disabled, value: true }
+      - { do: press, target: day20 }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: press, target: day17 }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-17"] } }
+      - { expect: attribute, target: day20, name: disabled, value: false }
+
+  - id: min-value
+    title: A day before minValue cannot start a range.
+    covers: [no-unavailable-inside]
+    given: { defaultFocusedValue: "2026-12-16", minValue: "2026-12-10", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: day5, name: disabled, value: true }
+      - { do: press, target: day5 }
+      - { expect: attribute, target: day5, name: selected, value: false }
+
+  - id: keyboard
+    title: Enter starts the range, the arrows preview it and Enter completes it.
+    covers: [keyboard-moves]
+    given: { defaultFocusedValue: "2026-12-16", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: day16 }
+      - { do: keyDown, key: Enter }
+      - { do: keyDown, key: ArrowRight }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: day18 }
+      - { expect: state, target: day17, name: inRange, active: true }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-18"] } }
+
+  - id: across-months
+    title: A started range survives turning the month.
+    covers: [months-keep-start]
+    given: { defaultFocusedValue: "2026-12-01", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day20 }
+      - { do: press, target: next }
+      - { expect: accessibleName, target: heading, value: January 2027 }
+      - { do: press, target: jan5 }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-20", "2027-01-05"] } }
+
+  - id: two-months
+    title: Two months are visible in a wide window and one in a narrow one.
+    covers: [two-months-when-room]
+    given: { defaultFocusedValue: "2026-12-01", visibleMonths: two, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: present, target: day16, value: true }
+      - { expect: present, target: jan5, value: true }
+      - { do: resize, width: narrow }
+      - { expect: present, target: day16, value: true }
+      - { expect: present, target: jan5, value: false }
+
+  - id: controlled
+    title: A controlled calendar only reports the range.
+    covers: [controlled-respected]
+    given: { value: ["2026-12-16", "2026-12-18"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day20 }
+      - { do: press, target: day22 }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-20", "2026-12-22"] } }
+      - { expect: attribute, target: day16, name: selected, value: true }
+      - { expect: attribute, target: day22, name: selected, value: false }
+
+  - id: disabled
+    title: A disabled calendar starts nothing.
+    covers: [disabled-inert]
+    given: { defaultFocusedValue: "2026-12-01", locale: en-US, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day16 }
+      - { do: press, target: day20 }
+      - { expect: attribute, target: day16, name: selected, value: false }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: tokens
+    title: The ends of the range are solid primary and the days between them soft (applies to Figma too).
+    given: { value: ["2026-12-16", "2026-12-20"], locale: en-US, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: day, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: day16, property: background, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: day18, property: background, value: "{color.intent.primary.soft.bg}" }

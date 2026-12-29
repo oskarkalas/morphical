@@ -1,0 +1,455 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-06
+name: DateRangePicker
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Two DateFields for a start and an end date with one calendar button that opens a RangeCalendar and optional presets.
+description: >
+  For a period people type, pick or take from a short list (a stay, the period of a report). A Fieldset (FRM-05) holds
+  two DateFields (DTM-03) with their own visible labels and one calendar IconButton (ACT-02) that opens a RangeCalendar
+  (DTM-02) in a Popover (OVL-01), with presets next to it when the app gives some ("Last 7 days"). A preset is a named
+  pair of ISO dates; the app computes the dates, the component does not know what "last" means in its time zone or
+  business calendar. Completing a range or choosing a preset fills both fields, closes the popover and returns focus to
+  the button. The systems have no picker of a range, so there is no adapter and every target uses the RangeCalendar.
+  Applying the range with a separate button and comparing two periods are not in 0.1.
+rationale: >
+  "From" and "to" are two questions, so each has its own labelled field, and one value, so they share one calendar and
+  one event. Joined into a single text they could be neither typed nor read out clearly.
+
+dependsOn:
+  - DTM-02   # RangeCalendar
+  - DTM-05   # DatePicker – the opening and closing contract
+  - DTM-03   # DateField – start and end
+  - FRM-05   # Fieldset – legend, error, helper text
+  - OVL-01   # Popover
+  - SEL-08   # Listbox – presets
+  - ACT-02   # IconButton – the calendar button
+  - BHV-02   # ControllableState – value and open
+  - BHV-23   # MediaQuery – presets beside or above the calendar
+  - FND-03   # Spacing
+  - FND-11   # Breakpoints
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-05
+    description: The Fieldset with the legend from label, the error and the helper text.
+    change: fixed
+    rationale: The legend names both dates together.
+  fields:
+    role: container
+    description: The two fields and the button in a row inside the fieldset's content; wraps when there is no room.
+  startField:
+    parent: fields
+    role: container
+    composes: DTM-03
+    description: DateField of the start, labelled by startLabel.
+  endField:
+    parent: fields
+    role: container
+    composes: DTM-03
+    description: DateField of the end, labelled by endLabel.
+  button:
+    parent: fields
+    role: control
+    composes: ACT-02
+    description: IconButton calendar (ghost, neutral) after the fields, level with their boxes, named by pickerLabel.
+    change: fixed
+    rationale: One button opens one calendar for both dates.
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+    description: Panel anchored to the fields.
+  panel:
+    parent: popover
+    role: container
+    description: Presets and the calendar, side by side from the window size class medium up, stacked below it.
+  presetList:
+    parent: panel
+    role: container
+    composes: SEL-08
+    presentWhen: { presets: { not: null } }
+    description: Listbox of the presets, single selection, named by presetsLabel.
+  calendar:
+    parent: panel
+    role: container
+    composes: DTM-02
+
+props:
+  label:
+    type: string
+    required: true
+    description: Visible name of the whole range ("Stay").
+    change: fixed
+  startLabel:
+    type: string
+    default: Start date
+    description: Visible label of the start field (localized by the app).
+  endLabel:
+    type: string
+    default: End date
+    description: Visible label of the end field (localized by the app).
+  value:
+    type: list
+    items: string
+    description: The range as two ISO 8601 calendar dates, the start first. An empty list is no range.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+    change: fixed
+    rationale: The same pair as in RangeCalendar.
+  defaultValue:
+    type: list
+    items: string
+  presets:
+    type: node
+    default: null
+    description: Presets in the order shown, each with a key, a text and its start and end as ISO dates.
+  presetsLabel:
+    type: string
+    default: Presets
+    description: Accessible name of the list of presets (localized by the app).
+  minValue:
+    type: string
+  maxValue:
+    type: string
+  unavailableDates:
+    type: list
+    items: string
+    description: Dates no range may contain, ISO calendar dates.
+  visibleMonths:
+    type: enum
+    values: [one, two]
+    default: two
+    description: Months in the popover, as in RangeCalendar; a narrow window shows one.
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: false
+  pickerLabel:
+    type: string
+    default: Choose dates
+    description: Accessible name of the calendar button (localized by the app).
+  locale:
+    type: string
+    default: null
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Size of the fields and the button.
+
+events:
+  onChange:
+    description: Both dates are known after a change (two ISO dates), or a complete range lost one (an empty list).
+    payload: { value: value }
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+    suppressedWhen: { $state: [disabled, readOnly] }
+
+variants:
+  axes: [size]
+
+states:
+  open:
+    from: DTM-06
+    priority: 5
+    description: The popover is open.
+  stacked:
+    from: BHV-23
+    priority: 8
+    description: The window is narrower than the size class medium, the presets are above the calendar.
+  outOfRange:
+    from: DTM-06
+    priority: 28
+    description: The typed end is before the start, or the range contains a date that cannot be selected.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  readOnly:
+    when: { readOnly: true }
+    priority: 35
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange and open / defaultOpen / onOpenChange.
+  - id: BHV-23
+    description: Tells whether the presets fit beside the calendar.
+
+visual:
+  base:
+    fields:
+      direction: horizontal
+      align: end
+      gap: "{space.inline.sm}"
+      wrap: wrap
+    popover:
+      paddingX: "{space.inset.sm}"
+      paddingY: "{space.inset.sm}"
+    panel:
+      direction: horizontal
+      align: start
+      gap: "{space.inline.md}"
+  states:
+    stacked:
+      panel:
+        direction: vertical
+        align: stretch
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: On the button, opens the calendar with focus on the start of the range, otherwise today.
+    - keys: [Tab]
+      action: Through the segments of the start, of the end and the button; in the panel through the presets and the calendar.
+    - keys: [Escape]
+      action: Drops a started range first; then closes the panel without changing the value and returns focus to the button.
+  attributes:
+    - name: expanded
+      value: true
+      target: button
+      when: { $state: open }
+  notes: >
+    The root is a group named by the label; inside, each DateField is a group named by its own label. The button is
+    named by pickerLabel, reports expanded and opens a dialog named by the label. The preset whose dates equal the
+    value is selected. In state outOfRange both fields are invalid. Choosing closes the panel and returns focus to the
+    button; the new dates are read from the fields.
+
+invariants:
+  - id: two-labelled-fields
+    rule: The range is a group named by the label with two date fields, each with its own visible label.
+  - id: button-opens-calendar
+    rule: The button reports expanded and opens the calendar with focus on the start of the range.
+  - id: complete-range-only
+    rule: onChange reports two dates or an empty list, never one date.
+  - id: pick-fills-and-closes
+    rule: The first press in the calendar keeps the panel open; the second fires onChange once, closes it and returns focus to the button.
+  - id: preset-fills-and-closes
+    rule: Choosing a preset reports its dates once, closes the panel and returns focus to the button; the preset equal to the value is selected.
+  - id: reversed-invalid
+    rule: A typed end before the start is reported as typed and marks both fields invalid; the dates are never swapped.
+    rationale: Swapping what someone has just typed hides the mistake.
+  - id: escape-keeps-value
+    rule: Escape in the open panel closes it without changing the value and returns focus to the button.
+  - id: constraints-shared
+    rule: minValue, maxValue and unavailableDates apply to the calendar as they do to the fields.
+  - id: disabled-inert
+    rule: A disabled picker opens nothing and fires nothing.
+
+mustNot:
+  - Compute the dates of a preset, or read today to do so.
+  - Join both dates into one text field.
+  - Close the panel after the first press or when the month turns.
+  - Swap or clamp typed dates silently.
+  - Open the calendar on focus of a field.
+
+fixture:
+  description: >
+    The picker with label "Stay" and locale en-US. The presets are "First week" (key week, 2026-12-01 to 2026-12-07)
+    and "Whole month" (key month, 2026-12-01 to 2026-12-31). Closing waits 1000 ms.
+  parts:
+    presets: The two presets.
+    presetWeek: The preset "First week".
+    presetMonth: The preset "Whole month".
+    startMonth: The month segment of the start field.
+    startDay: The day segment of the start field.
+    endMonth: The month segment of the end field.
+    endDay: The day segment of the end field.
+    endYear: The year segment of the end field.
+    day5: Day December 5, 2026 in the calendar.
+    day16: Day December 16, 2026 in the calendar.
+    day20: Day December 20, 2026 in the calendar.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useDateRangePicker (react-stately useDateRangePickerState) with DateField (DTM-03) and RangeCalendar (DTM-02)" }
+  angular:
+    notes: Two date field parts, IconButton and Popover with the range calendar composed; one ControlValueAccessor with the pair.
+  react-native:
+    notes: The popover with one month; presets above it.
+  swiftui:
+    notes: No system range picker; two DateFields and the RangeCalendar in a sheet.
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "Two DateFields + DatePickerDialog with DateRangePicker" }
+  figma:
+    componentSetName: DateRangePicker
+    stateAxis: [open, invalid, disabled]
+    textProps: [label, startLabel, endLabel, description, errorMessage]
+    unsupportedProps: [value, defaultValue, presets, presetsLabel, minValue, maxValue, unavailableDates, visibleMonths, open, defaultOpen, pickerLabel, locale]
+
+conformance:
+  - id: structure
+    title: A named group with two labelled date fields and a calendar button.
+    covers: [two-labelled-fields]
+    given: { label: Stay, startLabel: Check-in, endLabel: Check-out, defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Stay }
+      - { expect: attribute, target: startDay, name: valueNow, value: 16 }
+      - { expect: attribute, target: endDay, name: valueNow, value: 20 }
+      - { expect: accessibleName, target: button, value: Choose dates }
+
+  - id: opens-calendar
+    title: The button opens the calendar with focus on the start.
+    covers: [button-opens-calendar]
+    given: { label: Stay, defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: attribute, target: button, name: expanded, value: true }
+      - { expect: focused, target: day16 }
+      - { expect: attribute, target: day20, name: selected, value: true }
+
+  - id: pick
+    title: The second press reports the range, closes the panel and returns focus.
+    covers: [pick-fills-and-closes, complete-range-only]
+    given: { label: Stay, defaultValue: ["2026-12-01", "2026-12-02"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { do: press, target: day16 }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: present, target: calendar, value: true }
+      - { do: press, target: day20 }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-20"] } }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: calendar, value: false }
+      - { expect: focused, target: button }
+      - { expect: attribute, target: endDay, name: valueNow, value: 20 }
+
+  - id: typing
+    title: Typing the end completes the range; a start alone reports nothing.
+    covers: [complete-range-only]
+    given: { label: Stay, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: startMonth }
+      - { do: type, text: "12162026" }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: focus, target: endMonth }
+      - { do: type, text: "12202026" }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-20"] } }
+
+  - id: cleared
+    title: A complete range that loses a date reports an empty list.
+    covers: [complete-range-only]
+    given: { label: Stay, defaultValue: ["2026-12-05", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: startDay }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: [] } }
+
+  - id: preset
+    title: A preset reports its dates and closes the panel.
+    covers: [preset-fills-and-closes]
+    given: { label: Stay, presets: presets, defaultValue: ["2026-12-01", "2026-12-07"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: attribute, target: presetWeek, name: selected, value: true }
+      - { do: press, target: presetMonth }
+      - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-01", "2026-12-31"] } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: calendar, value: false }
+      - { expect: focused, target: button }
+
+  - id: reversed
+    title: An end typed before the start stays as typed and is invalid.
+    covers: [reversed-invalid]
+    given: { label: Stay, defaultValue: ["2026-12-16", "2026-12-17"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, name: outOfRange, active: false }
+      - { do: focus, target: endDay }
+      - { do: keyDown, key: ArrowDown }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onChange, times: 2, with: { value: ["2026-12-16", "2026-12-15"] } }
+      - { expect: state, name: outOfRange, active: true }
+
+  - id: escape
+    title: Escape closes the calendar and keeps the value.
+    covers: [escape-keeps-value]
+    given: { label: Stay, defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: focused, target: button }
+
+  - id: constraints
+    title: minValue reaches the calendar.
+    covers: [constraints-shared]
+    given: { label: Stay, defaultValue: ["2026-12-16", "2026-12-20"], minValue: "2026-12-10", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: attribute, target: day5, name: disabled, value: true }
+
+  - id: disabled
+    title: A disabled picker does not open.
+    covers: [disabled-inert]
+    given: { label: Stay, defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: tokens
+    title: The fields and the button stand in a row with the small inline gap (applies to Figma too).
+    given: { label: Stay, defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: fields, property: gap, value: "{space.inline.sm}" }
+      - { expect: style, target: fields, property: direction, value: horizontal }

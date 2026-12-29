@@ -1,0 +1,345 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-07
+name: TimePicker
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: TimeField with a clock button that opens a list of times, or the system time picker on mobile.
+description: >
+  For times people either type or pick from a schedule (a delivery slot, the start of a meeting): a TimeField (DTM-04)
+  for typing, and a clock IconButton (ACT-02) at its end that opens a Listbox (SEL-08) of times in a Popover (OVL-01).
+  The list offers the times from minValue to maxValue every listStep minutes; any other time can still be typed.
+  Choosing a time fills the field, closes the popover and returns focus to the button. On mobile the system time picker
+  (the wheels or the dial) is used instead, the same way as in DatePicker (DTM-05): the native targets show it directly,
+  elsewhere the project plugs it in through the timePicker adapter. Morphical draws no wheels of its own. When only the listed times
+  are valid (free slots of a doctor), use a Select (SEL-05).
+rationale: >
+  A list is the fastest way to a round time and a field the fastest way to an exact one. Wheels work under a finger but
+  not with a keyboard or a mouse, so they are left to the systems that have them.
+
+dependsOn:
+  - DTM-04   # TimeField
+  - OVL-01   # Popover
+  - SEL-08   # Listbox – the times
+  - ACT-02   # IconButton – the clock button
+  - BHV-14   # I18n – the texts of the times
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: DTM-04
+    description: The TimeField with the label, the segments, description and error.
+  button:
+    role: control
+    composes: ACT-02
+    description: IconButton clock (ghost, neutral) at the end of the field, named by pickerLabel.
+    change: fixed
+    rationale: The list is reachable as a named button, not only by pointer.
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+    description: Panel with the list, anchored to the field; the list scrolls when it does not fit.
+  listbox:
+    parent: popover
+    role: container
+    composes: SEL-08
+    description: The times in the locale's format, single selection, named by the label.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: string
+    description: The time as HH:mm on the 24 hour clock.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+    change: fixed
+  defaultValue:
+    type: string
+  minValue:
+    type: string
+    description: Earliest valid time (HH:mm), the first one in the list.
+  maxValue:
+    type: string
+    description: Latest valid time (HH:mm).
+  listStep:
+    type: integer
+    default: 30
+    description: Minutes between the times in the list, counted from minValue (without it from midnight).
+  minuteStep:
+    type: integer
+    default: 1
+    description: What an arrow key adds to the minutes in the field, as in TimeField.
+  hourCycle:
+    type: enum
+    values: [auto, h12, h23]
+    default: auto
+    description: Clock of the field and of the list.
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: false
+  pickerLabel:
+    type: string
+    default: Choose time
+    description: Accessible name of the clock button (localized by the app).
+  locale:
+    type: string
+    default: null
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    description: The time changed, typed in the field or chosen in the list or the system picker; null when a complete time loses a segment.
+    payload: { value: string }
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+    suppressedWhen: { $state: [disabled, readOnly] }
+
+variants:
+  axes: [size]
+
+states:
+  open:
+    from: DTM-07
+    priority: 5
+    description: The list is open.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  readOnly:
+    when: { readOnly: true }
+    priority: 35
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+visual:
+  base:
+    root:
+      gap: "{space.inline.sm}"
+    popover:
+      paddingX: "{space.0}"
+      paddingY: "{space.1}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: On the button, opens the list (or the system picker) with focus on the chosen time, otherwise on the nearest listed one.
+    - keys: [ArrowDown, ArrowUp, Home, End]
+      action: In the list, moves through the times as in Listbox.
+    - keys: [Escape]
+      action: Closes the list without changing the value and returns focus to the button.
+  attributes:
+    - name: expanded
+      value: true
+      target: button
+      when: { $state: open }
+  notes: >
+    The field keeps the TimeField semantics. The button is named by pickerLabel, reports expanded and opens a dialog
+    holding the listbox, both named by the label. A value that is not in the list selects nothing; focus starts on the
+    nearest time so that the arrows go on from it. Without a value focus starts on the listed time nearest to now.
+
+invariants:
+  - id: button-opens-list
+    rule: The button reports expanded and opens the list with focus on the chosen time.
+  - id: nearest-when-not-listed
+    rule: With a value that is not in the list nothing is selected and focus starts on the nearest listed time.
+  - id: pick-fills-and-closes
+    rule: Choosing a time fires onChange with HH:mm, closes the list and returns focus to the button.
+  - id: escape-keeps-value
+    rule: Escape closes the list without changing the value and returns focus to the button.
+  - id: list-within-limits
+    rule: The list offers the times from minValue to maxValue every listStep minutes and nothing outside them.
+  - id: system-picker-adapter
+    rule: With the timePicker adapter the button calls it instead of opening the popover, and its time fires onChange.
+  - id: disabled-inert
+    rule: A disabled TimePicker opens nothing and fires nothing.
+
+mustNot:
+  - Open the list on focus of the field (typing must stay possible).
+  - Reject or round a typed time that is not in the list.
+  - Draw own scroll wheels or a dial.
+  - Change the value while focus only moves through the list.
+  - Accept or emit a time in the display format.
+
+adapters:
+  timePicker:
+    description: Opens the platform's system time picker and returns the chosen time as HH:mm (empty when cancelled).
+    params:
+      value: { type: string }
+      minValue: { type: string }
+      maxValue: { type: string }
+      minuteStep: { type: integer }
+    returns: string
+    fallback: >
+      The Listbox in a Popover. The native targets (SwiftUI, Compose) use the system picker directly; React Native uses
+      the list until the project plugs in its system picker (for example @react-native-community/datetimepicker).
+
+fixture:
+  description: >
+    The picker with label "Start time" and hourCycle h23, so the times in the list have no no-break space. The test
+    timePicker adapter returns 15:45. Closing waits 1000 ms.
+  parts:
+    time0800: The time 08:00 in the list.
+    time0900: The time 09:00 in the list.
+    time1400: The time 14:00 in the list.
+    time1530: The time 15:30 in the list.
+    time1700: The time 17:00 in the list.
+    time1730: The time 17:30 in the list.
+
+platforms:
+  react:
+    notes: TimeField, IconButton and Popover with Listbox composed.
+  angular:
+    notes: Composed like DatePicker; the adapter through provideMorphicalAdapters.
+  react-native:
+    notes: Without the adapter the list in the Popover; with it the project's system picker (no native dependency in the package).
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "DatePicker(selection:in:displayedComponents: .hourAndMinute) compact style (the system wheels)" }
+    unsupportedProps: [listStep, minuteStep, pickerLabel]
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "TimeField (DTM-04) + TimePickerDialog with the system TimePicker" }
+    unsupportedProps: [listStep]
+  figma:
+    componentSetName: TimePicker
+    stateAxis: [open, invalid, disabled]
+    textProps: [label, description, errorMessage]
+    unsupportedProps: [value, defaultValue, minValue, maxValue, listStep, minuteStep, hourCycle, open, defaultOpen, pickerLabel, locale]
+
+conformance:
+  - id: opens-list
+    title: The button opens the list with focus on the chosen time.
+    covers: [button-opens-list]
+    given: { label: Start time, defaultValue: "14:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: button, value: Choose time }
+      - { do: press, target: button }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: attribute, target: button, name: expanded, value: true }
+      - { expect: role, target: time1400, value: option }
+      - { expect: attribute, target: time1400, name: selected, value: true }
+      - { expect: focused, target: time1400 }
+
+  - id: not-listed
+    title: A typed time between two items selects nothing and focus starts on the nearest one.
+    covers: [nearest-when-not-listed]
+    given: { label: Start time, defaultValue: "14:07", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: focused, target: time1400 }
+      - { expect: attribute, target: time1400, name: selected, value: false }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: pick
+    title: Choosing a time fills the value, closes the list and returns focus to the button.
+    covers: [pick-fills-and-closes]
+    given: { label: Start time, defaultValue: "14:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { do: press, target: time1530 }
+      - { expect: event, name: onChange, times: 1, with: { value: "15:30" } }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: listbox, value: false }
+      - { expect: focused, target: button }
+
+  - id: escape
+    title: Escape closes the list and keeps the value.
+    covers: [escape-keeps-value]
+    given: { label: Start time, defaultValue: "14:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: focused, target: button }
+
+  - id: limits
+    title: The list starts at minValue and ends at maxValue.
+    covers: [list-within-limits]
+    given: { label: Start time, minValue: "09:00", maxValue: "17:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: present, target: time0800, value: false }
+      - { expect: present, target: time0900, value: true }
+      - { expect: present, target: time1700, value: true }
+      - { expect: present, target: time1730, value: false }
+
+  - id: system-picker
+    title: With the timePicker adapter the button uses it instead of the list.
+    covers: [system-picker-adapter]
+    given: { label: Start time, defaultValue: "14:00", locale: en-US, hourCycle: h23 }
+    adapters: [timePicker]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: event, name: onChange, times: 1, with: { value: "15:45" } }
+      - { expect: present, target: listbox, value: false }
+
+  - id: disabled
+    title: A disabled TimePicker does not open.
+    covers: [disabled-inert]
+    given: { label: Start time, defaultValue: "14:00", locale: en-US, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: tokens
+    title: The clock button sits beside the field with the small inline gap (applies to Figma too).
+    given: { label: Start time, defaultValue: "14:00", locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.inline.sm}" }

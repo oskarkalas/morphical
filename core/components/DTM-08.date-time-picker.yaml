@@ -1,0 +1,343 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-08
+name: DateTimePicker
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A DatePicker and a TimePicker side by side for one date and time.
+description: >
+  For the moment of one event (a meeting, a reminder, a publication). A Fieldset (FRM-05) holds a DatePicker (DTM-05)
+  and a TimePicker (DTM-07), each with its own label, field, button and system picker on mobile, and joins them into one value. The value is a
+  wall-clock date and time, YYYY-MM-DDTHH:mm, without a time zone: the component does not know whose clock is meant, so
+  the app adds the zone and shows it next to the picker when people may be in different ones. It is reported when both
+  parts are filled. minValue and maxValue are moments: on their day they limit the time, on the other days the time is
+  free. A start and an end with times are two DateTimePickers in 0.1.
+rationale: >
+  One panel with a calendar and a list of times is crowded and needs a button to confirm. Two pickers people already
+  know, joined into one value, are quicker and bring the system pickers of phones with them.
+
+dependsOn:
+  - DTM-05   # DatePicker
+  - DTM-07   # TimePicker
+  - FRM-05   # Fieldset – legend, error, helper text
+  - BHV-02   # ControllableState – value
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-05
+    description: The Fieldset with the legend from label, the error and the helper text.
+    change: fixed
+    rationale: The legend names the date and the time together.
+  fields:
+    role: container
+    description: The two pickers in a row inside the fieldset's content; wraps when there is no room.
+  datePart:
+    parent: fields
+    role: container
+    composes: DTM-05
+    description: DatePicker labelled by dateLabel.
+  timePart:
+    parent: fields
+    role: container
+    composes: DTM-07
+    description: TimePicker labelled by timeLabel.
+
+props:
+  label:
+    type: string
+    required: true
+    description: Visible name of the moment ("Meeting starts").
+    change: fixed
+  dateLabel:
+    type: string
+    default: Date
+    description: Visible label of the date (localized by the app).
+  timeLabel:
+    type: string
+    default: Time
+    description: Visible label of the time (localized by the app).
+  value:
+    type: string
+    description: Date and time without a zone, YYYY-MM-DDTHH:mm ("2026-12-16T14:30").
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+    change: fixed
+    rationale: A wall-clock moment is what people enter; an offset would be a guess.
+  defaultValue:
+    type: string
+  minValue:
+    type: string
+    description: Earliest valid moment (YYYY-MM-DDTHH:mm).
+  maxValue:
+    type: string
+    description: Latest valid moment (YYYY-MM-DDTHH:mm).
+  unavailableDates:
+    type: list
+    items: string
+    description: Dates that cannot be selected, ISO calendar dates.
+  listStep:
+    type: integer
+    default: 30
+    description: Minutes between the times in the list, as in TimePicker.
+  minuteStep:
+    type: integer
+    default: 1
+    description: What an arrow key adds to the minutes, as in TimeField.
+  hourCycle:
+    type: enum
+    values: [auto, h12, h23]
+    default: auto
+  locale:
+    type: string
+    default: null
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    description: Both parts are filled after a change (YYYY-MM-DDTHH:mm), or a complete moment lost one of them (null).
+    payload: { value: string }
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  outOfRange:
+    from: DTM-08
+    priority: 28
+    description: The complete moment is before minValue, after maxValue or on an unavailable date.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  readOnly:
+    when: { readOnly: true }
+    priority: 35
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange over the joined moment; a part filled alone is internal.
+
+visual:
+  base:
+    fields:
+      direction: horizontal
+      align: start
+      gap: "{space.inline.md}"
+      wrap: wrap
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Through the date with its button, then the time with its button.
+  notes: >
+    The root is a group named by the label; the DatePicker and the TimePicker inside keep their semantics and are named
+    by dateLabel and timeLabel. invalid, required, disabled and readOnly apply to both. When the time breaks a limit on
+    the first or last day, the time field is the invalid one.
+
+invariants:
+  - id: two-labelled-parts
+    rule: The moment is a group named by the label with a date and a time, each with its own visible label.
+  - id: complete-moment-only
+    rule: onChange reports a full YYYY-MM-DDTHH:mm, or null when a complete moment loses a part; a date or a time alone is never reported.
+  - id: change-keeps-other-part
+    rule: Changing the date keeps the time and changing the time keeps the date.
+  - id: limits-by-day
+    rule: minValue and maxValue limit the time only on their own day; a moment outside them is reported and marked invalid.
+  - id: controlled-respected
+    rule: A controlled picker shows the value it is given.
+  - id: disabled-inert
+    rule: A disabled picker opens and changes nothing in either part.
+  - id: no-time-zone
+    rule: The value has no offset and no time zone shifts it.
+    verifiedBy: review
+
+mustNot:
+  - Add an offset or Z to the value, or read the device's time zone.
+  - Fill in a time by itself when only a date was chosen.
+  - Move the time silently when a new date makes it break a limit.
+  - Put the calendar and the times into one popover.
+
+fixture:
+  description: >
+    The picker with label "Meeting starts", locale en-US and hourCycle h23. Segments and list items are found by their
+    accessible names. The buttons are named Choose date and Choose time.
+  parts:
+    segMonth: The month segment.
+    segDay: The day segment.
+    segHour: The hour segment.
+    segMinute: The minute segment.
+    dateButton: The calendar button.
+    timeButton: The clock button.
+    day20: Day December 20, 2026 in the calendar.
+    time0800: The time 08:00 in the list.
+    time0900: The time 09:00 in the list.
+    time1530: The time 15:30 in the list.
+
+platforms:
+  react:
+    notes: DatePicker and TimePicker composed in a Fieldset; no own popover.
+  angular:
+    notes: The date and time picker parts in a fieldset; one ControlValueAccessor with the moment.
+  react-native:
+    notes: Each part uses its own adapter (datePicker, timePicker) when the project provides it.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "DatePicker(selection:in:displayedComponents: [.date, .hourAndMinute]) compact style" }
+    unsupportedProps: [unavailableDates, listStep, minuteStep, dateLabel, timeLabel]
+  compose:
+    notes: DatePicker (DTM-05) and TimePicker (DTM-07) side by side.
+  figma:
+    componentSetName: DateTimePicker
+    stateAxis: [invalid, disabled]
+    textProps: [label, dateLabel, timeLabel, description, errorMessage]
+    unsupportedProps: [value, defaultValue, minValue, maxValue, unavailableDates, listStep, minuteStep, hourCycle, locale]
+
+conformance:
+  - id: structure
+    title: A named group with the date and the time of the value.
+    covers: [two-labelled-parts]
+    given: { label: Meeting starts, value: "2026-12-16T14:30", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Meeting starts }
+      - { expect: attribute, target: segDay, name: valueNow, value: 16 }
+      - { expect: attribute, target: segHour, name: valueNow, value: 14 }
+      - { expect: attribute, target: segMinute, name: valueNow, value: 30 }
+
+  - id: typing
+    title: A date alone reports nothing, the time completes the moment.
+    covers: [complete-moment-only]
+    given: { label: Meeting starts, locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segMonth }
+      - { do: type, text: "12162026" }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: focus, target: segHour }
+      - { do: type, text: "1430" }
+      - { expect: event, name: onChange, times: 1, with: { value: "2026-12-16T14:30" } }
+
+  - id: cleared
+    title: Clearing the hour of a complete moment reports null.
+    covers: [complete-moment-only]
+    given: { label: Meeting starts, defaultValue: "2026-12-16T09:30", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segHour }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: null } }
+
+  - id: pick-date
+    title: Choosing another day keeps the time.
+    covers: [change-keeps-other-part]
+    given: { label: Meeting starts, defaultValue: "2026-12-16T14:30", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system date picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: dateButton }
+      - { do: press, target: day20 }
+      - { expect: event, name: onChange, times: 1, with: { value: "2026-12-20T14:30" } }
+
+  - id: pick-time
+    title: Choosing another time keeps the date.
+    covers: [change-keeps-other-part]
+    given: { label: Meeting starts, defaultValue: "2026-12-16T14:30", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: timeButton }
+      - { do: press, target: time1530 }
+      - { expect: event, name: onChange, times: 1, with: { value: "2026-12-16T15:30" } }
+
+  - id: limit-first-day
+    title: On the day of minValue the list starts at its time.
+    covers: [limits-by-day]
+    given: { label: Meeting starts, defaultValue: "2026-12-16T14:30", minValue: "2026-12-16T09:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: timeButton }
+      - { expect: present, target: time0800, value: false }
+      - { expect: present, target: time0900, value: true }
+
+  - id: limit-other-day
+    title: On a later day the time is free.
+    covers: [limits-by-day]
+    given: { label: Meeting starts, defaultValue: "2026-12-17T14:30", minValue: "2026-12-16T09:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: timeButton }
+      - { expect: present, target: time0800, value: true }
+
+  - id: out-of-range
+    title: A moment before minValue is shown and marked.
+    covers: [limits-by-day, controlled-respected]
+    given: { label: Meeting starts, value: "2026-12-16T08:30", minValue: "2026-12-16T09:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, name: outOfRange, active: true }
+      - { expect: attribute, target: segHour, name: valueNow, value: 8 }
+      - { do: setProps, props: { value: "2026-12-16T09:30" } }
+      - { expect: state, name: outOfRange, active: false }
+      - { expect: attribute, target: segHour, name: valueNow, value: 9 }
+
+  - id: disabled
+    title: A disabled picker opens nothing.
+    covers: [disabled-inert]
+    given: { label: Meeting starts, defaultValue: "2026-12-16T14:30", locale: en-US, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: dateButton }
+      - { expect: present, target: day20, value: false }
+      - { do: press, target: timeButton }
+      - { expect: present, target: time1530, value: false }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: tokens
+    title: The date and the time stand in a row with the medium inline gap (applies to Figma too).
+    given: { label: Meeting starts, defaultValue: "2026-12-16T14:30", locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: fields, property: gap, value: "{space.inline.md}" }
+      - { expect: style, target: fields, property: direction, value: horizontal }
