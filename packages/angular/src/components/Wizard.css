@@ -1,0 +1,16 @@
+/* @morphical-generated NAV-09 Wizard 0.1.0 inputs:f1ff6c0edd3e1cda output:dd860dd238311964 */
+/* A visited step out of sight stays in place without a box. The title takes focus only from code, as the place where the
+   new step starts, and shows no ring. Next stays at the end of the row also without Back. */
+@layer mf-base {
+  .mf-Wizard .mf-Wizard__title {
+    outline: none;
+  }
+  .mf-Wizard .mf-Wizard__next {
+    margin-inline-start: auto;
+  }
+}
+@layer mf-states {
+  .mf-Wizard .mf-Wizard__step[hidden] {
+    display: none;
+  }
+}

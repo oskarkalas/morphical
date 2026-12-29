@@ -475,12 +475,20 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | DTM-07 TimePicker | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 7/8 (3 partial, 1 untest.) | ✓ 1/1 |
 | DTM-08 DateTimePicker | ✓ 11/11 | ✓ 11/11 | deferred (paused) | deferred (paused) | ✓ 9/11 (2 untest.) | ✓ 1/1 |
 | DTM-09 MonthPicker | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 7/8 (1 untest.) | ✓ 1/1 (MonthPickerCell + MonthPicker) |
+| LAY-08 Footer | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 3/6 (3 untest.) | ✓ 1/1 |
+| NAV-03 NavigationRail | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 6/9 (3 untest.) | ✓ 1/1 (NavigationRail Item + NavigationRail) |
+| NAV-09 Wizard | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 7/10 (2 partial, 3 untest.) | ✓ 1/1 |
+| NAV-11 NavigationMenu | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 8/10 (2 untest.) | ✓ 1/1 (Button, Link + NavigationMenu) |
+| NAV-14 TableOfContents | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 3/6 (3 untest.) | ✓ 1/1 (TableOfContents Link + TableOfContents) |
+| NAV-15 ScrollSpy | ✓ 4/4 | ✓ 4/4 | deferred (paused) | deferred (paused) | ✓ 0/4 (4 untest.) | no look |
+| NAV-17 CommandPalette | ✓ 11/11 | ✓ 11/11 | deferred (paused) | deferred (paused) | ✓ 3/11 (8 untest.) | ✓ 1/1 (Command + CommandPalette) |
+| NAV-19 LinkList | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (1 untest.) | ✓ 1/1 |
 
 Figma: the library was built from scratch in a new file from the current spec versions (2026-12-19 and 2026-12-20,
-tokens, cover and groups 1 → 20; group 21 and the E1 token variables added 2026-12-21, group 22 and the `grip` icon, groups 23 to 28 with the E3 to E5 variables and the `pencil`, `star` and `starFilled` icons 2026-12-28, groups 29 and 30 with the `clock` icon 2026-12-29): 124 components in component sets (plus composites such as Tabs, Listbox, RadioGroup,
+tokens, cover and groups 1 → 20; group 21 and the E1 token variables added 2026-12-21, group 22 and the `grip` icon, groups 23 to 28 with the E3 to E5 variables and the `pencil`, `star` and `starFilled` icons 2026-12-28, groups 29 and 30 with the `clock` icon and groups 31 and 32 with the E7 variables 2026-12-29): 131 components in component sets (plus composites such as Tabs, Listbox, RadioGroup,
 SegmentedControl, Menu, ItemList, SortableList, VirtualList, Calendar, RangeCalendar, MonthPicker and the narrow AppShell, 28 icons and `_Slot`), 0 bindings to nonexistent
-variables. Of the 144 scenarios usable in Figma, 141 passed and none failed; the part tree check (`structure`) is empty
+variables. Of the 151 scenarios usable in Figma, 148 passed and none failed; the part tree check (`structure`) is empty
 for all sets. Skipped: PRI-15 `tone` is neither an axis nor a property (an instance color override) and FBK-05
 `value` (the library shows the preview value 40 %) and VIZ-08 `full-width` (`fullWidth` only changes a style, so the
-set has no property for it). Components without a look of their own have no set (Show, Sticky,
+set has no property for it). Components without a look of their own have no set (Show, Sticky, ScrollSpy,
 ScrollArea, Truncate, Form, the formatters and the providers; see [targets/figma.md](targets/figma.md)).

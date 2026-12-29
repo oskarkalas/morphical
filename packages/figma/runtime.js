@@ -520,6 +520,16 @@ function mfBuild(spec, builder, sectionName) {
   return { set: set.id, name: setName, variants: comps.length, axes, states, composite, ...check };
 }
 
+/** After a rebuild: the new sets were placed below the old ones, so close the space those left at the top. Only moves nodes. */
+function mfTidy(sectionName) {
+  const section = MF.section[sectionName];
+  if (!section || !section.children.length) return;
+  const up = Math.min(...section.children.map((n) => n.y)) - 80;
+  if (up <= 0) return;
+  for (const n of section.children) n.y -= up;
+  section.resizeWithoutConstraints(section.width, Math.max(...section.children.map((n) => n.y + n.height)) + 80);
+}
+
 /** Composite component from a variant set (Tabs from Tab, Listbox from Option): default props, default state. */
 function mfComposite(spec, builder, section) {
   const c = builder.composite;
@@ -573,15 +583,15 @@ function mfRead(node, prop) {
         if (text) return tok(mfPaintVar(text.fills));
       }
       const icon = node.type === 'INSTANCE' && node.name !== 'root' ? node : 'findAllWithCriteria' in node ? node.findAllWithCriteria({ types: ['INSTANCE'] })[0] : null;
-      if (icon) {
-        const vec = icon.findAllWithCriteria({ types: ['VECTOR'] })[0];
+      const vec = icon && icon.findAllWithCriteria({ types: ['VECTOR'] })[0];
+      if (vec) { // an instance without a vector is no icon: the text below decides
         const overridden = (icon.overrides || []).some((o) => o.overriddenFields.includes('strokes'));
-        return vec && overridden ? tok(mfPaintVar(vec.strokes)) : 'none';
+        return overridden ? tok(mfPaintVar(vec.strokes)) : 'none';
       }
       const t = 'findAllWithCriteria' in node ? node.findAllWithCriteria({ types: ['TEXT'] })[0] : null;
       return t ? tok(mfPaintVar(t.fills)) : 'none';
     }
-    case 'borderWidth': return tok(mfBound(node, 'strokeWeight') || mfBound(node, 'strokeTopWeight'));
+    case 'borderWidth': return tok(['strokeWeight', 'strokeTopWeight', 'strokeLeftWeight', 'strokeBottomWeight', 'strokeRightWeight'].map((k) => mfBound(node, k)).find(Boolean)); // also a line on one side
     case 'radius': return tok(mfBound(node, 'topLeftRadius'));
     case 'paddingX': return tok(mfBound(node, 'paddingLeft'));
     case 'paddingY': return tok(mfBound(node, 'paddingTop'));

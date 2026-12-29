@@ -1,0 +1,23 @@
+/* @morphical-generated NAV-14 TableOfContents 0.1.0 inputs:2e3f9f2c34c29a6c output:26b79a0d91297b6b */
+/* Lists without bullets; a list item is the positioned box its link fills. The line is the link's border at the start
+   edge only, so it runs without gaps along the list. */
+@layer mf-reset {
+  .mf-TableOfContents .mf-TableOfContents__list,
+  .mf-TableOfContents .mf-TableOfContents__nestedList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+@layer mf-base {
+  .mf-TableOfContents li {
+    position: relative;
+  }
+  .mf-TableOfContents .mf-TableOfContents__link,
+  .mf-TableOfContents .mf-TableOfContents__nestedLink {
+    border-block-width: 0;
+    border-inline-end-width: 0;
+    border-radius: 0;
+    justify-content: flex-start;
+  }
+}

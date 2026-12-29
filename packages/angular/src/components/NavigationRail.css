@@ -1,0 +1,59 @@
+/* @morphical-generated NAV-03 NavigationRail 0.1.0 inputs:aefd7778ece1f0ed output:5619cf8859c1b7e7 */
+/* The rail is as wide as its column. The column keeps its width; the list takes the height the header and footer leave
+   and scrolls, with room for the focus ring of its items inside the scrolling box. A list item is the positioned box its
+   link fills; the badge sits on the top end corner of the icon. */
+@layer mf-reset {
+  .mf-NavigationRail .mf-NavigationRail__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-NavigationRail .mf-NavigationRail__item {
+    outline: none;
+    cursor: pointer;
+  }
+}
+@layer mf-base {
+  .mf-NavigationRail {
+    inline-size: fit-content;
+  }
+  .mf-NavigationRail .mf-NavigationRail__column {
+    flex-shrink: 0;
+  }
+  .mf-NavigationRail .mf-NavigationRail__list {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    margin: calc(-1 * var(--mf-space-1));
+    padding: var(--mf-space-1);
+  }
+  .mf-NavigationRail .mf-NavigationRail__list > li {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+  }
+  .mf-NavigationRail .mf-NavigationRail__item {
+    min-inline-size: 0;
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-NavigationRail .mf-NavigationRail__label {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .mf-NavigationRail .mf-NavigationRail__iconWrap {
+    position: relative;
+    display: inline-flex;
+  }
+  .mf-NavigationRail .mf-NavigationRail__badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    translate: 50% -25%;
+  }
+  .mf-NavigationRail .mf-NavigationRail__badge:dir(rtl) {
+    translate: -50% -25%;
+  }
+  .mf-NavigationRail .mf-NavigationRail__item[data-state~="disabled"] {
+    cursor: default;
+  }
+}

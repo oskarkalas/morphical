@@ -13,9 +13,23 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
-- Specs of eight navigation components (E7), not implemented yet: NavigationRail (NAV-03), Wizard (NAV-09), NavigationMenu
-  (NAV-11), TableOfContents (NAV-14), ScrollSpy (NAV-15), CommandPalette (NAV-17), LinkList (NAV-19) and Footer (LAY-08).
-  Tokens `size.navigationRail.width`, `size.navigationMenu.panel.width` and `size.commandPalette.list.height`.
+- Eight navigation components (E7) on React, Angular, React Native and Figma (library groups 31 and 32), 161 in total:
+  NavigationRail (NAV-03), Wizard (NAV-09), NavigationMenu (NAV-11), TableOfContents (NAV-14), ScrollSpy (NAV-15, no look, so not
+  in Figma), CommandPalette (NAV-17), LinkList (NAV-19) and Footer (LAY-08). Tokens `size.navigationRail.width`,
+  `size.navigationMenu.panel.width` and `size.commandPalette.list.height`.
+- Hotkeys (BHV-15) on React and Angular, used by CommandPalette. On React Native it only formats a shortcut for display.
+
+### Changed
+
+- For composition, React's Link takes `linkProps` and `extraStates`, List `rootProps`, Heading `ref` and `rootProps`, Form `id`.
+- React Native: `StickyScrollView` shares its scroll position and `scrollTo` with ScrollSpy.
+
+### Fixed
+
+- Angular: a FocusScope (BHV-06) that has just closed no longer pulls focus back until the next render.
+- Figma scenario check and reverse import: the text color of an instance without an icon and the width of a line on one side
+  of a part are read.
+- Figma: rebuilding a group no longer leaves empty space at the top of its section.
 
 ## [0.7.0] - 2026-12-29
 

@@ -1,0 +1,7 @@
+/* @morphical-generated NAV-19 LinkList 0.1.0 inputs:f662c2340120ab0d output:0c59e5dac6872105 */
+/* The links start at the start edge of their list; the whole minimum target height is the link. */
+@layer mf-base {
+  .mf-LinkList .mf-LinkList__link {
+    justify-content: flex-start;
+  }
+}

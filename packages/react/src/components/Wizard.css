@@ -1,0 +1,14 @@
+/* @morphical-generated NAV-09 Wizard 0.1.0 inputs:f1ff6c0edd3e1cda output:fa23c89a6549bcc2 */
+/* A visited step out of sight leaves the layout although a step is a flex column. The title takes focus only from code
+   and shows no ring. On the first step Next stays at the end edge without Back. */
+@layer mf-base {
+  .mf-Wizard .mf-Wizard__step[hidden] {
+    display: none;
+  }
+  .mf-Wizard .mf-Wizard__title:focus {
+    outline: none;
+  }
+  .mf-Wizard .mf-Wizard__next {
+    margin-inline-start: auto;
+  }
+}

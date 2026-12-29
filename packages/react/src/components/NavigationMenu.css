@@ -1,0 +1,76 @@
+/* @morphical-generated NAV-11 NavigationMenu 0.1.0 inputs:1c9a78977de50618 output:b0caaa66416e7484 */
+/* Lists without markers. A button has no native look and its underline lies on its bottom edge as in NavItem. The panel
+   floats on the dropdown layer (positioned by BHV-04) and enters with a fade and scale; a link in it is a column of the
+   label and the description. */
+@layer mf-reset {
+  .mf-NavigationMenu__trigger {
+    appearance: none;
+    margin: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    cursor: pointer;
+  }
+}
+@layer mf-base {
+  .mf-NavigationMenu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__trigger {
+    position: relative;
+    white-space: nowrap;
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__chevron {
+    transition: rotate var(--mf-motion-transition-fast-duration) var(--mf-motion-transition-fast-timing-function);
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__triggerIndicator {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__panel {
+    position: fixed;
+    z-index: var(--mf-layer-dropdown);
+    box-sizing: border-box;
+    max-inline-size: var(--mf-available-width, none);
+    max-block-size: var(--mf-available-height, none);
+    overflow: auto;
+    overscroll-behavior: contain;
+    transition-property: opacity, scale;
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__panelList > li {
+    position: relative;
+    display: flex;
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__panelLink > .mf-Link__label {
+    display: contents;
+  }
+}
+@layer mf-variants {
+  .mf-NavigationMenu .mf-NavigationMenu__panel[data-shown='true'] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__panel[data-shown='false'] {
+    opacity: 0;
+    scale: 0.96;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__panel[data-reduced] {
+    transition: none;
+  }
+}
+@layer mf-states {
+  .mf-NavigationMenu .mf-NavigationMenu__trigger[data-state~='open'] .mf-NavigationMenu__chevron {
+    rotate: 180deg;
+  }
+  .mf-NavigationMenu .mf-NavigationMenu__panelLink[data-state~='hover'] {
+    text-decoration-line: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mf-NavigationMenu .mf-NavigationMenu__chevron {
+      transition: none;
+    }
+  }
+}

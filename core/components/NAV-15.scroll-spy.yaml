@@ -11,7 +11,8 @@ description: >
   An invisible wrapper around a long page. Its sections are ScrollSpySection elements, each with a key, in any depth of
   the content. The active section is the last one whose start has passed the reading line, a line just below the top of
   the scrolling area (below a sticky header with offset topBar). Above the first section nothing is active; at the end
-  of the page the last section is active even when it is too short to reach the line. A change is reported by
+  of a page that scrolls the last section is active even when it is too short to reach the line. A section the reader
+  jumped to stays active until the next scroll, also when the page ends before it reaches the line. A change is reported by
   onActiveChange. A TableOfContents (NAV-14) placed anywhere inside the wrapper follows the active section by itself; an
   app can build its own marker from onActiveChange. Going to a section (from a TableOfContents link or an address with
   the section's key) puts its start at the reading line and moves focus there.
@@ -81,7 +82,7 @@ invariants:
   - id: reading-line
     rule: The active section is the last one whose start is at or above the reading line; above the first section none is active.
   - id: end-of-page
-    rule: When the page cannot scroll further, the last section is active.
+    rule: When a page that scrolls is at its end, the last section is active, except right after a jump to another section.
     rationale: A short last section never reaches the line and would never be marked.
   - id: one-active
     rule: At most one section is active and onActiveChange fires only when it changes.
@@ -89,7 +90,7 @@ invariants:
     rule: Going to a section puts its start at the reading line or as close as the page can scroll, and moves focus to the section.
     verifiedBy: review   # the scenarios of TableOfContents (NAV-14) verify it
   - id: jump-is-quiet
-    rule: A jump over several sections reports only the target section, not the ones passed on the way.
+    rule: A jump over several sections reports only the target section, not the ones passed on the way, and the target stays active until the reader scrolls.
     verifiedBy: review
   - id: no-semantics
     rule: The wrapper and the sections have no role and no Tab stop.

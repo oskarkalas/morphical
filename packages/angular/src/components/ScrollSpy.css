@@ -1,0 +1,9 @@
+/* @morphical-generated NAV-15 ScrollSpy 0.1.0 inputs:12ca6a1b59583b67 output:e04da3add9dac09c */
+/* The reading line as the sections' scroll margin, so a plain #key address lands at the same place as a jump. A section
+   gets focus only from code, as a landing place, and shows no ring. */
+@layer mf-base {
+  .mf-ScrollSpy .mf-ScrollSpy__section {
+    scroll-margin-block-start: calc(var(--mf-scroll-spy-cover, 0px) + var(--mf-space-6));
+    outline: none;
+  }
+}

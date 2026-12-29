@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(153 components after session E6, 1053 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(161 components after session E7, 1115 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -501,6 +501,34 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   after render. The shell provides `topBarMenuScope` on its host and closes the drawer on the SideNav's
   `mfsidenavnavigate` event, which bubbles from the drawer's layer (DI and a DOM scope lookup from the shell do not reach
   a SideNav that is the app's content inside a portal).
+- **ScrollSpy (NAV-15):** sections are the app's elements with `mfScrollSpySection` (the key, also the element's `id`),
+  found in the DOM (`projectedItems`). The reading line is the sections' `scroll-margin-block-start`, so a jump, a plain
+  `#key` address and the measuring share one number. The page or the nearest scrolling ancestor is measured once per frame;
+  the end counts only when the area can scroll. A jump pins its target until the reader scrolls. The `ScrollSpy` is
+  reached through `scrollSpyScope`; an address with a section's key is applied again after the first render, because
+  Angular renders after the browser looked for it.
+- **TableOfContents (NAV-14):** items are `li[mfTocItem]` (key, `label`); a nested level is the app's own `ul` inside the
+  item, which gets the list role, the class and the name after render. The address is written with `history.pushState`
+  from the current one, because `<base href>` would send a bare `#key` elsewhere. A press with a modifier key stays the
+  browser's and fires nothing.
+- **LinkList (NAV-19), Footer (LAY-08):** groups are `[mfLinkGroup]` elements with `li[mfLinkListItem]` in them; they draw
+  List's and Link's markup. Footer draws Container's and Divider's markup in a `footer` or a `div` (`landmark`) from one
+  template; whether a row has content is read from its children, since an empty part takes itself out (`mfPresent`).
+- **NavigationRail (NAV-03):** `li[mfNavigationRailItem]` like BottomNav, but the label is an input: with hidden labels it
+  is only the link's name and the text of its tooltip (`tooltip()` of `Tooltip.ts`, no description).
+- **NavigationMenu (NAV-11):** entries are `li[mfNavigationMenuItem]`, with `href` NavItem's markup, otherwise a button
+  and a panel with the app's inner `ul` of `li[mfNavigationMenuLink]`. The panel is not in a portal: it is a fixed box
+  right after its button (positioning, layer dropdown), so Tab order is the DOM order. Leaving is decided by one
+  `focusout` on the nav; a pointer going down on another button is ignored there, its press switches the panel with one event.
+- **Wizard (NAV-09):** steps are `ng-template[mfWizardStep]`, found by their anchor comments (`projectedTemplates` in
+  `Wizard.ts`, shared with CommandPalette). A visited step stays rendered with `hidden`, each in an internal
+  `form[mfWizardForm]` that provides `formScope`; Next is a submit button bound by the `form` attribute.
+- **Hotkeys (BHV-15)**, `behaviors/hotkeys.ts`: one document listener for all instances, so one press fires at most one;
+  the innermost region wins, then a global one. A global shortcut is blocked by any open `aria-modal` layer that none of
+  its hosts is in. `hotkeyCaps()` gives the keys for display with the words a screen reader reads.
+- **CommandPalette (NAV-17):** commands are only data, `ng-template[mfCommand]`; the palette draws the rows. On close the
+  page is made live and focused in an `effect`, not after render, so a Dialog opened by the command finds a live page and
+  remembers the right element. FocusScope therefore stops containing as soon as it is not active, not at the next render.
 - **Blockquote (TYP-08):** a `figure` with the rule span (aria-hidden), the body, the quote as a native `blockquote` holding
   exactly the projected content and the attribution as a `figcaption` after it (author, then the source in a `cite` only
   with an author). The figcaption sits inside the body part, so the figure has no accessible name of its own. Own CSS

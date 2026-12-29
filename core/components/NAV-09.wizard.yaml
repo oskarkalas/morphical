@@ -55,7 +55,7 @@ anatomy:
     role: text
     composes: TYP-02
     repeat: true
-    description: The step's label as a heading. Receives focus after a move, it is not a Tab stop.
+    description: The step's label as a heading of the size md, whatever its level. Receives focus after a move, it is not a Tab stop.
   form:
     parent: step
     role: container

@@ -113,6 +113,7 @@ visual:
       typography: "{typography.label.md}"
       foreground: "{color.fg.default}"
     groupList:
+      align: stretch
       gap: "{space.1}"
     link:
       typography: "{typography.body.sm}"

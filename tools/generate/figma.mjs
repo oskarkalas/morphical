@@ -401,6 +401,9 @@ export const FIGMA_GROUPS = [
   // E6 components. TimePicker uses Icon/clock (icons.js) and TimeField of group 29, both pickers DateField, DatePicker (group 18) and Option.
   { file: '29-ranges-times', section: 'Ranges, times and months', ids: ['DTM-02', 'DTM-04', 'DTM-09'] },
   { file: '30-range-time-pickers', section: 'Range and time pickers', ids: ['DTM-07', 'DTM-06', 'DTM-08'] },
+  // E7 components. Footer instances LinkList and Logo (group 9), NavigationMenu NavItem, Wizard Stepper (group 7), CommandPalette Kbd (group 9).
+  { file: '31-site-navigation', section: 'Site navigation', ids: ['NAV-14', 'NAV-19', 'LAY-08', 'NAV-11'] },
+  { file: '32-rail-wizard-commands', section: 'Rail, wizard and commands', ids: ['NAV-03', 'NAV-09', 'NAV-17'] },
 ];
 
 
@@ -489,7 +492,7 @@ export async function generateFigmaComponents() {
     const icons = g.foundation ? allIcons : null;
     const main = `await mfInit(${JSON.stringify(PAGE)});\nconst out = [];\n` +
       (icons ? `out.push(mfIcons(ICONS, ${JSON.stringify(g.section)}));\n` : '') +
-      `for (const id of ${JSON.stringify(ids)}) out.push(mfBuild(SPECS[id], BUILDERS[id], ${JSON.stringify(g.section)}));\nreturn out;\n`;
+      `for (const id of ${JSON.stringify(ids)}) out.push(mfBuild(SPECS[id], BUILDERS[id], ${JSON.stringify(g.section)}));\nmfTidy(${JSON.stringify(g.section)});\nreturn out;\n`;
     const body = await minify(`const SPECS = ${JSON.stringify(contracts)};\nconst BUILDERS = {};\n${icons ? `const ICONS = ${JSON.stringify(icons)};\n` : ''}${builders}`);
     const script = `// ${GENERATED_HEADER(`Figma: section ${g.section} (${ids.join(', ')})`)}\n${runtime}\n${icons ? `${iconsRuntime}\n` : ''}${body}\n${main}`;
     if (script.length > 50000) throw new Error(`Figma: script ${g.file} has ${script.length} characters, the use_figma limit is 50,000 (split the group).`);

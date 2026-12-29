@@ -1,0 +1,17 @@
+/* @morphical-generated NAV-14 TableOfContents 0.1.0 inputs:2e3f9f2c34c29a6c output:4b673850fe842621 */
+/* Lists without markers; the links are left aligned and their border is a line at the start edge only, straight, so the
+   lines of the links join into one. */
+@layer mf-base {
+  .mf-TableOfContents ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-TableOfContents .mf-TableOfContents__link,
+  .mf-TableOfContents .mf-TableOfContents__nestedLink {
+    justify-content: flex-start;
+    border-block-width: 0;
+    border-inline-end-width: 0;
+    border-radius: 0;
+  }
+}

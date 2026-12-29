@@ -219,7 +219,7 @@ platforms:
     element: footer
     notes: footer with an explicit role contentinfo; with landmark off a div.
   angular:
-    notes: The host carries role contentinfo; the slots are templates or attribute-marked content as in AppShell.
+    notes: The root element carries role contentinfo; the slots are templates or attribute-marked content as in AppShell.
   react-native:
     notes: No content info role (profile). Bottom inset from the safe area. The size class from useWindowDimensions.
   swiftui:

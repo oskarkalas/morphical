@@ -28,7 +28,7 @@ dependsOn:
   - TYP-05   # Link – links in the panel
   - TYP-01   # Text – label and description in the panel
   - BHV-02   # ControllableState – openKey
-  - BHV-03   # Portal
+  - BHV-03   # Portal – where a panel cannot float in place (not on the web)
   - BHV-04   # Positioning – panel below its button
   - BHV-05   # DismissableLayer
   - BHV-06   # FocusScope – return of focus, tab order
@@ -182,7 +182,7 @@ behaviors:
     config: { side: bottom, align: start, offset: sm }
   - id: BHV-05
     config: { closeOnEscape: true, closeOnInteractOutside: true, closeOnBlur: true }
-    description: Focus leaving both the row and the panel closes the panel. A press on another button of the row moves to its panel.
+    description: Focus leaving the panel and its own button closes the panel, also when it moves to another entry of the row. A press on another button of the row moves to its panel.
   - id: BHV-06
     config: { contain: false, autoFocus: false, restoreFocus: true }
   - id: BHV-10
@@ -359,7 +359,7 @@ fixture:
 platforms:
   react:
     element: nav
-    notes: nav with aria-label, ul/li; button with aria-expanded and aria-controls. The panel is rendered next to its button in the list item (or in a portal with the tab order bridged), a ul with aria-labelledby. No roving focus.
+    notes: nav with aria-label, ul/li; button with aria-expanded and aria-controls. The panel is rendered in place next to its button in the list item, without a portal, which keeps the tab order, a ul with aria-labelledby. No roving focus.
   angular:
     notes: Entries and links are directives on the project's elements with fixed selectors ([mfNavigationMenuItem], [mfNavigationMenuLink]), found in the projected DOM like SideNav.
   react-native:

@@ -1,0 +1,15 @@
+/* @morphical-generated NAV-15 ScrollSpy 0.1.0 inputs:12ca6a1b59583b67 output:f7e45facd6220c9a */
+/* The reading line: the scroll margin of the sections, read back by the measuring code. A section is a landing place of
+   focus moved by code, it shows no ring. */
+@layer mf-base {
+  .mf-ScrollSpy {
+    --mf-scroll-spy-line: var(--mf-space-6);
+  }
+  .mf-ScrollSpy[data-offset='topBar'] {
+    --mf-scroll-spy-line: calc(var(--mf-size-top-bar-height) + var(--mf-space-6));
+  }
+  .mf-ScrollSpy .mf-ScrollSpy__section {
+    scroll-margin-block-start: var(--mf-scroll-spy-line);
+    outline: none;
+  }
+}

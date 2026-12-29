@@ -33,6 +33,7 @@ dependsOn:
   - BHV-11   # ScrollLock
   - BHV-12   # LiveAnnouncer – number of results
   - BHV-14   # I18n – locale-aware filtering
+  - BHV-23   # MediaQuery – full width on a narrow window
   - BHV-15   # Hotkeys – opening shortcut, displayed shortcuts
   - FND-01   # Color
   - FND-02   # Typography
@@ -51,10 +52,12 @@ anatomy:
   root:
     role: container
     composes: PRI-10
-    description: The modal panel, in the upper part of a wide window, across the whole window on a narrow one.
+    description: >
+      The modal panel, in the upper part of a wide window. On a window narrower than the size class medium it is as wide as
+      the window at its top, without side margins, and leaves the scrim below it free, so a touch can close it.
   field:
     role: container
-    description: Row with the search icon, the input and the spinner.
+    description: Row with the search icon, the input and the spinner. The border is a line at its bottom edge only.
   searchIcon:
     parent: field
     role: icon
@@ -143,6 +146,7 @@ props:
     controllable: { defaultProp: defaultInputValue, changeEvent: onInputChange }
   defaultInputValue:
     type: string
+    description: Initial text of a palette that is open from the start (defaultOpen). Every later opening is empty.
   filter:
     type: enum
     values: [contains, none]
@@ -205,6 +209,9 @@ behaviors:
     config: { present: $open, speed: fast }
   - id: BHV-11
     description: Locks page scroll while the palette is open.
+  - id: BHV-23
+    config: { scope: window }
+    description: Below the size class medium the panel is as wide as the window.
   - id: BHV-14
     description: Filtering compares by the locale, ignoring case and accents.
 

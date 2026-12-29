@@ -1,0 +1,10 @@
+/* @morphical-generated NAV-19 LinkList 0.1.0 inputs:f662c2340120ab0d output:d7d970eb2b28df27 */
+/* The label of a link starts at the start edge also when the link is as wide as its column. */
+@layer mf-base {
+  .mf-LinkList .mf-LinkList__link {
+    justify-content: flex-start;
+  }
+  .mf-LinkList .mf-LinkList__groupList {
+    flex-direction: column;
+  }
+}

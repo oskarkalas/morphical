@@ -49,7 +49,7 @@ anatomy:
     role: control
     composes: TYP-05
     repeat: true
-    description: Link to the section, tone inherit, underlined on hover.
+    description: Link to the section, tone inherit, no underline. The border is a line at the start edge only.
   nestedList:
     parent: item
     role: container
@@ -60,7 +60,7 @@ anatomy:
     role: control
     composes: TYP-05
     repeat: true
-    description: Link to a subsection, in its own list item.
+    description: Link to a subsection, in its own list item, with the same line at the start edge.
 
 props:
   children:

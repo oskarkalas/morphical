@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 153 components (34 MVP, phase 1 and phase 2 up to session E6), 632 scenarios full, 55 partial, 14 N/A and 348 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 161 components (34 MVP, phase 1 and phase 2 up to session E7), 665 scenarios full, 57 partial, 14 N/A and 375 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -330,6 +330,26 @@ cleared by touch (clear the hour). TimePicker (DTM-07) opens its list scrolled t
 are `DateRangePreset` markers; two months need 584 points at size md, so the picker shows the second month only when it
 fits the window beside the presets, also above the size class medium. On a 360 point phone the panel holds one month under the
 presets, and the fields wrap when they do not fit, the button with the end field.
+
+**E7.** Navigation. ScrollSpy (NAV-15) reads the scroll from `StickyScrollView`, which besides Sticky's values shares a stable
+`StickyScrollArea` (position, subscription, `scrollTo`, `measure`), so following the scroll re-renders only on a change of the
+active section. The wrapper may stand inside the scroll view or around it, with a TableOfContents beside it. A jump lands when
+the scroll reaches its target or has been still for twice `motion.duration.slow`; a drag of the user ends it. An app's own
+marker or link uses `useScrollSpy()` (`active`, `goTo`). AppShell scrolls its main content in a plain ScrollView, so there a
+ScrollSpy (like Sticky) needs its own StickyScrollView. LinkList (NAV-19) and TableOfContents (NAV-14) draw their links as
+Pressables, because Link is a Text without a minimum height or an edge line; an external link carries Link's hint in its
+name. Markers: `TocItem`, `LinkGroup`, `LinkListItem`, `NavigationRailItem`, `NavigationMenuItem`, `NavigationMenuLink`,
+`WizardStep`, `Command`. NavigationRail (NAV-03) with hidden labels wraps each item in a Tooltip, which it also opens on
+keyboard focus; its list clips (and so cuts the tooltips) only when it has to scroll. NavigationMenu's (NAV-11) panel is no
+Modal, so the other buttons of the row stay live: it renders through the Portal into the dropdown layer, and four
+transparent areas around the row catch the touches outside. The panel is therefore last in the tree: Android's Tab gets
+into it through `nextFocusForward`, a screen reader reaches it only after the rest of the page. Without an OverlayProvider it
+is laid out in the entry's box and closes only by a press on a Morphical control. Wizard (NAV-09) has a Form per step, whose
+submit is handed to Next outside it; visited steps stay mounted with `display: 'none'`, and a move hides the software
+keyboard. CommandPalette (NAV-17) focuses its TextInput in the Modal's `onShow`, and a TextInput of the page that had focus
+gets it back; the submit key runs the highlighted (first enabled) command. Below the size class medium the panel is as wide
+as the window but not as high, because the scrim under it is the only way to close it on iOS. `behaviors/hotkeys.ts`
+(BHV-15) only formats a shortcut for display (⌘J on iOS, Ctrl J on Android); no shortcut fires.
 
 ## Fields
 

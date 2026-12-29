@@ -1,0 +1,80 @@
+/* @morphical-generated NAV-17 CommandPalette 0.1.0 inputs:8bea4d1666e35911 output:2147ae96a8ae8803 */
+/* The panel sits in the upper part of the window and is as wide as the window, at its top, below the size class medium. The field has
+   a line only below it, the list keeps its height and scrolls. Enters with a fade and scale like Dialog. */
+@layer mf-base {
+  .mf-CommandPalette__positioner {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--mf-space-inset-md);
+    padding-block-start: 12dvh;
+    pointer-events: none;
+  }
+  .mf-CommandPalette {
+    pointer-events: auto;
+    min-block-size: 0;
+    max-block-size: 100%;
+    overflow: hidden;
+    transition-property: opacity, scale;
+  }
+  .mf-CommandPalette .mf-CommandPalette__field {
+    flex-shrink: 0;
+    border-block-start-width: 0;
+    border-inline-width: 0;
+  }
+  .mf-CommandPalette .mf-CommandPalette__input {
+    appearance: none;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none;
+  }
+  .mf-CommandPalette .mf-CommandPalette__input::placeholder {
+    color: var(--mf-color-fg-muted);
+    opacity: 1;
+  }
+  .mf-CommandPalette .mf-CommandPalette__spinner {
+    flex-shrink: 0;
+  }
+  .mf-CommandPalette .mf-CommandPalette__list {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-CommandPalette .mf-CommandPalette__group {
+    flex-shrink: 0;
+  }
+  .mf-CommandPalette .mf-CommandPalette__command {
+    cursor: default;
+    user-select: none;
+  }
+  .mf-CommandPalette .mf-CommandPalette__shortcut {
+    flex-shrink: 0;
+  }
+}
+@layer mf-variants {
+  .mf-CommandPalette[data-shown='true'] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-CommandPalette[data-shown='false'] {
+    opacity: 0;
+    scale: 0.96;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-CommandPalette[data-reduced] {
+    transition: none;
+  }
+  .mf-CommandPalette__positioner[data-compact] {
+    padding: 0;
+  }
+  .mf-CommandPalette__positioner[data-compact] > .mf-CommandPalette {
+    max-inline-size: none;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+}

@@ -366,6 +366,30 @@ the logic. It is LLM output with a header and hash.
   `contextmenu` and emulated mouse events of that touch are ignored until 400 ms after the release.
 - **BottomSheet:** while dragging, the height and offset are inline styles. Clearing them in the same task as the state
   change lets the CSS transition continue from there.
+- **Navigation (E7):** items are data elements as in SideNav: `ScrollSpySection` (a real element), `TocItem`, `LinkGroup` and
+  `LinkListItem`, `NavigationRailItem`, `NavigationMenuItem` and `NavigationMenuLink`, `WizardStep`, `Command`. For
+  composition Link takes `linkProps` and `extraStates`, List `rootProps`, Heading `ref` and `rootProps`, Form `id`.
+  - ScrollSpy: the reading line is the `scroll-margin-top` of the sections and the code reads it back, so a plain `#key`
+    address and a jump land on the same line. During a jump nothing is measured until `scrollend`; the target then stays
+    active until the next scroll, also when the page ends before it reaches the line. A wheel, touch, press or scrolling
+    key during the jump hands the scroll back to the user. An address with a key is followed on mount unless the browser has
+    restored a scroll position.
+  - TableOfContents reads `ScrollSpyContext`. A plain click calls its `goTo` and writes the address with `pushState`; a click
+    with a modifier, or without a ScrollSpy, is the browser's.
+  - NavigationRail: with hidden labels the Tooltip wraps the link with `describe={false}`; a disabled item shows it on hover.
+  - NavigationMenu: the panel is in the list item next to its button (`position: fixed` on the dropdown layer, no portal), so
+    the tab order needs no bridge; an ancestor with a transform would become its containing block. Leaving by focus is
+    decided for the row and the panel together, not by `closeOnBlur`: it waits a task, because in the middle of a focus
+    change FocusScope finds focus nowhere and takes it back, and it is ignored while a button of the row is pressed, so
+    moving to another panel fires once.
+  - Wizard: Next is a submit button outside the forms (`form="id"`), its second click of a double click is ignored, because
+    it would submit the step that has just appeared. Unvisited steps are not in the tree.
+  - CommandPalette is built like Dialog (`useInertOutside`), with its own list, because Listbox has no groups. The highlight is
+    stored with the text it was made for, so another text starts at the first enabled command again. Kbd caps come from
+    `hotkeyCaps`; a command is named by its label and described by its shortcut.
+- **Hotkeys (BHV-15, `src/behaviors/hotkeys.ts`):** `useHotkeys(options, host)` listens on the host (region) or the document
+  (global) in the bubble phase, so the innermost instance wins. A global shortcut is blocked while the topmost
+  `aria-modal` element does not contain the host. `formatHotkey` and `hotkeyCaps` give the displayed keys.
 
 ## Conformance tests
 

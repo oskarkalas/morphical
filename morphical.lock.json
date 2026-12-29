@@ -50,10 +50,10 @@
       "id": "BHV-06",
       "version": "0.2.0",
       "inputs": "11b98f73e579df33",
-      "output": "66c7a78fdca790a4",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "output": "be2c52e387f60e94",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/behaviors/formValidation.ts": {
       "id": "BHV-13",
@@ -72,6 +72,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/behaviors/hotkeys.ts": {
+      "id": "BHV-15",
+      "version": "0.1.0",
+      "inputs": "45b99b772e8a35ae",
+      "output": "d857908a48a0518f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/behaviors/i18n.ts": {
       "id": "BHV-14",
@@ -586,6 +595,24 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/angular/src/components/CommandPalette.css": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "252e9c9aaaecaab5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/CommandPalette.ts": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "d2b893ce66375dfe",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/components/ConfirmButton.ts": {
       "id": "ACT-14",
       "version": "0.1.0",
@@ -928,6 +955,24 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/Footer.css": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "05bf473a47a51b83",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/Footer.ts": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "517c5f62dff7d541",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/components/Form.ts": {
       "id": "FRM-01",
       "version": "0.1.0",
@@ -1261,6 +1306,24 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/LinkList.css": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "0c59e5dac6872105",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/LinkList.ts": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "f5757498f501acf0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/components/List.css": {
       "id": "TYP-09",
       "version": "0.1.0",
@@ -1467,6 +1530,42 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/NavigationMenu.css": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "87cb3a2ae672160c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/NavigationMenu.ts": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "1c17bf80e777ad7f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/NavigationRail.css": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "5619cf8859c1b7e7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/NavigationRail.ts": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "720c06ee350e50b5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/NavItem.css": {
       "id": "NAV-10",
@@ -1827,6 +1926,24 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/ScrollSpy.css": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "e04da3add9dac09c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/ScrollSpy.ts": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "bcca1c441ca46c74",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/SearchInput.css": {
       "id": "FRM-11",
@@ -2233,6 +2350,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/angular/src/components/TableOfContents.css": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "26b79a0d91297b6b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/TableOfContents.ts": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "f52820162912e241",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/components/Tabs.css": {
       "id": "NAV-05",
       "version": "0.2.0",
@@ -2548,6 +2683,24 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/Wizard.css": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "dd860dd238311964",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/Wizard.ts": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "5fbde46db6493f81",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/fixtures/Accordion.fixture.ts": {
       "id": "DAT-13",
       "version": "0.1.0",
@@ -2733,6 +2886,15 @@
       "version": "0.2.0",
       "inputs": "5147874c9fa7065f",
       "output": "e65651befca45403",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/fixtures/CommandPalette.fixture.ts": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "fe52445e33a3f639",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -2935,6 +3097,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/Footer.fixture.ts": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "e548e7492afcdd36",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/fixtures/Form.fixture.ts": {
       "id": "FRM-01",
       "version": "0.1.0",
@@ -3115,6 +3286,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/LinkList.fixture.ts": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "b0ce110902a627c0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/fixtures/List.fixture.ts": {
       "id": "TYP-09",
       "version": "0.1.0",
@@ -3222,6 +3402,24 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/NavigationMenu.fixture.ts": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "8bc1e51a224eca87",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/fixtures/NavigationRail.fixture.ts": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "9e3efad21c096c45",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/NavItem.fixture.ts": {
       "id": "NAV-10",
@@ -3394,6 +3592,15 @@
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/ScrollSpy.fixture.ts": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "e605a1ba95006160",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/fixtures/SearchInput.fixture.ts": {
       "id": "FRM-11",
       "version": "0.1.0",
@@ -3565,6 +3772,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/angular/src/fixtures/TableOfContents.fixture.ts": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "b40ff03ba0c72222",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/fixtures/Tabs.fixture.ts": {
       "id": "NAV-05",
       "version": "0.2.0",
@@ -3735,6 +3951,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/Wizard.fixture.ts": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "49a0139003aa9baa",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/compose/morphical/src/main/kotlin/dev/morphical/behaviors/Collection.kt": {
       "id": "BHV-09",
@@ -4564,6 +4789,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/figma/components/CommandPalette.js": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "167203f9c4e5b939",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/figma/components/ConfirmButton.js": {
       "id": "ACT-14",
       "version": "0.1.0",
@@ -4744,6 +4978,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/Footer.js": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "f9f61a605ce3e4ec",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/figma/components/FormField.js": {
       "id": "FRM-02",
       "version": "0.3.0",
@@ -4906,6 +5149,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/figma/components/LinkList.js": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "dfde347c4378309f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/figma/components/List.js": {
       "id": "TYP-09",
       "version": "0.1.0",
@@ -5013,6 +5265,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/figma/components/NavigationMenu.js": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "508efaf9fb717c72",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/figma/components/NavigationRail.js": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "9ca34c9e672526c1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/NavItem.js": {
       "id": "NAV-10",
@@ -5356,6 +5626,15 @@
       "via": null,
       "stamped": "2026-12-20"
     },
+    "packages/figma/components/TableOfContents.js": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "1f94f3469e53a87b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/figma/components/Tabs.js": {
       "id": "NAV-05",
       "version": "0.2.0",
@@ -5482,6 +5761,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/figma/components/Wizard.js": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "6e283bbd6a8bcc48",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/behaviors/clipboard.ts": {
       "id": "BHV-22",
       "version": "0.2.0",
@@ -5544,6 +5832,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/behaviors/hotkeys.ts": {
+      "id": "BHV-15",
+      "version": "0.1.0",
+      "inputs": "45b99b772e8a35ae",
+      "output": "31ce22b5614eaa5f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/behaviors/i18n.ts": {
       "id": "BHV-14",
@@ -5869,6 +6166,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/react-native/src/components/CommandPalette.tsx": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "7b7fba012b9a19fb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/components/ConfirmButton.tsx": {
       "id": "ACT-14",
       "version": "0.1.0",
@@ -6075,6 +6381,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/Footer.tsx": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "af1a7742a80b33ff",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Form.tsx": {
       "id": "FRM-01",
@@ -6292,6 +6607,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/LinkList.tsx": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "16dfde2db48d282c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/components/List.tsx": {
       "id": "TYP-09",
       "version": "0.1.0",
@@ -6408,6 +6732,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/NavigationMenu.tsx": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "d27d6c01c175fcd5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/components/NavigationRail.tsx": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "34ae18a5bad6579d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/NavItem.tsx": {
       "id": "NAV-10",
@@ -6616,6 +6958,15 @@
       "via": "docs/targets/react-native.md",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/ScrollSpy.tsx": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "cbde86bd36b9bb4d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/components/SearchInput.tsx": {
       "id": "FRM-11",
       "version": "0.1.0",
@@ -6800,10 +7151,10 @@
       "id": "LAY-06",
       "version": "0.1.0",
       "inputs": "f8c9d8e766307008",
-      "output": "52dbb3188c02948f",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D2 platform agents)",
-      "stamped": "2026-12-14"
+      "output": "4ecb51bb1a640028",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Surface.tsx": {
       "id": "PRI-10",
@@ -6840,6 +7191,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-react-native",
       "stamped": "2026-12-17"
+    },
+    "packages/react-native/src/components/TableOfContents.tsx": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "15d03e5dca52666a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Tabs.tsx": {
       "id": "NAV-05",
@@ -7020,6 +7380,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/Wizard.tsx": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "7081c2192fae371b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/Accordion.fixture.tsx": {
       "id": "DAT-13",
@@ -7206,6 +7575,15 @@
       "version": "0.2.0",
       "inputs": "5147874c9fa7065f",
       "output": "0f18cf61f1c460a9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/fixtures/CommandPalette.fixture.tsx": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "8e38a727eaa08d05",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -7408,6 +7786,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/fixtures/Footer.fixture.tsx": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "fcae255158727600",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/fixtures/Form.fixture.tsx": {
       "id": "FRM-01",
       "version": "0.1.0",
@@ -7588,6 +7975,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/fixtures/LinkList.fixture.tsx": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "29022691062ff4d0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/fixtures/List.fixture.tsx": {
       "id": "TYP-09",
       "version": "0.1.0",
@@ -7695,6 +8091,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/NavigationMenu.fixture.tsx": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "977b1fd9d1d27ace",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/fixtures/NavigationRail.fixture.tsx": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "9c2987729e973541",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/NavItem.fixture.tsx": {
       "id": "NAV-10",
@@ -7867,6 +8281,15 @@
       "via": "docs/targets/react-native.md",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/fixtures/ScrollSpy.fixture.tsx": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "16e882f0d95ed357",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/fixtures/SearchInput.fixture.tsx": {
       "id": "FRM-11",
       "version": "0.1.0",
@@ -7998,9 +8421,9 @@
       "version": "0.1.0",
       "inputs": "f8c9d8e766307008",
       "output": "ea120bf1925dcb2d",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D2 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/SuspenseFallback.fixture.tsx": {
       "id": "SYS-04",
@@ -8028,6 +8451,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-react-native",
       "stamped": "2026-12-17"
+    },
+    "packages/react-native/src/fixtures/TableOfContents.fixture.tsx": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "1998e734dfc9f2ae",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/Tabs.fixture.tsx": {
       "id": "NAV-05",
@@ -8200,6 +8632,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/fixtures/Wizard.fixture.tsx": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "6e2eedcc622c7f85",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/behaviors/calendarDate.ts": {
       "id": "BHV-14",
       "version": "0.1.0",
@@ -8289,6 +8730,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/behaviors/hotkeys.ts": {
+      "id": "BHV-15",
+      "version": "0.1.0",
+      "inputs": "45b99b772e8a35ae",
+      "output": "d24baa12cde19a81",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/behaviors/i18n.tsx": {
       "id": "BHV-14",
@@ -8821,6 +9271,24 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/react/src/components/CommandPalette.css": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "2147ae96a8ae8803",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/CommandPalette.tsx": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "6f6e65e93721595c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/components/ConfirmButton.css": {
       "id": "ACT-14",
       "version": "0.1.0",
@@ -9199,14 +9667,32 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/Footer.css": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "694876f9a4d388fd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/Footer.tsx": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "5d2328fad7940117",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/components/Form.tsx": {
       "id": "FRM-01",
       "version": "0.1.0",
       "inputs": "477b08f6a838c683",
-      "output": "e355969365248fc4",
+      "output": "4ba50e42379fc5b2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/FormattedDate.tsx": {
       "id": "TYP-14",
@@ -9258,18 +9744,18 @@
       "version": "0.2.1",
       "inputs": "d313e174bcfafc0c",
       "output": "bf00dbb098e3ddd8",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react (D5 platform agent)",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Heading.tsx": {
       "id": "TYP-02",
       "version": "0.2.1",
       "inputs": "d313e174bcfafc0c",
-      "output": "9795e19eb2ab35be",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react (D5 platform agent)",
-      "stamped": "2026-12-15"
+      "output": "c712d091eaa8057a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/HelperText.tsx": {
       "id": "FRM-03",
@@ -9518,10 +10004,28 @@
       "id": "TYP-05",
       "version": "0.3.1",
       "inputs": "0aa4562d04659965",
-      "output": "48201508e19df73b",
+      "output": "99c673a0c0613884",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/LinkList.css": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "d7d970eb2b28df27",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/LinkList.tsx": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "2a1ca49dba0ab939",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/List.css": {
       "id": "TYP-09",
@@ -9530,16 +10034,16 @@
       "output": "1bfadb763bdb9806",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/List.tsx": {
       "id": "TYP-09",
       "version": "0.1.0",
       "inputs": "eb6842d4cd87afc3",
-      "output": "b529254e5beddb36",
+      "output": "08687ab743346175",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Listbox.css": {
       "id": "SEL-08",
@@ -9738,6 +10242,42 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/NavigationMenu.css": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "b0caaa66416e7484",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/NavigationMenu.tsx": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "ce2acb1619284b50",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/NavigationRail.css": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "b1118565f17e6592",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/NavigationRail.tsx": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "6bb06511e3f2e8e1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/NavItem.css": {
       "id": "NAV-10",
@@ -10125,6 +10665,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/components/ScrollSpy.css": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "f7e45facd6220c9a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/ScrollSpy.tsx": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "ca5f156f8bc438ce",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/SearchInput.tsx": {
       "id": "FRM-11",
@@ -10522,6 +11080,24 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/components/TableOfContents.css": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "4b673850fe842621",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/TableOfContents.tsx": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "8c60a52b54fc6178",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/components/Tabs.css": {
       "id": "NAV-05",
       "version": "0.2.0",
@@ -10855,6 +11431,24 @@
       "via": "morphical-react (D5 platform agent)",
       "stamped": "2026-12-15"
     },
+    "packages/react/src/components/Wizard.css": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "fa23c89a6549bcc2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/Wizard.tsx": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "1e3516ff0eda86bd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/fixtures/Accordion.fixture.tsx": {
       "id": "DAT-13",
       "version": "0.1.0",
@@ -11040,6 +11634,15 @@
       "version": "0.2.0",
       "inputs": "5147874c9fa7065f",
       "output": "f9e8c175460e8fc6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/fixtures/CommandPalette.fixture.tsx": {
+      "id": "NAV-17",
+      "version": "0.1.0",
+      "inputs": "8bea4d1666e35911",
+      "output": "a9cf2992db5e25b5",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -11242,6 +11845,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/fixtures/Footer.fixture.tsx": {
+      "id": "LAY-08",
+      "version": "0.1.0",
+      "inputs": "37a0240340b0c679",
+      "output": "18b649839e2d1805",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/fixtures/Form.fixture.tsx": {
       "id": "FRM-01",
       "version": "0.1.0",
@@ -11249,7 +11861,7 @@
       "output": "b61c0dcf573dd27b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/FormField.fixture.tsx": {
       "id": "FRM-02",
@@ -11274,9 +11886,9 @@
       "version": "0.2.1",
       "inputs": "d313e174bcfafc0c",
       "output": "4c0ca3b45f8b2472",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react (D5 platform agent)",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/HelperText.fixture.tsx": {
       "id": "FRM-03",
@@ -11420,7 +12032,16 @@
       "output": "b147eaac4e182704",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/fixtures/LinkList.fixture.tsx": {
+      "id": "NAV-19",
+      "version": "0.1.0",
+      "inputs": "f662c2340120ab0d",
+      "output": "99415fac750a095f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/List.fixture.tsx": {
       "id": "TYP-09",
@@ -11429,7 +12050,7 @@
       "output": "36d5ffef7c5f94c9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/Listbox.fixture.tsx": {
       "id": "SEL-08",
@@ -11529,6 +12150,24 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/NavigationMenu.fixture.tsx": {
+      "id": "NAV-11",
+      "version": "0.1.0",
+      "inputs": "1c9a78977de50618",
+      "output": "a850aa3c794d6cd4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/fixtures/NavigationRail.fixture.tsx": {
+      "id": "NAV-03",
+      "version": "0.1.0",
+      "inputs": "aefd7778ece1f0ed",
+      "output": "2246027a4b25ca24",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/NavItem.fixture.tsx": {
       "id": "NAV-10",
@@ -11701,6 +12340,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/fixtures/ScrollSpy.fixture.tsx": {
+      "id": "NAV-15",
+      "version": "0.1.0",
+      "inputs": "12ca6a1b59583b67",
+      "output": "c79c2fc198a7a156",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/fixtures/SearchInput.fixture.tsx": {
       "id": "FRM-11",
       "version": "0.1.0",
@@ -11872,6 +12520,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/fixtures/TableOfContents.fixture.tsx": {
+      "id": "NAV-14",
+      "version": "0.1.0",
+      "inputs": "2e3f9f2c34c29a6c",
+      "output": "930e372bc5d5dcc9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/fixtures/Tabs.fixture.tsx": {
       "id": "NAV-05",
       "version": "0.2.0",
@@ -12042,6 +12699,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-react (D5 platform agent)",
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/fixtures/Wizard.fixture.tsx": {
+      "id": "NAV-09",
+      "version": "0.1.0",
+      "inputs": "f1ff6c0edd3e1cda",
+      "output": "588bcd3c1df5c745",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/swiftui/Conformance/Host/Fixtures/AlertFixture.swift": {
       "id": "FBK-01",
@@ -12676,6 +13342,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "706d5f1"
+    "morphical": "5ba53aa"
   }
 }

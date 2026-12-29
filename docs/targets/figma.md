@@ -42,6 +42,8 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `28-previews-sheets.js` | OVL-03, OVL-05, OVL-10, OVL-11 |
 | `29-ranges-times.js` | DTM-02, DTM-04, DTM-09 |
 | `30-range-time-pickers.js` | DTM-07, DTM-06, DTM-08 |
+| `31-site-navigation.js` | NAV-14, NAV-19, LAY-08, NAV-11 |
+| `32-rail-wizard-commands.js` | NAV-03, NAV-09, NAV-17 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -58,7 +60,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox, Ranges, times and months, Range and time pickers) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox, Ranges, times and months, Range and time pickers, Site navigation, Rail, wizard and commands) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -115,6 +117,15 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   in the paint (the arrows).
 - **A field nested in a fieldset:** DateRangePicker and DateTimePicker compose DateField, DatePicker and TimePicker and have
   their own error and helper text, so the builder hides the nested ones in every instance.
+- **Item sets beside the component:** NavigationRail, NavigationMenu and CommandPalette build the sets of their repeated
+  parts themselves ("NavigationRail Item", "NavigationMenu Button" and "NavigationMenu Link", "Command"), as BottomNav does,
+  because the items need their own TEXT and INSTANCE_SWAP properties. These sets are not part of the reverse import.
+- **A state axis for a size class:** a builder lists a size class state in `states` when both looks belong in one set
+  (Footer `stacked`, Wizard `compact`); `state=default` is the wide one.
+- **A line on one side:** the builder unbinds `strokeWeight` and binds only that side's weight (TableOfContents'
+  link at the start, CommandPalette's field at the bottom). `mfRead` does not read such a `borderWidth`.
+- **A sample of a composed set that does not fit:** Wizard has three steps, the Stepper sample four: the builder hides
+  one in the instance and overrides the other labels and numbers.
 - **A part present only with a list prop** (`presentWhen: { presets: { not: null } }`): the preview has no list, so the
   builder passes `presence: true` to draw it.
 - **Swapping an icon drops its recolor:** setting an INSTANCE_SWAP property of a composed instance (Button's
@@ -124,8 +135,8 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   frame width), LAY-06 Sticky and PRI-11 ScrollArea (a frame with Fix position when scrolling, or Clip content and
   prototype scrolling), TYP-11 Truncate (a text layer with Truncate text). By their specs also FRM-01 Form (composed
   from fields), TYP-13 FormattedNumber, TYP-14 FormattedDate and TYP-15 RelativeTime (text layers), SYS-02 LocaleProvider, SYS-03
-  ErrorBoundary (its fallback is ErrorState), SYS-05 ToastProvider (a frame of stacked Toast instances) and SYS-06
-  OverlayProvider.
+  ErrorBoundary (its fallback is ErrorState), SYS-05 ToastProvider (a frame of stacked Toast instances), SYS-06
+  OverlayProvider and NAV-15 ScrollSpy (behavior only, TableOfContents shows its result).
 - **Fixture names in a composite:** for a set of a repeated part with a composite, a scenario target that is not in
   the variant (Calendar's `day16`) is looked up in the composite, so the composite names its instances after the
   fixture (`day1` … `day31`).

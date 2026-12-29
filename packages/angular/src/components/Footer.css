@@ -1,0 +1,12 @@
+/* @morphical-generated LAY-08 Footer 0.1.0 inputs:37a0240340b0c679 output:05bf473a47a51b83 */
+/* The brand and the links share the row and wrap their own content instead of overflowing; the actions wrap when they do
+   not fit in one line. */
+@layer mf-base {
+  .mf-Footer .mf-Footer__brand,
+  .mf-Footer .mf-Footer__links {
+    min-inline-size: 0;
+  }
+  .mf-Footer .mf-Footer__actions {
+    flex-wrap: wrap;
+  }
+}
