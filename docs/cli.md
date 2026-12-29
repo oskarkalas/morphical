@@ -12,7 +12,7 @@ In a project with a `package.json`, add Morphical as a dev dependency from npm, 
 [releases](https://github.com/oskarkalas/morphical/releases) for the latest):
 
 ```bash
-npm i -D morphical@0.6.0
+npm i -D morphical@0.7.0
 npx morphical help
 ```
 
@@ -20,11 +20,11 @@ Other options:
 
 | Situation | Command |
 |---|---|
-| Try it without installing | `npx morphical@0.6.0 <command>` |
+| Try it without installing | `npx morphical@0.7.0 <command>` |
 | Project without Node | clone the repository once, then `node <checkout>/bin/morphical.mjs <command>` |
 | Update to a newer release | install it (`npm i -D morphical@X.Y.Z`), then `npx morphical upgrade` |
 | Latest development state (not pinned) | `npm i -D github:oskarkalas/morphical` |
-| Installed from GitHub before 0.6.0 | `npm i -D morphical@0.6.0` replaces it, nothing else changes |
+| Installed from GitHub before 0.6.0 | `npm i -D morphical@0.7.0` replaces it, nothing else changes |
 
 Every command works on the **current folder** as the project. To work on another folder, put its path right after the
 command (`npx morphical check ../my-app`).

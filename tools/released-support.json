@@ -2,6 +2,7 @@
   "README.md": [
     "273718196dce347f",
     "3c130068bc97f858",
+    "5e4686b60f1ec28c",
     "6dea3119d2c1bb96",
     "86b0648920fb4258",
     "96b886429e60d1bf",
@@ -11,6 +12,7 @@
   ],
   "platforms/_capabilities.yaml": [
     "2f296740bcd0821a",
+    "3d28419bafa8b615",
     "68e71dec3a8013f0",
     "d46d09e95564e803",
     "ecb9675cece2251e"
@@ -18,13 +20,15 @@
   "platforms/angular.yaml": [
     "404e48cc2d720d21",
     "44dbf82771b3787c",
+    "7354e0b8a7532e03",
     "b759205037ec6ad6"
   ],
   "platforms/compose.yaml": [
     "04b09bf5015ae2ab",
     "0873f1ed26742263",
     "251903cc48923138",
-    "3e106f034a76af5a"
+    "3e106f034a76af5a",
+    "6cd12cb6ecedffc6"
   ],
   "platforms/figma.yaml": [
     "b1aa89d4450ee2a4"
@@ -33,18 +37,21 @@
     "20053868b9007610",
     "a881b25d4e251cb8",
     "c68449d812796c3c",
-    "cffcb9abbc79c29e"
+    "cffcb9abbc79c29e",
+    "e6201067a91ebe97"
   ],
   "platforms/react.yaml": [
     "689725ee47c1f10b",
     "705e5d513aa7f24d",
     "7258e592851b8a3a",
-    "ea8069e7394fff07"
+    "ea8069e7394fff07",
+    "fa61c404a340f960"
   ],
   "platforms/swiftui.yaml": [
     "20b01e9564c9c4ed",
     "47a99472f403d4f3",
     "67b02a1a2959942f",
+    "aec3c4af9f0ddd06",
     "b872a7d788dabed0"
   ],
   "schema/behavior.schema.json": [
@@ -52,6 +59,7 @@
     "99b17210c250aef7"
   ],
   "schema/component.schema.json": [
+    "0598e990ca1e871e",
     "1880e77280fb974f",
     "283c453bb570e440",
     "2efb532971b72fb3",
@@ -68,6 +76,7 @@
   ],
   "tokens/recipes.yaml": [
     "14f336eec01c0d81",
+    "79c75389cf23f5aa",
     "8a1439d95c11c5a6",
     "c57fc811ecea794c",
     "e2616ca35f45566c"

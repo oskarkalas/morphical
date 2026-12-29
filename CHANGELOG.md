@@ -11,6 +11,17 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
+Fourteen new components, 153 in total on React, Angular and React Native: choices, previews and sheets (ChoiceCard,
+RangeSlider, Rating, ColorSwatch, HoverCard, ContextMenu, BottomSheet, Lightbox) and ranges, times and months (RangeCalendar,
+TimeField, DateRangePicker, TimePicker, DateTimePicker, MonthPicker).
+
+**What projects need to do:** some types now say `null` where the components already reported it (see Changed), so a handler
+may need to accept it, and the `datePicker` adapter returns a promise. Combobox and DateRangePicker style parts nested in a
+popover: after generating again, put `data-size` on Combobox's empty text (docs/targets/react.md). Nothing changes until you
+run `npx morphical upgrade` and accept its proposals.
+
 ### Added
 
 - `nullable: true` on a controllable prop and payload types with a trailing `?` (`string?`, `number?`, `integer?`, `key?`):
@@ -1286,7 +1297,8 @@ private history before it.
 - `TODO.md`: BHV-04, BHV-10 and PRI-12 in state ◐. The BHV-04 item renamed to "Positioning / Floating" to match the name in the spec (`78dd653`).
 - `docs/component-spec.md`: fixed a sentence about schemas (behaviors now have their own schema). The hardcoded MVP layer order replaced with a reference to `npm run validate` (`78dd653`).
 
-[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/oskarkalas/morphical/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/oskarkalas/morphical/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/oskarkalas/morphical/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/oskarkalas/morphical/compare/v0.4.0...v0.4.1
