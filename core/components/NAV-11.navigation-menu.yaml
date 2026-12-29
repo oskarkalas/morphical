@@ -1,0 +1,521 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-11
+name: NavigationMenu
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The horizontal main navigation of a website, a row of links and of buttons that open a panel with more links.
+description: >
+  For a website or an app with more destinations than fit in a bar, usually in the navigation slot of a TopBar (NAV-01).
+  An entry is either a link (NavItem, NAV-10) or a button with a chevron that opens a panel below it with a
+  list of links, each with a label and optionally a sentence about the destination. Panels open on a press or a
+  key, never on hover; one is open at a time and following a link closes it. The panel is a part of the navigation, not a
+  menu of commands: its content is ordinary links reached with Tab, and focus stays on the button when it opens. A panel
+  with several columns is MegaMenu (NAV-12, phase 3), commands are Menu (OVL-04), the narrow window belongs to a SideNav
+  in a drawer.
+rationale: >
+  Website menus are most often broken by hover panels that vanish or cover the page and by menu roles that switch off
+  normal link navigation; buttons that disclose lists of links work the same for a mouse, touch, a keyboard and a screen
+  reader.
+
+dependsOn:
+  - NAV-10   # NavItem – direct links
+  - PRI-10   # Surface – the panel (not a Popover, which is a dialog and takes focus)
+  - PRI-12   # Pressable – the button of an entry with a panel
+  - PRI-15   # Icon – chevron
+  - TYP-05   # Link – links in the panel
+  - TYP-01   # Text – label and description in the panel
+  - BHV-02   # ControllableState – openKey
+  - BHV-03   # Portal
+  - BHV-04   # Positioning – panel below its button
+  - BHV-05   # DismissableLayer
+  - BHV-06   # FocusScope – return of focus, tab order
+  - BHV-10   # Presence
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.navigationMenu.panel.width
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-07   # Elevation
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The navigation landmark.
+    change: fixed
+    rationale: The row is a navigation landmark named by label, not a menu bar.
+  list:
+    role: container
+    description: Row of the entries.
+  link:
+    parent: list
+    role: control
+    composes: NAV-10
+    repeat: true
+    description: An entry that leads straight to a page, a NavItem with orientation horizontal in its own list item.
+  trigger:
+    parent: list
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: A button that opens the panel of its entry, looks like a horizontal NavItem, in its own list item.
+    change: fixed
+    rationale: A button with the expanded state is how everyone learns that a panel opens here.
+  triggerLabel:
+    parent: trigger
+    role: text
+    repeat: true
+  chevron:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+    description: chevronDown, turned upside down while the panel is open.
+  triggerIndicator:
+    parent: trigger
+    role: decoration
+    repeat: true
+    description: Underline of the entry whose panel holds the current page.
+    presentWhen: { $state: containsCurrent }
+  panel:
+    parent: none
+    role: container
+    composes: PRI-10
+    description: Floating surface below the start of its button.
+    presentWhen: { $state: open }
+  panelList:
+    parent: panel
+    role: container
+    description: List of the links, named by the button's label.
+  panelLink:
+    parent: panelList
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: Link with the label above its description, in its own list item. The whole area is pressable.
+  panelLabel:
+    parent: panelLink
+    role: text
+    composes: TYP-01
+    repeat: true
+  panelDescription:
+    parent: panelLink
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: One sentence about the destination; absent when the link has none.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Entries in order. An entry has a key, a label and either href or its own links; a link in a panel has a key, a label,
+      href and optionally a description.
+  current:
+    type: string
+    default: null
+    description: Key of the page where the user is, an entry or a link in a panel. The parent (router) decides it.
+    change: fixed
+    rationale: The current state is part of the navigation accessibility contract.
+  label:
+    type: string
+    default: Main
+    description: Accessible name of the navigation landmark (localized by the app).
+  openKey:
+    type: string
+    nullable: true
+    description: Key of the entry whose panel is open, null when none is.
+    controllable: { defaultProp: defaultOpenKey, changeEvent: onOpenChange }
+    change: fixed
+    rationale: One value makes two open panels impossible.
+  defaultOpenKey:
+    type: string
+
+events:
+  onNavigate:
+    description: A link was activated, in the row or in a panel. Navigation to its href happens as with Link.
+    payload: { key: key }
+    change: fixed
+  onOpenChange:
+    description: A panel opened (its entry's key) or the open one closed (null). Moving to another panel fires once, with the new key.
+    payload: { key: key? }
+    change: fixed
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  open:
+    from: NAV-11
+    priority: 25
+    description: The panel of the entry is open.
+    change: fixed
+  current:
+    from: NAV-11
+    priority: 30
+    description: On a link in a panel, its key equals current.
+    change: fixed
+  containsCurrent:
+    from: NAV-11
+    priority: 31
+    description: On a button, its panel holds the current page.
+
+behaviors:
+  - id: BHV-02
+    description: openKey / defaultOpenKey / onOpenChange.
+  - id: BHV-03
+    config: { layer: dropdown }
+  - id: BHV-04
+    config: { side: bottom, align: start, offset: sm }
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: true, closeOnBlur: true }
+    description: Focus leaving both the row and the panel closes the panel. A press on another button of the row moves to its panel.
+  - id: BHV-06
+    config: { contain: false, autoFocus: false, restoreFocus: true }
+  - id: BHV-10
+    config: { speed: fast }
+    description: The panel is present while openKey is its entry's key.
+
+visual:
+  base:
+    root:
+      width: hug
+    list:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+    trigger:
+      direction: horizontal
+      align: center
+      gap: "{space.control.md.gap}"
+      height: "{size.control.md.height}"
+      paddingX: "{space.control.md.paddingX}"
+      radius: "{radius.control.md}"
+      foreground: "{color.fg.muted}"
+      background: "{color.intent.neutral.ghost.bg}"
+      typography: "{typography.label.md}"
+      transition: "{motion.transition.fast}"
+      width: hug
+    chevron:
+      iconSize: "{size.icon.sm}"
+    triggerIndicator:
+      background: "{color.intent.primary.solid.bg}"
+      height: "{border.width.thick}"
+      width: fill
+    panel:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.md}"
+      shadow: "{shadow.lg}"
+      transition: "{motion.transition.fast}"
+      width: "{size.navigationMenu.panel.width}"
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+    panelList:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    panelLink:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      paddingX: "{space.3}"
+      paddingY: "{space.2}"
+      radius: "{radius.sm}"
+      width: fill
+      background: "{color.intent.neutral.ghost.bg}"
+      textDecoration: none
+    panelLabel:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    panelDescription:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+  states:
+    hover:
+      trigger:
+        foreground: "{color.fg.default}"
+        background: "{color.intent.neutral.ghost.bgHover}"
+      panelLink:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    focusVisible:
+      trigger:
+        focusRing: "{focus.ring.default}"
+      panelLink:
+        focusRing: "{focus.ring.default}"
+    pressed:
+      trigger:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+      panelLink:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    open:
+      trigger:
+        foreground: "{color.fg.default}"
+        background: "{color.intent.neutral.ghost.bgHover}"
+    current:
+      panelLink:
+        background: "{color.intent.primary.soft.bg}"
+      panelLabel:
+        foreground: "{color.intent.primary.soft.fg}"
+    containsCurrent:
+      trigger:
+        foreground: "{color.fg.default}"
+
+a11y:
+  role: navigation
+  accessibleName:
+    required: false   # label defaults to the localized "Main"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab, Shift+Tab]
+      action: Moves through the entries; from the button of an open panel into the panel's links and from the last one to the next entry, which closes the panel.
+    - keys: [Enter, Space]
+      action: On a button opens or closes its panel; focus stays on the button. On a link Enter follows it.
+    - keys: [ArrowDown]
+      action: On a button opens its panel and moves focus to the panel's first link.
+    - keys: [Escape]
+      action: Closes the open panel and returns focus to its button.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+    - name: current
+      value: true
+      target: panelLink
+      when: { $state: current }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The root is a navigation landmark and the entries are a list. A button is named by its label, carries expanded and is
+    linked to its panel. The panel has no dialog or menu role: it is a list named by the button's label, next in the focus
+    order after the button wherever it is rendered. A panel link is named by its label and described by its description.
+    Only the link of the current page carries the current state; the underline of the button is a visual hint.
+
+invariants:
+  - id: landmark-and-list
+    rule: The root is a navigation landmark with a list of links and buttons, without menu roles.
+  - id: press-opens
+    rule: A press on a button opens its panel, carries expanded and leaves focus on the button; a second press closes it. Hover opens nothing.
+    rationale: Panels that open on hover cover the page by accident and do not exist on touch.
+  - id: one-open
+    rule: At most one panel is open; opening another closes the first and reports only the new key.
+  - id: panel-in-tab-order
+    rule: Tab from the button of an open panel goes to the panel's first link, and leaving the panel closes it.
+  - id: arrow-down
+    rule: ArrowDown on a button opens its panel and focuses the first link.
+  - id: escape-returns
+    rule: Escape closes the panel and focus is on its button.
+  - id: navigate-closes
+    rule: Following a link fires onNavigate with its key and closes the open panel.
+  - id: current
+    rule: The link whose key equals current carries the current state; when it is in a panel, its button shows the containsCurrent state without carrying current.
+  - id: named-panel
+    rule: The panel is a list of links named by the label of its button.
+  - id: tokens
+    rule: The panel has the size.navigationMenu.panel.width width and a button the height and typography of a medium NavItem.
+
+mustNot:
+  - Open a panel on hover.
+  - Use the menu, menu bar or menu item roles, or arrow keys between the entries.
+  - Move focus into the panel when it opens by a press.
+  - Build the panel from Popover (OVL-01); it is a dialog and takes focus.
+  - Make a button of the row also a link; a destination for the whole group is a link in the panel.
+  - Put forms or actions into the panel in this version.
+  - Squeeze the row into a narrow window; show a SideNav in a drawer there.
+
+fixture:
+  description: >
+    Entries Home (key home, href /); Products (products) with Analytics (analytics, /analytics, description "See what people
+    use") and Billing (billing, /billing); Company (company) with About (about, /about) and Careers (careers, /careers). A
+    focusable element follows the component. Links do not leave the test page. Closing waits 1000 ms.
+  parts:
+    entries: The three entries.
+    home: The NavItem Home.
+    productsButton: The button Products.
+    companyButton: The button Company.
+    analytics: The panel link Analytics.
+    billing: The panel link Billing.
+    about: The panel link About.
+    after: Focusable element after the component.
+
+platforms:
+  react:
+    element: nav
+    notes: nav with aria-label, ul/li; button with aria-expanded and aria-controls. The panel is rendered next to its button in the list item (or in a portal with the tab order bridged), a ul with aria-labelledby. No roving focus.
+  angular:
+    notes: Entries and links are directives on the project's elements with fixed selectors ([mfNavigationMenuItem], [mfNavigationMenuLink]), found in the projected DOM like SideNav.
+  react-native:
+    notes: View with role navigation; the panel renders through the package's portal. For tablets and web-like apps; phones use SideNav or BottomNav.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack of Buttons with .popover for the panels" }
+    notes: No navigation landmark on iOS (profile).
+  compose:
+    implementation:
+      - { library: Compose, api: "Row of buttons with Popup panels" }
+    notes: No navigation landmark on Android (profile).
+  figma:
+    componentSetName: NavigationMenu
+    unsupportedProps: [children, current, label, openKey, defaultOpenKey]
+    notes: Sets for the button (states, open, containsCurrent) and the panel link (states, current), and a composed NavigationMenu with one open panel.
+
+conformance:
+  - id: landmark
+    title: The menu is a navigation landmark with links and collapsed buttons.
+    covers: [landmark-and-list]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: navigation }
+      - { expect: accessibleName, value: Main }
+      - { expect: role, target: list, value: list }
+      - { expect: role, target: home, value: link }
+      - { expect: role, target: productsButton, value: button }
+      - { expect: accessibleName, target: productsButton, value: Products }
+      - { expect: attribute, target: productsButton, name: expanded, value: false }
+
+  - id: press-toggles
+    title: A press opens the panel, a second press closes it.
+    covers: [press-opens, named-panel]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: productsButton }
+      - { expect: event, name: onOpenChange, times: 1, with: { key: products } }
+      - { expect: attribute, target: productsButton, name: expanded, value: true }
+      - { expect: role, target: panelList, value: list }
+      - { expect: accessibleName, target: panelList, value: Products }
+      - { expect: present, target: analytics, value: true }
+      - { do: press, target: productsButton }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: null } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: analytics, value: false }
+
+  - id: hover-does-not-open
+    title: Hover opens nothing.
+    covers: [press-opens]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: hover, target: productsButton, pointer: mouse }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: one-open
+    title: Opening another panel closes the first and fires once.
+    covers: [one-open]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: productsButton }
+      - { do: press, target: companyButton }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: company } }
+      - { expect: attribute, target: productsButton, name: expanded, value: false }
+      - { expect: attribute, target: companyButton, name: expanded, value: true }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: about, value: true }
+      - { expect: present, target: analytics, value: false }
+
+  - id: tab-order
+    title: Tab goes from the button into the panel, and leaving the panel closes it.
+    covers: [panel-in-tab-order, press-opens]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: productsButton }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: productsButton }
+      - { do: tab }
+      - { expect: focused, target: analytics }
+      - { do: tab }
+      - { expect: focused, target: billing }
+      - { do: tab }
+      - { expect: focused, target: companyButton }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: null } }
+
+  - id: arrow-and-escape
+    title: ArrowDown opens and enters the panel, Escape returns to the button.
+    covers: [arrow-down, escape-returns]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: productsButton }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: analytics }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: null } }
+      - { expect: focused, target: productsButton }
+
+  - id: navigate-closes
+    title: Following a link in a panel fires onNavigate and closes the panel.
+    covers: [navigate-closes]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: productsButton }
+      - { do: press, target: billing }
+      - { expect: event, name: onNavigate, times: 1, with: { key: billing } }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: null } }
+      - { do: press, target: home }
+      - { expect: event, name: onNavigate, times: 2, with: { key: home } }
+
+  - id: current-in-panel
+    title: The current link in a panel carries the state, its button only shows it.
+    covers: [current]
+    given: { children: entries, current: analytics, defaultOpenKey: products }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: analytics, name: current, value: true }
+      - { expect: attribute, target: billing, name: current, value: false }
+      - { expect: state, target: productsButton, name: containsCurrent, active: true }
+      - { expect: attribute, target: productsButton, name: current, value: false }
+
+  - id: controlled
+    title: A controlled menu opens only from outside.
+    covers: [one-open]
+    given: { children: entries, openKey: null }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: productsButton }
+      - { expect: event, name: onOpenChange, times: 1, with: { key: products } }
+      - { expect: attribute, target: productsButton, name: expanded, value: false }
+      - { do: setProps, props: { openKey: products } }
+      - { expect: attribute, target: productsButton, name: expanded, value: true }
+
+  - id: tokens
+    title: The button matches a medium NavItem and the panel has its width (also applies to Figma).
+    covers: [tokens]
+    given: { children: entries, defaultOpenKey: products }
+    steps:
+      - { do: render }
+      - { expect: style, target: productsButton, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: productsButton, property: typography, value: "{typography.label.md}" }
+      - { expect: style, target: panel, property: width, value: "{size.navigationMenu.panel.width}" }
+      - { expect: style, target: panelDescription, property: foreground, value: "{color.fg.muted}" }

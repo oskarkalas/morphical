@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: LAY-08
+name: Footer
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The footer of a website or an app, with the brand, groups of links, the legal line and secondary actions.
+description: >
+  Closes every page with the same parts: the brand (a Logo and a sentence), links (a LinkList, NAV-19), and below a divider
+  the legal line and actions (language, theme, social links). Every part is optional. The content sits in a Container
+  (PRI-09) as wide as the page content. On a wide window the brand is beside the links, on a narrow one everything
+  stacks. A bar with the actions of the current task is ActionBar (ACT-12), the destinations of a phone app are BottomNav
+  (NAV-04).
+rationale: >
+  A footer is on every page and rarely looked after; fixed parts keep it one landmark, in one reading order and legible on
+  a phone.
+
+dependsOn:
+  - NAV-19   # LinkList – links
+  - PRI-09   # Container – content width
+  - PRI-07   # Divider – above the legal row
+  - TYP-01   # Text – legal line
+  - BHV-23   # MediaQuery – stacked on narrow windows
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: The content info landmark with its own surface across the full width.
+    change: fixed
+    rationale: The landmark is how screen reader users jump to contact and legal information.
+  container:
+    role: container
+    composes: PRI-09
+    description: Column of the main row, the divider and the bottom row at the content width.
+  mainRow:
+    parent: container
+    role: container
+    description: The brand and the links side by side, stacked on a narrow window.
+    presentWhen: { $state: hasMain }
+  brand:
+    parent: mainRow
+    role: slot
+    description: Logo, a sentence about the product, contact.
+    presentWhen: { brand: { not: null } }
+  links:
+    parent: mainRow
+    role: slot
+    description: A LinkList.
+    presentWhen: { children: { not: null } }
+  divider:
+    parent: container
+    role: decoration
+    composes: PRI-07
+    description: Subtle line between the main and the bottom row.
+    presentWhen: { $state: divided }
+  bottomRow:
+    parent: container
+    role: container
+    description: The legal line and the actions at opposite ends, stacked on a narrow window.
+    presentWhen: { $state: hasBottom }
+  legal:
+    parent: bottomRow
+    role: text
+    composes: TYP-01
+    description: Copyright and legal line.
+    presentWhen: { legal: { not: null } }
+  actions:
+    parent: bottomRow
+    role: slot
+    description: Secondary controls such as a language Select or social links.
+    presentWhen: { actions: { not: null } }
+
+props:
+  children:
+    type: node
+    default: null
+    description: The links, usually one LinkList (NAV-19).
+  brand:
+    type: node
+    default: null
+  legal:
+    type: string
+    default: null
+    description: Copyright and legal line ("© 2026 Acme Inc.").
+  actions:
+    type: node
+    default: null
+  contentWidth:
+    type: enum
+    values: [sm, md, lg, xl]
+    default: xl
+    description: Maximum width of the content (layout.container.*), the same as the page above it.
+  landmark:
+    type: boolean
+    default: true
+    description: The footer is the content info landmark. Turn it off in the footer slot of an AppShell (LAY-01), which adds the landmark itself.
+    change: fixed
+    rationale: A page has one content info landmark; inside a shell it already exists.
+
+variants:
+  axes: [contentWidth]
+
+states:
+  hasMain:
+    from: LAY-08
+    priority: 5
+    description: The brand or the links are given.
+  hasBottom:
+    from: LAY-08
+    priority: 6
+    description: The legal line or the actions are given.
+  divided:
+    from: LAY-08
+    priority: 7
+    description: Both rows are present.
+  stacked:
+    from: BHV-23
+    priority: 10
+    description: The window is narrower than the size class medium.
+
+behaviors:
+  - id: BHV-23
+    config: { scope: window }
+    description: Below the size class medium both rows stack.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+      background: "{color.bg.subtle}"
+      foreground: "{color.fg.default}"
+      paddingY: "{space.8}"
+    container:
+      direction: vertical
+      align: stretch
+      gap: "{space.6}"
+    mainRow:
+      direction: horizontal
+      align: start
+      justify: between
+      gap: "{space.8}"
+      width: fill
+    bottomRow:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.inline.lg}"
+      width: fill
+    legal:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    actions:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+  states:
+    stacked:
+      mainRow:
+        direction: vertical
+        align: stretch
+      bottomRow:
+        direction: vertical
+        align: start
+
+a11y:
+  role: contentInfo
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the brand, the links and the actions in reading order.
+  notes: >
+    The root is the content info landmark, without a role when landmark is off. The links inside keep their own navigation
+    landmark (LinkList). Reading order is brand, links, legal line, actions on every window width. iOS and Android have no
+    such landmark.
+
+invariants:
+  - id: content-info
+    rule: The root is the content info landmark; with landmark off it has no role.
+  - id: one-content-info
+    rule: A page has at most one content info landmark.
+    verifiedBy: review
+  - id: reading-order
+    rule: The parts follow in the order brand, links, legal line, actions, on wide and narrow windows alike.
+  - id: stacks
+    rule: Below the size class medium the brand is above the links and the legal line above the actions.
+  - id: empty-parts
+    rule: A part without content is absent, and the divider is present only between two rows.
+  - id: surface-tokens
+    rule: The footer has the subtle surface and the legal line the muted foreground.
+
+mustNot:
+  - Pin the footer to the window; it ends the page.
+  - Hold the only way to an important task; people often do not reach the footer.
+  - Add a second content info landmark inside an AppShell.
+  - Reorder the parts visually against the reading order.
+
+fixture:
+  description: >
+    The brand is a link "Acme" (/), the links are a LinkList labelled Site with one group Product holding Pricing
+    (/pricing), the actions are a button "Language". Links do not leave the test page.
+  parts:
+    brandLink: The link Acme.
+    siteLinks: The LinkList.
+    pricing: The link Pricing.
+    language: The button Language.
+
+platforms:
+  react:
+    element: footer
+    notes: footer with an explicit role contentinfo; with landmark off a div.
+  angular:
+    notes: The host carries role contentinfo; the slots are templates or attribute-marked content as in AppShell.
+  react-native:
+    notes: No content info role (profile). Bottom inset from the safe area. The size class from useWindowDimensions.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack of two rows, HStack / VStack by horizontalSizeClass" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column with Row / Column by the window size class" }
+  figma:
+    componentSetName: Footer
+    textProps: [legal]
+    unsupportedProps: [children, brand, actions, landmark, contentWidth]
+    notes: Two variants, wide and stacked, with a sample brand, a LinkList and an action.
+
+conformance:
+  - id: landmark
+    title: The footer is the content info landmark, without a role when the landmark is off.
+    covers: [content-info]
+    given: { children: siteLinks, legal: © 2026 Acme Inc. }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: contentInfo }
+      - { do: setProps, props: { landmark: false } }
+      - { expect: role, value: none }
+
+  - id: wide-order
+    title: On a wide window the brand is before the links and the legal line before the actions.
+    covers: [reading-order]
+    given: { children: siteLinks, brand: brandLink, legal: © 2026 Acme Inc., actions: language }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: brand, relation: before, of: links }
+      - { expect: geometry, target: legal, relation: before, of: actions }
+      - { expect: geometry, target: mainRow, relation: above, of: bottomRow }
+
+  - id: focus-order
+    title: Tab follows the reading order.
+    covers: [reading-order]
+    given: { children: siteLinks, brand: brandLink, actions: language }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: brandLink }
+      - { do: tab }
+      - { expect: focused, target: pricing }
+      - { do: tab }
+      - { expect: focused, target: language }
+
+  - id: narrow-stacks
+    title: On a narrow window the parts stack in the same order.
+    covers: [stacks, reading-order]
+    given: { children: siteLinks, brand: brandLink, legal: © 2026 Acme Inc., actions: language }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: geometry, target: brand, relation: above, of: links }
+      - { expect: geometry, target: legal, relation: above, of: actions }
+
+  - id: empty-parts
+    title: Missing parts leave no empty rows and no divider.
+    covers: [empty-parts]
+    given: { legal: © 2026 Acme Inc. }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: mainRow, value: false }
+      - { expect: present, target: divider, value: false }
+      - { expect: present, target: legal, value: true }
+      - { expect: present, target: actions, value: false }
+
+  - id: tokens
+    title: The surface and the legal line come from tokens (also applies to Figma).
+    covers: [surface-tokens]
+    given: { children: siteLinks, brand: brandLink, legal: © 2026 Acme Inc. }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.subtle}" }
+      - { expect: style, target: legal, property: typography, value: "{typography.body.sm}" }
+      - { expect: style, target: legal, property: foreground, value: "{color.fg.muted}" }
+      - { expect: present, target: divider, value: true }

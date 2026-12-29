@@ -11,6 +11,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Added
+
+- Specs of eight navigation components (E7), not implemented yet: NavigationRail (NAV-03), Wizard (NAV-09), NavigationMenu
+  (NAV-11), TableOfContents (NAV-14), ScrollSpy (NAV-15), CommandPalette (NAV-17), LinkList (NAV-19) and Footer (LAY-08).
+  Tokens `size.navigationRail.width`, `size.navigationMenu.panel.width` and `size.commandPalette.list.height`.
+
 ## [0.7.0] - 2026-12-29
 
 Fourteen new components, 153 in total on React, Angular and React Native: choices, previews and sheets (ChoiceCard,

@@ -1,0 +1,438 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-03
+name: NavigationRail
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A narrow navigation column at the start edge with an icon above a short label for each destination, or icons only with their names in tooltips.
+description: >
+  The top-level destinations of an app on a medium window (a tablet, a small laptop window) or next to a tool that needs the
+  width. It holds the same items as BottomNav (NAV-04) and the first level of SideNav (NAV-02), so an app can move between
+  the three by window size: a bar at the bottom of a phone, a rail on a tablet, a full side navigation on a wide window.
+  Each item is a link (TYP-05) with an icon (PRI-15), a label and optionally a count (DAT-03) on the icon's corner. By
+  default the label is visible below the icon; with labels hidden the item shows only the icon and its name appears in a
+  Tooltip (OVL-02) on hover and keyboard focus. The header (logo, menu button, a FAB) and the footer (the user) stay in
+  place while the list scrolls. Groups belong in a SideNav.
+rationale: >
+  A rail saves width without hiding the navigation, but icons alone are guesswork; the labels are visible unless the app
+  decides otherwise, and even then every item keeps its name.
+
+dependsOn:
+  - TYP-05   # Link – each item
+  - PRI-15   # Icon – item icon
+  - DAT-03   # Badge – count on the icon
+  - OVL-02   # Tooltip – name of an item with hidden labels
+  - PRI-07   # Divider – end edge
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.navigationRail.width
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The navigation landmark, a row of the column and the divider at its end edge, as tall as its parent.
+    change: fixed
+    rationale: The rail is a navigation landmark named by label.
+  column:
+    role: container
+    description: Column with the header, the list and the footer at the rail width.
+  divider:
+    role: decoration
+    composes: PRI-07
+    description: Decorative vertical subtle line along the end edge.
+  header:
+    parent: column
+    role: slot
+    description: Content above the list (logo, menu button, FAB).
+    presentWhen: { header: { not: null } }
+  list:
+    parent: column
+    role: container
+    description: List of the items; scrolls when taller than the column.
+    change: fixed
+    rationale: The list tells screen reader users how many destinations there are.
+  item:
+    parent: list
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: A destination, a link as wide as the column with the icon above the label, in its own list item.
+    change: fixed
+    rationale: Each item is a link that carries the current state.
+  iconWrap:
+    parent: item
+    role: container
+    repeat: true
+    description: Pill around the icon; filled for the current item.
+  icon:
+    parent: iconWrap
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+    description: The item's icon. Decorative, the label carries the meaning.
+  badge:
+    parent: iconWrap
+    role: text
+    composes: DAT-03
+    repeat: true
+    description: Count at the top end corner of the icon, read as part of the item's name. Only for items with a count.
+  label:
+    parent: item
+    role: text
+    repeat: true
+    description: The destination name below the icon.
+    presentWhen: { labels: visible }
+  tooltip:
+    parent: none
+    role: container
+    composes: OVL-02
+    description: Tooltip with the item's label, at the end side of the item.
+    presentWhen: { labels: hidden }
+    change: fixed
+    rationale: Without a visible label the tooltip is the only name sighted people get.
+  footer:
+    parent: column
+    role: slot
+    description: Content below the list (the user, settings).
+    presentWhen: { footer: { not: null } }
+
+props:
+  children:
+    type: node
+    required: true
+    description: The items in order, three to seven. An item has a key, a label, href, an icon and optionally count and disabled.
+  current:
+    type: string
+    default: null
+    description: Key of the item where the user is. The parent (router) decides it; NavigationRail never moves it itself.
+    change: fixed
+    rationale: The current state is part of the navigation accessibility contract.
+  label:
+    type: string
+    default: Main
+    description: Accessible name of the navigation landmark (localized by the app).
+  labels:
+    type: enum
+    values: [visible, hidden]
+    default: visible
+    description: visible = the name below the icon; hidden = icon only, the name in a tooltip. Use hidden only where people have a pointer and use the app daily.
+  header:
+    type: node
+    default: null
+  footer:
+    type: node
+    default: null
+
+events:
+  onNavigate:
+    description: An item was activated. Navigation to its href happens as with Link (the router may take it over); the parent then moves current.
+    payload: { key: key }
+    change: fixed
+
+variants:
+  axes: [labels]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  current:
+    from: NAV-03
+    priority: 30
+    description: The item's key equals current.
+    change: fixed
+  disabled:
+    from: PRI-12
+    priority: 40
+    suppresses: [hover, pressed, focusVisible]
+    description: The item is disabled; it stays visible, cannot be activated and drops out of the tab order.
+
+behaviors:
+  - id: BHV-01
+    description: Press, hover and focus of each item through Link (Pressable).
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: stretch
+      height: fill
+      background: "{color.bg.subtle}"
+    column:
+      direction: vertical
+      align: stretch
+      width: "{size.navigationRail.width}"
+      height: fill
+      gap: "{space.stack.md}"
+      paddingX: "{space.2}"
+      paddingY: "{space.inset.md}"
+    header:
+      direction: vertical
+      align: center
+      gap: "{space.stack.sm}"
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      height: fill
+    item:
+      direction: vertical
+      align: center
+      justify: center
+      gap: "{space.1}"
+      width: fill
+      radius: "{radius.md}"
+      foreground: "{color.fg.muted}"
+      typography: "{typography.label.sm}"
+      textDecoration: none
+      transition: "{motion.transition.fast}"
+    iconWrap:
+      paddingX: "{space.4}"
+      paddingY: "{space.1}"
+      radius: "{radius.full}"
+      background: "{color.intent.neutral.ghost.bg}"
+    icon:
+      iconSize: "{size.icon.md}"
+    label:
+      textAlign: center
+    footer:
+      direction: vertical
+      align: center
+      gap: "{space.stack.sm}"
+  variants:
+    - when: { labels: hidden }
+      parts:
+        item:
+          minHeight: "{size.control.md.height}"
+  states:
+    hover:
+      item:
+        foreground: "{color.fg.default}"
+      iconWrap:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    pressed:
+      iconWrap:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focusVisible:
+      item:
+        focusRing: "{focus.ring.default}"
+    current:
+      item:
+        foreground: "{color.fg.default}"
+      iconWrap:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    disabled:
+      item:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: navigation
+  accessibleName:
+    required: false   # label defaults to the localized "Main"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the header, the enabled items in order, and the footer.
+    - keys: [Enter]
+      action: Follows the focused item (Link contract). Space does not activate a link.
+    - keys: [Escape]
+      action: Hides an open tooltip, focus stays on the item.
+  attributes:
+    - name: current
+      value: true
+      target: item
+      when: { $state: current }
+    - name: disabled
+      value: true
+      target: item
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The root is a navigation landmark named by label and the items are a list of links. Each item is named by its label
+    followed by the badge text ("Inbox 3"), whether the label is visible or not; the tooltip repeats the name, so it is not
+    read again as a description. The filled pill marks the current item besides color.
+
+invariants:
+  - id: landmark-and-list
+    rule: The root is a navigation landmark named by label and the items are a list of links.
+  - id: item-name
+    rule: Each item is named by its label, followed by the badge text when it has a count, with visible and hidden labels alike.
+  - id: hidden-labels-tooltip
+    rule: With labels hidden, keyboard focus and hover show the item's label in a tooltip; with visible labels there is no tooltip.
+  - id: one-current
+    rule: Only the item whose key equals current carries the current state.
+  - id: current-not-color-only
+    rule: The current item's icon sits in a filled pill, so the state is never told by color alone.
+  - id: parent-decides-current
+    rule: Activating an item fires onNavigate with its key and never moves current inside NavigationRail.
+  - id: disabled-item
+    rule: A disabled item stays visible, does not fire onNavigate and is skipped by Tab.
+  - id: rail-tokens
+    rule: The column has the size.navigationRail.width width and the subtle background, with a divider at the end edge.
+  - id: item-count
+    rule: The rail holds three to seven items.
+    verifiedBy: review
+
+mustNot:
+  - Hide labels on a touch-first screen; there is no tooltip on touch.
+  - Nest or group items; that is SideNav (NAV-02).
+  - Show the rail and a SideNav or a BottomNav with the same destinations at once.
+  - Expand over the content on hover.
+  - Put actions into the list; they belong in the header or footer.
+  - Move current from inside after a press; the parent decides it.
+
+fixture:
+  description: >
+    Items Home (key home, href /, icon info), Search (search, /search, icon search), Inbox (inbox, /inbox, icon inbox,
+    count 3) and Files (files, /files, icon file, disabled). Links do not leave the test page.
+  parts:
+    items: The four items.
+    home: The item Home.
+    search: The item Search.
+    inbox: The item Inbox.
+    files: The item Files.
+
+platforms:
+  react:
+    element: nav
+    notes: nav with aria-label, ul/li of links; aria-current="page"; with hidden labels aria-label on the link and the Tooltip without aria-describedby (it repeats the name, as in IconButton).
+  angular:
+    notes: Items are directives on the project's elements with a fixed selector ([mfNavigationRailItem]), found in the projected DOM like BottomNav.
+  react-native:
+    notes: View with role navigation; items are Pressables with role link and selected for current (profile). The start inset from the safe area. Hidden labels only with a pointer.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack of Buttons with .isLink, .help(label) with hidden labels" }
+    notes: No navigation landmark on iOS (profile).
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "NavigationRail + NavigationRailItem(alwaysShowLabel)" }
+    notes: No navigation landmark on Android (profile).
+  figma:
+    componentSetName: NavigationRail
+    unsupportedProps: [children, current, label, header, footer]
+    notes: An Item set (states, labels) and a composed NavigationRail with four sample items for each value of labels.
+
+conformance:
+  - id: landmark
+    title: The rail is a navigation landmark with a list of links named by their labels.
+    covers: [landmark-and-list, item-name]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: navigation }
+      - { expect: accessibleName, value: Main }
+      - { expect: role, target: list, value: list }
+      - { expect: role, target: home, value: link }
+      - { expect: accessibleName, target: inbox, value: Inbox 3 }
+      - { expect: present, target: label, value: true }
+
+  - id: hidden-labels-name
+    title: With hidden labels the items keep their names.
+    covers: [item-name]
+    given: { children: items, labels: hidden }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: present, target: label, value: false }
+      - { expect: accessibleName, target: home, value: Home }
+      - { expect: accessibleName, target: inbox, value: Inbox 3 }
+
+  - id: hidden-labels-tooltip
+    title: Keyboard focus shows the name in a tooltip, Escape hides it.
+    covers: [hidden-labels-tooltip]
+    given: { children: items, labels: hidden }
+    platforms: { exclude: [figma, swiftui], reason: Native .help does not respond to focus. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: home }
+      - { expect: present, target: tooltip, value: true }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: tooltip, value: false }
+      - { expect: focused, target: home }
+
+  - id: visible-labels-no-tooltip
+    title: Visible labels need no tooltip.
+    covers: [hidden-labels-tooltip]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: home }
+      - { expect: present, target: tooltip, value: false }
+
+  - id: current
+    title: Only the item with the current key carries the current state.
+    covers: [one-current, current-not-color-only]
+    given: { children: items, current: search }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: search, name: current, value: true }
+      - { expect: attribute, target: home, name: current, value: false }
+      - { expect: state, target: search, name: current, active: true }
+
+  - id: navigate
+    title: Activating an item fires onNavigate with its key and does not move current.
+    covers: [parent-decides-current]
+    given: { children: items, current: home }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: inbox }
+      - { expect: event, name: onNavigate, times: 1, with: { key: inbox } }
+      - { expect: attribute, target: inbox, name: current, value: false }
+
+  - id: disabled-item
+    title: A disabled item does not navigate.
+    covers: [disabled-item]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: files, name: disabled, value: true }
+      - { do: press, target: files }
+      - { expect: event, name: onNavigate, times: 0 }
+
+  - id: disabled-skipped
+    title: Tab skips a disabled item.
+    covers: [disabled-item]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: inbox }
+      - { do: tab }
+      - { expect: focused, target: files, value: false }
+
+  - id: tokens
+    title: The rail has its width and the subtle surface, items fill the width (also applies to Figma).
+    covers: [rail-tokens]
+    given: { children: items, current: home }
+    steps:
+      - { do: render }
+      - { expect: style, target: column, property: width, value: "{size.navigationRail.width}" }
+      - { expect: style, property: background, value: "{color.bg.subtle}" }
+      - { expect: style, target: home, property: width, value: fill }
+      - { expect: present, target: divider, value: true }

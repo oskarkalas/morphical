@@ -1,0 +1,406 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-09
+name: Wizard
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A long form split into steps, with a stepper, one step at a time, Back and Next, and validation before moving on.
+description: >
+  For a task with a fixed order (checkout, onboarding, an application). The steps have a key, a label and content; the
+  Stepper (NAV-08) shows where the user is. Each step is its own Form (FRM-01): Next submits it, so an invalid field
+  blocks the way, shows its error and gets focus; Back never validates. The last step has a Finish button instead of Next
+  and fires onComplete. Steps the user has visited stay in place out of sight, so going back finds everything as it was
+  left. After a move focus goes to the heading of the new step. The app can control value: it then decides each move, for
+  example after the server accepted the step (submitting shows the wait). On a narrow window a line "Step 2 of 4" replaces
+  the stepper. A short form is one Form; settings that can be visited in any order are Tabs or pages.
+rationale: >
+  Multi-step forms lose people where they lose data, focus or the reason a button did nothing; the wizard fixes those
+  three and leaves the fields to the app.
+
+dependsOn:
+  - NAV-08   # Stepper – progress
+  - FRM-01   # Form – one per step, validation gate
+  - ACT-01   # Button – Back, Next, Finish
+  - TYP-02   # Heading – step title
+  - TYP-01   # Text – progress on a narrow window
+  - BHV-02   # ControllableState – value
+  - BHV-23   # MediaQuery – compact layout
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: Column of the progress, the current step and the actions, a group named by label.
+  stepper:
+    role: container
+    composes: NAV-08
+    description: The steps, the current one from value. Not interactive (Stepper contract).
+    presentWhen: { $state: regular }
+  progress:
+    role: text
+    composes: TYP-01
+    description: Text progressLabel ("Step 2 of 4") in place of the stepper on a narrow window.
+    presentWhen: { $state: compact }
+  step:
+    role: container
+    repeat: true
+    description: One visited step, its heading and its form. Only the current one is shown; the others stay out of sight, of the focus order and of the screen reader.
+    change: fixed
+    rationale: Keeping visited steps in place is what keeps the values.
+  title:
+    parent: step
+    role: text
+    composes: TYP-02
+    repeat: true
+    description: The step's label as a heading. Receives focus after a move, it is not a Tab stop.
+  form:
+    parent: step
+    role: container
+    composes: FRM-01
+    repeat: true
+    description: Form with the step's content. Enter in a single-line field works like Next.
+  actions:
+    role: container
+    description: Row with Back at the start and Next or Finish at the end.
+  back:
+    parent: actions
+    role: control
+    composes: ACT-01
+    description: Back to the previous step, neutral outline. Absent on the first step.
+    presentWhen: { $state: hasPrevious }
+  next:
+    parent: actions
+    role: control
+    composes: ACT-01
+    description: Next or, on the last step, Finish; primary solid, submits the current step's form. Loading while submitting.
+
+props:
+  children:
+    type: node
+    required: true
+    description: Steps in order, two to seven. A step has a key, a label, content (fields) and optionally a description and invalid (the app found an error in it).
+  value:
+    type: string
+    description: Key of the current step.
+    controllable: { defaultProp: defaultValue, changeEvent: onStepChange }
+    change: fixed
+    rationale: An app that saves each step on a server must be able to hold the move until the answer.
+  defaultValue:
+    type: string
+    description: Key of the first shown step. Without it the first step.
+  label:
+    type: string
+    required: true
+    description: Name of the whole task ("Checkout"), of the group and of the stepper.
+    change: fixed
+  headingLevel:
+    type: integer
+    default: 2
+    description: Semantic level of the step titles (Heading).
+    change: fixed
+    rationale: The level is the document structure for screen readers.
+  submitting:
+    type: boolean
+    default: false
+    description: The app is saving the step or the whole form. The wizard is busy, Next shows loading and no move happens.
+    change: fixed
+    rationale: The guard against a double submit depends on it.
+  backLabel:
+    type: string
+    default: Back
+    description: Localized by the app.
+  nextLabel:
+    type: string
+    default: Next
+    description: Localized by the app.
+  completeLabel:
+    type: string
+    default: Finish
+    description: Text of the button on the last step; name the result ("Place order").
+  progressLabel:
+    type: string
+    default: "Step {step} of {total}"
+    description: Progress on a narrow window (localized by the app); {step} and {total} are replaced and must stay in the text.
+
+events:
+  onStepChange:
+    description: The user moves to another step, forward after its form was valid or back. Uncontrolled, the wizard is already there.
+    payload: { value: string }
+    suppressedWhen: { submitting: true }
+    change: fixed
+  onComplete:
+    description: The last step was submitted with every field valid. The wizard stays on it; the app saves and leads on.
+    suppressedWhen: { submitting: true }
+    change: fixed
+  onInvalid:
+    description: Next or Finish was blocked by an invalid field.
+    payload: { value: string }
+
+states:
+  regular:
+    from: BHV-23
+    priority: 5
+    description: The window is at least the size class medium, the stepper is shown.
+  compact:
+    from: BHV-23
+    priority: 6
+    description: The window is narrower than the size class medium, the progress text is shown.
+  hasPrevious:
+    from: NAV-09
+    priority: 7
+    description: The current step is not the first one.
+  submitting:
+    when: { submitting: true }
+    priority: 10
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onStepChange.
+  - id: BHV-23
+    config: { scope: window }
+    description: Below the size class medium the progress text replaces the stepper.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.lg}"
+      width: fill
+    progress:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+    step:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      width: fill
+    title:
+      foreground: "{color.fg.default}"
+    actions:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+      width: fill
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: In a single-line field works like Next or Finish (Form contract).
+    - keys: [Tab]
+      action: Moves through the fields of the current step, then Back and Next. The stepper is not a stop.
+  attributes:
+    - name: busy
+      value: true
+      when: { submitting: true }
+  notes: >
+    After a move focus is on the heading of the new step, so a screen reader reads where the user is and Tab continues to
+    the first field; nothing is announced besides. The first step does not take focus on mount. The steps out of sight are
+    not in the tree for assistive technologies. Next stays enabled when a field is invalid, pressing it explains what is
+    wrong.
+
+invariants:
+  - id: one-step-shown
+    rule: Only the current step is visible and reachable, and the stepper marks it as current.
+  - id: next-validates
+    rule: Next moves on only when every field of the current step is valid; otherwise it stays, fires onInvalid and focuses the first invalid field.
+  - id: back-free
+    rule: Back returns to the previous step without validating, and the first step has no Back.
+  - id: values-kept
+    rule: What the user entered in a visited step is there when they return to it.
+  - id: focus-to-title
+    rule: After a move focus is on the title of the new step; on mount the wizard takes no focus.
+  - id: complete
+    rule: The last step has the completeLabel button, which fires onComplete once when the step is valid and does not move.
+  - id: controlled
+    rule: With value controlled the wizard only asks through onStepChange and moves when value changes.
+  - id: busy-guard
+    rule: While submitting the wizard is busy and neither Next nor Back does anything.
+  - id: compact-progress
+    rule: Below the size class medium the text progressLabel is shown instead of the stepper.
+  - id: step-count
+    rule: A wizard has two to seven steps.
+    verifiedBy: review
+
+mustNot:
+  - Validate when going back, or clear a step the user left.
+  - Disable Next because a field is empty or invalid.
+  - Skip steps or let the user jump ahead over a step that was not validated.
+  - Put the fields of all steps into one form; every step validates on its own.
+  - Ask twice for information entered in an earlier step.
+  - Move on after a timeout.
+
+fixture:
+  description: >
+    Steps Account (key account) with a required field Email (type email), Profile (profile) with a field Name, and Review
+    (review) with a line of text. The label is "Sign up". Values entered stay in the fields themselves (uncontrolled).
+  parts:
+    steps: The three steps.
+    email: The input Email.
+    name: The input Name.
+    titleAccount: The heading of the step Account.
+    titleProfile: The heading of the step Profile.
+    titleReview: The heading of the step Review.
+    markProfile: The step Profile in the stepper.
+
+platforms:
+  react:
+    element: div
+    notes: role group with aria-label. Steps out of sight with the hidden attribute. Next is outside the forms and submits through form="id" (requestSubmit), so Enter in a field finds it as the default button. The title has tabIndex -1.
+  angular:
+    notes: Steps are ng-templates with a directive ([mfWizardStep]); a visited one stays rendered with hidden. The forms are the package's Form with its context in DI.
+  react-native:
+    notes: Steps out of sight with display none and importantForAccessibility no-hide-descendants; focus to the title is accessibility focus. Next submits the current Form through its context.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "ZStack or NavigationStack of the steps, @AccessibilityFocusState for the title" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column with the current step, rememberSaveable state per step, FocusRequester for the title" }
+  figma:
+    componentSetName: Wizard
+    unsupportedProps: [children, value, defaultValue, label, headingLevel, submitting, backLabel, nextLabel, completeLabel, progressLabel]
+    notes: Two frames, regular with the stepper and compact with the progress text, on the second of three sample steps; the content is a slot.
+
+conformance:
+  - id: first-step
+    title: The wizard shows the first step without Back and takes no focus.
+    covers: [one-step-shown, back-free, focus-to-title]
+    given: { children: steps, label: Sign up }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Sign up }
+      - { expect: present, target: stepper, value: true }
+      - { expect: role, target: titleAccount, value: heading }
+      - { expect: present, target: back, value: false }
+      - { expect: accessibleName, target: next, value: Next }
+      - { expect: focused, target: titleAccount, value: false }
+
+  - id: invalid-blocks
+    title: An invalid field blocks Next and gets focus.
+    covers: [next-validates]
+    given: { children: steps, label: Sign up }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 0 }
+      - { expect: event, name: onInvalid, times: 1, with: { value: account } }
+      - { expect: attribute, target: email, name: invalid, value: true }
+      - { expect: focused, target: email }
+
+  - id: next-and-back-keep-values
+    title: Next moves on and focuses the title, Back returns to the values as they were.
+    covers: [next-validates, back-free, values-kept, focus-to-title, one-step-shown]
+    given: { children: steps, label: Sign up }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: email }
+      - { do: type, text: eva@example.com }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 1, with: { value: profile } }
+      - { expect: focused, target: titleProfile }
+      - { expect: visible, target: name, value: true }
+      - { expect: visible, target: email, value: false }
+      - { expect: attribute, target: markProfile, name: current, value: true }
+      - { do: press, target: back }
+      - { expect: event, name: onStepChange, times: 2, with: { value: account } }
+      - { expect: focused, target: titleAccount }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 3, with: { value: profile } }
+      - { expect: event, name: onInvalid, times: 0 }
+
+  - id: enter-is-next
+    title: Enter in a field works like Next.
+    covers: [next-validates]
+    given: { children: steps, label: Sign up }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: email }
+      - { do: type, text: eva@example.com }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onStepChange, times: 1, with: { value: profile } }
+
+  - id: back-from-later-step
+    title: Back moves one step back without validating.
+    covers: [back-free, focus-to-title]
+    given: { children: steps, label: Sign up, defaultValue: profile }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: titleProfile, value: true }
+      - { do: press, target: back }
+      - { expect: event, name: onStepChange, times: 1, with: { value: account } }
+      - { expect: visible, target: titleAccount, value: true }
+      - { expect: event, name: onInvalid, times: 0 }
+
+  - id: complete
+    title: The last step has Finish, which completes and stays.
+    covers: [complete]
+    given: { children: steps, label: Sign up, defaultValue: review }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: next, value: Finish }
+      - { do: press, target: next }
+      - { expect: event, name: onComplete, times: 1 }
+      - { expect: event, name: onStepChange, times: 0 }
+      - { expect: visible, target: titleReview, value: true }
+
+  - id: controlled
+    title: A controlled wizard moves only when value changes.
+    covers: [controlled]
+    given: { children: steps, label: Sign up, value: profile }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 1, with: { value: review } }
+      - { expect: visible, target: titleProfile, value: true }
+      - { do: setProps, props: { value: review } }
+      - { expect: visible, target: titleReview, value: true }
+
+  - id: submitting
+    title: While submitting the wizard is busy and does not move.
+    covers: [busy-guard]
+    given: { children: steps, label: Sign up, defaultValue: profile, submitting: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, name: busy, value: true }
+      - { do: press, target: next }
+      - { do: press, target: back }
+      - { expect: event, name: onStepChange, times: 0 }
+
+  - id: compact
+    title: A narrow window shows the progress text instead of the stepper.
+    covers: [compact-progress]
+    given: { children: steps, label: Sign up, defaultValue: profile }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: present, target: stepper, value: false }
+      - { expect: accessibleName, target: progress, value: Step 2 of 3 }
+
+  - id: tokens
+    title: The parts are stacked with the large gap (also applies to Figma).
+    given: { children: steps, label: Sign up }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.stack.lg}" }
+      - { expect: style, target: actions, property: justify, value: between }

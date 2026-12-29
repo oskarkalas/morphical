@@ -1,0 +1,283 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-19
+name: LinkList
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Links in labelled groups, side by side or stacked, for a footer, a sitemap or related pages.
+description: >
+  A navigation landmark with one or more groups ("Product", "Company", "Legal"). Each group shows its label above a list
+  (TYP-09) of links (TYP-05); a single group may come without a label. Groups stand side by side and wrap when there is
+  no room, or stack in one column. All links are visible, nothing opens or collapses. A link can lead outside the app
+  (external, as in Link). The main navigation of an app is TopBar, SideNav or NavigationMenu; the footer around the
+  links is Footer (LAY-08).
+rationale: >
+  Footers repeat on every page, so their links must be quick to skip and easy to scan: one landmark, short named lists and
+  targets large enough to press.
+
+dependsOn:
+  - TYP-05   # Link – the links
+  - TYP-09   # List – list of links in a group
+  - TYP-01   # Text – group label
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – minimum target
+
+anatomy:
+  root:
+    role: container
+    description: The navigation landmark, a row or a column of the groups.
+    change: fixed
+    rationale: One landmark for all groups, so a screen reader user skips the footer links in one step.
+  group:
+    role: container
+    repeat: true
+    description: Label above its list.
+  groupLabel:
+    parent: group
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: Visible label that names the list. Absent for a group without one.
+  groupList:
+    parent: group
+    role: container
+    composes: TYP-09
+    repeat: true
+    description: List without markers.
+  link:
+    parent: groupList
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: Link with tone inherit, underlined on hover, in its own list item.
+
+props:
+  children:
+    type: node
+    required: true
+    description: Groups in order. A group has a key, optionally a label, and links; a link has a key, a label, href and optionally external.
+  label:
+    type: string
+    default: More links
+    description: Accessible name of the navigation landmark (localized by the app). Must differ from other navigation landmarks on the screen.
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    description: horizontal = groups side by side, wrapping; vertical = groups stacked.
+  current:
+    type: string
+    default: null
+    description: Key of the link to the page the user is on (a sitemap).
+
+events:
+  onNavigate:
+    description: A link was activated. Navigation to its href happens as with Link.
+    payload: { key: key }
+    change: fixed
+
+variants:
+  axes: [orientation]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  current:
+    from: NAV-19
+    priority: 30
+    description: The link's key equals current.
+    change: fixed
+
+visual:
+  base:
+    root:
+      direction: $orientation
+      align: start
+      gap: "{space.8}"
+      wrap: wrap
+      width: fill
+    group:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: hug
+    groupLabel:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    groupList:
+      gap: "{space.1}"
+    link:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      minHeight: "{size.target.min}"
+      textDecoration: none
+  variants:
+    - when: { orientation: vertical }
+      parts:
+        root:
+          align: stretch
+          wrap: nowrap
+        group:
+          width: fill
+  states:
+    hover:
+      link:
+        foreground: "{color.fg.default}"
+        textDecoration: underline
+    focusVisible:
+      link:
+        focusRing: "{focus.ring.default}"
+    current:
+      link:
+        foreground: "{color.fg.default}"
+
+a11y:
+  role: navigation
+  accessibleName:
+    required: false   # label defaults to the localized "More links"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the links, group by group.
+    - keys: [Enter]
+      action: Follows the focused link (Link contract).
+  attributes:
+    - name: current
+      value: true
+      target: link
+      when: { $state: current }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The root is one navigation landmark named by label. Each group is a list named by its visible label ("Company, list, 4
+    items"); the label is text, not a heading, so footers do not fill the page outline. An external link announces the new
+    window (Link).
+
+invariants:
+  - id: one-landmark
+    rule: The root is a single navigation landmark named by label, however many groups it has.
+  - id: named-lists
+    rule: The links of each group are a list named by the group's visible label.
+  - id: links-only
+    rule: Every entry is a Link and activating it fires onNavigate with its key.
+  - id: one-current
+    rule: Only the link whose key equals current carries the current state.
+  - id: layout
+    rule: Horizontal groups stand side by side and wrap, vertical groups are stacked.
+  - id: target-size
+    rule: Every link is at least size.target.min tall.
+
+mustNot:
+  - Collapse groups or hide links behind a toggle; that is SideNav or Accordion.
+  - Make each group its own landmark.
+  - Put buttons or form fields among the links; they belong in the Footer's slots.
+  - Use LinkList as the main navigation of an app.
+
+fixture:
+  description: >
+    Group Product (key product) with Features (features, /features) and Pricing (pricing, /pricing); group Company
+    (company) with About (about, /about) and Blog (blog, https://example.com, external). Links do not leave the test page.
+  parts:
+    groups: The two groups.
+    productList: The list of the group Product.
+    companyList: The list of the group Company.
+    features: The link Features.
+    pricing: The link Pricing.
+    about: The link About.
+    blog: The external link Blog.
+
+platforms:
+  react:
+    element: nav
+    notes: nav with aria-label, each list a ul with aria-labelledby to its label; current → aria-current="page".
+  angular:
+    notes: Groups and links are directives on the project's elements with fixed selectors ([mfLinkGroup], [mfLinkListItem]), found in the projected DOM like SideNav.
+  react-native:
+    notes: View with role navigation, lists as Views with role list; wrapping through flexWrap.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "ViewThatFits or a wrapping Layout of VStacks with Link" }
+    notes: No navigation landmark on iOS (profile).
+  compose:
+    implementation:
+      - { library: Compose, api: "FlowRow / Column of groups with link rows" }
+    notes: No navigation landmark on Android (profile).
+  figma:
+    componentSetName: LinkList
+    unsupportedProps: [children, label, current]
+    notes: Two sample groups; orientation is a variant.
+
+conformance:
+  - id: landmark-and-lists
+    title: One landmark holds a named list of links for each group.
+    covers: [one-landmark, named-lists]
+    given: { children: groups, label: Site }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: navigation }
+      - { expect: accessibleName, value: Site }
+      - { expect: role, target: productList, value: list }
+      - { expect: accessibleName, target: productList, value: Product }
+      - { expect: accessibleName, target: companyList, value: Company }
+      - { expect: role, target: about, value: link }
+
+  - id: navigate
+    title: Activating a link fires onNavigate with its key.
+    covers: [links-only]
+    given: { children: groups }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: pricing }
+      - { expect: event, name: onNavigate, times: 1, with: { key: pricing } }
+
+  - id: external
+    title: An external link announces the new window.
+    covers: [links-only]
+    given: { children: groups }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: blog, value: Blog (opens in a new window) }
+
+  - id: current
+    title: Only the link with the current key carries the current state.
+    covers: [one-current]
+    given: { children: groups, current: about }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: about, name: current, value: true }
+      - { expect: attribute, target: pricing, name: current, value: false }
+
+  - id: side-by-side
+    title: Horizontal groups stand side by side, vertical groups are stacked.
+    covers: [layout]
+    given: { children: groups }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: productList, relation: before, of: companyList }
+      - { do: setProps, props: { orientation: vertical } }
+      - { expect: geometry, target: companyList, relation: below, of: productList }
+
+  - id: tokens
+    title: Labels and links have their typography, color and minimum height (also applies to Figma).
+    covers: [target-size, layout]
+    given: { children: groups }
+    steps:
+      - { do: render }
+      - { expect: style, property: direction, value: horizontal }
+      - { expect: style, target: groupLabel, property: typography, value: "{typography.label.md}" }
+      - { expect: style, target: features, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, target: features, property: minHeight, value: "{size.target.min}" }

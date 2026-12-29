@@ -1,0 +1,561 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-17
+name: CommandPalette
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A search over everything the app can do, opened with a shortcut, with results in groups run by Enter.
+description: >
+  A modal panel with a search field and a list of commands (go to a page, run an action, open a record). Mod+K opens it
+  from anywhere (Hotkeys, BHV-15); the app also offers a visible way in, such as a button in the TopBar. Typing filters
+  the commands by their label and keywords, the first match is highlighted, the arrow keys move the highlight, Enter runs
+  it and the palette closes. Commands can be in groups with a label, have an icon and show the shortcut that runs them
+  elsewhere. With filter none the app searches itself (records on a server) and passes the results. It opens empty every
+  time. Choosing a value for a field is a Combobox (SEL-09), a page with search results is a page.
+rationale: >
+  People who use an app all day want one place to type what they need; it only pays off when it opens instantly, never
+  needs the mouse and always returns focus to where the work was.
+
+dependsOn:
+  - OVL-06   # Overlay – scrim
+  - PRI-10   # Surface – panel
+  - PRI-12   # Pressable – command
+  - PRI-15   # Icon – search, command icon
+  - TYP-07   # Kbd – shortcut of a command
+  - FBK-08   # Spinner – loading
+  - BHV-02   # ControllableState – open, inputValue
+  - BHV-03   # Portal
+  - BHV-05   # DismissableLayer
+  - BHV-06   # FocusScope
+  - BHV-10   # Presence
+  - BHV-11   # ScrollLock
+  - BHV-12   # LiveAnnouncer – number of results
+  - BHV-14   # I18n – locale-aware filtering
+  - BHV-15   # Hotkeys – opening shortcut, displayed shortcuts
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.dialog.md, size.commandPalette.list.height
+  - FND-05   # Radius
+  - FND-07   # Elevation
+  - FND-08   # Opacity
+  - FND-09   # Motion
+
+anatomy:
+  overlay:
+    parent: none
+    role: decoration
+    composes: OVL-06
+  root:
+    role: container
+    composes: PRI-10
+    description: The modal panel, in the upper part of a wide window, across the whole window on a narrow one.
+  field:
+    role: container
+    description: Row with the search icon, the input and the spinner.
+  searchIcon:
+    parent: field
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  input:
+    parent: field
+    role: control
+    description: Text field with the comboBox role; keeps focus while the palette is open.
+    change: fixed
+    rationale: Typing must work at any moment, so focus never leaves the field.
+  spinner:
+    parent: field
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+    description: The app is loading results.
+    presentWhen: { loading: true }
+  list:
+    role: container
+    description: The commands, always of the same height and scrolling, so the panel does not jump while typing.
+  group:
+    parent: list
+    role: container
+    repeat: true
+    description: Commands with the same group, in the order the groups first appear. Commands without a group come in a group without a label.
+  groupLabel:
+    parent: group
+    role: text
+    repeat: true
+    description: Names the group. Absent for commands without a group.
+  command:
+    parent: group
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: A command, one row with the option role.
+  commandIcon:
+    parent: command
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+  commandLabel:
+    parent: command
+    role: text
+    repeat: true
+  shortcut:
+    parent: command
+    role: text
+    repeat: true
+    description: The keys that run the command outside the palette, a Kbd (TYP-07) per key at the end of the row. Absent for a command without one.
+  empty:
+    parent: list
+    role: text
+    description: The text noResultsLabel when no command matches.
+    presentWhen: { $state: empty }
+
+props:
+  children:
+    type: node
+    required: true
+    description: Commands in order. A command has a key, a label and optionally a group, an icon, keywords (words that also find it), a shortcut and disabled.
+  label:
+    type: string
+    default: Command palette
+    description: Accessible name of the panel, the input and the list, and the name of the shortcut (localized by the app).
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+  hotkey:
+    type: string
+    default: Mod+K
+    description: Shortcut that opens and closes the palette anywhere in the app (notation of Hotkeys, BHV-15).
+  hotkeyDisabled:
+    type: boolean
+    default: false
+    description: The shortcut does nothing; the app opens the palette itself.
+  inputValue:
+    type: string
+    description: Text of the field (controlled).
+    controllable: { defaultProp: defaultInputValue, changeEvent: onInputChange }
+  defaultInputValue:
+    type: string
+  filter:
+    type: enum
+    values: [contains, none]
+    default: contains
+    description: contains = every typed word is somewhere in the label, the keywords or the group; none = the app filters.
+  loading:
+    type: boolean
+    default: false
+    description: The app is loading results.
+  placeholder:
+    type: string
+    default: Type a command or search
+    description: Localized by the app.
+  noResultsLabel:
+    type: string
+    default: No results
+    description: Localized by the app.
+
+events:
+  onAction:
+    description: A command was run. The palette closes; the app does what the key stands for.
+    payload: { key: key }
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+  onInputChange:
+    description: The user changed the text. The reset on opening does not fire it.
+    payload: { value: string }
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  highlighted:
+    from: NAV-17
+    priority: 20
+    description: The command Enter would run (virtual focus).
+    change: fixed
+  empty:
+    from: NAV-17
+    priority: 25
+    description: No command matches and nothing is loading.
+  disabled:
+    from: PRI-12
+    priority: 40
+    suppresses: [hover, highlighted]
+    description: The command cannot run now. It stays in the results and is skipped by the arrows.
+
+behaviors:
+  - id: BHV-15
+    config: { keys: $hotkey, label: $label, scope: global, allowInTextInput: true, isDisabled: $hotkeyDisabled }
+  - id: BHV-03
+    config: { layer: modal }
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: true }
+  - id: BHV-06
+    config: { contain: true, autoFocus: true, restoreFocus: true }
+  - id: BHV-10
+    config: { present: $open, speed: fast }
+  - id: BHV-11
+    description: Locks page scroll while the palette is open.
+  - id: BHV-14
+    description: Filtering compares by the locale, ignoring case and accents.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      radius: "{radius.lg}"
+      shadow: "{shadow.xl}"
+      direction: vertical
+      align: stretch
+      width: fill
+      maxWidth: "{size.dialog.md}"
+      transition: "{motion.transition.fast}"
+    field:
+      direction: horizontal
+      align: center
+      gap: "{space.control.lg.gap}"
+      paddingX: "{space.control.lg.paddingX}"
+      minHeight: "{size.control.lg.height}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+    searchIcon:
+      iconSize: "{size.icon.md}"
+      foreground: "{color.fg.muted}"
+    input:
+      typography: "{typography.body.lg}"
+      foreground: "{color.fg.default}"
+      width: fill
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      height: "{size.commandPalette.list.height}"
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+    group:
+      direction: vertical
+      align: stretch
+      width: fill
+    groupLabel:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.3}"
+      paddingY: "{space.1}"
+    command:
+      direction: horizontal
+      align: center
+      gap: "{space.control.md.gap}"
+      paddingX: "{space.3}"
+      minHeight: "{size.control.md.height}"
+      radius: "{radius.sm}"
+      width: fill
+      background: "{color.intent.neutral.ghost.bg}"
+    commandIcon:
+      iconSize: "{size.icon.md}"
+      foreground: "{color.fg.muted}"
+    commandLabel:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+      width: fill
+    shortcut:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+    empty:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.3}"
+      paddingY: "{space.2}"
+  states:
+    hover:
+      command:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    highlighted:
+      command:
+        background: "{color.intent.primary.soft.bg}"
+      commandLabel:
+        foreground: "{color.intent.primary.soft.fg}"
+    disabled:
+      command:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: false   # label defaults to the localized "Command palette"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [the hotkey]
+      action: Opens the palette from anywhere, closes it when open.
+    - keys: [ArrowDown, ArrowUp]
+      action: Next / previous enabled command, from the last to the first and back. Focus stays in the field.
+    - keys: [Enter]
+      action: Runs the highlighted command and closes the palette.
+    - keys: [Escape]
+      action: Closes the palette and returns focus to where it was, whatever is typed.
+  attributes:
+    - name: modal
+      value: true
+    - name: expanded
+      value: true
+      target: input
+    - name: busy
+      value: true
+      target: list
+      when: { loading: true }
+    - name: disabled
+      value: true
+      target: command
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The root is a modal dialog named by label. The input has the comboBox role, is linked to the list (listBox) and to the
+    highlighted command (option, active descendant), which carries selected. A labelled group is a group named by its
+    label. A command is named by its label, its shortcut is read after it as words. The number of results is announced when
+    it changes, noResultsLabel when there is none.
+
+invariants:
+  - id: opens-anywhere
+    rule: The hotkey opens the palette wherever focus is, also in a text field, and closes it when it is open.
+  - id: modal-search
+    rule: The open palette is a modal dialog named by label with focus in its comboBox input.
+  - id: focus-stays
+    rule: The arrows move only the highlight, skip disabled commands and wrap around; focus stays in the input.
+  - id: first-highlighted
+    rule: After opening and after every change of the text the first enabled command is highlighted.
+    rationale: Typing and Enter must be enough.
+  - id: filters
+    rule: Typing keeps only the commands whose label, keywords or group contain every typed word, ignoring case and accents, in the given order; with filter none the commands stay as given.
+  - id: runs-and-closes
+    rule: Enter or a press on a command fires onAction with its key once and closes the palette; a disabled command does neither.
+  - id: escape-restores
+    rule: Escape closes the palette in one press and focus returns to where it was before.
+  - id: opens-empty
+    rule: Every opening starts with an empty field, uncontrolled.
+  - id: groups
+    rule: Commands with a group are in a group named by it; a group without a match is not shown.
+  - id: no-results
+    rule: When nothing matches and nothing loads, noResultsLabel is shown.
+  - id: surface-tokens
+    rule: The panel is at most size.dialog.md wide with the xl shadow and the list has a fixed height.
+  - id: other-way-in
+    rule: The app offers a visible control that opens the palette besides the hotkey, and every command is reachable without it.
+    verifiedBy: review
+
+mustNot:
+  - Run a command merely because it is highlighted.
+  - Move focus from the field to the commands.
+  - Hide a disabled command; show that it exists and cannot run now.
+  - Open over another modal layer (Hotkeys contract).
+  - Show a shortcut nothing handles; the palette displays shortcuts and does not register them.
+  - Use the palette to choose a form value.
+  - Ask for confirmation inside the palette; the command opens its own dialog.
+
+fixture:
+  description: >
+    Commands Dashboard (key dashboard, group "Go to", icon info), Settings (settings, group "Go to", keywords
+    "preferences"), New project (new-project, group "Actions", icon plus, shortcut Mod+J) and Archive (archive, group
+    "Actions", disabled). On the page a button "Search" and a text field. Opening and closing waits 1000 ms.
+  parts:
+    commands: The four commands.
+    pageButton: The button on the page.
+    pageField: The text field on the page.
+    cmdDashboard: The command Dashboard.
+    cmdSettings: The command Settings.
+    cmdNewProject: The command New project.
+    cmdArchive: The command Archive, disabled.
+    groupGoTo: The group Go to.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useDialog, useFilter (sensitivity base)" }
+    notes: Portal in the modal layer; aria-activedescendant on the input. The dialog is named by aria-label. The scrim and focus work as in Dialog.
+  angular:
+    notes: Commands are directives on ng-templates or plain elements with a fixed selector ([mfCommand]); the document listener comes from Hotkeys.
+  react-native:
+    notes: No hardware shortcut (Hotkeys is inert), the app opens the palette. Modal over the whole window, a TextInput and pressable rows without a virtual focus.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".sheet with .searchable List, .keyboardShortcut(\"k\") on the opening button" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Dialog with a TextField and a LazyColumn, onPreviewKeyEvent" }
+  figma:
+    componentSetName: CommandPalette
+    textProps: [placeholder]
+    unsupportedProps: [children, label, open, defaultOpen, hotkey, hotkeyDisabled, inputValue, defaultInputValue, filter, loading, noResultsLabel]
+    notes: A Command set (default, hover, highlighted, disabled) and a composed palette with two groups, the first command highlighted.
+
+conformance:
+  - id: hotkey-toggles
+    title: The hotkey opens the palette from a text field and closes it again.
+    covers: [opens-anywhere, modal-search]
+    given: { children: commands }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: pageField }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: focused, target: input }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: pageField }
+
+  - id: hotkey-disabled
+    title: With hotkeyDisabled the shortcut does nothing.
+    covers: [opens-anywhere]
+    given: { children: commands, hotkeyDisabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: pageButton }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: semantics
+    title: The palette is a modal dialog with a comboBox and a list of options in named groups.
+    covers: [modal-search, groups, first-highlighted]
+    given: { children: commands, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: dialog }
+      - { expect: accessibleName, value: Command palette }
+      - { expect: attribute, name: modal, value: true }
+      - { expect: role, target: input, value: comboBox }
+      - { expect: role, target: list, value: listBox }
+      - { expect: role, target: cmdDashboard, value: option }
+      - { expect: role, target: groupGoTo, value: group }
+      - { expect: accessibleName, target: groupGoTo, value: Go to }
+      - { expect: state, target: cmdDashboard, name: highlighted, active: true }
+
+  - id: type-and-enter
+    title: Typing filters, highlights the first match and Enter runs it.
+    covers: [filters, first-highlighted, runs-and-closes, groups]
+    given: { children: commands, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: proj }
+      - { expect: event, name: onInputChange, times: 4, with: { value: proj } }
+      - { expect: present, target: cmdNewProject, value: true }
+      - { expect: present, target: cmdDashboard, value: false }
+      - { expect: present, target: groupGoTo, value: false }
+      - { expect: state, target: cmdNewProject, name: highlighted, active: true }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onAction, times: 1, with: { key: new-project } }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+
+  - id: keywords
+    title: A keyword finds a command whose label does not contain it.
+    covers: [filters]
+    given: { children: commands, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: PREF }
+      - { expect: present, target: cmdSettings, value: true }
+      - { expect: present, target: cmdNewProject, value: false }
+
+  - id: arrows
+    title: The arrows move the highlight, skip a disabled command and wrap around.
+    covers: [focus-stays]
+    given: { children: commands, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: state, target: cmdSettings, name: highlighted, active: true }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: state, target: cmdNewProject, name: highlighted, active: true }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: state, target: cmdDashboard, name: highlighted, active: true }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: state, target: cmdNewProject, name: highlighted, active: true }
+      - { expect: focused, target: input }
+
+  - id: press-runs
+    title: A press runs a command, a disabled one does nothing.
+    covers: [runs-and-closes]
+    given: { children: commands, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: cmdArchive, name: disabled, value: true }
+      - { do: press, target: cmdArchive }
+      - { expect: event, name: onAction, times: 0 }
+      - { do: press, target: cmdSettings }
+      - { expect: event, name: onAction, times: 1, with: { key: settings } }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+
+  - id: escape-and-reopen
+    title: Escape closes in one press, returns focus, and the next opening is empty.
+    covers: [escape-restores, opens-empty]
+    given: { children: commands }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: pageButton }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { do: type, text: proj }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: pageButton }
+      - { do: keyDown, key: k, modifiers: [ctrl] }
+      - { expect: present, target: cmdDashboard, value: true }
+
+  - id: no-results
+    title: Nothing found shows the text and runs nothing.
+    covers: [no-results]
+    given: { children: commands, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: zz }
+      - { expect: present, target: empty, value: true }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onAction, times: 0 }
+
+  - id: app-filters
+    title: With filter none the commands stay as given and loading is busy.
+    covers: [filters]
+    given: { children: commands, defaultOpen: true, filter: none, loading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: zz }
+      - { expect: present, target: cmdDashboard, value: true }
+      - { expect: attribute, target: list, name: busy, value: true }
+      - { expect: present, target: spinner, value: true }
+
+  - id: tokens
+    title: The panel and the list have their sizes (also applies to Figma).
+    covers: [surface-tokens]
+    given: { children: commands, defaultOpen: true }
+    steps:
+      - { do: render }
+      - { expect: style, property: maxWidth, value: "{size.dialog.md}" }
+      - { expect: style, property: shadow, value: "{shadow.xl}" }
+      - { expect: style, target: list, property: height, value: "{size.commandPalette.list.height}" }
+      - { expect: style, target: groupLabel, property: foreground, value: "{color.fg.muted}" }

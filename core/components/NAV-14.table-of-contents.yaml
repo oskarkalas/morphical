@@ -1,0 +1,318 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-14
+name: TableOfContents
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The table of contents of one long page, a navigation landmark with links to its sections that marks the section being read.
+description: >
+  For documentation, articles and long settings pages, usually in the aside of an AppShell (LAY-01) inside a Sticky
+  (LAY-06). Items are links (TYP-05) to the sections of the same page, each with the key of its section and a label; an
+  item can hold a nested list of subsections, one level deep. Inside a ScrollSpy (NAV-15) the current item follows the
+  scroll by itself and a link takes the reader to the section. Without a ScrollSpy the app says which key is current.
+  Navigation between pages is SideNav (NAV-02), views inside one page are Tabs (NAV-05).
+rationale: >
+  A long page needs a map that shows where the reader is; one component keeps the landmark, the list and the current
+  section right for sighted and screen reader users alike.
+
+dependsOn:
+  - NAV-15   # ScrollSpy – the active section, going to a section
+  - TYP-05   # Link – the items
+  - TYP-01   # Text – title
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The navigation landmark, the title above the list.
+    change: fixed
+    rationale: A navigation landmark named by the title.
+  title:
+    role: text
+    composes: TYP-01
+    description: The visible title and the name of the landmark.
+  list:
+    role: container
+    description: List of the page's sections.
+  item:
+    parent: list
+    role: container
+    repeat: true
+    description: List item with a link and optionally the nested list of its subsections.
+  link:
+    parent: item
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: Link to the section, tone inherit, underlined on hover.
+  nestedList:
+    parent: item
+    role: container
+    repeat: true
+    description: List of the subsections, named by the item's label. Only for items that have subsections.
+  nestedLink:
+    parent: nestedList
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: Link to a subsection, in its own list item.
+
+props:
+  children:
+    type: node
+    required: true
+    description: Items in reading order. An item has a key (the section's key), a label and optionally its own items (one level).
+  title:
+    type: string
+    default: On this page
+    description: Visible title and the accessible name of the landmark (localized by the app).
+    change: fixed
+    rationale: The page usually has other navigation landmarks, the title tells them apart.
+  current:
+    type: string
+    default: null
+    description: Key of the section being read, for use without a ScrollSpy. Set, it wins over the ScrollSpy.
+
+events:
+  onNavigate:
+    description: A link was activated. The page then goes to the section; the current item changes when the reader is there.
+    payload: { key: key }
+    change: fixed
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  current:
+    from: NAV-14
+    priority: 30
+    description: The link leads to the section being read.
+    change: fixed
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+    title:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    list:
+      direction: vertical
+      align: stretch
+      width: fill
+    item:
+      direction: vertical
+      align: stretch
+      width: fill
+    link:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      borderWidth: "{border.width.thick}"
+      borderColor: "{color.border.subtle}"
+      paddingX: "{space.3}"
+      paddingY: "{space.1}"
+      width: fill
+    nestedList:
+      direction: vertical
+      align: stretch
+      width: fill
+    nestedLink:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      borderWidth: "{border.width.thick}"
+      borderColor: "{color.border.subtle}"
+      paddingX: "{space.6}"
+      paddingY: "{space.1}"
+      width: fill
+  states:
+    hover:
+      link:
+        foreground: "{color.fg.default}"
+      nestedLink:
+        foreground: "{color.fg.default}"
+    focusVisible:
+      link:
+        focusRing: "{focus.ring.default}"
+      nestedLink:
+        focusRing: "{focus.ring.default}"
+    current:
+      link:
+        foreground: "{color.fg.default}"
+        borderColor: "{color.intent.primary.solid.bg}"
+      nestedLink:
+        foreground: "{color.fg.default}"
+        borderColor: "{color.intent.primary.solid.bg}"
+
+a11y:
+  role: navigation
+  accessibleName:
+    required: false   # title defaults to the localized "On this page"
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the links in reading order.
+    - keys: [Enter]
+      action: Goes to the section of the focused link and moves focus there.
+  attributes:
+    - name: current
+      value: true
+      target: link
+      when: { $state: current }
+    - name: current
+      value: true
+      target: nestedLink
+      when: { $state: current }
+  notes: >
+    The root is a navigation landmark named by the title. The items are a list of links, subsections a nested list named
+    by the label of their item. Only the link of the section being read carries the current state; it moves while the
+    reader scrolls and is not announced. The border at the start edge marks it besides color: the current link has the
+    primary line, the others a subtle one.
+
+invariants:
+  - id: landmark-and-list
+    rule: The root is a navigation landmark named by the title and the items are a list of links.
+  - id: nested-list
+    rule: Subsections are links in a list inside the item of their section, named by its label.
+  - id: one-current
+    rule: At most one link carries the current state, the one whose key equals current or, without current, the active section of the ScrollSpy.
+  - id: goes-to-section
+    rule: Activating a link inside a ScrollSpy fires onNavigate, scrolls to the section and moves focus to it.
+  - id: parent-section-not-current
+    rule: While a subsection is current, the link of its parent section does not carry the current state.
+  - id: line-tokens
+    rule: The current link has the default foreground and the primary line at its start edge, the others the muted foreground and the subtle line.
+
+mustNot:
+  - Build the items by reading headings out of the page; the app gives them, so they exist before the content renders.
+  - Announce the current item while the reader scrolls.
+  - Mark the current item by color of the text alone.
+  - Use TableOfContents for navigation between pages.
+  - Move focus into the table of contents when the current item changes.
+
+fixture:
+  description: >
+    A page inside a ScrollSpy with the sections Overview (key overview), Install (install) with the subsection Linux
+    (linux), and FAQ (faq), each taller than the window, and the table of contents pinned to the window beside them. Its
+    items carry the same labels. Links do not leave the test page.
+  parts:
+    items: The items Overview, Install with the nested Linux, and FAQ.
+    tocOverview: The link Overview.
+    tocInstall: The link Install.
+    tocLinux: The nested link Linux.
+    tocFaq: The link FAQ.
+    linuxList: The nested list of Install.
+    sectionInstall: The section Install on the page.
+    sectionLinux: The section Linux on the page.
+
+platforms:
+  react:
+    element: nav
+    notes: nav with aria-labelledby to the title, ul/li, links with href "#key". current → aria-current="location". The line is border-inline-start. The jump is ScrollSpy's (context); without it the browser follows the address.
+  angular:
+    notes: Items as directives on the project's elements with fixed selectors ([mfTocItem]), found in the projected DOM like SideNav; the ScrollSpy through DI, optional.
+  react-native:
+    notes: View with role navigation, links as Pressables with role link; current is carried as selected (profile). The jump goes through the ScrollSpy context.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack of Buttons with .isLink, ScrollViewReader from ScrollSpy" }
+    notes: No navigation landmark on iOS (profile).
+  compose:
+    implementation:
+      - { library: Compose, api: "Column of clickable rows with semantics selected" }
+    notes: No navigation landmark on Android (profile).
+  figma:
+    componentSetName: TableOfContents
+    textProps: [title]
+    unsupportedProps: [children, current]
+    notes: A set for the link (states hover, current) and a composed TableOfContents with sample items. The line is a stroke on the start side only.
+
+conformance:
+  - id: landmark
+    title: The table of contents is a navigation landmark with a list of links and a nested list.
+    covers: [landmark-and-list, nested-list]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: navigation }
+      - { expect: accessibleName, value: On this page }
+      - { expect: role, target: list, value: list }
+      - { expect: role, target: tocOverview, value: link }
+      - { expect: role, target: linuxList, value: list }
+      - { expect: accessibleName, target: linuxList, value: Install }
+      - { expect: accessibleName, target: tocLinux, value: Linux }
+
+  - id: follows-scroll
+    title: The current item follows the section being read.
+    covers: [one-current, parent-section-not-current]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: scroll, target: sectionInstall, to: nearTop }
+      - { expect: attribute, target: tocInstall, name: current, value: true }
+      - { expect: attribute, target: tocOverview, name: current, value: false }
+      - { do: scroll, target: sectionLinux, to: nearTop }
+      - { expect: attribute, target: tocLinux, name: current, value: true }
+      - { expect: attribute, target: tocInstall, name: current, value: false }
+
+  - id: link-goes-to-section
+    title: A link scrolls to its section, focuses it and becomes current.
+    covers: [goes-to-section, one-current]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: tocInstall }
+      - { expect: event, name: onNavigate, times: 1, with: { key: install } }
+      - { do: wait, ms: 1500 }
+      - { expect: visible, target: sectionInstall, value: true }
+      - { expect: attribute, target: tocInstall, name: current, value: true }
+
+  - id: focus-lands
+    title: After a jump focus is on the section.
+    covers: [goes-to-section]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: tocInstall }
+      - { do: keyDown, key: Enter }
+      - { do: wait, ms: 1500 }
+      - { expect: focused, target: sectionInstall }
+
+  - id: current-given
+    title: A given current wins over the scroll.
+    covers: [one-current]
+    given: { children: items, current: faq }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: tocFaq, name: current, value: true }
+      - { do: scroll, target: sectionInstall, to: nearTop }
+      - { expect: attribute, target: tocFaq, name: current, value: true }
+      - { expect: attribute, target: tocInstall, name: current, value: false }
+
+  - id: tokens
+    title: The current link has the primary line, the title the label typography (also applies to Figma).
+    covers: [line-tokens]
+    given: { children: items, current: overview }
+    steps:
+      - { do: render }
+      - { expect: style, target: title, property: typography, value: "{typography.label.md}" }
+      - { expect: style, target: tocOverview, property: borderColor, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: tocFaq, property: borderColor, value: "{color.border.subtle}" }
+      - { expect: style, target: tocFaq, property: foreground, value: "{color.fg.muted}" }

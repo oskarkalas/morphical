@@ -206,23 +206,23 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 |---|---|---|---|---|---|
 | NAV-01 | TopBar / AppBar | App top bar (logo, navigation, actions, user) | PRI-02, ACT-02, PRI-07 | 1 | ☑ |
 | NAV-02 | SideNav / Sidebar | Side navigation, sections, collapsible groups | NAV-10, DAT-14, PRI-07 | 1 | ☑ |
-| NAV-03 | NavigationRail | Narrow side rail with icons (tablet/desktop) | NAV-10, OVL-02 | 2 | ☐ |
+| NAV-03 | NavigationRail | Narrow side rail with icons (tablet/desktop) | TYP-05, PRI-15, DAT-03, OVL-02, PRI-07 | 2 | ◐ |
 | NAV-04 | BottomNav / TabBar | Bottom navigation (mobile) | TYP-05, PRI-15, DAT-03, PRI-07 | 1 | ☑ |
 | NAV-05 | Tabs | Tabs (line/enclosed/pill), lazy panels (overflow via BHV-20 in phase 2) | BHV-07, BHV-09, PRI-12 | MVP | ☑ |
 | NAV-06 | Breadcrumbs | Breadcrumbs with collapsing | TYP-05, OVL-04, ACT-02, PRI-15 | 1 | ☑ |
 | NAV-07 | Pagination | Pagination (numbers, prev/next, page size) | ACT-01, SEL-05 | 1 | ☑ |
 | NAV-08 | Stepper | Process steps (horizontal/vertical, step state) | PRI-15, TYP-01, PRI-14 | 1 | ☑ |
-| NAV-09 | Wizard | Multi-step form with navigation and step validation | NAV-08, FRM-01, ACT-01 | 2 | ☐ |
+| NAV-09 | Wizard | Multi-step form with navigation and step validation | NAV-08, FRM-01, ACT-01, TYP-02, TYP-01, BHV-02, BHV-23 | 2 | ◐ |
 | NAV-10 | NavItem / NavLink | Navigation item with active state, icon, badge | TYP-05, PRI-15, DAT-03 | 1 | ☑ |
-| NAV-11 | NavigationMenu | Horizontal menu with dropdown panels | NAV-10, OVL-01 | 2 | ☐ |
+| NAV-11 | NavigationMenu | Horizontal menu with dropdown panels | NAV-10, PRI-10, PRI-12, PRI-15, TYP-05, TYP-01, BHV-02, BHV-03, BHV-04, BHV-05, BHV-06, BHV-10 | 2 | ◐ |
 | NAV-12 | MegaMenu | Large dropdown panel with multiple columns | NAV-11, PRI-04 | 3 | ☐ |
 | NAV-13 | Menubar | Desktop menu bar (File, Edit…) | OVL-04, BHV-07 | 3 | ☐ |
-| NAV-14 | TableOfContents | Page table of contents with active section highlighting | NAV-15, TYP-05 | 2 | ☐ |
-| NAV-15 | ScrollSpy / Anchor | Tracking the active section on scroll | – | 2 | ☐ |
+| NAV-14 | TableOfContents | Page table of contents with active section highlighting | NAV-15, TYP-05, TYP-01 | 2 | ◐ |
+| NAV-15 | ScrollSpy / Anchor | Tracking the active section on scroll | – | 2 | ◐ |
 | NAV-16 | SkipLink | "Skip to content" link | TYP-05, PRI-14 | 1 | ☑ |
-| NAV-17 | CommandPalette | Global command search (⌘K) | OVL-07, SEL-09, BHV-15 | 2 | ☐ |
+| NAV-17 | CommandPalette | Global command search (⌘K) | OVL-06, PRI-10, PRI-12, PRI-15, TYP-07, FBK-08, BHV-02, BHV-03, BHV-05, BHV-06, BHV-10, BHV-11, BHV-12, BHV-14, BHV-15 | 2 | ◐ |
 | NAV-18 | BackButton | Back that respects platform conventions | ACT-01 | 1 | ☑ |
-| NAV-19 | LinkList / FooterNav | Grouped links (footer, sitemap) | TYP-05, TYP-09 | 2 | ☐ |
+| NAV-19 | LinkList / FooterNav | Grouped links (footer, sitemap) | TYP-05, TYP-09, TYP-01 | 2 | ◐ |
 | NAV-20 | PageHeader | Page title, breadcrumbs, description, actions, tabs | TYP-02, NAV-06, NAV-05, ACT-03 | 1 | ☑ |
 
 ## 9. Overlays (OVL)
@@ -343,7 +343,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | LAY-05 | MasterDetail | List + detail (responsive stack on mobile) | LAY-04, DAT-07 | 2 | ☐ |
 | LAY-06 | Sticky | Sticky element (header, action bar) | – | 1 | ☑ |
 | LAY-07 | Masonry | Masonry grid of varying heights | PRI-04 | 3 | ☐ |
-| LAY-08 | Footer | App/website footer | NAV-19, PRI-09 | 2 | ☐ |
+| LAY-08 | Footer | App/website footer | NAV-19, PRI-09, PRI-07, TYP-01, BHV-23 | 2 | ◐ |
 | LAY-09 | Dashboard grid | Widget grid (optionally rearrangeable) | PRI-04, BHV-17, BHV-18 | 3 | ☐ |
 | LAY-10 | Frame / DeviceFrame | Device frame for showcases | PRI-10 | 3 | ☐ |
 

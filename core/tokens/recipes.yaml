@@ -275,6 +275,14 @@ rules:
       size.sideNav.width: { fn: grid, units: 64 }
       size.bottomNav.height: { fn: grid, units: 20 }
 
+  # Navigation (E7): the width of a NavigationRail (NAV-03) and of a NavigationMenu panel (NAV-11), and the height of the
+  # results in a CommandPalette (NAV-17), fixed so the panel does not jump while typing. Independent of density.
+  - type: dimension
+    set:
+      size.navigationRail.width: { fn: grid, units: 20 }
+      size.navigationMenu.panel.width: { fn: grid, units: 80 }
+      size.commandPalette.list.height: { fn: grid, units: 90 }
+
   # Diameter of a floating action button (FAB, ACT-08), also the height of the extended one. Independent of density.
   - type: dimension
     each: { size: [sm, md, lg] }
