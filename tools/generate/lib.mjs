@@ -280,6 +280,10 @@ export const readyForDone = (stats) => stats.debt === 0 && stats.untranslated ==
 export const statsLine = (s) =>
   `${s.full} full, ${s.partial} partial, ${s.debt} debt, ${s.na} N/A, ${s.untestable} untestable, ${s.untranslated} untranslated`;
 
+/** Type of an event payload value on a target: a trailing ? (string?) = the value can be empty (null). */
+export const payloadType = (map, t, nullSuffix, fallback) =>
+  (t.endsWith('?') ? `${map[t.slice(0, -1)] ?? fallback}${nullSuffix}` : map[t] ?? fallback);
+
 // --- adapters (D13) ------------------------------------------------------------
 
 /**
@@ -302,7 +306,7 @@ export function adaptersTs(spec, nodeType, filesType = 'readonly File[]') {
   for (const [n, a] of entries) {
     s += `  /** ${doc(a.description)}${a.fallback ? ` Without it: ${doc(a.fallback)}` : ''} */\n`;
     const ps = Object.entries(a.params ?? {}).map(([k, d]) => `${k}: ${param(d)}`).join('; ');
-    s += `  ${n}?: (${ps ? `params: { ${ps} }` : ''}) => ${ret(a.returns ?? 'void')};\n`;
+    s += `  ${n}?: (${ps ? `params: { ${ps} }` : ''}) => ${a.async ? `Promise<${ret(a.returns ?? 'void')}>` : ret(a.returns ?? 'void')};\n`;
   }
   return s + `}\n`;
 }

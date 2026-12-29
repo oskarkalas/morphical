@@ -80,7 +80,8 @@ props:
     rationale: The format of the value depends on it.
   value:
     type: string
-    description: Chosen month (YYYY-MM) or year (YYYY).
+    description: Chosen month (YYYY-MM) or year (YYYY). null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
     change: fixed
   defaultValue:

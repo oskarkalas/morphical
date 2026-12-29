@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: FRM-10
 name: NumberInput
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: A field for an exact number, formatted for the locale, with step buttons, arrow keys, min, max and step, committed on blur or Enter.
@@ -68,6 +68,7 @@ props:
   value:
     type: number
     description: Controlled value. null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
   defaultValue:
     type: number
@@ -129,7 +130,7 @@ props:
 
 events:
   onChange:
-    payload: { value: number }
+    payload: { value: number? }
     description: A committed value (blur, Enter, a step); null when the field was cleared. Never on each keystroke.
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed

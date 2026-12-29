@@ -49,6 +49,12 @@ Its `default` and values in `given` are YAML lists (`value: [email, sms]`); a co
 Contracts type it as a read-only array (`readonly string[]`, Kotlin `List<String>`, Swift `[String]`), never as a
 joined string.
 
+**Empty values.** A controllable prop left out means uncontrolled. When a field can also be controlled and empty (a form
+that starts without a date, a cleared number), the prop has `nullable: true` and `null` is that empty value. An event that
+can report it types the payload with a trailing `?` (`payload: { value: string? }`, also `number?`, `integer?`, `key?`);
+the validator then requires the prop to be nullable. A `list` needs neither, an empty list is its empty value. Contracts:
+`string | null`, Swift and Kotlin `String?`.
+
 **Dates and times** are strings in an ISO 8601 format without a time zone, never platform date objects: a date
 `YYYY-MM-DD` (Calendar, DTM-01), a time `HH:mm` on the 24 hour clock (TimeField, DTM-04), a wall-clock moment
 `YYYY-MM-DDTHH:mm` (DateTimePicker, DTM-08), a month `YYYY-MM` and a year `YYYY` (MonthPicker, DTM-09). Only an instant
@@ -286,6 +292,9 @@ adapters:
     returns: node                 # node | boolean | string | number | files | void
     fallback: The set from the seed (icon.set).
 ```
+
+`async: true` on an adapter means that its implementation answers later (the contract types a promise): it opens system UI,
+such as `datePicker` and `timePicker`. `returns: files` is always asynchronous.
 
 A project copy adds `implementations: { react: custom/brand-icon.tsx }`; the file lives outside generated folders, and
 `check` verifies it exists, is not a generated file and lists it. Core manifests declare adapters, never implementations.

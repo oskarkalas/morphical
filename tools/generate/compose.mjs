@@ -10,6 +10,7 @@ import path from 'node:path';
 import {
   CTX, MODES, loadSpecs, inputHash, tokenIndex, flattenTokens, loadTokens, camel, pascal, writeFile, GENERATED_HEADER,
   getPlatform, semantic, buildScenario, emptyStats, readyForDone,
+  payloadType,
 } from './lib.mjs';
 import { ICONS, lucideNodes, nodePath } from './icons.mjs';
 
@@ -260,7 +261,7 @@ export function componentContract(spec) {
   for (const [k, e] of events) {
     const pl = Object.entries(e.payload ?? {});
     if (!pl.length) continue;
-    s += `${i4}data class ${typeName(k)}Event(${pl.map(([n, t]) => `val ${ident(n)}: ${PAYLOAD_KOTLIN[t] ?? 'String'}`).join(', ')})\n\n`;
+    s += `${i4}data class ${typeName(k)}Event(${pl.map(([n, t]) => `val ${ident(n)}: ${payloadType(PAYLOAD_KOTLIN, t, '?', 'String')}`).join(', ')})\n\n`;
   }
   const evType = ([k, e]) => (Object.keys(e.payload ?? {}).length ? `((${typeName(k)}Event) -> Unit)?` : `(() -> Unit)?`);
   s += `${i4}class Events(\n`;

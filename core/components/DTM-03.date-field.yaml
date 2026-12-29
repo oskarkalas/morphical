@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DTM-03
 name: DateField
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: Date input split into editable segments (day, month, year) in the locale's order, each stepped with the arrow keys or typed.
@@ -62,7 +62,8 @@ props:
     change: fixed
   value:
     type: string
-    description: The date, ISO 8601 calendar date (YYYY-MM-DD).
+    description: The date, ISO 8601 calendar date (YYYY-MM-DD). null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
     change: fixed
     rationale: One unambiguous date format on every platform.
@@ -105,7 +106,7 @@ props:
 events:
   onChange:
     description: The date changed; fired when every segment is filled (the ISO date) and when a complete date loses a segment (null).
-    payload: { value: string }
+    payload: { value: string? }
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed
 
@@ -231,6 +232,8 @@ invariants:
     rule: A complete date before minValue, after maxValue or in unavailableDates marks the field invalid; the value is still reported.
   - id: iso-value
     rule: The value is always an ISO calendar date, whatever the display format.
+  - id: cleared-segment
+    rule: Clearing a segment of a complete date reports null once.
   - id: disabled-inert
     rule: A disabled field cannot be focused or edited and fires nothing.
 
@@ -322,6 +325,18 @@ conformance:
       - { expect: event, name: onChange, times: 1, with: { value: "2026-12-01" } }
       - { expect: attribute, target: segDay, name: valueNow, value: 1 }
       - { expect: attribute, target: segMonth, name: valueNow, value: 12 }
+
+  - id: cleared
+    title: Clearing a segment of a complete date reports null once.
+    covers: [cleared-segment]
+    given: { label: Start date, defaultValue: "2026-12-05", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segDay }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: null } }
+      - { expect: state, target: segDay, name: placeholder, active: true }
 
   - id: out-of-range
     title: A date before minValue marks the field invalid.

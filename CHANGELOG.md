@@ -13,6 +13,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- `nullable: true` on a controllable prop and payload types with a trailing `?` (`string?`, `number?`, `integer?`, `key?`):
+  a field can be controlled and empty, and an event can report that it was cleared. `async: true` on an adapter that opens
+  system UI: the contract types a promise. Conventions in `docs/component-spec.md`.
 - Specs of six date and time components (E6), not implemented yet: RangeCalendar (DTM-02, one or two months, no range over
   an unavailable day), TimeField (DTM-04, the clock of the locale, value always HH:mm), DateRangePicker (DTM-06, two date
   fields, one calendar, presets from the app), TimePicker (DTM-07, a list of times or the system picker through the
@@ -29,8 +32,16 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Tokens `size.hoverCard.maxWidth` and `size.sheet.*`, abstract icons `star` and `starFilled`.
 - Figma runtime: filled icons, `states` of a builder for a repeated part, a component in a fixed mode of the variables.
 
+### Changed
+
+- Types that now allow `null` (0.2.0 of each spec): `onChange` and `value` of DateField, DatePicker, NumberInput and
+  CurrencyInput, `onSelectionChange` and `selectedKey` of Combobox, `value` of Calendar, RadioGroup and ColorSwatch. The
+  components already reported `null`, the types hid it; a handler in a project may need to accept it. The adapter
+  `datePicker` returns a promise. New scenarios `cleared` (DateField) and `controlled-empty` (RadioGroup, ColorSwatch).
+
 ### Fixed
 
+- React RadioGroup: `value: null` switched the group to uncontrolled instead of showing nothing checked.
 - Angular: the close button in Alert, Banner, Dialog, Drawer, ActionBar and AppShell had no hover look and no focus ring.
 - React Native Slider: a touch on the thumb was measured from the thumb instead of the track, handlers kept the callbacks of
   the first render, the position ignored right-to-left text and decimal steps gave values such as 0.30000000000000004.

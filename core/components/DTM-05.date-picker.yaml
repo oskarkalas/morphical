@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DTM-05
 name: DatePicker
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: DateField with a calendar button that opens a Calendar in a popover, or the system date picker on mobile.
@@ -54,7 +54,8 @@ props:
     change: fixed
   value:
     type: string
-    description: The date, ISO 8601 calendar date (YYYY-MM-DD).
+    description: The date, ISO 8601 calendar date (YYYY-MM-DD). null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
     change: fixed
   defaultValue:
@@ -104,8 +105,8 @@ props:
 
 events:
   onChange:
-    description: The date changed, typed in the field or picked in the calendar or the system picker.
-    payload: { value: string }
+    description: The date changed, typed in the field or picked in the calendar or the system picker; null when a complete date loses a segment.
+    payload: { value: string? }
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed
   onOpenChange:
@@ -188,6 +189,7 @@ adapters:
       minValue: { type: string }
       maxValue: { type: string }
     returns: string
+    async: true
     fallback: >
       The Calendar in a Popover. The native targets (SwiftUI, Compose) use the system picker directly; React Native
       uses the Calendar until the project plugs in its system picker (for example @react-native-community/datetimepicker).

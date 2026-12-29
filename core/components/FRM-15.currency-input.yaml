@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: FRM-15
 name: CurrencyInput
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "2"
 status: draft
 summary: A NumberInput for an amount of money, with the currency shown in the frame or chosen from a list, and decimals by the currency.
@@ -68,6 +68,7 @@ props:
   value:
     type: number
     description: Controlled amount in the main unit. null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
   defaultValue:
     type: number
@@ -126,7 +127,7 @@ props:
 
 events:
   onChange:
-    payload: { value: number }
+    payload: { value: number? }
     description: A committed amount (blur, Enter, an arrow key), rounded to the decimals of the currency; null when cleared.
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed

@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-12 ChoiceCard 0.1.0 inputs:3c47cb7f96fe9ea9 output:1a023115f90f24fa */
+/* @morphical-generated SEL-12 ChoiceCard 0.1.0 inputs:2b5ef949ea1e2701 output:570cf577fb81f39a */
 /* The card is the control (cursor, no text selection), the indicator centers the dot or the check. Side by side the cards
    share the width equally and are equally high; on a compact window (data-narrow, BHV-23) they stack. */
 @layer mf-base {

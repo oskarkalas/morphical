@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: SEL-03
 name: RadioGroup
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: Exactly one choice of several visible options, as a named radio group with Radio items, one tab stop and arrow keys.
@@ -78,6 +78,7 @@ props:
   value:
     type: string
     description: Value of the checked radio (controlled). null = nothing checked yet.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
   defaultValue:
     type: string
@@ -412,6 +413,17 @@ conformance:
       - { expect: attribute, target: radioA, name: checked, value: true }
       - { do: setProps, props: { value: pickup } }
       - { expect: attribute, target: radioC, name: checked, value: true }
+
+  - id: controlled-empty
+    title: A null value is controlled and empty, a press only reports.
+    covers: [controlled-from-outside]
+    given: { legend: Delivery, children: items, value: null }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: radioC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: pickup } }
+      - { expect: attribute, target: radioC, name: checked, value: false }
 
   - id: checked-tokens
     title: The checked radio has the primary border and dot (also applies to Figma).

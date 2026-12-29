@@ -462,21 +462,21 @@
     },
     "packages/angular/src/components/Calendar.css": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "9f00c36833ec0248",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "b5faceebc20c1fb0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Calendar.ts": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "19672dcb088dec53",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "1d5b2a511dcc1028",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Card.css": {
       "id": "DAT-06",
@@ -552,39 +552,39 @@
     },
     "packages/angular/src/components/ColorSwatch.css": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "6f8e4bcbec4942ba",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "15ae74807b77d6ae",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/ColorSwatch.ts": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "36372415c7db6bcb",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "7121b671c638a3ee",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Combobox.css": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "e1a22e41a62125bb",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "6f6676ad363ad894",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Combobox.ts": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "c897ba7627097869",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "4e5061eb25305c77",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/ConfirmButton.ts": {
       "id": "ACT-14",
@@ -633,57 +633,57 @@
     },
     "packages/angular/src/components/CurrencyInput.css": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "1c8c0ee5a611dd9e",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "d55f4bf3a804260a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/CurrencyInput.ts": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "c0aca5280d4cf90e",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "c1bca83f25ca9008",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/DateField.css": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "4a84f80d5465af83",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "326f3651581fa587",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/DateField.ts": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "bc9eb237155089da",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "d7b9ea9950c5a7d0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/DatePicker.css": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "f1493756f1050c6a",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "4a0901934213e69e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/DatePicker.ts": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "6857f436ec394b92",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "50d386833f48e7c2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/DensityProvider.ts": {
       "id": "SYS-08",
@@ -1021,20 +1021,20 @@
     "packages/angular/src/components/ChoiceCard.css": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "f544dbf0900d46d0",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "61285e6e6b8ead6c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/ChoiceCard.ts": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "91511854673f527d",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "8c0f32ed2c81db10",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Icon.css": {
       "id": "PRI-15",
@@ -1434,12 +1434,12 @@
     },
     "packages/angular/src/components/NumberInput.ts": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "5d0a38bd2d2946b8",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "ebb0f48a9013bc93",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Overlay.css": {
       "id": "OVL-06",
@@ -1641,21 +1641,21 @@
     },
     "packages/angular/src/components/RadioGroup.css": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "4a3fc636ba09406e",
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "eb0e3fb15ad30a6a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/RadioGroup.ts": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "38429207b5bb58dc",
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "a7316a772e079fdd",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/RangeSlider.css": {
       "id": "SEL-14",
@@ -2577,12 +2577,12 @@
     },
     "packages/angular/src/fixtures/Calendar.fixture.ts": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "d7a57d358cb0173c",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "e52ee944fe4d9f96",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/Card.fixture.ts": {
       "id": "DAT-06",
@@ -2622,21 +2622,21 @@
     },
     "packages/angular/src/fixtures/ColorSwatch.fixture.ts": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "af62dd8915b2a21b",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "ccc834f5bdc18a60",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/Combobox.fixture.ts": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "aa0f5486218408d5",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "1f8c7d374704da19",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/ConfirmButton.fixture.ts": {
       "id": "ACT-14",
@@ -2676,30 +2676,30 @@
     },
     "packages/angular/src/fixtures/CurrencyInput.fixture.ts": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "32e32db30d3337bb",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "98a64197527d5f04",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/DateField.fixture.ts": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "135ad775ebc191b6",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "020e2d44104dd8b8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/DatePicker.fixture.ts": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "5b647ffb044e7d32",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "10ce1f75d8199da4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/DensityProvider.fixture.ts": {
       "id": "SYS-08",
@@ -2884,11 +2884,11 @@
     "packages/angular/src/fixtures/ChoiceCard.fixture.ts": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "a252a07e9b509ccd",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "db36f8450aa89f80",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/Icon.fixture.ts": {
       "id": "PRI-15",
@@ -3108,12 +3108,12 @@
     },
     "packages/angular/src/fixtures/NumberInput.fixture.ts": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "f627b619da012390",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "538e742367fc6b0b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/OverlayProvider.fixture.ts": {
       "id": "SYS-06",
@@ -3207,12 +3207,12 @@
     },
     "packages/angular/src/fixtures/RadioGroup.fixture.ts": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "bef85cb702690f38",
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "47d4ac4a9c373ee6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/RangeSlider.fixture.ts": {
       "id": "SEL-14",
@@ -4350,12 +4350,12 @@
     },
     "packages/figma/components/Calendar.js": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "19ceb20c9bbffafb",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "45b8bb8e5ed5efc0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/Card.js": {
       "id": "DAT-06",
@@ -4395,21 +4395,21 @@
     },
     "packages/figma/components/ColorSwatch.js": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "b108a263d442d4f0",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "ee48231117d5acb0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/Combobox.js": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "03e3173567e502fc",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "c377446e384fd55c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/ConfirmButton.js": {
       "id": "ACT-14",
@@ -4440,30 +4440,30 @@
     },
     "packages/figma/components/CurrencyInput.js": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "79175a1117d28a21",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "c1f657cd339956f5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/DateField.js": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "ffb91df1be3e8ce3",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "2dbbd8f085e4c90e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/DatePicker.js": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "4f11b3c8e610a98d",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "7713379605c8ae9f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/DescriptionList.js": {
       "id": "DAT-08",
@@ -4621,11 +4621,11 @@
     "packages/figma/components/ChoiceCard.js": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "8c14fecbfdc4fb0b",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "6c93b867e6c2b6f4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/Icon.js": {
       "id": "PRI-15",
@@ -4845,12 +4845,12 @@
     },
     "packages/figma/components/NumberInput.js": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "b748a4373f322a6e",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "82d1281727e861ee",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/Overlay.js": {
       "id": "OVL-06",
@@ -4944,12 +4944,12 @@
     },
     "packages/figma/components/RadioGroup.js": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "351c40ad9a589c08",
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "140f54e9a8509b9c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/RangeSlider.js": {
       "id": "SEL-14",
@@ -5592,12 +5592,12 @@
     },
     "packages/react-native/src/components/Calendar.tsx": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "55817883b656014c",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "f44fb69d10132c21",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Card.tsx": {
       "id": "DAT-06",
@@ -5646,21 +5646,21 @@
     },
     "packages/react-native/src/components/ColorSwatch.tsx": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "9036ad5f77638d21",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "d2a85ccbd9579d8d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Combobox.tsx": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "85622c0a1eb01dfa",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "7584e46075b3bbe6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/ConfirmButton.tsx": {
       "id": "ACT-14",
@@ -5700,30 +5700,30 @@
     },
     "packages/react-native/src/components/CurrencyInput.tsx": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "947b688809fc71e9",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "5b718d5e96f94f24",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/DateField.tsx": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "8ff6f18fe95e1ee5",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "de0119f7aad87f72",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/DatePicker.tsx": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "5367b6ff8efb3043",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "89f951e20dc600d4",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/DensityProvider.tsx": {
       "id": "SYS-08",
@@ -5944,11 +5944,11 @@
     "packages/react-native/src/components/ChoiceCard.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "7616d79bdc39d56e",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "cc83e4a7eed077b9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Icon.tsx": {
       "id": "PRI-15",
@@ -6186,12 +6186,12 @@
     },
     "packages/react-native/src/components/NumberInput.tsx": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "6ea21d9dda9603e2",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "a2517db8a4edeeb9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Overlay.tsx": {
       "id": "OVL-06",
@@ -6312,12 +6312,12 @@
     },
     "packages/react-native/src/components/RadioGroup.tsx": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "599566fe8e27d426",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react-native.md",
-      "stamped": "2026-12-14"
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "25219eda4d4e2eee",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/RangeSlider.tsx": {
       "id": "SEL-14",
@@ -6888,12 +6888,12 @@
     },
     "packages/react-native/src/fixtures/Calendar.fixture.tsx": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "877d53c49ca3a97d",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "4e69975f4e93f21c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/Card.fixture.tsx": {
       "id": "DAT-06",
@@ -6933,21 +6933,21 @@
     },
     "packages/react-native/src/fixtures/ColorSwatch.fixture.tsx": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "2dcfa4d6ffb959b2",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "984b7db3a4621492",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/Combobox.fixture.tsx": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "789c76da6e023321",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "d46850f631af2c0b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/ConfirmButton.fixture.tsx": {
       "id": "ACT-14",
@@ -6987,30 +6987,30 @@
     },
     "packages/react-native/src/fixtures/CurrencyInput.fixture.tsx": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "594685554f3706be",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "29cd6bb4eb4611a3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/DateField.fixture.tsx": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "f0fa36f325d527a2",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "38a5089f9894184c",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/DatePicker.fixture.tsx": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "c034983c75f34125",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "951b3cdac3ac0aa9",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/DensityProvider.fixture.tsx": {
       "id": "SYS-08",
@@ -7195,11 +7195,11 @@
     "packages/react-native/src/fixtures/ChoiceCard.fixture.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "2669ddacf1d2d879",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "9984c8921efc5e36",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/Icon.fixture.tsx": {
       "id": "PRI-15",
@@ -7419,12 +7419,12 @@
     },
     "packages/react-native/src/fixtures/NumberInput.fixture.tsx": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "5f3d8680fd7e118c",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "256a776dd5e389b2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/OverlayProvider.fixture.tsx": {
       "id": "SYS-06",
@@ -7518,12 +7518,12 @@
     },
     "packages/react-native/src/fixtures/RadioGroup.fixture.tsx": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "bb3f1ed961c83134",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react-native.md",
-      "stamped": "2026-12-14"
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "4f77c038c3e00d13",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/RangeSlider.fixture.tsx": {
       "id": "SEL-14",
@@ -8355,21 +8355,21 @@
     },
     "packages/react/src/components/Calendar.css": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "1106e5653f821564",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "59e0cb52c4d03fd1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Calendar.tsx": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "656091285d542e77",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "6e076450946507ff",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Card.css": {
       "id": "DAT-06",
@@ -8445,39 +8445,39 @@
     },
     "packages/react/src/components/ColorSwatch.css": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "64ceccfc33658e31",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "9bbd2348c7af8ee1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/ColorSwatch.tsx": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "8d72637f36c4f615",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "8a7750eabaa6a5d2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Combobox.css": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "fa9517c4fb32c66a",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "211d33c25c1ddb60",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Combobox.tsx": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "b71d9b15a076facd",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "7794e73e26ab102a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/ConfirmButton.css": {
       "id": "ACT-14",
@@ -8544,57 +8544,57 @@
     },
     "packages/react/src/components/CurrencyInput.css": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "b5ad46db2afea8bb",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "1cb6104429a0fff8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/CurrencyInput.tsx": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "d447b9f9b9cd7d93",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "b41dedbd430463c7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/DateField.css": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "65b279375b8dfab2",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "e124cb86072f5854",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/DateField.tsx": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "27a2326474733100",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "4d796e5df3d5b7ba",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/DatePicker.css": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "31348403092bba7e",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "63b7430560f2712e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/DatePicker.tsx": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "c5d372b3bfd29417",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "376a716f87ce4644",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/DensityProvider.css": {
       "id": "SYS-08",
@@ -8950,20 +8950,20 @@
     "packages/react/src/components/ChoiceCard.css": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "1a023115f90f24fa",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "570cf577fb81f39a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/ChoiceCard.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "ac313329e0c146b6",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "8dd71ff081eee891",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Icon.css": {
       "id": "PRI-15",
@@ -9363,21 +9363,21 @@
     },
     "packages/react/src/components/NumberInput.css": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "c5a8bf0f602ab8c9",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "611b661f7f5add33",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/NumberInput.tsx": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "e241ffaa4367e654",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "082fcd8027ae17fa",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Overlay.css": {
       "id": "OVL-06",
@@ -9588,21 +9588,21 @@
     },
     "packages/react/src/components/RadioGroup.css": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "dfa379f6a4ce0da0",
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "fb18b46b572171c5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/RadioGroup.tsx": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "e8e8bff301d2e25a",
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "62ea1fd1068289be",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/RangeSlider.css": {
       "id": "SEL-14",
@@ -10515,12 +10515,12 @@
     },
     "packages/react/src/fixtures/Calendar.fixture.tsx": {
       "id": "DTM-01",
-      "version": "0.1.0",
-      "inputs": "020d5b658948e3ec",
-      "output": "7d90cfff7570a86e",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "272396fa3c6ce981",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/Card.fixture.tsx": {
       "id": "DAT-06",
@@ -10560,21 +10560,21 @@
     },
     "packages/react/src/fixtures/ColorSwatch.fixture.tsx": {
       "id": "SEL-19",
-      "version": "0.1.0",
-      "inputs": "df0e4ef31faba920",
-      "output": "756c128579137636",
+      "version": "0.2.0",
+      "inputs": "dfc708227ea11f4f",
+      "output": "c2962587983f867b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/Combobox.fixture.tsx": {
       "id": "SEL-09",
-      "version": "0.1.0",
-      "inputs": "3aab6278ff18a009",
-      "output": "f689f834c239a58c",
+      "version": "0.2.0",
+      "inputs": "de2f92f30f8f7e49",
+      "output": "1e7dd4efe3eeae20",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/ConfirmButton.fixture.tsx": {
       "id": "ACT-14",
@@ -10614,30 +10614,30 @@
     },
     "packages/react/src/fixtures/CurrencyInput.fixture.tsx": {
       "id": "FRM-15",
-      "version": "0.1.0",
-      "inputs": "a05bd0fded13957c",
-      "output": "efdbe0809bd35412",
+      "version": "0.2.0",
+      "inputs": "ace1bc16cdef864a",
+      "output": "61288e996c2b9fcf",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/DateField.fixture.tsx": {
       "id": "DTM-03",
-      "version": "0.1.0",
-      "inputs": "8aba20815c3ac9fe",
-      "output": "999dca6403a9e42f",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "7a92cb05c51281de",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/DatePicker.fixture.tsx": {
       "id": "DTM-05",
-      "version": "0.1.0",
-      "inputs": "f90cecda80c9c821",
-      "output": "d3baeb100feb5af8",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "e0e468dcd1597b15",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/DensityProvider.fixture.tsx": {
       "id": "SYS-08",
@@ -10822,11 +10822,11 @@
     "packages/react/src/fixtures/ChoiceCard.fixture.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "3c47cb7f96fe9ea9",
-      "output": "1f79be81e5ca34c0",
+      "inputs": "2b5ef949ea1e2701",
+      "output": "e4287184799c3fab",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/Icon.fixture.tsx": {
       "id": "PRI-15",
@@ -11046,12 +11046,12 @@
     },
     "packages/react/src/fixtures/NumberInput.fixture.tsx": {
       "id": "FRM-10",
-      "version": "0.1.0",
-      "inputs": "3d7e56dd4f7bb712",
-      "output": "458acaec5932459e",
+      "version": "0.2.0",
+      "inputs": "01876804c43a1934",
+      "output": "ae71e992f1eae89d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/OverlayProvider.fixture.tsx": {
       "id": "SYS-06",
@@ -11145,12 +11145,12 @@
     },
     "packages/react/src/fixtures/RadioGroup.fixture.tsx": {
       "id": "SEL-03",
-      "version": "0.1.0",
-      "inputs": "42eecd5faf195d05",
-      "output": "8e27dc2546334bb8",
+      "version": "0.2.0",
+      "inputs": "be59b2f10642a795",
+      "output": "451931140de6e308",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/RangeSlider.fixture.tsx": {
       "id": "SEL-14",
@@ -12154,6 +12154,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "e207964"
+    "morphical": "c0dd02d"
   }
 }

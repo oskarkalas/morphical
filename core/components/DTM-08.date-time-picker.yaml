@@ -62,7 +62,8 @@ props:
     description: Visible label of the time (localized by the app).
   value:
     type: string
-    description: Date and time without a zone, YYYY-MM-DDTHH:mm ("2026-12-16T14:30").
+    description: Date and time without a zone, YYYY-MM-DDTHH:mm ("2026-12-16T14:30"). null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
     change: fixed
     rationale: A wall-clock moment is what people enter; an offset would be a guess.
@@ -119,7 +120,7 @@ props:
 events:
   onChange:
     description: Both parts are filled after a change (YYYY-MM-DDTHH:mm), or a complete moment lost one of them (null).
-    payload: { value: string }
+    payload: { value: string? }
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed
 

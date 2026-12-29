@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   CTX, loadSpecs, inputHash, camel, kebab, partClass, writeFile, writeDataModules, GENERATED_HEADER,
-  getPlatform, buildScenario, emptyStats, readyForDone, adaptersTs } from './lib.mjs';
+  getPlatform, buildScenario, emptyStats, readyForDone, adaptersTs, payloadType } from './lib.mjs';
 import { componentCss, visualProps, stepCode, LABEL, HEADER_RE } from './react.mjs';
 import { tokensCss } from './tokens.mjs';
 import { idiomValues } from './idioms.mjs';
@@ -38,8 +38,8 @@ function propTsBase(p) {
     default: return 'unknown';
   }
 }
-// Default null: the prop can be explicitly empty (the same types as the React contract).
-const propTs = (p) => (p.default === null && p.type !== 'icon' ? `${propTsBase(p)} | null` : propTsBase(p));
+// Default null or nullable: the prop can be explicitly empty (the same types as the React contract).
+const propTs = (p) => ((p.default === null || p.nullable) && p.type !== 'icon' ? `${propTsBase(p)} | null` : propTsBase(p));
 
 // children is projected content (ng-content), every other prop is a signal input (a node prop only with the
 // template-input or both idiom).
@@ -172,7 +172,7 @@ export function componentContract(spec) {
   }
   for (const [e, d] of events) {
     if (modelEvents.has(e)) continue;
-    const pl = Object.entries(d.payload ?? {}).map(([n, t]) => `${n}: ${PAYLOAD_TS[t] ?? 'unknown'}`).join('; ');
+    const pl = Object.entries(d.payload ?? {}).map(([n, t]) => `${n}: ${payloadType(PAYLOAD_TS, t, ' | null', 'unknown')}`).join('; ');
     if (d.description) s += `  /** ${d.description} */\n`;
     s += `  readonly ${outputName(e)} = output<${pl ? `{ ${pl} }` : 'void'}>();\n`;
   }

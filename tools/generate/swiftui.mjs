@@ -6,7 +6,7 @@
 // are written by an LLM from the spec and the contract. This script checks their input hash.
 import fs from 'node:fs';
 import path from 'node:path';
-import { CTX, loadSpecs, inputHash, tokenIndex, camel, pascal, writeFile, GENERATED_HEADER, getPlatform, semantic, buildScenario, emptyStats, readyForDone } from './lib.mjs';
+import { CTX, loadSpecs, inputHash, tokenIndex, camel, pascal, writeFile, GENERATED_HEADER, getPlatform, semantic, buildScenario, emptyStats, readyForDone, payloadType } from './lib.mjs';
 import { swiftName } from './tokens.mjs';
 
 // Swift Package root (default packages/swiftui, in a project per --into). In a project it is imported only after configure().
@@ -214,8 +214,8 @@ export function componentContract(spec) {
     const pl = Object.entries(e.payload ?? {});
     if (!pl.length) continue;
     s += `    public struct ${typeName(k)}Event: Sendable, Encodable {\n`;
-    for (const [n, t] of pl) s += `        public var ${ident(n)}: ${PAYLOAD_SWIFT[t] ?? 'String'}\n`;
-    s += `        public init(${pl.map(([n, t]) => `${ident(n)}: ${PAYLOAD_SWIFT[t] ?? 'String'}`).join(', ')}) {\n`;
+    for (const [n, t] of pl) s += `        public var ${ident(n)}: ${payloadType(PAYLOAD_SWIFT, t, '?', 'String')}\n`;
+    s += `        public init(${pl.map(([n, t]) => `${ident(n)}: ${payloadType(PAYLOAD_SWIFT, t, '?', 'String')}`).join(', ')}) {\n`;
     s += pl.map(([n]) => `            self.${ident(n)} = ${ident(n)}\n`).join('');
     s += `        }\n    }\n\n`;
   }

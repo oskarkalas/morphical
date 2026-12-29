@@ -9,7 +9,7 @@ import path from 'node:path';
 import {
   CTX, loadSpecs, getSpec, inputHash, tokenIndex, cssVar, kebab, camel, pascal,
   rootClass, partClass, dataAttr, writeFile, writeDataModules, GENERATED_HEADER,
-  getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs } from './lib.mjs';
+  getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs, payloadType } from './lib.mjs';
 
 // Translation of abstract roles and states to WAI-ARIA is in the profile core/platforms/react.yaml (D8).
 const PLATFORM = () => getPlatform('react');
@@ -289,8 +289,8 @@ export function componentCss(spec) {
 const PAYLOAD_TS = { boolean: 'boolean', string: 'string', number: 'number', integer: 'number', pointerType: 'PointerType', key: 'string', value: 'unknown', files: 'readonly File[]' };
 
 function propTs(p) {
-  // Default null: the prop can be explicitly empty.
-  if (p.default === null && p.type !== 'icon') return `${propTsBase(p)} | null`;
+  // Default null or nullable: the prop can be explicitly empty.
+  if ((p.default === null || p.nullable) && p.type !== 'icon') return `${propTsBase(p)} | null`;
   return propTsBase(p);
 }
 
@@ -329,7 +329,7 @@ export function componentContract(spec) {
     s += `  ${k}${p.required ? '' : '?'}: ${propTs(p)};\n`;
   }
   for (const [k, e] of Object.entries(spec.events ?? {})) {
-    const pl = Object.entries(e.payload ?? {}).map(([n, t]) => `${n}: ${PAYLOAD_TS[t] ?? 'unknown'}`).join('; ');
+    const pl = Object.entries(e.payload ?? {}).map(([n, t]) => `${n}: ${payloadType(PAYLOAD_TS, t, ' | null', 'unknown')}`).join('; ');
     if (e.description) s += `  /** ${e.description} */\n`;
     s += `  ${k}?: (${pl ? `event: { ${pl} }` : ''}) => void;\n`;
   }

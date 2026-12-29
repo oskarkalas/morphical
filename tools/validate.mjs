@@ -174,7 +174,8 @@ function checkInternal(f, s, kind) {
     if (p.controllable) {
       if (!isProp(p.controllable.defaultProp)) err(f, `${P}.${n}.controllable.defaultProp ${p.controllable.defaultProp} does not exist`);
       if (!(p.controllable.changeEvent in events)) err(f, `${P}.${n}.controllable.changeEvent ${p.controllable.changeEvent} is not in events`);
-    }
+      if (Object.values(events[p.controllable.changeEvent]?.payload ?? {}).some((t) => t.endsWith('?')) && !p.nullable) err(f, `${P}.${n}: ${p.controllable.changeEvent} can report null, so the prop must be nullable`);
+    } else if (p.nullable) err(f, `${P}.${n}.nullable is only for a controllable prop`);
   }
   for (const [n, e] of Object.entries(events)) cond(e.suppressedWhen, `events.${n}.suppressedWhen`);
   (s.keyboard ?? []).forEach((k, i) => cond(k.when, `keyboard[${i}].when`));

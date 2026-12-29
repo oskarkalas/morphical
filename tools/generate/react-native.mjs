@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   CTX, MODES, loadSpecs, inputHash, tokenIndex, flattenTokens, loadTokens, camel, writeFile, writeDataModules, GENERATED_HEADER,
-  getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs } from './lib.mjs';
+  getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs, payloadType } from './lib.mjs';
 import { ICONS, lucideNodes } from './icons.mjs';
 import { densityTokens } from './tokens.mjs';
 
@@ -94,7 +94,7 @@ function propTsBase(p) {
     default: return 'unknown';
   }
 }
-const propTs = (p) => (p.default === null || (p.type === 'icon' && !p.required) ? `${propTsBase(p)} | null` : propTsBase(p));
+const propTs = (p) => (p.default === null || p.nullable || (p.type === 'icon' && !p.required) ? `${propTsBase(p)} | null` : propTsBase(p));
 const unsupported = (spec, k) => (spec.platforms?.[TARGET]?.unsupportedProps ?? []).includes(k);
 const rnProps = (spec) => Object.entries(spec.props ?? {}).filter(([k]) => !unsupported(spec, k));
 const isTokenRef = (v) => typeof v === 'string' && /^\{[^}]+\}$/.test(v);
@@ -173,7 +173,7 @@ export function componentContract(spec) {
     s += `  ${k}${p.required ? '' : '?'}: ${propTs(p)};\n`;
   }
   for (const [k, e] of Object.entries(spec.events ?? {})) {
-    const pl = Object.entries(e.payload ?? {}).map(([n, t]) => `${n}: ${PAYLOAD_TS[t] ?? 'unknown'}`).join('; ');
+    const pl = Object.entries(e.payload ?? {}).map(([n, t]) => `${n}: ${payloadType(PAYLOAD_TS, t, ' | null', 'unknown')}`).join('; ');
     if (e.description) s += `  /** ${e.description.replace(/\s+/g, ' ').trim()} */\n`;
     s += `  ${k}?: (${pl ? `event: { ${pl} }` : ''}) => void;\n`;
   }

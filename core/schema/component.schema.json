@@ -175,6 +175,7 @@
             "description": "What the adapter produces: node (content), value of a prop type, files (the files the user picked, the platform's file handles), or void.",
             "enum": ["node", "boolean", "string", "number", "files", "void"]
           },
+          "async": { "description": "The implementation answers later (a promise): it opens system UI such as a picker. files are always asynchronous and do not set it.", "type": "boolean" },
           "fallback": { "description": "What the component does without an implementation.", "type": "string" },
           "implementations": {
             "description": "Only in a project copy: target → path of the project file, relative to the project root.",
@@ -337,6 +338,7 @@
         "default": { "oneOf": [{ "$ref": "#/$defs/scalar" }, { "type": "array", "items": { "type": ["string", "number"] } }] },
         "required": { "type": "boolean", "default": false },
         "description": { "type": "string" },
+        "nullable": { "description": "Only on a controllable prop: null is a value of its own, controlled and empty. Leaving the prop out still means uncontrolled.", "type": "boolean" },
         "controllable": {
           "description": "Controlled/uncontrolled state (BHV-02): name of the default-value prop and the change event.",
           "type": "object",
@@ -376,9 +378,9 @@
       "properties": {
         "description": { "type": "string" },
         "payload": {
-          "description": "Data passed with the event: name → type.",
+          "description": "Data passed with the event: name → type. A trailing ? = the value can be null (the field was cleared); the controllable prop of such an event is nullable.",
           "type": "object",
-          "additionalProperties": { "enum": ["boolean", "string", "number", "integer", "pointerType", "key", "value", "files"] }
+          "additionalProperties": { "enum": ["boolean", "string", "number", "integer", "pointerType", "key", "value", "files", "string?", "number?", "integer?", "key?"] }
         },
         "suppressedWhen": { "description": "When the event does not fire.", "$ref": "#/$defs/condition" },
         "change": {

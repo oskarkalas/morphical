@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DTM-01
 name: Calendar
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: Month grid for picking one date, with month navigation, keyboard movement by day, week and month, and unavailable dates.
@@ -77,7 +77,8 @@ anatomy:
 props:
   value:
     type: string
-    description: Selected date, ISO 8601 calendar date (YYYY-MM-DD).
+    description: Selected date, ISO 8601 calendar date (YYYY-MM-DD). null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
     change: fixed
     rationale: One unambiguous date format on every platform, the same as FormattedDate.

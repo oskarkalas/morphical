@@ -61,7 +61,8 @@ props:
     change: fixed
   value:
     type: string
-    description: The time as HH:mm on the 24 hour clock ("14:05").
+    description: The time as HH:mm on the 24 hour clock ("14:05"). null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
     change: fixed
     rationale: One unambiguous format on every platform, whatever clock is shown.
@@ -112,7 +113,7 @@ props:
 events:
   onChange:
     description: The time changed; fired when every segment is filled (HH:mm) and when a complete time loses a segment (null).
-    payload: { value: string }
+    payload: { value: string? }
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed
 

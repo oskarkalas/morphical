@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: SEL-19
 name: ColorSwatch
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "2"
 status: draft
 summary: One color chosen from a set of named swatches, with the name of the chosen color visible.
@@ -81,6 +81,7 @@ props:
   value:
     type: string
     description: Value of the chosen color (controlled). null = nothing chosen yet.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
   defaultValue:
     type: string
@@ -360,6 +361,17 @@ conformance:
       - { expect: attribute, target: itemA, name: checked, value: true }
       - { do: setProps, props: { value: navy } }
       - { expect: attribute, target: itemC, name: checked, value: true }
+
+  - id: controlled-empty
+    title: A null value is controlled and empty, a press only reports.
+    covers: [controlled-from-outside]
+    given: { legend: Color, children: items, value: null }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: itemC }
+      - { expect: event, name: onValueChange, times: 1, with: { value: navy } }
+      - { expect: attribute, target: itemC, name: checked, value: false }
 
   - id: tokens
     title: The chosen swatch has the primary ring and every color a visible edge (applies to Figma too).

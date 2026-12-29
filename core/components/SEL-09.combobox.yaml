@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: SEL-09
 name: Combobox
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: Text field that filters a list of suggestions as you type and selects one of them, optionally accepting its own text.
@@ -83,6 +83,7 @@ props:
     description: Items (key, text, optionally textValue and disabled) as in Listbox.
   selectedKey:
     type: string
+    nullable: true
     controllable: { defaultProp: defaultSelectedKey, changeEvent: onSelectionChange }
   defaultSelectedKey:
     type: string
@@ -136,7 +137,7 @@ props:
 events:
   onSelectionChange:
     description: An item was selected (key) or, with allowsCustomValue, the selection was cleared by custom text (null).
-    payload: { key: key }
+    payload: { key: key? }
     suppressedWhen: { disabled: true }
     change: fixed
   onInputChange:

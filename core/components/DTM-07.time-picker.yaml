@@ -56,7 +56,8 @@ props:
     change: fixed
   value:
     type: string
-    description: The time as HH:mm on the 24 hour clock.
+    description: The time as HH:mm on the 24 hour clock. null = empty.
+    nullable: true
     controllable: { defaultProp: defaultValue, changeEvent: onChange }
     change: fixed
   defaultValue:
@@ -119,7 +120,7 @@ props:
 events:
   onChange:
     description: The time changed, typed in the field or chosen in the list or the system picker; null when a complete time loses a segment.
-    payload: { value: string }
+    payload: { value: string? }
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed
   onOpenChange:
@@ -208,6 +209,7 @@ adapters:
       maxValue: { type: string }
       minuteStep: { type: integer }
     returns: string
+    async: true
     fallback: >
       The Listbox in a Popover. The native targets (SwiftUI, Compose) use the system picker directly; React Native uses
       the list until the project plugs in its system picker (for example @react-native-community/datetimepicker).
