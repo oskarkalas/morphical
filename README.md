@@ -82,17 +82,17 @@ translates it to the web, iOS or Android.
 ## Status
 
 - **MVP (57 catalog items):** all have a spec and pass conformance tests with no debt. Phase 1 is complete and phase 2 is under way:
-  **147 components** on the active targets. SwiftUI and Compose are paused since 2026-12-14 (they keep their components
+  **153 components** on the active targets. SwiftUI and Compose are paused since 2026-12-14 (they keep their components
   and catch up at the end of the catalog):
 
   | Target | Tests | Components, scenarios |
   |---|---|---|
-  | React (web) | Vitest in Chromium | 147, 986/986 |
-  | Angular 22 (web) | Vitest in Chromium (Angular unit-test builder) | 147, 986/986 |
-  | React Native (iOS, Android) | Jest, React Native Testing Library | 147, 594 full, 45 partial, 14 N/A, 329 untestable without a device |
+  | React (web) | Vitest in Chromium | 153, 1053/1053 |
+  | Angular 22 (web) | Vitest in Chromium (Angular unit-test builder) | 153, 1053/1053 |
+  | React Native (iOS, Android) | Jest, React Native Testing Library | 153, 632 full, 55 partial, 14 N/A, 348 untestable without a device |
   | SwiftUI (iOS 18+), paused | XCUITest on the simulator | 38, 94 full, 13 partial, the rest N/A per the iOS profile |
   | Compose (Android), paused | Robolectric on the JVM | 39, 169 full, 15 partial, 2 N/A |
-  | Figma | visual scenario checks | 118 components (all with a look of their own), 135/138, 3 skipped |
+  | Figma | visual scenario checks | 124 components (all with a look of their own), 141/144, 3 skipped |
 
 - The full catalog (322 items in phases MVP to 3) is in [`CATALOG.md`](CATALOG.md).
 - The reference implementations in `packages/` prove the context is sufficient. They are not published as packages.

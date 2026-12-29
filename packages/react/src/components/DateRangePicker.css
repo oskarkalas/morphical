@@ -1,0 +1,34 @@
+/* @morphical-generated DTM-06 DateRangePicker 0.1.0 inputs:675aaeb9beef3e20 output:7102cf46d0eb54c4 */
+@layer mf-base {
+  /* The fields share the row; without room for two readable dates the end moves to the next line with the button. */
+  .mf-DateRangePicker .mf-DateRangePicker__startField,
+  .mf-DateRangePicker .mf-DateRangePicker__endField {
+    flex: 1 1 calc(4 * var(--mf-size-control-md-height));
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+  .mf-DateRangePicker .mf-DateRangePicker__button {
+    flex-shrink: 0;
+  }
+  .mf-DateRangePicker__popover .mf-DateRangePicker__panel {
+    /* Presets beside two months need more than a window that has just reached the size class medium: there they wrap
+       above the calendar instead of running out of the window. */
+    flex-wrap: wrap;
+  }
+  .mf-Popover.mf-DateRangePicker__popover {
+    max-inline-size: var(--mf-available-width, none);
+  }
+  .mf-DateRangePicker__popover .mf-DateRangePicker__presetList {
+    flex-shrink: 0;
+    inline-size: auto;
+  }
+}
+@layer mf-states {
+  /* On a narrow window the end is usually on a second line, its label needs more room under the start than the inline gap. */
+  .mf-DateRangePicker[data-state~='stacked'] .mf-DateRangePicker__fields {
+    row-gap: var(--mf-space-stack-md);
+  }
+  .mf-DateRangePicker__popover .mf-DateRangePicker__panel[data-state~='stacked'] {
+    flex-wrap: nowrap;
+  }
+}

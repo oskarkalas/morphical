@@ -1,0 +1,31 @@
+/* @morphical-generated DTM-06 DateRangePicker 0.1.0 inputs:675aaeb9beef3e20 output:82357cdbf174258e */
+/* The fields share the row as far as their dates fit, then they wrap. The panel is in the popover layer, outside the root:
+   its generated rules start at the popover and its state is on the panel itself. */
+@layer mf-base {
+  .mf-DateRangePicker .mf-DateRangePicker__startField,
+  .mf-DateRangePicker .mf-DateRangePicker__endField {
+    flex: 1 1 auto;
+    inline-size: auto;
+    min-inline-size: max-content;
+  }
+  /* Presets beside two months need more than a window that has just reached the size class medium: there they wrap above
+     the calendar instead of running out of the window. */
+  .mf-DateRangePicker__popover .mf-DateRangePicker__panel {
+    flex-wrap: wrap;
+  }
+  .mf-Popover.mf-DateRangePicker__popover {
+    max-inline-size: var(--mf-available-width, none);
+  }
+  .mf-DateRangePicker__panel .mf-DateRangePicker__presetList {
+    flex: none;
+    inline-size: auto;
+  }
+}
+@layer mf-states {
+  .mf-DateRangePicker[data-state~="stacked"] .mf-DateRangePicker__fields {
+    row-gap: var(--mf-space-stack-md);
+  }
+  .mf-DateRangePicker__popover .mf-DateRangePicker__panel[data-state~="stacked"] {
+    flex-wrap: nowrap;
+  }
+}

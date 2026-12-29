@@ -1,7 +1,8 @@
-/* @morphical-generated DTM-03 DateField 0.2.0 inputs:e53314f58dba0e5d output:326f3651581fa587 */
-/* Segments are inline spin buttons with tabular digits; the field shows a text cursor; literals do not take presses. */
+/* @morphical-generated DTM-03 DateField 0.2.0 inputs:e53314f58dba0e5d output:03b52e48e46c7f77 */
+/* The segments shared by DateField and TimeField: inline spin buttons with tabular digits; the field shows a text cursor;
+   literals do not take presses. */
 @layer mf-reset {
-  .mf-DateField .mf-DateField__segment {
+  .mf-SegmentField__segment {
     display: inline-block;
     padding-inline: var(--mf-space-1);
     outline: none;
@@ -10,17 +11,17 @@
     text-align: end;
     white-space: nowrap;
   }
-  .mf-DateField .mf-DateField__literal {
+  .mf-SegmentField__literal {
     white-space: pre;
     user-select: none;
   }
 }
 @layer mf-base {
-  .mf-DateField .mf-DateField__field {
+  .mf-SegmentField {
     box-sizing: border-box;
     cursor: text;
   }
-  .mf-DateField[data-state~="disabled"] .mf-DateField__field {
+  .mf-SegmentField[aria-disabled="true"] {
     cursor: default;
   }
 }

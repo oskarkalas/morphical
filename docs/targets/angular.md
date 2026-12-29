@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(147 components after session E5, 986 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(153 components after session E6, 1053 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -428,8 +428,8 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   element stays the project's td). The scroller has `overflow-x: auto` only in the scrollable state, measured with a
   ResizeObserver: a scroll container would make the sticky header stick to the scroller instead of the page.
 - **Calendar (DTM-01), DateField (DTM-03), DatePicker (DTM-05):** the markup and logic are internal parts with fixed
-  selectors, `mf-calendar-part` (`MfCalendarPart` in `Calendar.ts`) and `mf-date-field-part` (`MfDateFieldPart` in
-  `DateField.ts`); the value belongs to the part's user (`value` in, `selectDate` / `commit` out) and the locale and
+  selectors, `mf-calendar-part` (`MfCalendarPart` in `Calendar.ts`), `mf-date-field-part` (`MfDateFieldPart` in `DateField.ts`) and
+  `mf-date-picker-part` (`MfDatePickerPart` in `DatePicker.ts`); the value belongs to the part's user (`value` in, `selectDate` / `commit` out) and the locale and
   direction come resolved (a part in a portal cannot find its LocaleProvider through the DOM). Dates are ISO strings
   computed in UTC (`parseCalendarDate`, `isoDate`, `addDays`, `addMonths`, `isUnavailable` exported from `Calendar.ts`);
   the first day of the week is `Intl.Locale` week info, the segment order and separators `formatToParts`, the segment
@@ -442,6 +442,30 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   with the field; the calendar is `mf-calendar-part` with `mf-Calendar mf-DatePicker__calendar` in Popover's markup.
   The `datePicker` adapter (a test implementation is the fixture's static `adapters`) replaces the popover. Icon has
   `calendar`. The fixtures mark the days and segments by their accessible name after render.
+- **Shared by the date and time components** (their own CSS is keyed on the internal classes `mf-CalendarGrid` and
+  `mf-SegmentField`, not on one component):
+  - `mf-segment-field-part` (`DateField.ts`): FormField's markup, spin buttons, typing, stepping and reporting; what the
+    segments are comes in a `SegmentModel`. `mf-date-field-part` and `mf-time-field-part` are only such models. When the
+    user empties a segment the reported null comes back as the value; the part remembers that it caused it and keeps the
+    other segments. A controlled value that does not follow a complete entry is put back after the next render.
+  - `mf-calendar-header-part`, `cellFocus()`, `announceTurn()` (`Calendar.ts`): the header, focus on a cell whose page is not
+    rendered yet, the polite heading. Used by the calendar part and MonthPicker.
+  - `pickerPopover()` (`DatePicker.ts`): the panel around a button (presence, position, dismissal, focus, Tab past the
+    edge). `joinedParts()` (`DatePicker.ts`): one value of two fields, reported only when complete, null when it loses one.
+  - `mf-listbox-part` (`Listbox.ts`): a list inside another component's panel. `mf-fieldset-part` (`Fieldset.ts`).
+- **RangeCalendar (DTM-02):** `mf-range-calendar-part` puts the range (a started range, its preview, the limits by the nearest
+  unavailable days) into the `days` input of `mf-calendar-part`, which then draws one or two months. The preview follows the
+  pointer or the focus, whichever moved last. `data-joins` on a day tells on which sides the range goes on in its row; the
+  component's CSS fills the corners there, so the range is one band. Escape stops at the part only while a range is started.
+- **MonthPicker (DTM-09):** months and years are counted as numbers from year 0, so moving is arithmetic and both kinds of
+  page start at a multiple of twelve. The names of Previous and Next are English only (Intl has no such words).
+- **TimeField (DTM-04), TimePicker (DTM-07):** `timeFormat()` finds the clock with `resolvedOptions().hourCycle` and formats
+  the segments and the list. Icon has `clock`. The list focuses its item itself (`autoFocus` of `mf-listbox-part`): its items
+  get their tab stop only after the first render, when a focus scope would find nothing to focus.
+- **DateRangePicker (DTM-06):** presets are list items with their dates,
+  `<div mfOption="week" mfPresetStart="2026-12-01" mfPresetEnd="2026-12-07">First week</div>` (`MfRangePreset` next to `MfOption`), in
+  the `presets` input or marked `mfPresets`. **DateTimePicker (DTM-08):** `mf-date-picker-part` and `mf-time-picker-part` with the
+  limits of the moment split by day; the adapters are those of DatePicker and TimePicker.
 - **TopBar (NAV-01):** a `header` with role banner; the menu button is `mf-close-button-part` (icon menu, IconButton's
   ghost neutral data attributes) with aria-expanded from menuExpanded; a press only emits `menuPress`. The brand, nav
   (a `nav` named by navLabel) and actions parts exist only with content (`mfPresent`); the actions keep the end of the
@@ -664,6 +688,13 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
   the bound value.
 - Item directives must not be named like an attribute-idiom selector of their component: `[mfChoiceCardItem]`, not
   `[mfChoiceCard]`.
+- A part nested in a portal part (`parent: popover`) does not see the root: the generated rules start at the portal part and
+  expect the state and the prop attributes on the part itself (`data-state` of DateRangePicker's panel, `data-size` of
+  Combobox's empty text).
+- `linkedSignal` recomputes on every change of what its source reads, also when the result is the same. A source that reads
+  `props()` goes through a `computed` string first, otherwise any other prop turns the calendar back to its first month.
+- The harness reads a missing `aria-disabled` as an error when a scenario expects `disabled: false`: day and month cells always
+  state it.
 - The harness resolves test image names only in given props. A fixture with projected pictures embeds the data URLs itself.
 
 ## In the project (D9)

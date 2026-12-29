@@ -1,0 +1,12 @@
+/* @morphical-generated DTM-09 MonthPicker 0.1.0 inputs:df37640f12564986 output:91ed3eb61d1726aa */
+/* Rows of three cells of the same width, as wide as the longest name needs; the grid stretches to the header. */
+@layer mf-base {
+  .mf-MonthPicker .mf-MonthPicker__grid {
+    align-items: stretch;
+  }
+  .mf-MonthPicker .mf-MonthPicker__row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--mf-space-1);
+  }
+}

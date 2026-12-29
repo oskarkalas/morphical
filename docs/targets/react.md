@@ -84,6 +84,9 @@ A part that composes a component rendered in a portal (its spec depends on BHV-0
 Tooltip in IconButton) is not a descendant of the root. Its style has the selector `.mf-<Composed>.mf-<Name>__<part>` (higher specificity
 than the composed component's own style) and must not depend on props or state of the root, otherwise the generator fails with an error.
 The component gives the element in the portal the part class through `className`.
+A part inside such a part (`parent: popover`, the panel of DateRangePicker, the empty text of Combobox) is out of reach of the
+root too. Its selector is `.mf-<Name>__<portaled part> .mf-<Name>__<part>`, followed by the state or the prop on the part
+itself (`[data-state~="stacked"]`, `[data-size="md"]`), so the component puts these attributes on that element.
 
 Styles the spec does not describe (the Spinner animation, icon stroke width) belong in `src/components/<Name>.css` next to
 the logic. It is LLM output with a header and hash.
@@ -219,7 +222,7 @@ the logic. It is LLM output with a header and hash.
   through UTC midnight (`Date.UTC`, Intl with `timeZone: 'UTC'`), so no time zone shifts a day, and only "today" is read
   in local time. The components are written by hand rather than with React Aria's date hooks (no direct dependency on
   `react-stately` or `@internationalized/date`, and exact names: React Aria adds "Today" and "selected" to the day
-  names). Each component keeps its own small date helpers, so a project can take DateField without Calendar.
+  names). The date and time functions are shared in `src/behaviors/calendarDate.ts` (see E6).
   Calendar is a `table` with `role="grid"` named by the heading; weekday headers are `th` named by the full weekday
   (the short name is `aria-hidden`); each day is a `td` gridcell with the full date as `aria-label`, `aria-selected`
   on every day, `aria-current="date"` for today and `aria-disabled` when unavailable (still focusable). The first day of
@@ -228,12 +231,34 @@ the logic. It is LLM output with a header and hash.
   selected day, today or the 1st. Unavailable days are also struck through (not color alone). DateField is a FormField
   whose control is a `role="group"` frame of `role="spinbutton"` segments (order and separators from `formatToParts`,
   names from `Intl.DisplayNames` `dateTimeField`); typed digits stay a draft until the segment is full or left, so
-  only complete dates are reported (a year is complete at four digits). Segments and the draft are mirrored in refs:
+  only complete dates are reported (a year is complete at four digits), and shown as reported (February 31 becomes the
+  last day). Segments and the draft are mirrored in refs:
   moving focus inside a key handler blurs the segment synchronously, and its blur handler must see the state the key
   handler just set. A complete date losing a segment reports `null`. DatePicker's root (`mf-DatePicker`) is the row of
   the DateField frame and the calendar IconButton, passed to DateField through `renderField`, so the label and the
   messages stay outside the row; the button triggers a Popover (`triggerProps={}`, attributes through `buttonProps`)
   whose initial focus is the calendar's tab stop, or calls the `datePicker` adapter instead.
+- **Dates and times, shared parts (E6):**
+  - `src/behaviors/calendarDate.ts`: date math, week start, HH:mm times, unit names, digits. Its `calendarFormatter`
+    formats in UTC and switches a locale with other months (fa-IR) to the Gregorian calendar, which the grids show.
+    `timeFormatter` picks the locale's clock or the forced one.
+  - `src/behaviors/composedValue.ts` (`useComposedValue`): a value of parts filled one by one (segments, two dates, date
+    and time). It reports complete values only, the empty value once when a part is lost, and after every render makes the
+    parts agree with the value, so a change a controlled parent refuses goes back.
+  - `calendarParts.tsx`: header, month table, gridcell, keyboard moves, focus after a turn, announcement (Calendar,
+    RangeCalendar, MonthPicker). `segmentedField.tsx`: typing, stepping and clearing (DateField, TimeField).
+    `pickerPopover.tsx`: the button with its panel or adapter (DatePicker, TimePicker, DateRangePicker).
+  - Left and Right move to the neighbouring segment on the screen (by its rectangle). In right-to-left text hour and minute
+    stay left to right (`ltr` group), and so does a date whose separators carry no right-to-left mark (Hebrew).
+    A separator is a flex item, so it needs `white-space: pre` to keep its spaces ("16. 12. 2026").
+  - RangeCalendar keeps the first visible month apart from the focused day and turns no further than needed. Days next to
+    each other in a range and a week get `data-joined` (`before`, `after`), which squares the corners into one band. The
+    previewed day under the pointer or focus is `inRange`; `rangeEnd` is only a chosen end. Escape stops at the calendar
+    only while a range is started; DateRangePicker calls `cancelRef` when focus is on the presets.
+  - The picker panels anchored to the row pass the button as `pressExempt`, otherwise a press on it would close and reopen
+    the panel. The DateRangePicker panel carries its state `stacked` itself (a part inside a portaled part). Presets are `DateRangePreset` elements (`id`, `start`, `end`).
+  - The class of the TimePicker and DatePicker root is on the row of the frame and the button, not on the FormField, so
+    DateTimePicker sizes its flex items by `.mf-DateField` and `.mf-TimeField`.
 - **App frame (D10):** TopBar is a `header` with an explicit `role="banner"`, the nav part a `nav` named by
   `navLabel`, the menu button an IconButton with `aria-expanded` through `buttonProps`. SideNav and BottomNav are `nav`
   elements with `ul`/`li` lists; their items are `SideNavItem` / `SideNavGroup` (`listProps` to the group's list,

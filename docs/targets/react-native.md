@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 147 components (34 MVP, phase 1 and phase 2 up to session E5), 594 scenarios full, 45 partial, 14 N/A and 329 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 153 components (34 MVP, phase 1 and phase 2 up to session E6), 632 scenarios full, 55 partial, 14 N/A and 348 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -316,6 +316,21 @@ rest of the area; a plain React Native Pressable nested deeper keeps its own lon
 or index starts again at its default with every opening. Lightbox nests ThemeProvider dark inside its Modal; high contrast
 stays.
 
+**E6.** Dates and times share their parts instead of copying them. `Calendar.tsx` exports the date math, `useCalendarTexts`,
+`CalendarHeader`, `MonthGrid` and `CalendarCell` for RangeCalendar (DTM-02) and MonthPicker (DTM-09); `DateField.tsx` exports
+`SegmentedField` (the FormField with its segments) for TimeField (DTM-04), and `useValuePair`, which joins two fields into one
+value for DateRangePicker (DTM-06) and DateTimePicker (DTM-08): it reports only a complete pair or its loss, and brings a
+controlled value back when the app did not change it. A started range is dropped by Android's back button or the escape
+gesture; inside a Popover the back button goes to the Modal, so the calendar hands its drop to Popover's `mfOnEscape`. Only
+a mouse, a pen or the keyboard focus previews a range. TimeField reports a first digit that another may follow (3 of 30)
+when the segment is full or left, not at once; AM/PM is an adjustable Pressable that a press switches, and it cannot be
+cleared by touch (clear the hour). TimePicker (DTM-07) opens its list scrolled to the nearest time (Listbox's
+`mfFocusItem`) and moves accessibility focus there (Popover's `mfInitialFocus`); its `timePicker` adapter is awaited like
+`datePicker`, one call at a time. The panels take their padding from the picker (`mfPanelStyle`). DateRangePicker's presets
+are `DateRangePreset` markers; two months need 584 points at size md, so the picker shows the second month only when it
+fits the window beside the presets, also above the size class medium. On a 360 point phone the panel holds one month under the
+presets, and the fields wrap when they do not fit, the button with the end field.
+
 ## Fields
 
 React Native has no `<label for>`. A label names a field through `aria-labelledby` (read by Android) pointing at the
@@ -331,7 +346,8 @@ The harness `test/harness.tsx` renders the component inside a scene (`testID="mf
 events with `jest.fn`, finds parts by `testID` (scene parts `mf-fixture.<name>`) including hidden elements, and reads
 states and style tokens from `mfStates` and `mfTokens`. A fixture part the component renders itself (a calendar day, a
 date segment) has no testID of its own: the fixture lists its accessible name in `names` (part → name), and the harness
-finds the element with a role and that name when no testID matches. Role, name and accessibility states come from the React Native
+finds the element with a role and that name when no testID matches; `{ name, within }` looks only inside that part (the two
+"day" segments of a DateRangePicker). Role, name and accessibility states come from the React Native
 Testing Library helpers (`getRole`, `computeAccessibleName`, `computeAria*`, `isHiddenFromAccessibility`).
 
 | Action | Translation |
@@ -366,6 +382,8 @@ so these scenarios count as passed for ☑ but are not verified. They are the ga
   provide it through `ForegroundContext`, Morphical Icon and Spinner read it; Text and Heading always set their own tone.
 - A width of `fill` maps to `alignSelf: 'stretch'`, which fills the cross axis. A part that must fill the main axis of
   a row (Divider lines) adds `flexGrow: 1` itself.
+- `flex: 1` sets the basis to 0, so such a child adds nothing to the width of a parent that hugs its content (a Listbox in a
+  Popover). Use `flexGrow: 1, flexShrink: 1` there, or give the parent a width (MonthPicker's grid).
 - Typing (`type`) belongs to the keyboard capability, so text entry scenarios are untestable here even though React
   Native Testing Library could type into a TextInput. Splitting text entry out of `keyboard` in
   `core/platforms/_capabilities.yaml` would change the other profiles too; it is an open point.

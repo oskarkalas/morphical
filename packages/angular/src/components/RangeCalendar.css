@@ -1,0 +1,60 @@
+/* @morphical-generated DTM-02 RangeCalendar 0.1.0 inputs:2396f818b3081d26 output:93bfa89e27240407 */
+/* Each heading is as wide as its grid, so it is centered over it: Previous and Next lie over the outer edges of the
+   headings. The range is one band: the soft background fills the corners between joined days, so only the ends of the range
+   and of a row stay round. */
+@layer mf-base {
+  .mf-RangeCalendar .mf-RangeCalendar__header {
+    position: relative;
+    gap: var(--mf-space-6);
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__heading {
+    flex: 1 1 0;
+    box-sizing: border-box;
+  }
+  .mf-RangeCalendar[data-size="sm"] .mf-RangeCalendar__heading {
+    padding-inline: var(--mf-size-control-sm-height);
+  }
+  .mf-RangeCalendar[data-size="md"] .mf-RangeCalendar__heading {
+    padding-inline: var(--mf-size-control-md-height);
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__previous,
+  .mf-RangeCalendar .mf-RangeCalendar__next {
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__previous {
+    inset-inline-start: 0;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__next {
+    inset-inline-end: 0;
+  }
+  .mf-RangeCalendar[data-size="sm"] .mf-RangeCalendar__header {
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-RangeCalendar[data-size="md"] .mf-RangeCalendar__header {
+    min-block-size: var(--mf-size-control-md-height);
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__grid {
+    isolation: isolate;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day {
+    position: relative;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day[data-state~="focusVisible"] {
+    z-index: 1;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day[data-joins]::before {
+    content: "";
+    position: absolute;
+    inset: 0 50%;
+    z-index: -1;
+    background-color: var(--mf-color-intent-primary-soft-bg);
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day[data-joins~="before"]::before {
+    inset-inline-start: 0;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day[data-joins~="after"]::before {
+    inset-inline-end: 0;
+  }
+}

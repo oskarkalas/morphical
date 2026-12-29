@@ -16,12 +16,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - `nullable: true` on a controllable prop and payload types with a trailing `?` (`string?`, `number?`, `integer?`, `key?`):
   a field can be controlled and empty, and an event can report that it was cleared. `async: true` on an adapter that opens
   system UI: the contract types a promise. Conventions in `docs/component-spec.md`.
-- Specs of six date and time components (E6), not implemented yet: RangeCalendar (DTM-02, one or two months, no range over
-  an unavailable day), TimeField (DTM-04, the clock of the locale, value always HH:mm), DateRangePicker (DTM-06, two date
-  fields, one calendar, presets from the app), TimePicker (DTM-07, a list of times or the system picker through the
-  adapter `timePicker`), DateTimePicker (DTM-08, a DatePicker and a TimePicker with one value without a time zone) and
-  MonthPicker (DTM-09, months or years). Convention for date, time and range values in `docs/component-spec.md`, abstract
-  icon `clock`.
+- Six date and time components on React, Angular, React Native and Figma, 153 in total (E6): RangeCalendar (DTM-02, one or
+  two months, no range over an unavailable day), TimeField (DTM-04, the clock of the locale, value always HH:mm),
+  DateRangePicker (DTM-06, two date fields, one calendar, presets from the app), TimePicker (DTM-07, a list of times or the
+  system picker through the adapter `timePicker`), DateTimePicker (DTM-08, a DatePicker and a TimePicker with one value
+  without a time zone) and MonthPicker (DTM-09, months or years). Convention for date, time and range values in
+  `docs/component-spec.md`, abstract icon `clock`, Figma library groups 29 and 30.
 - Eight components on React, Angular, React Native and Figma, 147 in total (E5): ChoiceCard (SEL-12, options drawn as
   cards, one or several), RangeSlider (SEL-14), Rating (SEL-15, whole stars as an input, halves read-only), ColorSwatch
   (SEL-19), HoverCard (OVL-03), ContextMenu (OVL-05, secondary press, long press or Shift+F10), BottomSheet (OVL-10, with
@@ -41,6 +41,15 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Fixed
 
+- Web generator: the style of a part inside a part in a portal started at the root and never matched. It now starts at the
+  portaled part, states and props are read from the part itself. The text "no results" of Combobox had no padding, size or
+  color because of it; its scenario now checks the style.
+- Calendar: a locale with another calendar (fa-IR) named Persian months over the Gregorian grid. Days always state whether
+  they are disabled on the web, and on Angular another prop change no longer turns the month back.
+- DateField: on React separators keep their spaces ("16. 12. 2026"), Hebrew dates are no longer reversed, digits follow the
+  locale, and a change that a controlled parent refuses goes back; on Angular Backspace in one segment keeps the others.
+- DatePicker: a form reset on React Native restores the default date, Tab past the edge closes the panel on Angular, and
+  React ignores an adapter result that is not a date.
 - React RadioGroup: `value: null` switched the group to uncontrolled instead of showing nothing checked.
 - Angular: the close button in Alert, Banner, Dialog, Drawer, ActionBar and AppShell had no hover look and no focus ring.
 - React Native Slider: a touch on the thumb was measured from the thumb instead of the track, handlers kept the callbacks of

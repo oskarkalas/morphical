@@ -41,7 +41,7 @@ anatomy:
     rationale: The legend names both dates together.
   fields:
     role: container
-    description: The two fields and the button in a row inside the fieldset's content; wraps when there is no room.
+    description: The two fields and the button in a row inside the fieldset's content; wraps when there is no room, in state stacked with space.stack.md between the lines.
   startField:
     parent: fields
     role: container
@@ -67,7 +67,7 @@ anatomy:
   panel:
     parent: popover
     role: container
-    description: Presets and the calendar, side by side from the window size class medium up, stacked below it.
+    description: Presets and the calendar, side by side from the window size class medium up when both fit, otherwise the presets above the calendar.
   presetList:
     parent: panel
     role: container
@@ -123,7 +123,7 @@ props:
     type: enum
     values: [one, two]
     default: two
-    description: Months in the popover, as in RangeCalendar; a narrow window shows one.
+    description: Months in the popover, as in RangeCalendar; one when the window has no room for the second.
   open:
     type: boolean
     controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
@@ -256,14 +256,14 @@ invariants:
   - id: complete-range-only
     rule: onChange reports two dates or an empty list, never one date.
   - id: pick-fills-and-closes
-    rule: The first press in the calendar keeps the panel open; the second fires onChange once, closes it and returns focus to the button.
+    rule: The first press in the calendar keeps the panel open; the second fires onChange once, closes it and returns focus to the button. The range that is already the value only closes the panel.
   - id: preset-fills-and-closes
     rule: Choosing a preset reports its dates once, closes the panel and returns focus to the button; the preset equal to the value is selected.
   - id: reversed-invalid
     rule: A typed end before the start is reported as typed and marks both fields invalid; the dates are never swapped.
     rationale: Swapping what someone has just typed hides the mistake.
   - id: escape-keeps-value
-    rule: Escape in the open panel closes it without changing the value and returns focus to the button.
+    rule: Escape in the open panel first drops a started range, wherever the focus is; then it closes the panel without changing the value and returns focus to the button.
   - id: constraints-shared
     rule: minValue, maxValue and unavailableDates apply to the calendar as they do to the fields.
   - id: disabled-inert
@@ -286,8 +286,10 @@ fixture:
     presetMonth: The preset "Whole month".
     startMonth: The month segment of the start field.
     startDay: The day segment of the start field.
+    startGroup: The box of the start field, the group named by its label.
     endMonth: The month segment of the end field.
     endDay: The day segment of the end field.
+    endGroup: The box of the end field, the group named by its label.
     endYear: The year segment of the end field.
     day5: Day December 5, 2026 in the calendar.
     day16: Day December 16, 2026 in the calendar.
@@ -298,7 +300,7 @@ platforms:
     implementation:
       - { library: react-aria, api: "useDateRangePicker (react-stately useDateRangePickerState) with DateField (DTM-03) and RangeCalendar (DTM-02)" }
   angular:
-    notes: Two date field parts, IconButton and Popover with the range calendar composed; one ControlValueAccessor with the pair.
+    notes: Two date field parts, IconButton and Popover with the range calendar composed; one model with the pair.
   react-native:
     notes: The popover with one month; presets above it.
   swiftui:
@@ -373,7 +375,7 @@ conformance:
       - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-20"] } }
 
   - id: cleared
-    title: A complete range that loses a date reports an empty list.
+    title: A complete range that loses a date reports an empty list and keeps the other one.
     covers: [complete-range-only]
     given: { label: Stay, defaultValue: ["2026-12-05", "2026-12-20"], locale: en-US }
     platforms: { exclude: [figma] }
@@ -382,6 +384,7 @@ conformance:
       - { do: focus, target: startDay }
       - { do: keyDown, key: Backspace }
       - { expect: event, name: onChange, times: 1, with: { value: [] } }
+      - { expect: attribute, target: endDay, name: valueNow, value: 20 }
 
   - id: preset
     title: A preset reports its dates and closes the panel.
@@ -411,6 +414,37 @@ conformance:
       - { do: keyDown, key: ArrowDown }
       - { expect: event, name: onChange, times: 2, with: { value: ["2026-12-16", "2026-12-15"] } }
       - { expect: state, name: outOfRange, active: true }
+      - { expect: attribute, target: startGroup, name: invalid, value: true }
+      - { expect: attribute, target: endGroup, name: invalid, value: true }
+
+  - id: booked-inside
+    title: A range over a date that cannot be selected marks both fields invalid.
+    covers: [constraints-shared]
+    given: { label: Stay, value: ["2026-12-16", "2026-12-20"], unavailableDates: ["2026-12-18"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, name: outOfRange, active: true }
+      - { expect: attribute, target: startGroup, name: invalid, value: true }
+      - { expect: attribute, target: endGroup, name: invalid, value: true }
+
+  - id: escape-started
+    title: Escape on a preset drops the started range first and closes the panel second.
+    covers: [escape-keeps-value]
+    given: { label: Stay, presets: presets, defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { do: press, target: day5 }
+      - { expect: attribute, target: day20, name: selected, value: false }
+      - { do: focus, target: presetWeek }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 1 }
+      - { expect: attribute, target: day20, name: selected, value: true }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { expect: event, name: onChange, times: 0 }
 
   - id: escape
     title: Escape closes the calendar and keeps the value.

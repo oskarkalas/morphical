@@ -1,0 +1,20 @@
+/* @morphical-generated DTM-04 TimeField 0.1.0 inputs:4dea71217f2562b7 output:873610d4a67672cf */
+/* Segments as in DateField: tabular digits, no native outline (the focused segment has its own background), no text
+   selection while stepping. */
+@layer mf-reset {
+  .mf-TimeField .mf-TimeField__field {
+    box-sizing: border-box;
+    cursor: text;
+  }
+  .mf-TimeField .mf-TimeField__segment {
+    padding-inline: 1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    outline: none;
+    caret-color: transparent;
+    user-select: none;
+  }
+  .mf-TimeField .mf-TimeField__segment[aria-disabled='true'] {
+    cursor: default;
+  }
+}

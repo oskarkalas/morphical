@@ -1,0 +1,10 @@
+/* @morphical-generated DTM-08 DateTimePicker 0.1.0 inputs:5b9a08dc9c4d145c output:6ab9cd7879d9b92d */
+/* The two pickers share the row as far as their fields fit, then they wrap. */
+@layer mf-base {
+  .mf-DateTimePicker .mf-DateTimePicker__datePart,
+  .mf-DateTimePicker .mf-DateTimePicker__timePart {
+    flex: 1 1 auto;
+    inline-size: auto;
+    min-inline-size: max-content;
+  }
+}

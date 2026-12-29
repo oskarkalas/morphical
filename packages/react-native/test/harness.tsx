@@ -133,10 +133,13 @@ export async function mount(
   // inside it. So among the matches an accessibility element (accessible, not a Text) wins, then an element with its own
   // label (a labelled list), then the first match in tree order.
   const byName = (part: string): TestInstance | null => {
-    const name = c.fixture?.names?.[part];
-    if (!name) return null;
+    const named = c.fixture?.names?.[part];
+    if (!named) return null;
+    const { name, within } = typeof named === 'string' ? { name: named, within: null } : named;
+    const scope = within ? screen.queryAllByTestId(`mf.${c.name}.${within}`, ALL)[0] : r.container;
+    if (!scope) return null;
     const norm = (s?: string) => (s ?? '').replace(/\s+/g, ' ').trim();
-    const matches = r.container.queryAll((e) => typeof e.type === 'string' && (e.props.role || e.props.accessibilityRole || e.props.accessible) && norm(computeAccessibleName(e)) === name);
+    const matches = scope.queryAll((e) => typeof e.type === 'string' && (e.props.role || e.props.accessibilityRole || e.props.accessible) && norm(computeAccessibleName(e)) === name);
     const labelled = (e: TestInstance) =>
       e.props['aria-label'] || e.props.accessibilityLabel || e.props['aria-labelledby'] || e.props.accessibilityLabelledBy;
     const rank = (e: TestInstance) => (e.props.accessible === true && e.type !== 'Text' ? 0 : labelled(e) ? 1 : 2);

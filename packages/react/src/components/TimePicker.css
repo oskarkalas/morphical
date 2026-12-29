@@ -1,0 +1,11 @@
+/* @morphical-generated DTM-07 TimePicker 0.1.0 inputs:77bde468e8c46483 output:7776c090a7408aa3 */
+/* The field frame fills the row beside the clock button. */
+@layer mf-base {
+  .mf-TimePicker > .mf-TimeField__field {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  .mf-TimePicker > .mf-TimePicker__button {
+    flex-shrink: 0;
+  }
+}

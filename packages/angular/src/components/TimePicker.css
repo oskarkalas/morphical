@@ -1,0 +1,8 @@
+/* @morphical-generated DTM-07 TimePicker 0.1.0 inputs:77bde468e8c46483 output:809e5c668f5ec468 */
+/* The root is the row of the field and the clock button: the field takes the remaining width. */
+@layer mf-base {
+  .mf-TimePicker > .mf-TimeField__field {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+}

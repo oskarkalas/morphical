@@ -102,7 +102,8 @@ on the third). A container without `align` is aligned `center`, so a column of t
 
 **Part tree (`parent`).** A part that does not sit directly in the root names its parent: `parent: content` (Alert title),
 `parent: trigger` (Select chevron). Without it, the parent is the root. `parent: none` means outside the root: an overlay trigger,
-a dialog scrim, a panel in a portal. The validator checks that the parent exists, the root has no parent and the tree has no cycle. React tests
+a dialog scrim, a panel in a portal. The visuals of a part inside such a panel may depend on props and states: on the web the component puts
+them on that part itself ([targets/react.md](targets/react.md)). The validator checks that the parent exists, the root has no parent and the tree has no cycle. React tests
 verify the nesting in the DOM after each scenario, Figma in the layers of each variant (`mfStructure`). Parts of a nested component
 (inside an instance or `composes`) are not listed.
 

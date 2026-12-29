@@ -1,0 +1,39 @@
+/* @morphical-generated DTM-09 MonthPicker 0.1.0 inputs:df37640f12564986 output:bc6a1f62ad2f8d54 */
+/* Four rows of three cells of the same width; the gap of the grid is between the cells of a row too. */
+@layer mf-reset {
+  .mf-MonthPicker .mf-MonthPicker__cell {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0 solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+  .mf-MonthPicker .mf-MonthPicker__cell[aria-disabled='true'] {
+    cursor: default;
+  }
+  .mf-MonthPicker[dir='rtl'] .mf-MonthPicker__previous svg,
+  .mf-MonthPicker[dir='rtl'] .mf-MonthPicker__next svg {
+    transform: scaleX(-1);
+  }
+}
+@layer mf-variants {
+  .mf-MonthPicker .mf-MonthPicker__grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mf-MonthPicker .mf-MonthPicker-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: inherit;
+  }
+}
+@layer mf-states {
+  /* Unavailable cells are not shown by color alone. */
+  .mf-MonthPicker .mf-MonthPicker__cell[data-state~='unavailable'] {
+    text-decoration-line: line-through;
+  }
+}

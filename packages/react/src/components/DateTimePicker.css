@@ -1,0 +1,11 @@
+/* @morphical-generated DTM-08 DateTimePicker 0.1.0 inputs:5b9a08dc9c4d145c output:99bed661cc321898 */
+/* The two pickers share the row and wrap when there is no room for a readable date and time with their buttons. The part
+   classes are on the rows of the field frames; the flex items are the FormFields around them. */
+@layer mf-base {
+  .mf-DateTimePicker__fields > .mf-DateField,
+  .mf-DateTimePicker__fields > .mf-TimeField {
+    flex: 1 1 calc(5 * var(--mf-size-control-md-height));
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+}

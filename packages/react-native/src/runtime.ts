@@ -280,9 +280,10 @@ export interface Fixture {
   adapters?: AdapterImplementations;
   /**
    * Fixture parts the component renders itself (calendar days, date segments), found by their accessible name: part →
-   * name. The harness looks a fixture target up by testID first, then by this name.
+   * name. The harness looks a fixture target up by testID first, then by this name. within: only inside that part, when
+   * two parts hold elements of the same name (the day segments of a range's two fields).
    */
-  names?: Record<string, string>;
+  names?: Record<string, string | { name: string; within: string }>;
 }
 
 // --- fields (label ↔ field) ------------------------------------------------------

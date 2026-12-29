@@ -1,0 +1,76 @@
+/* @morphical-generated DTM-02 RangeCalendar 0.1.0 inputs:2396f818b3081d26 output:d67c9a564e1e07ed */
+/* The grids are tables: no spacing between cells, days centered. Previous and Next mirror in right-to-left text. */
+@layer mf-reset {
+  .mf-RangeCalendar .mf-RangeCalendar__grid {
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__weekday {
+    padding: 0;
+    /* A range in the first week must not touch the names. */
+    padding-block-end: var(--mf-space-1);
+    text-align: center;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day {
+    box-sizing: border-box;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+    border: 0 solid transparent;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day[aria-disabled='true'] {
+    cursor: default;
+  }
+  .mf-RangeCalendar[dir='rtl'] .mf-RangeCalendar__previous svg,
+  .mf-RangeCalendar[dir='rtl'] .mf-RangeCalendar__next svg {
+    transform: scaleX(-1);
+  }
+}
+@layer mf-variants {
+  /* The heading fills the row; the buttons keep their size. */
+  .mf-RangeCalendar .mf-RangeCalendar__previous,
+  .mf-RangeCalendar .mf-RangeCalendar__next {
+    flex-shrink: 0;
+  }
+  /* Two headings, each centered over its grid: they share the width like the grids do, the buttons lie at the ends. */
+  .mf-RangeCalendar .mf-RangeCalendar__header[data-headings='2'] {
+    position: relative;
+    gap: var(--mf-space-6);
+  }
+  .mf-RangeCalendar[data-size='sm'] .mf-RangeCalendar__header {
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-RangeCalendar[data-size='md'] .mf-RangeCalendar__header {
+    min-block-size: var(--mf-size-control-md-height);
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__header[data-headings='2'] .mf-RangeCalendar__heading {
+    flex: 1 1 0;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__header[data-headings='2'] .mf-RangeCalendar__previous {
+    position: absolute;
+    inset-inline-start: 0;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__header[data-headings='2'] .mf-RangeCalendar__next {
+    position: absolute;
+    inset-inline-end: 0;
+  }
+}
+@layer mf-states {
+  /* The days of a range form one band within a week. */
+  .mf-RangeCalendar .mf-RangeCalendar__day[data-joined~='before'] {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .mf-RangeCalendar .mf-RangeCalendar__day[data-joined~='after'] {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  /* Unavailable days are not shown by color alone. */
+  .mf-RangeCalendar .mf-RangeCalendar__day[data-state~='unavailable'] {
+    text-decoration-line: line-through;
+  }
+}

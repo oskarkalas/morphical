@@ -142,7 +142,7 @@ props:
 
 events:
   onChange:
-    description: A range was completed; the payload is its two ISO dates, the start first.
+    description: A range other than the value was completed; the payload is its two ISO dates, the start first.
     payload: { value: value }
     suppressedWhen: { $state: [disabled, readOnly] }
     change: fixed
@@ -175,7 +175,7 @@ states:
   rangeEnd:
     from: DTM-02
     priority: 31
-    description: The day is the end of the range.
+    description: The day is the chosen end of the range; a previewed end is inRange.
   unavailable:
     from: DTM-02
     priority: 35
@@ -317,7 +317,7 @@ invariants:
   - id: named-days
     rule: Every visible month is a multi-selectable grid named by its heading; every day is named by its full date and every day of the range is selected.
   - id: two-presses
-    rule: The first press starts a range and fires nothing; the second completes it and fires onChange once with both dates.
+    rule: The first press starts a range and fires nothing; the second completes it and fires onChange once with both dates, unless the range is already the value.
   - id: start-first
     rule: The reported range has the earlier date first, whichever day was pressed first; the same day twice is a range of one day.
   - id: third-press-restarts
@@ -437,6 +437,19 @@ conformance:
       - { do: press, target: day16 }
       - { do: press, target: day16 }
       - { expect: event, name: onChange, times: 1, with: { value: ["2026-12-16", "2026-12-16"] } }
+
+  - id: same-range
+    title: Choosing the range that is already the value reports nothing.
+    covers: [two-presses]
+    given: { defaultValue: ["2026-12-16", "2026-12-20"], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: day16 }
+      - { expect: attribute, target: day20, name: selected, value: false }
+      - { do: press, target: day20 }
+      - { expect: attribute, target: day18, name: selected, value: true }
+      - { expect: event, name: onChange, times: 0 }
 
   - id: restart-and-escape
     title: A press after a complete range starts a new one, and Escape brings the old one back.

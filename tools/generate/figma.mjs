@@ -398,6 +398,9 @@ export const FIGMA_GROUPS = [
   // E5 components. Rating uses Icon/star and Icon/starFilled (icons.js), ContextMenu MenuItem (group 16), Lightbox Image (group 10).
   { file: '27-choices-ratings', section: 'Choices, ranges and ratings', ids: ['SEL-12', 'SEL-14', 'SEL-15', 'SEL-19'] },
   { file: '28-previews-sheets', section: 'Previews, sheets and lightbox', ids: ['OVL-03', 'OVL-05', 'OVL-10', 'OVL-11'] },
+  // E6 components. TimePicker uses Icon/clock (icons.js) and TimeField of group 29, both pickers DateField, DatePicker (group 18) and Option.
+  { file: '29-ranges-times', section: 'Ranges, times and months', ids: ['DTM-02', 'DTM-04', 'DTM-09'] },
+  { file: '30-range-time-pickers', section: 'Range and time pickers', ids: ['DTM-07', 'DTM-06', 'DTM-08'] },
 ];
 
 

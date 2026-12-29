@@ -184,6 +184,16 @@ function portaledPart(spec, part) {
   return deps.includes('BHV-03') || deps.includes('BHV-04') ? rootClass(s) : null;
 }
 
+// A part inside a part that is itself in a portal (DateRangePicker panel in its popover) is not a descendant of root either:
+// the class of the nearest portaled ancestor; null when the part is under root.
+function portalAncestor(spec, part) {
+  for (let p = spec.anatomy[part].parent, guard = 0; p && p !== 'root' && spec.anatomy[p] && guard < 20; guard++) {
+    if (spec.anatomy[p].parent === 'none' && portaledPart(spec, p)) return partClass(spec, p);
+    p = spec.anatomy[p].parent;
+  }
+  return null;
+}
+
 // A repeated part (repeat) or the nearest repeated ancestor of a part through anatomy.parent; null outside repeats.
 function repeatedItem(spec, part) {
   for (let p = part, guard = 0; p && p !== 'root' && guard < 20; guard++) {
@@ -216,6 +226,14 @@ function rulesFor(spec, partsStyle, baseSel, partSel = '') {
           rules.get(sel).push(...decls);
           continue;
         }
+        // Inside a portaled part the root is out of reach: the implementation puts the root's state and data attributes on the part itself.
+        const outside = !onItem && portalAncestor(spec, part);
+        if (outside) {
+          const sel = `.${outside} .${partClass(spec, part)}${baseSel}${Object.entries(attrs).map(([k, x]) => attrSel(k, x)).join('')}`;
+          if (!rules.has(sel)) rules.set(sel, []);
+          rules.get(sel).push(...decls);
+          continue;
+        }
         const rootSel = `.${rootClass(spec)}${onItem ? '' : baseSel}${Object.entries(attrs).map(([k, x]) => attrSel(k, x)).join('')}`;
         const sel = part === 'root' ? rootSel
           : !onItem ? `${rootSel} .${partClass(spec, part)}`
@@ -239,7 +257,7 @@ function layoutRules(spec) {
   for (const [part, a] of Object.entries(spec.anatomy ?? {})) {
     const style = base[part] ?? {};
     const isFlex = ['gap', 'direction', 'align', 'justify', 'wrap'].some((k) => k in style);
-    const sel = part === 'root' ? `.${rootClass(spec)}` : `.${rootClass(spec)} .${partClass(spec, part)}`;
+    const sel = part === 'root' ? `.${rootClass(spec)}` : `.${portalAncestor(spec, part) ?? rootClass(spec)} .${partClass(spec, part)}`;
     const decls = [];
     if (a.role === 'control' && part === 'root') {
       decls.push(['display', 'inline-flex'], ['align-items', 'center'], ['justify-content', 'center'], ['box-sizing', 'border-box']);

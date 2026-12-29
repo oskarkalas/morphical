@@ -1,22 +1,23 @@
-// @morphical-generated FRM-05 Fieldset 0.1.0 inputs:b419c4291799f61f output:1ad32f2def1c7add
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed } from '@angular/core';
-import { FieldsetContract, fieldsetSelector } from '../generated/Fieldset.contract';
+// @morphical-generated FRM-05 Fieldset 0.1.0 inputs:b419c4291799f61f output:04f2e43a76cc62ad
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { FieldsetContract, fieldsetClasses, fieldsetSelector, type FieldsetProps } from '../generated/Fieldset.contract';
 import { MfIconGlyph } from './Icon';
 import { MfAttrs } from '../runtime';
 import { fieldIds } from './FormField';
 
+/** Props of the fieldset part with their defaults filled in. */
+export type FieldsetPartProps = Required<Omit<FieldsetProps, 'children'>>;
+
 /**
- * Group of fields (FRM-05): a native fieldset named by its legend (group role). Its description is the group error, then
- * the helper text (aria-describedby in this order). The group carries no invalid or required state; the legend shows the
- * required indicator. The error is shown only with invalid and a message. The legend, error and helper text parts are the
- * markup of Label, ErrorMessage and HelperText (their selectors depend on the idiom). Never a focus stop.
+ * The fieldset markup as an internal building block with a fixed selector, so Fieldset and the components composed from it
+ * (DateRangePicker, DateTimePicker) draw the same part whatever the selector idiom; the content is projected.
  */
 @Component({
-  selector: fieldsetSelector,
+  selector: 'mf-fieldset-part',
   imports: [MfAttrs, MfIconGlyph],
   template: `
-    @let p = contract().props;
-    <fieldset [class]="contract().rootClass" [mfAttrs]="contract().rootAttributes" [attr.aria-describedby]="describedBy()">
+    @let p = props();
+    <fieldset [class]="partClass()" [mfAttrs]="partAttributes()" [attr.aria-describedby]="describedBy()">
       <legend [class]="'mf-Label ' + classes.legend" data-size="md" [attr.data-required]="p.required">{{ p.legend }}@if (p.required) {<span class="mf-Label__requiredIndicator" aria-hidden="true">*</span>}</legend>
       <div [class]="classes.content"><ng-content /></div>
       @if (showError()) {
@@ -43,14 +44,31 @@ import { fieldIds } from './FormField';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display: contents' },
 })
-export class Fieldset extends FieldsetContract {
+export class MfFieldsetPart {
+  readonly partClass = input.required<string>();
+  readonly partAttributes = input<Record<string, string | null | undefined>>({});
+  readonly props = input.required<FieldsetPartProps>();
+  protected readonly classes = fieldsetClasses;
   protected readonly ids = fieldIds('mf-fieldset');
-  protected readonly showError = computed(() => {
-    const p = this.contract().props;
-    return p.invalid && !!p.errorMessage;
-  });
-  protected readonly describedBy = computed(() => {
-    const p = this.contract().props;
-    return [this.showError() && this.ids.error, p.description && this.ids.description].filter(Boolean).join(' ') || null;
-  });
+  protected readonly showError = computed(() => this.props().invalid && !!this.props().errorMessage);
+  protected readonly describedBy = computed(() =>
+    [this.showError() && this.ids.error, this.props().description && this.ids.description].filter(Boolean).join(' ') || null,
+  );
 }
+
+/**
+ * Group of fields (FRM-05): a native fieldset named by its legend (group role). Its description is the group error, then
+ * the helper text (aria-describedby in this order). The group carries no invalid or required state; the legend shows the
+ * required indicator. The error is shown only with invalid and a message. The legend, error and helper text parts are the
+ * markup of Label, ErrorMessage and HelperText (their selectors depend on the idiom). Never a focus stop. The markup is
+ * `MfFieldsetPart`.
+ */
+@Component({
+  selector: fieldsetSelector,
+  imports: [MfFieldsetPart],
+  template: `<mf-fieldset-part [partClass]="contract().rootClass" [partAttributes]="contract().rootAttributes" [props]="contract().props"><ng-content /></mf-fieldset-part>`,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { style: 'display: contents' },
+})
+export class Fieldset extends FieldsetContract {}

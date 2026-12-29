@@ -187,14 +187,14 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
 | DTM-01 | Calendar | Month grid, day selection, keyboard navigation | BHV-07, BHV-14, ACT-02 | 1 | ☑ |
-| DTM-02 | RangeCalendar | Calendar with range selection (1–2 months) | DTM-01 | 2 | ◐ |
+| DTM-02 | RangeCalendar | Calendar with range selection (1–2 months) | DTM-01 | 2 | ☑ |
 | DTM-03 | DateField | Segmented date input (dd.mm.yyyy) | FRM-02, BHV-14 | 1 | ☑ |
-| DTM-04 | TimeField | Segmented time input | FRM-02, BHV-14 | 2 | ◐ |
+| DTM-04 | TimeField | Segmented time input | FRM-02, BHV-14 | 2 | ☑ |
 | DTM-05 | DatePicker | DateField + Calendar in a popover | DTM-01, DTM-03, OVL-01 | 1 | ☑ |
-| DTM-06 | DateRangePicker | Date range selection, presets (last 7 days…) | DTM-02, DTM-05 | 2 | ◐ |
-| DTM-07 | TimePicker | Time selection (list/wheels) | DTM-04, OVL-01, SEL-08 | 2 | ◐ |
-| DTM-08 | DateTimePicker | Combined date and time | DTM-05, DTM-07 | 2 | ◐ |
-| DTM-09 | MonthPicker / YearPicker | Month or year selection | DTM-01 | 2 | ◐ |
+| DTM-06 | DateRangePicker | Date range selection, presets (last 7 days…) | DTM-02, DTM-05 | 2 | ☑ |
+| DTM-07 | TimePicker | Time selection (list/wheels) | DTM-04, OVL-01, SEL-08 | 2 | ☑ |
+| DTM-08 | DateTimePicker | Combined date and time | DTM-05, DTM-07 | 2 | ☑ |
+| DTM-09 | MonthPicker / YearPicker | Month or year selection | DTM-01 | 2 | ☑ |
 | DTM-10 | DurationInput | Duration entry (h/m/s) | FRM-10 | 3 | ☐ |
 | DTM-11 | TimeZoneSelect | Time zone selection | SEL-09 | 3 | ☐ |
 | DTM-12 | Scheduler / EventCalendar | Day/week/month with events, DnD | DTM-01, BHV-16, OVL-01 | 3 | ☐ |

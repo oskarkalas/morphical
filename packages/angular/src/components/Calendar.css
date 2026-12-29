@@ -1,16 +1,15 @@
-/* @morphical-generated DTM-01 Calendar 0.2.0 inputs:7583d51e4cc066d9 output:b5faceebc20c1fb0 */
-/* Rows of seven cells; days and weekdays centered in control-sized cells; unavailable days struck through (not only color);
-   Previous and Next mirrored in right-to-left text. */
+/* @morphical-generated DTM-01 Calendar 0.2.0 inputs:7583d51e4cc066d9 output:4ce742f08303905b */
+/* The grid shared by Calendar, RangeCalendar and MonthPicker: rows of cells with their content centered; empty cells keep the
+   size of a day; unavailable cells struck through (not only color); Previous and Next mirrored in right-to-left text. */
 @layer mf-reset {
-  .mf-Calendar .mf-Calendar__grid {
+  .mf-CalendarGrid {
     display: flex;
     flex-direction: column;
   }
-  .mf-Calendar .mf-Calendar__row {
+  .mf-CalendarGrid__row {
     display: flex;
   }
-  .mf-Calendar .mf-Calendar__weekday,
-  .mf-Calendar .mf-Calendar__day {
+  .mf-CalendarGrid__cell {
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -22,30 +21,30 @@
     outline: none;
     user-select: none;
   }
-  .mf-Calendar .mf-Calendar__day {
+  .mf-CalendarGrid__cell[role="gridcell"] {
     cursor: pointer;
   }
-  .mf-Calendar .mf-Calendar__day[aria-disabled="true"],
-  .mf-Calendar[data-state~="readOnly"] .mf-Calendar__day {
+  .mf-CalendarGrid__cell[aria-disabled="true"],
+  .mf-CalendarGrid[aria-readonly="true"] .mf-CalendarGrid__cell {
     cursor: default;
   }
-  .mf-Calendar[data-size="sm"] .mf-Calendar__empty {
+  .mf-CalendarGrid__empty {
     flex-shrink: 0;
+  }
+  .mf-CalendarGrid__empty[data-size="sm"] {
     inline-size: var(--mf-size-control-sm-height);
     block-size: var(--mf-size-control-sm-height);
   }
-  .mf-Calendar[data-size="md"] .mf-Calendar__empty {
-    flex-shrink: 0;
+  .mf-CalendarGrid__empty[data-size="md"] {
     inline-size: var(--mf-size-control-md-height);
     block-size: var(--mf-size-control-md-height);
   }
 }
 @layer mf-base {
-  .mf-Calendar .mf-Calendar__day[data-state~="unavailable"] {
+  .mf-CalendarGrid__cell[data-state~="unavailable"] {
     text-decoration: line-through;
   }
-  .mf-Calendar .mf-Calendar__previous .mf-Icon:dir(rtl),
-  .mf-Calendar .mf-Calendar__next .mf-Icon:dir(rtl) {
+  .mf-CalendarGrid__nav .mf-Icon:dir(rtl) {
     scale: -1 1;
   }
 }

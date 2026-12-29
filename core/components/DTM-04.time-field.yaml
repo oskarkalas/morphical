@@ -197,11 +197,11 @@ a11y:
     indicator: "{focus.ring.default}"
   keyboard:
     - keys: [ArrowUp, ArrowDown]
-      action: Steps the focused segment, minutes by minuteStep, wrapping within its range; switches AM and PM. An empty segment starts at the current time's part.
+      action: Steps the focused segment, minutes by minuteStep, wrapping within its range; switches AM and PM. An empty segment starts at the current time's part, minutes rounded down to a multiple of minuteStep.
     - keys: [ArrowLeft, ArrowRight]
       action: Previous / next segment (in visual order, swapped in right-to-left text).
     - keys: ["digit"]
-      action: Types into the segment; when no further digit can fit, focus moves to the next segment.
+      action: Types into the segment; when no further digit can fit, focus moves to the next segment. A digit that another one may follow is reported when the segment is full or left.
     - keys: ["letter"]
       action: On AM/PM, the first letter of the locale's name chooses it (a, p).
     - keys: [Backspace]
@@ -364,7 +364,7 @@ conformance:
       - { expect: attribute, target: segMinute, name: valueNow, value: 7 }
 
   - id: cleared
-    title: Clearing AM/PM of a complete time reports null.
+    title: Clearing AM/PM of a complete time reports null and keeps the other segments.
     covers: [cleared-segment]
     given: { label: Start time, defaultValue: "14:05", locale: en-US }
     platforms: { exclude: [figma] }
@@ -374,6 +374,7 @@ conformance:
       - { do: keyDown, key: Backspace }
       - { expect: event, name: onChange, times: 1, with: { value: null } }
       - { expect: state, target: segPeriod, name: placeholder, active: true }
+      - { expect: attribute, target: segHour, name: valueNow, value: 2 }
 
   - id: out-of-range
     title: A time after maxValue marks the field invalid.

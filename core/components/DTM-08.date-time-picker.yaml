@@ -212,7 +212,7 @@ platforms:
   react:
     notes: DatePicker and TimePicker composed in a Fieldset; no own popover.
   angular:
-    notes: The date and time picker parts in a fieldset; one ControlValueAccessor with the moment.
+    notes: The date and time picker parts in a fieldset; one model with the moment.
   react-native:
     notes: Each part uses its own adapter (datePicker, timePicker) when the project provides it.
   swiftui:
@@ -256,7 +256,7 @@ conformance:
       - { expect: event, name: onChange, times: 1, with: { value: "2026-12-16T14:30" } }
 
   - id: cleared
-    title: Clearing the hour of a complete moment reports null.
+    title: Clearing the hour of a complete moment reports null and keeps the date.
     covers: [complete-moment-only]
     given: { label: Meeting starts, defaultValue: "2026-12-16T09:30", locale: en-US, hourCycle: h23 }
     platforms: { exclude: [figma] }
@@ -265,6 +265,7 @@ conformance:
       - { do: focus, target: segHour }
       - { do: keyDown, key: Backspace }
       - { expect: event, name: onChange, times: 1, with: { value: null } }
+      - { expect: attribute, target: segDay, name: valueNow, value: 16 }
 
   - id: pick-date
     title: Choosing another day keeps the time.
@@ -298,6 +299,17 @@ conformance:
       - { do: press, target: timeButton }
       - { expect: present, target: time0800, value: false }
       - { expect: present, target: time0900, value: true }
+
+  - id: limit-last-day
+    title: On the day of maxValue the list ends at its time.
+    covers: [limits-by-day]
+    given: { label: Meeting starts, defaultValue: "2026-12-16T14:30", maxValue: "2026-12-16T15:00", locale: en-US, hourCycle: h23 }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets use the system time picker. }
+    steps:
+      - { do: render }
+      - { do: press, target: timeButton }
+      - { expect: present, target: time0900, value: true }
+      - { expect: present, target: time1530, value: false }
 
   - id: limit-other-day
     title: On a later day the time is free.

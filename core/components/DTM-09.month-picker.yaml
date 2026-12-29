@@ -102,11 +102,11 @@ props:
   previousLabel:
     type: string
     default: null
-    description: Accessible name of Previous. Without it the localized "Previous year" or "Previous years".
+    description: Accessible name of Previous (localized by the app). Without it "Previous year", or "Previous years" for years.
   nextLabel:
     type: string
     default: null
-    description: Accessible name of Next. Without it the localized "Next year" or "Next years".
+    description: Accessible name of Next (localized by the app). Without it "Next year", or "Next years" for years.
   locale:
     type: string
     default: null
@@ -377,13 +377,14 @@ conformance:
 
   - id: page-buttons
     title: Next turns the year without changing the value.
-    covers: [page-buttons]
+    covers: [page-buttons, page-announced]
     given: { defaultValue: "2026-12", locale: en-US }
     platforms: { exclude: [figma] }
     steps:
       - { do: render }
       - { do: press, target: next }
       - { expect: accessibleName, target: heading, value: "2027" }
+      - { expect: announced, text: "2027", politeness: polite }
       - { expect: present, target: dec2027, value: true }
       - { expect: event, name: onChange, times: 0 }
 

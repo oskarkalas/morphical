@@ -40,6 +40,8 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `26-tags-edits.js` | FRM-16, SEL-07, FRM-18, FRM-23 |
 | `27-choices-ratings.js` | SEL-12, SEL-14, SEL-15, SEL-19 |
 | `28-previews-sheets.js` | OVL-03, OVL-05, OVL-10, OVL-11 |
+| `29-ranges-times.js` | DTM-02, DTM-04, DTM-09 |
+| `30-range-time-pickers.js` | DTM-07, DTM-06, DTM-08 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -56,7 +58,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox, Ranges, times and months, Range and time pickers) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -111,6 +113,10 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   (`MF.theme`) on the root with `setExplicitVariableModeForCollection`; its tokens stay the ordinary ones.
   An instance override keeps the stored light color and Figma draws that one: the builder stores the resolved dark color
   in the paint (the arrows).
+- **A field nested in a fieldset:** DateRangePicker and DateTimePicker compose DateField, DatePicker and TimePicker and have
+  their own error and helper text, so the builder hides the nested ones in every instance.
+- **A part present only with a list prop** (`presentWhen: { presets: { not: null } }`): the preview has no list, so the
+  builder passes `presence: true` to draw it.
 - **Swapping an icon drops its recolor:** setting an INSTANCE_SWAP property of a composed instance (Button's
   `trailingIcon`), even to the icon it already shows, resets the icon's color to the icon component's own. Only turn on
   an icon that is already the default (MenuButton's chevronDown); a swapped icon needs its color set again.

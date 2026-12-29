@@ -402,6 +402,7 @@ conformance:
       - { do: type, text: zz }
       - { expect: state, name: empty, active: true }
       - { expect: present, target: empty, value: true }
+      - { expect: style, target: empty, property: paddingY, value: "{space.2}" }
 
   - id: filter-none
     title: With filter none the items are shown as given.

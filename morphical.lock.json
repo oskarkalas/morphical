@@ -464,7 +464,7 @@
       "id": "DTM-01",
       "version": "0.2.0",
       "inputs": "7583d51e4cc066d9",
-      "output": "b5faceebc20c1fb0",
+      "output": "4ce742f08303905b",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -473,7 +473,7 @@
       "id": "DTM-01",
       "version": "0.2.0",
       "inputs": "7583d51e4cc066d9",
-      "output": "1d5b2a511dcc1028",
+      "output": "038db2d0281e9b13",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -571,8 +571,8 @@
     "packages/angular/src/components/Combobox.css": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "6f6676ad363ad894",
+      "inputs": "5147874c9fa7065f",
+      "output": "3753cd35adb94e3f",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -580,8 +580,8 @@
     "packages/angular/src/components/Combobox.ts": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "4e5061eb25305c77",
+      "inputs": "5147874c9fa7065f",
+      "output": "4f70c45fb60b4470",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -653,7 +653,7 @@
       "id": "DTM-03",
       "version": "0.2.0",
       "inputs": "e53314f58dba0e5d",
-      "output": "326f3651581fa587",
+      "output": "03b52e48e46c7f77",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -662,7 +662,7 @@
       "id": "DTM-03",
       "version": "0.2.0",
       "inputs": "e53314f58dba0e5d",
-      "output": "d7b9ea9950c5a7d0",
+      "output": "97b5f8f1d5c53b51",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -680,7 +680,43 @@
       "id": "DTM-05",
       "version": "0.2.0",
       "inputs": "a918ee6b54954627",
-      "output": "50d386833f48e7c2",
+      "output": "1519431231710b3e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/DateRangePicker.css": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "82357cdbf174258e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/DateRangePicker.ts": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "16d5b59dc8ef9cc4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/DateTimePicker.css": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "6ab9cd7879d9b92d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/DateTimePicker.ts": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "cacffb68116c46b9",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -834,18 +870,18 @@
       "version": "0.1.0",
       "inputs": "b419c4291799f61f",
       "output": "0abd7aa8f8b431e7",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Fieldset.ts": {
       "id": "FRM-05",
       "version": "0.1.0",
       "inputs": "b419c4291799f61f",
-      "output": "1ad32f2def1c7add",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "output": "04f2e43a76cc62ad",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Figure.css": {
       "id": "MED-10",
@@ -1043,16 +1079,16 @@
       "output": "6e6e8c010cc1079b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Icon.ts": {
       "id": "PRI-15",
       "version": "0.3.0",
       "inputs": "47ba15022b3da8fe",
-      "output": "31f043dbcb57cb26",
+      "output": "aed1406e11e9aad7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/IconButton.ts": {
       "id": "ACT-02",
@@ -1248,18 +1284,18 @@
       "version": "0.3.0",
       "inputs": "fa58e45f4a899bfd",
       "output": "538fdcd957f2861b",
-      "model": "claude-opus-5-5",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/Listbox.ts": {
       "id": "SEL-08",
       "version": "0.3.0",
       "inputs": "fa58e45f4a899bfd",
-      "output": "5873cc28b00552fa",
-      "model": "claude-opus-5-5",
+      "output": "72ef8e1fce3da664",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/LoadingOverlay.css": {
       "id": "FBK-10",
@@ -1377,6 +1413,24 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/MonthPicker.css": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "91ed3eb61d1726aa",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/MonthPicker.ts": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "a491520411176a14",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/components/MultiSelect.css": {
       "id": "SEL-07",
@@ -1653,6 +1707,24 @@
       "version": "0.2.0",
       "inputs": "be59b2f10642a795",
       "output": "a7316a772e079fdd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/RangeCalendar.css": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "93bfa89e27240407",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/RangeCalendar.ts": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "4c8a217dc1c2d3db",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -2278,6 +2350,33 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/TimeField.ts": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "a0cfc4d63d60a337",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/TimePicker.css": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "809e5c668f5ec468",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/components/TimePicker.ts": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "0cc850c764bf84fe",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/angular/src/components/Toast.css": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -2632,8 +2731,8 @@
     "packages/angular/src/fixtures/Combobox.fixture.ts": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "1f8c7d374704da19",
+      "inputs": "5147874c9fa7065f",
+      "output": "e65651befca45403",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -2687,7 +2786,7 @@
       "id": "DTM-03",
       "version": "0.2.0",
       "inputs": "e53314f58dba0e5d",
-      "output": "020e2d44104dd8b8",
+      "output": "6ba3e68f033a946f",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -2697,6 +2796,24 @@
       "version": "0.2.0",
       "inputs": "a918ee6b54954627",
       "output": "10ce1f75d8199da4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/fixtures/DateRangePicker.fixture.ts": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "b0148c2818c9d4bb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/fixtures/DateTimePicker.fixture.ts": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "f97aa751ba4aa49c",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -2787,9 +2904,9 @@
       "version": "0.1.0",
       "inputs": "b419c4291799f61f",
       "output": "9d4a350cf8dcf854",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/Figure.fixture.ts": {
       "id": "MED-10",
@@ -2897,7 +3014,7 @@
       "output": "ff71b1ee83b8580a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/IconButton.fixture.ts": {
       "id": "ACT-02",
@@ -3012,9 +3129,9 @@
       "version": "0.3.0",
       "inputs": "fa58e45f4a899bfd",
       "output": "f43e96e41e724c6c",
-      "model": "claude-opus-5-5",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/LoadingOverlay.fixture.ts": {
       "id": "FBK-10",
@@ -3078,6 +3195,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-17"
+    },
+    "packages/angular/src/fixtures/MonthPicker.fixture.ts": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "b436989bf86b8965",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/MultiSelect.fixture.ts": {
       "id": "SEL-07",
@@ -3210,6 +3336,15 @@
       "version": "0.2.0",
       "inputs": "be59b2f10642a795",
       "output": "47d4ac4a9c373ee6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/fixtures/RangeCalendar.fixture.ts": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "0dc882e1bca37858",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -3483,6 +3618,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/TimeField.fixture.ts": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "d4cf2f0acd152661",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/angular/src/fixtures/TimePicker.fixture.ts": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "ddcc272d6c44de28",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/angular/src/fixtures/Toast.fixture.ts": {
       "id": "FBK-03",
@@ -4405,8 +4558,8 @@
     "packages/figma/components/Combobox.js": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "c377446e384fd55c",
+      "inputs": "5147874c9fa7065f",
+      "output": "353237dba81a7cd6",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -4461,6 +4614,24 @@
       "version": "0.2.0",
       "inputs": "a918ee6b54954627",
       "output": "7713379605c8ae9f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/figma/components/DateRangePicker.js": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "0f95c127f6457564",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/figma/components/DateTimePicker.js": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "0db8abaa956297ee",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -4816,6 +4987,15 @@
       "via": "figma-builders",
       "stamped": "2026-12-21"
     },
+    "packages/figma/components/MonthPicker.js": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "6c31099bd058a164",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/figma/components/MultiSelect.js": {
       "id": "SEL-07",
       "version": "0.1.0",
@@ -4947,6 +5127,15 @@
       "version": "0.2.0",
       "inputs": "be59b2f10642a795",
       "output": "140f54e9a8509b9c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/figma/components/RangeCalendar.js": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "ee3a534d28afe31b",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -5211,6 +5400,24 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/TimeField.js": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "b4488bd6694fddf0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/figma/components/TimePicker.js": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "d3d11dbf1e9cc3c2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/figma/components/Toast.js": {
       "id": "FBK-03",
@@ -5594,7 +5801,7 @@
       "id": "DTM-01",
       "version": "0.2.0",
       "inputs": "7583d51e4cc066d9",
-      "output": "f44fb69d10132c21",
+      "output": "4b3187f88beb7f10",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -5656,8 +5863,8 @@
     "packages/react-native/src/components/Combobox.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "7584e46075b3bbe6",
+      "inputs": "5147874c9fa7065f",
+      "output": "c15948c27a9e0a6a",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -5711,7 +5918,7 @@
       "id": "DTM-03",
       "version": "0.2.0",
       "inputs": "e53314f58dba0e5d",
-      "output": "de0119f7aad87f72",
+      "output": "934d34652a346a95",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -5720,7 +5927,25 @@
       "id": "DTM-05",
       "version": "0.2.0",
       "inputs": "a918ee6b54954627",
-      "output": "89f951e20dc600d4",
+      "output": "2f3f2c5159e2ebbe",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/components/DateRangePicker.tsx": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "b67785aa80dea1aa",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/components/DateTimePicker.tsx": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "4411489a8239d594",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -5957,7 +6182,7 @@
       "output": "06b6db93c4063034",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/IconButton.tsx": {
       "id": "ACT-02",
@@ -6080,10 +6305,10 @@
       "id": "SEL-08",
       "version": "0.3.0",
       "inputs": "fa58e45f4a899bfd",
-      "output": "f126d80b24c3ca74",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react-native",
-      "stamped": "2026-12-17"
+      "output": "5247cafe6995afa4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/LoadingOverlay.tsx": {
       "id": "FBK-10",
@@ -6156,6 +6381,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-react-native",
       "stamped": "2026-12-21"
+    },
+    "packages/react-native/src/components/MonthPicker.tsx": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "0ea5704c53424e01",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/MultiSelect.tsx": {
       "id": "SEL-07",
@@ -6278,10 +6512,10 @@
       "id": "OVL-01",
       "version": "0.2.0",
       "inputs": "babec56e8e933cf7",
-      "output": "d8cf99b6a08654f4",
+      "output": "486a94a159161926",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/components/Pressable.tsx": {
       "id": "PRI-12",
@@ -6315,6 +6549,15 @@
       "version": "0.2.0",
       "inputs": "be59b2f10642a795",
       "output": "25219eda4d4e2eee",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/components/RangeCalendar.tsx": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "ab6df9c1127e5fd1",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -6661,6 +6904,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/components/TimeField.tsx": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "b8cc6db09c271cf6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/components/TimePicker.tsx": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "6d2597c3a9710048",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/components/Toast.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -6943,8 +7204,8 @@
     "packages/react-native/src/fixtures/Combobox.fixture.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "d46850f631af2c0b",
+      "inputs": "5147874c9fa7065f",
+      "output": "0f18cf61f1c460a9",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -7008,6 +7269,24 @@
       "version": "0.2.0",
       "inputs": "a918ee6b54954627",
       "output": "951b3cdac3ac0aa9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/fixtures/DateRangePicker.fixture.tsx": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "79744ea34dc42d3b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/fixtures/DateTimePicker.fixture.tsx": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "77c91363b03fd382",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -7208,7 +7487,7 @@
       "output": "c3625cf021fda0bf",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/IconButton.fixture.tsx": {
       "id": "ACT-02",
@@ -7323,9 +7602,9 @@
       "version": "0.3.0",
       "inputs": "fa58e45f4a899bfd",
       "output": "84eff5ecbaf3ea9c",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react-native",
-      "stamped": "2026-12-17"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/LoadingOverlay.fixture.tsx": {
       "id": "FBK-10",
@@ -7389,6 +7668,15 @@
       "model": "claude-opus-5-5",
       "via": null,
       "stamped": "2026-12-17"
+    },
+    "packages/react-native/src/fixtures/MonthPicker.fixture.tsx": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "de51b3242bd673f8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/MultiSelect.fixture.tsx": {
       "id": "SEL-07",
@@ -7505,7 +7793,7 @@
       "output": "dfec845edefdf9a0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-29"
     },
     "packages/react-native/src/fixtures/Pressable.fixture.tsx": {
       "id": "PRI-12",
@@ -7521,6 +7809,15 @@
       "version": "0.2.0",
       "inputs": "be59b2f10642a795",
       "output": "4f77c038c3e00d13",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/fixtures/RangeCalendar.fixture.tsx": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "77ed4920e2fa57f9",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -7786,6 +8083,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/fixtures/TimeField.fixture.tsx": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "43713028d5828562",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/fixtures/TimePicker.fixture.tsx": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "259e6b920876621e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react-native/src/fixtures/Toast.fixture.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -7885,6 +8200,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react/src/behaviors/calendarDate.ts": {
+      "id": "BHV-14",
+      "version": "0.1.0",
+      "inputs": "5e7bae67ed773180",
+      "output": "a1344a7bff5e3829",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/behaviors/clipboard.ts": {
       "id": "BHV-22",
       "version": "0.2.0",
@@ -7903,6 +8227,15 @@
       "via": "morphical-angular",
       "stamped": "2026-12-15"
     },
+    "packages/react/src/behaviors/composedValue.ts": {
+      "id": "BHV-02",
+      "version": "0.2.0",
+      "inputs": "1ad25a0d9d9083ce",
+      "output": "c7886c118688d982",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/behaviors/controllableState.ts": {
       "id": "BHV-02",
       "version": "0.2.0",
@@ -7910,7 +8243,7 @@
       "output": "c684b97bed6c6389",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/behaviors/dismissableLayer.ts": {
       "id": "BHV-05",
@@ -7964,7 +8297,7 @@
       "output": "8c9d3b0e18a7e0be",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-29"
     },
     "packages/react/src/behaviors/infiniteLoading.ts": {
       "id": "BHV-21",
@@ -8366,7 +8699,16 @@
       "id": "DTM-01",
       "version": "0.2.0",
       "inputs": "7583d51e4cc066d9",
-      "output": "6e076450946507ff",
+      "output": "0786160134c1bc58",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/calendarParts.tsx": {
+      "id": "DTM-01",
+      "version": "0.2.0",
+      "inputs": "7583d51e4cc066d9",
+      "output": "7e247110f8e79188",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -8464,8 +8806,8 @@
     "packages/react/src/components/Combobox.css": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "211d33c25c1ddb60",
+      "inputs": "5147874c9fa7065f",
+      "output": "ec9184c005f0ee49",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -8473,8 +8815,8 @@
     "packages/react/src/components/Combobox.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "7794e73e26ab102a",
+      "inputs": "5147874c9fa7065f",
+      "output": "49d98fcabacc2dec",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -8573,7 +8915,7 @@
       "id": "DTM-03",
       "version": "0.2.0",
       "inputs": "e53314f58dba0e5d",
-      "output": "4d796e5df3d5b7ba",
+      "output": "26db4955d1850deb",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -8591,7 +8933,43 @@
       "id": "DTM-05",
       "version": "0.2.0",
       "inputs": "a918ee6b54954627",
-      "output": "376a716f87ce4644",
+      "output": "a6c39a1b8c328294",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/DateRangePicker.css": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "7102cf46d0eb54c4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/DateRangePicker.tsx": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "6bb51c3fc27b5964",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/DateTimePicker.css": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "99bed661cc321898",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/DateTimePicker.tsx": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "51e0856a722f69ef",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -9307,6 +9685,24 @@
       "via": "morphical-react",
       "stamped": "2026-12-21"
     },
+    "packages/react/src/components/MonthPicker.css": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "bc6a1f62ad2f8d54",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/MonthPicker.tsx": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "c5f0ec93c463a586",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/components/MultiSelect.css": {
       "id": "SEL-07",
       "version": "0.1.0",
@@ -9505,6 +9901,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/components/pickerPopover.tsx": {
+      "id": "DTM-05",
+      "version": "0.2.0",
+      "inputs": "a918ee6b54954627",
+      "output": "9445793f030e88f4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/components/PinInput.css": {
       "id": "FRM-12",
       "version": "0.1.0",
@@ -9600,6 +10005,24 @@
       "version": "0.2.0",
       "inputs": "be59b2f10642a795",
       "output": "62ea1fd1068289be",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/RangeCalendar.css": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "d67c9a564e1e07ed",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/RangeCalendar.tsx": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "21ae036a946f7693",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -9738,6 +10161,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/components/segmentedField.tsx": {
+      "id": "DTM-03",
+      "version": "0.2.0",
+      "inputs": "e53314f58dba0e5d",
+      "output": "d4f40ba6b70f272b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/components/Select.css": {
       "id": "SEL-05",
@@ -10216,6 +10648,42 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/TimeField.css": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "873610d4a67672cf",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/TimeField.tsx": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "cd798d2c4a71de05",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/TimePicker.css": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "7776c090a7408aa3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/TimePicker.tsx": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "e3417c75a27ecc36",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/components/Toast.css": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -10570,8 +11038,8 @@
     "packages/react/src/fixtures/Combobox.fixture.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "de2f92f30f8f7e49",
-      "output": "1e7dd4efe3eeae20",
+      "inputs": "5147874c9fa7065f",
+      "output": "f9e8c175460e8fc6",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -10635,6 +11103,24 @@
       "version": "0.2.0",
       "inputs": "a918ee6b54954627",
       "output": "e0e468dcd1597b15",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/fixtures/DateRangePicker.fixture.tsx": {
+      "id": "DTM-06",
+      "version": "0.1.0",
+      "inputs": "675aaeb9beef3e20",
+      "output": "4a9280ce446c7ea8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/fixtures/DateTimePicker.fixture.tsx": {
+      "id": "DTM-08",
+      "version": "0.1.0",
+      "inputs": "5b9a08dc9c4d145c",
+      "output": "c55398cf580fe860",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -11017,6 +11503,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/fixtures/MonthPicker.fixture.tsx": {
+      "id": "DTM-09",
+      "version": "0.1.0",
+      "inputs": "df37640f12564986",
+      "output": "296c78f32cbaf925",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
     "packages/react/src/fixtures/MultiSelect.fixture.tsx": {
       "id": "SEL-07",
       "version": "0.1.0",
@@ -11148,6 +11643,15 @@
       "version": "0.2.0",
       "inputs": "be59b2f10642a795",
       "output": "451931140de6e308",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/fixtures/RangeCalendar.fixture.tsx": {
+      "id": "DTM-02",
+      "version": "0.1.0",
+      "inputs": "2396f818b3081d26",
+      "output": "2304f5ab031c2883",
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
@@ -11421,6 +11925,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/TimeField.fixture.tsx": {
+      "id": "DTM-04",
+      "version": "0.1.0",
+      "inputs": "4dea71217f2562b7",
+      "output": "9f328e368ac56908",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
+    },
+    "packages/react/src/fixtures/TimePicker.fixture.tsx": {
+      "id": "DTM-07",
+      "version": "0.1.0",
+      "inputs": "77bde468e8c46483",
+      "output": "398313fbdab75dd3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-29"
     },
     "packages/react/src/fixtures/Toast.fixture.tsx": {
       "id": "FBK-03",
@@ -12154,6 +12676,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "c0dd02d"
+    "morphical": "706d5f1"
   }
 }
