@@ -1,0 +1,24 @@
+/* @morphical-generated LAY-05 MasterDetail 0.1.0 inputs:b65369eef107855a output:54e47157441e9566 */
+/* The bar with the back button stays above the scrolled detail; the content is as high as it needs, at least the pane. The panes
+   take focus only from the program, so they draw no ring. */
+@layer mf-base {
+  .mf-MasterDetail .mf-MasterDetail__listPane,
+  .mf-MasterDetail .mf-MasterDetail__detailPane {
+    outline: none;
+  }
+  .mf-MasterDetail .mf-MasterDetail__detailHeader {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--mf-layer-raised);
+    flex-shrink: 0;
+  }
+  .mf-MasterDetail .mf-MasterDetail__detailContent,
+  .mf-MasterDetail .mf-MasterDetail__placeholder {
+    flex: 1 0 auto;
+    min-inline-size: 0;
+  }
+  .mf-MasterDetail .mf-MasterDetail__placeholder {
+    display: grid;
+    align-content: center;
+  }
+}

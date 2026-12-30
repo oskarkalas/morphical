@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 170 components (34 MVP, phase 1 and phase 2 up to session E8), 704 scenarios full, 67 partial, 15 N/A and 394 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 173 components (34 MVP, phase 1 and phase 2 up to session E9), 723 scenarios full, 69 partial, 15 N/A and 418 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -275,7 +275,7 @@ once the finger moves past `gesture.slop`, which cancels the press, so a drag ne
 handle (SplitView: the next preset; SortableList: pick up, then a press on another row) plus `accessibilityActions`
 (`increment`, `decrement`, `activate`; Move up, Move down). Hardware keys are not ported; Android's back button cancels a
 picked up row. SplitView (LAY-04) sizes the first pane by `flexBasis` in percent; the panes only clip, scrolling content
-brings its own ScrollArea. SortableList (DAT-21) and VirtualList (DAT-20) reuse ItemList's row: `ItemListRow` with
+brings its own ScrollArea (MasterDetail's panes scroll by themselves, E9). SortableList (DAT-21) and VirtualList (DAT-20) reuse ItemList's row: `ItemListRow` with
 `ItemListRowExtra` (report, style, end slot, wrapper) and `mfRow` on ItemList are internal extension points, not public
 API. VirtualList is a FlatList that is the scrolling region itself; its cells go through `renderScrollComponent` into a
 View with the `list` role, so the footer stays outside the list. InfiniteLoading (BHV-21) works from the measured distance
@@ -371,6 +371,28 @@ hint (`levelLabel`) and the actions are named by `expandLabel` and `collapseLabe
 plus the time passed. Markers: `AvatarGroupItem`, `FeedItem`, `TimelineItem`, `TreeItem`. Internal props for composition:
 Text and Heading `mfStyle`, RelativeTime `mfStyle`, Avatar `mfRing`, Surface `mfSemantics` and `mfStyle`, Table `mfTable`.
 
+**E9.** Records. ItemList's `currentKey` is announced as selected (the profile). MasterDetail (LAY-05) is one SplitView, which shows a
+single pane through the internal `mfPane`: the other one stays mounted with `display: 'none'`. The size class comes from the
+width of the view, from the window until the first layout. Its panes are ScrollViews. A VirtualList or a virtualized DataGrid in a
+pane claims the scrolling (`ScrollHostContext` in `behaviors/virtualization.ts`), and the pane then only gives it its height; an
+app's own FlatList in a pane has to call `useOwnScroll()`, otherwise it renders every row, and React Native's warning about nested
+lists is silent there. `display: 'none'` measures as zero, so both scroll positions are put back when the pane returns
+(`useKeptOffset`). A View around content cannot take the screen reader's focus without hiding that content on iOS; opening
+therefore moves it to a hidden element with the detail's name at the start of the pane. Back returns to the element of the list
+used last (captured focus, click or touch). FilterBar (DAT-24) uses the markers `FilterBarToggle`, `FilterBarSelect` and
+`FilterBarOption`. DataGrid (DAT-16) uses `DataGridColumn`, `DataGridRow` and `DataGridCell`: a horizontal ScrollView holds the header row
+above a vertical ScrollView or FlatList, and the header and the cells get the same widths in points (`columnShares`,
+`columnWidth`). A pinned column is not a second list: the selection and first cells of each row move against the scroll by a
+native-driven `translateX`, like React Native's sticky headers, so heights and reading order stay those of the row; the settled shift
+goes into the shadow tree, because Pressability measures presses there. In a right-to-left layout the offset starts at its maximum. The
+opacity of a disabled row goes to the content of its cells, so pinned cells stay opaque. Rows and headers are pressable but no
+accessibility elements (they would hide their content on iOS): the checkbox, or in single mode the cell of the mark, selects; with
+`rowAction` the first cell is the button that opens the row, so it should hold text only. Arrows, Space and the single tab stop are
+not ported; every enabled control is a focus stop. Rows are memoized: keep the `children` of a large grid in a `useMemo`. Internal
+props: Checkbox, InputGroup and SearchInput `mfHideLabel`; Checkbox, FilterChip and MenuButton `mfRef`; `useResizable` takes a known
+`extent` and returns `handleProps`; `useSelection` has `toggleAll` and `coverage`. The resize, focus, claim and right-to-left flows
+were checked once by a throwaway test that called the layout, focus and responder handlers, and still need a device check.
+
 ## Fields
 
 React Native has no `<label for>`. A label names a field through `aria-labelledby` (read by Android) pointing at the
@@ -384,7 +406,7 @@ marks them N/A, FormField still sets `aria-invalid` and `aria-required`.
 
 The harness `test/harness.tsx` renders the component inside a scene (`testID="mf-scene"`, fixture `Scene`), records
 events with `jest.fn`, finds parts by `testID` (scene parts `mf-fixture.<name>`) including hidden elements, and reads
-states and style tokens from `mfStates` and `mfTokens`. A fixture part the component renders itself (a calendar day, a
+states and style tokens from `mfStates` and `mfTokens`. A repeated part means its first item in tree order. A fixture part the component renders itself (a calendar day, a
 date segment) has no testID of its own: the fixture lists its accessible name in `names` (part → name), and the harness
 finds the element with a role and that name when no testID matches; `{ name, within }` looks only inside that part (the two
 "day" segments of a DateRangePicker). Role, name and accessibility states come from the React Native

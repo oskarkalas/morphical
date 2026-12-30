@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-02 AvatarGroup 0.1.0 inputs:d5b9c10beba57457 output:299696e043be0b42 */
+/* @morphical-generated DAT-02 AvatarGroup 0.1.0 inputs:d6b2981c26040a9b output:f10ca279b457d342 */
 /* The row never wraps and its avatars never shrink: OverflowDetection (BHV-20) counts how many fit. Each covers the end of
    the previous one by the token overlap. A part inside a component's layout-transparent host is one level deeper. */
 @layer mf-reset {

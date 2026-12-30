@@ -1,0 +1,176 @@
+/* @morphical-generated DAT-16 DataGrid 0.1.0 inputs:63352f3b711dee45 output:918bf83be7c51f3c */
+/* The rows are CSS grids with the same tracks, so the cells stay under their headers also when the rows are placed absolutely.
+   The scroller is a size container: 100cqi is its width without the scrollbar. Pinned cells and the header are sticky and
+   take the opaque background of their row; what is dimmed in a disabled row is the content of its cells, never the row. */
+@layer mf-reset {
+  .mf-DataGrid :is(.mf-DataGrid__grid, thead, tbody) {
+    display: block;
+    border-spacing: 0;
+  }
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectAllCell, .mf-DataGrid__selectCell, .mf-DataGrid__cell) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    text-align: start;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-DataGrid {
+    position: relative;
+    max-block-size: 100%;
+    min-inline-size: 0;
+    overflow: clip;
+    --mf-DataGrid-inset: var(--mf-space-inset-md);
+    --mf-DataGrid-box: var(--mf-size-icon-md);
+    --mf-DataGrid-select: calc(2 * var(--mf-DataGrid-inset) + var(--mf-DataGrid-box));
+    --mf-DataGrid-basis: 100cqi;
+  }
+  .mf-DataGrid[data-size="sm"] {
+    --mf-DataGrid-inset: var(--mf-space-inset-sm);
+    --mf-DataGrid-box: var(--mf-size-icon-sm);
+  }
+  .mf-DataGrid[data-selection-mode="single"],
+  .mf-DataGrid[data-selection-mode="multiple"] {
+    --mf-DataGrid-basis: calc(100cqi - var(--mf-DataGrid-select));
+  }
+  .mf-DataGrid[data-virtualized] {
+    block-size: 100%;
+  }
+  .mf-DataGrid .mf-DataGrid__scroller {
+    container-type: inline-size;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+  }
+  .mf-DataGrid .mf-DataGrid__basis {
+    inline-size: var(--mf-DataGrid-basis);
+  }
+  .mf-DataGrid .mf-DataGrid__grid {
+    inline-size: max-content;
+    min-inline-size: 100%;
+  }
+  .mf-DataGrid :is(.mf-DataGrid__headerRow, .mf-DataGrid__row) {
+    display: grid;
+    grid-template-columns: var(--mf-DataGrid-columns);
+    inline-size: max-content;
+    min-inline-size: 100%;
+  }
+  .mf-DataGrid thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+  .mf-DataGrid .mf-DataGrid__headerRow {
+    background-color: var(--mf-color-bg-subtle);
+  }
+  .mf-DataGrid .mf-DataGrid__row[data-pressable] {
+    cursor: pointer;
+  }
+  .mf-DataGrid[data-virtualized] tbody {
+    position: relative;
+  }
+  .mf-DataGrid[data-virtualized] .mf-DataGrid__row {
+    position: absolute;
+    inset-inline-start: 0;
+  }
+  .mf-DataGrid .mf-DataGrid__columnHeader {
+    display: flex;
+    position: relative;
+  }
+  /* A header wraps between words; a word longer than its column ends with an ellipsis (its name stays whole). */
+  .mf-DataGrid .mf-DataGrid__headerLabel {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mf-DataGrid .mf-DataGrid__columnHeader[data-sortable] {
+    cursor: pointer;
+    user-select: none;
+  }
+  .mf-DataGrid .mf-DataGrid__columnHeader[data-align="end"] {
+    justify-content: flex-end;
+  }
+  .mf-DataGrid .mf-DataGrid__cell[data-align="end"] {
+    text-align: end;
+  }
+  .mf-DataGrid :is(.mf-DataGrid__selectAllCell, .mf-DataGrid__selectCell) {
+    display: flex;
+    align-items: center;
+  }
+  .mf-DataGrid .mf-DataGrid__cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-wrap: anywhere;
+  }
+  .mf-DataGrid [data-pinned] {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+  }
+  .mf-DataGrid[data-selection-mode="single"] :is(.mf-DataGrid__columnHeader, .mf-DataGrid__cell)[data-pinned],
+  .mf-DataGrid[data-selection-mode="multiple"] :is(.mf-DataGrid__columnHeader, .mf-DataGrid__cell)[data-pinned] {
+    inset-inline-start: var(--mf-DataGrid-select);
+  }
+  .mf-DataGrid .mf-DataGrid__row > [data-pinned] {
+    background-color: inherit;
+  }
+  /* Scrolling to a cell leaves it clear of the header and of the pinned column. */
+  .mf-DataGrid .mf-DataGrid__row > * {
+    scroll-margin-block-start: var(--mf-DataGrid-header, 0px);
+  }
+  .mf-DataGrid tr > :not([data-pinned]) {
+    scroll-margin-inline-start: var(--mf-DataGrid-pinned);
+  }
+  .mf-DataGrid .mf-DataGrid__resizeHandle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    block-size: auto;
+    cursor: col-resize;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-DataGrid .mf-DataGrid__resizeHandle::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--mf-size-target-min);
+  }
+  .mf-DataGrid .mf-DataGrid__loadingBar {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 3;
+  }
+  .mf-DataGrid .mf-DataGrid__emptyArea {
+    display: flex;
+    position: sticky;
+    inset-inline-start: 0;
+    inline-size: 100cqi;
+  }
+}
+@layer mf-states {
+  /* The ring is inside the cell: outside it the neighbours and the edge of the scroller would cut it. */
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectCell, .mf-DataGrid__cell)[data-state~="focusVisible"],
+  .mf-DataGrid[data-state~="focusVisible"] .mf-DataGrid__selectAllCell {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+  /* The handle leaves room for the ring of its header. */
+  .mf-DataGrid .mf-DataGrid__columnHeader[data-state~="focusVisible"] .mf-DataGrid__resizeHandle {
+    inset-block: var(--mf-focus-ring-default-width);
+    inset-inline-end: var(--mf-focus-ring-default-width);
+  }
+  .mf-DataGrid .mf-DataGrid__resizeHandle:focus-visible {
+    background-color: var(--mf-focus-ring-default-color);
+  }
+  .mf-DataGrid .mf-DataGrid__row[data-state~="disabled"] {
+    opacity: 1;
+  }
+  .mf-DataGrid .mf-DataGrid__row[data-state~="disabled"] .mf-DataGrid__cellContent {
+    opacity: var(--mf-opacity-disabled);
+  }
+}

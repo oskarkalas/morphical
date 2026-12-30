@@ -175,7 +175,7 @@ invariants:
   - id: named-group
     rule: The bar is a group named by label and its controls follow in the order search, filters, clear, results.
   - id: one-list
-    rule: Every change of a filter fires onSelectionChange once with all active keys in the order of the bar.
+    rule: Every change of a filter fires onSelectionChange once with all active keys in the order of the bar. Keys that belong to no filter are ignored and left out.
   - id: value-in-label
     rule: A filter with options shows its choice in its label, one option by name and more by count.
     rationale: People must see why rows are missing without opening anything.
@@ -223,7 +223,9 @@ platforms:
     element: div
     notes: The filters are data elements (FilterBarToggle, FilterBarSelect with FilterBarOption), as the items of Menu.
   angular:
-    notes: The filters are an input array, because closed options are not rendered.
+    notes: >
+      The filters are templates with fixed selectors (ng-template mfFilterToggle, ng-template mfFilterSelect); the options of a filter are an
+      input array, because closed options are not rendered.
   react-native:
     notes: A View with role group that wraps; the options open as in MenuButton.
   swiftui:
@@ -328,6 +330,18 @@ conformance:
       - { do: focus, target: clear }
       - { do: press, target: clear }
       - { expect: focused, target: toggleOverdue }
+
+  - id: clear-focus-search
+    title: With a search field focus moves to it, so typing goes on at once.
+    covers: [clear-all]
+    given: { label: Filter invoices, filters: invoiceFilters, searchLabel: Search invoices, defaultSelectedKeys: [open] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: clear }
+      - { do: press, target: clear }
+      - { do: type, text: a }
+      - { expect: event, name: onSearchChange, times: 1, with: { value: a } }
 
   - id: clear-absent
     title: Without an active filter there is nothing to clear.

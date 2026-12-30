@@ -1,4 +1,4 @@
-/* @morphical-generated LAY-04 SplitView 0.1.0 inputs:26d211b6fc8abb13 output:ce865f2a39c443c3 */
+/* @morphical-generated LAY-04 SplitView 0.1.0 inputs:26d211b6fc8abb13 output:63271c0abe0912a1 */
 /* The share of the panes, their own scrolling, and the handle's pressable area reaching over them (size.target.min). */
 @layer mf-base {
   .mf-SplitView .mf-SplitView__startPane,
@@ -44,6 +44,15 @@
   }
 }
 @layer mf-states {
+  .mf-SplitView[data-pane] > .mf-SplitView__handle,
+  .mf-SplitView[data-pane="start"] > .mf-SplitView__endPane,
+  .mf-SplitView[data-pane="end"] > .mf-SplitView__startPane {
+    display: none;
+  }
+  .mf-SplitView[data-pane] > .mf-SplitView__startPane,
+  .mf-SplitView[data-pane] > .mf-SplitView__endPane {
+    flex: 1 1 100%;
+  }
   .mf-SplitView[data-state~="disabled"] .mf-SplitView__handle {
     cursor: default;
   }

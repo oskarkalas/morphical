@@ -1,0 +1,8 @@
+/* @morphical-generated DAT-24 FilterBar 0.1.0 inputs:8f60597ccbe2f268 output:592993c41e1ddf07 */
+/* The search field takes the width of its input instead of a line of its own. */
+@layer mf-base {
+  .mf-FilterBar .mf-FilterBar__search {
+    flex: 0 1 auto;
+    inline-size: auto;
+  }
+}

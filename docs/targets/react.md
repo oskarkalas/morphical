@@ -410,6 +410,29 @@ the logic. It is LLM output with a header and hash.
     element, so it stays pressable. `levelLabel`, `expandLabel` and `collapseLabel` are accepted and not used, the web has
     attributes for both.
   - Feed keeps one clock: an item added later gets the feed's current time as its `now`, not the original one.
+- **Working with records (E9):** items are data elements: `DataGridColumn`, `DataGridRow` with `DataGridCell`, `FilterBarToggle`,
+  `FilterBarSelect` with `FilterBarOption`.
+  - DataGrid layout: a native table with `table-layout: fixed`. A `col` element has `max(N * one percent, minWidth)`, where one percent
+    comes from `100cqi` of the scroller (a size container, so a grid in a shrink-to-fit parent collapses) without the selection column: `max()` with real
+    percentages is ignored on `col`. What the columns leave free takes a pseudo cell (`::after` of the rows), so resizing one
+    never moves the others. The generated CSS makes a header an `inline-flex`, which is no table cell any more; `DataGrid.css` returns `table-cell`
+    and the flex layout is on an inner element.
+  - DataGrid backgrounds: cells inherit the opaque background of their row. A disabled row fades its content
+    (`mf-DataGrid__content`), not the row, otherwise a pinned cell would show the cells under it. Focus rings are drawn inside the cells.
+  - DataGrid focus: `gridCells.ts` gives the app's controls in the cells `tabindex` -1 until their cell is entered and watches the table
+    with a MutationObserver, because the app renders them when it likes. `scroll-margin` keeps a focused cell clear of the header and
+    the pinned columns, also when the browser scrolls to it. A removed element sends no blur, so a layout effect knows that focus was lost and
+    puts it in the nearest row, also after a row was deleted from its own menu. Rows are memoized; keep `children` stable (`useMemo`) in an app with many rows.
+  - Virtual rows of a table cannot use padding or absolute items: `useVirtualization` also returns `start`, `end` and `length`, from which DataGrid
+    makes gap rows, and takes `keep`, a key that is always in the tree (the tab stop, or a row about to get focus). A region with `display: none`
+    keeps its window of items.
+  - Shared parts: `useSelection` has `add` and `setAll` (which leaves keys that are not shown), `useResizable` takes `length`, Checkbox `labelHidden` and
+    `excludeFromTabOrder`, SearchInput `labelHidden` and `inputRef`, MenuButton `buttonRef` and `extraStates`, SplitView `pane`, `rootProps`,
+    `startPaneProps` and `endPaneProps`.
+  - MasterDetail: a SplitView with `pane` `start` or `end` in a narrow container. The scroll positions of the pane and of every scroller inside it are
+    recorded in the capture phase and put back when it is shown. `useMediaQuery` measures its container in a layout effect and returns `measured`;
+    before that no focus moves. When the list never had focus (an address that opens the detail), back goes to its current item, otherwise to its first tab stop.
+  - FilterBar: selected keys that belong to no filter in the bar are ignored and left out of the next change.
 - **Hotkeys (BHV-15, `src/behaviors/hotkeys.ts`):** `useHotkeys(options, host)` listens on the host (region) or the document
   (global) in the bubble phase, so the innermost instance wins. A global shortcut is blocked while the topmost
   `aria-modal` element does not contain the host. `formatHotkey` and `hotkeyCaps` give the displayed keys.

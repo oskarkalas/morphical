@@ -298,7 +298,7 @@ rules:
   # Narrowest column of a DataGrid (DAT-16): below it the grid scrolls sideways. Independent of density.
   - type: dimension
     set:
-      size.dataGrid.column.minWidth: { fn: grid, units: 24 }
+      size.dataGrid.column.minWidth: { fn: grid, units: 30 }
 
   # Diameter of a floating action button (FAB, ACT-08), also the height of the extended one. Independent of density.
   - type: dimension

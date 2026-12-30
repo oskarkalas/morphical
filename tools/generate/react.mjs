@@ -410,7 +410,7 @@ export function stepCode(spec, st, platform = PLATFORM()) {
       case 'secondaryPress': return `await h.secondaryPress(${T});`;
       case 'focus': return `await h.focus(${T});`;
       case 'blur': return `await h.blur();`;
-      case 'tab': return `await h.tab(${st.shift ? 'true' : ''});`;
+      case 'tab': return `await h.tab(${st.modifiers?.includes('shift') ? 'true' : ''});`;
       case 'keyDown': return `await h.key(${JSON.stringify(st.key)}${st.modifiers?.length ? `, ${JSON.stringify(st.modifiers)}` : ''});`;
       case 'type': return `await h.type(${JSON.stringify(st.text)});`;
       case 'paste': return `await h.paste(${T}, ${JSON.stringify(st.text)});`;

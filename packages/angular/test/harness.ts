@@ -151,6 +151,8 @@ export async function mount(
   const appRef = TestBed.inject(ApplicationRef);
   const environmentInjector = TestBed.inject(EnvironmentInjector);
   const views: EmbeddedViewRef<unknown>[] = [];
+  /** The nodes projected as children, replaced by setProps. */
+  let childNodes: Node[] = [];
 
   // Fixture: its parts register themselves (MfPart), the component under test goes where the fixture has <ng-content />.
   const parts: FixtureParts = new Map();
@@ -212,7 +214,7 @@ export async function mount(
   const create = async () => {
     created = true;
     const projectableNodes = selectors.map((s) => {
-      if (s === '*') return 'children' in given ? content(given.children) : [];
+      if (s === '*') return (childNodes = 'children' in given ? content(given.children) : []);
       const k = Object.keys(c.slots ?? {}).find((x) => c.slots![x] === s);
       return k && projected(k) && k in given ? content(given[k]) : [];
     });
@@ -498,9 +500,22 @@ export async function mount(
       else await stable();
     },
     async setProps(next: Record<string, unknown>) {
-      // Projected content is fixed at creation in Angular; a scenario that changes children needs a new mount.
-      for (const k of Object.keys(next)) if (projected(k)) throw new Error(`setProps cannot change ${k} (projected content) in the Angular harness.`);
+      for (const k of Object.keys(next)) if (projected(k) && k !== 'children') throw new Error(`setProps cannot change ${k} (projected content) in the Angular harness.`);
       setInputs(next);
+      // The app's own template replaces the projected children where they are (as @if and @for do). Only for a component that
+      // leaves them where they were projected, such as templates (DataGrid): for moved nodes there is no such place.
+      if (projected('children') && 'children' in next) {
+        const place = childNodes[0]?.parentNode;
+        if (!place) throw new Error('setProps cannot change children: there are none in the document to replace.');
+        const old = childNodes;
+        const fresh = content(next.children);
+        const created = views.pop();
+        for (const n of fresh) place.insertBefore(n, old[0]);
+        views.splice(0).forEach((v) => v.destroy());
+        if (created) views.push(created);
+        old.forEach((n) => n.parentNode?.removeChild(n));
+        childNodes = fresh;
+      }
       await stable();
     },
     async resize(width: 'narrow' | 'medium' | 'wide') {

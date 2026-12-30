@@ -1,4 +1,4 @@
-/* @morphical-generated LAY-04 SplitView 0.1.0 inputs:26d211b6fc8abb13 output:aee8c5d4f8dc805a */
+/* @morphical-generated LAY-04 SplitView 0.1.0 inputs:26d211b6fc8abb13 output:f4db32793a996ce3 */
 /* The share of the first pane comes from --mf-SplitView-size; the handle's pressable area reaches over the panes. */
 @layer mf-base {
   .mf-SplitView > .mf-SplitView__startPane,
@@ -29,6 +29,16 @@
   .mf-SplitView__handle > .mf-SplitView__grip { flex: none; }
 }
 @layer mf-variants {
+  /* A single pane: the other one keeps its size (that of the view), so its scroll positions survive. */
+  .mf-SplitView[data-only] { position: relative; }
+  .mf-SplitView[data-only] > .mf-SplitView__startPane,
+  .mf-SplitView[data-only] > .mf-SplitView__endPane { flex: 1 1 100%; }
+  .mf-SplitView[data-only="end"] > .mf-SplitView__startPane,
+  .mf-SplitView[data-only="start"] > .mf-SplitView__endPane {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
   .mf-SplitView[data-orientation="vertical"] > .mf-SplitView__handle { cursor: row-resize; }
   .mf-SplitView[data-orientation="vertical"] > .mf-SplitView__handle::before {
     inset-inline: 0;

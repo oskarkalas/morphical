@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(170 components after session E8, 1184 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(173 components after session E9, 1229 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -139,7 +139,8 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
 - **Icon, ErrorMessage:** the icon drawing is the internal `svg[mfIconGlyph]` component in `Icon.ts` (the vendored lucide icons of `core/icons/lucide.json` are inlined as path, circle, line, rect, polyline, polygon and ellipse elements, so the package needs no icon library); ErrorMessage draws its icon part with it instead of the `Icon` component, whose selector depends on the idiom.
 - **Spacer, Text:** their own CSS (`flex` for Spacer, truncation for Text) is the same file content as on React.
 - **Media query (BHV-23, `src/behaviors/mediaQuery.ts`):** reads the breakpoint token custom properties and `matchMedia`; compact until
-  measured. Used by Show.
+  measured. Used by Show. `containerSizeClass(element)` gives the size class of an element's own width (MasterDetail), null
+  before the first measurement, so the first layout can be told from a change.
 - **Groups (D4):** BHV-01 interactions gained the `hostDisabled` and `hostKeys` signals (group items add the group's disabled state and
   keys). `MfCloseButtonPart` gained the `icon` and `pressed` inputs (reused for remove, password toggle and clear); Icon has `eye` and
   `eyeOff`. Group items use fixed selectors like Tabs: `[mfGroupCheckbox]`, `[mfRadio]`, `[mfToggleItem]`, `[mfSegment]`. InputGroup's
@@ -587,6 +588,31 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   `li[mfTimelineItem]` (the content is the description). Feed hands its items an offset of its clock, so an item added later
   starts at the right time. The line of Timeline reaches over the space above the next marker (`data-next`).
 - **Stat (DAT-09), UserCard (COM-08):** the value is projected; the chart (`mfChart`) and the actions (`mfActions`) are named content.
+- **Parts of controls (E9):** `mf-checkbox-part` (`labelHidden`, `tabStop`), `mf-filter-chip-part`, `mf-search-input-part` (`state`,
+  `labelHidden`), `mf-menu-button-part` (items projected) and `mf-split-view-part` hold the markup and behavior; the value stays with
+  their user. They exist because the names of the outputs of a controllable value depend on the stack idiom, so `mfCompose` cannot
+  be used for these components. `only` of `mf-split-view-part` shows a single pane; the other one stays laid out with
+  `visibility: hidden`, because `display: none` would lose the scroll position of a scroller inside it.
+- **MasterDetail (LAY-05):** `mf-split-view-part` with the named contents `list`, `detail` and `placeholder`. The pane that had focus
+  is remembered from `focusin`, because an element that gets hidden or removed has already lost focus when the effect runs.
+- **FilterBar (DAT-24):** the filters are data templates in the named content `filters`:
+  `<ng-template mfFilterToggle="overdue" label="Overdue" />` and
+  `<ng-template mfFilterSelect="status" label="Status" selectionMode="multiple" [options]="states" />`. An array input `filters` is not
+  possible, the contract already has that name as content.
+- **DataGrid (DAT-16):**
+  - Columns are `ng-template[mfDataGridColumn]` (data only), rows `ng-template[mfDataGridRow]` with `td[mfDataGridCell]` cells, the
+    same with and without `virtualized`. The cells find their row through the injector of the template outlet.
+  - The rows are CSS grids with the same tracks (`--mf-DataGrid-columns`), not a table layout, because virtual rows are
+    absolutely placed. A width is a share of `100cqi` of the scroller. The initial shares are settled once per set of columns,
+    so a stored width coming back from the app does not move the other columns.
+  - Focus is a place (row key, index, column key) in the grid. A row reads only whether the place is in it, so moving focus
+    renders two rows, not all. A row that is not in the tree is scrolled to and focused after it renders.
+  - Controls in cells get `tabindex="-1"` until focus is inside the cell. One `MutationObserver` over the body handles what the app
+    adds later.
+  - Pinned cells inherit the background of the row, so a disabled row must not be transparent: the opacity is on the content of its cells.
+  - `hostKeys` of `MfInteractions` can be `'none'` (rows and headers: the grid handles the keys itself). A press on a control in a cell is
+    recognized in the capture phase and is not a press of the row.
+  - `selection().replace(keys)` of `behaviors/collection.ts` sets the whole selection (select all, extending by a row).
 - **Checkbox (SEL-01):** `checked` is an interaction state from ControllableState, merged with the pointer states into
   `interaction` by an `effect`.
 
@@ -616,8 +642,9 @@ only mounting differs:
   value, which the harness wraps into the spec payload (`<name>Models`).
 - A component without the wildcard `ng-content` but with an input `items` (AvatarGroup, TreeView) gets `children` as data from the
   static `values` of the fixture class.
-- `setProps` = `setInput` + change detection. Projected content cannot be replaced after creation: a scenario that changes
-  `children` (or projected named content) with `setProps` fails with an error (none does today).
+- `setProps` = `setInput` + change detection. New `children` replace the projected nodes in the place where they are, as `@if` and
+  `@for` in an app do. This works only for content the component leaves where it was projected, such as templates
+  (DataGrid). Projected named content cannot be replaced, `setProps` then fails with an error.
 - `unmountComponent` (the `unmount` step of a scenario) destroys the component under test and its projected content
   views, the fixture stays; `unmount` then cleans up the rest.
 - A scenario with steps before `render` (resize, focus on a scene element) mounts with `{ deferred: true }`: the scene and

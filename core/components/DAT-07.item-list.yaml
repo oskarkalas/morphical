@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DAT-07
 name: ItemList
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: List of rows with a leading slot, a title, a description and a trailing slot; rows can be pressable or links.
@@ -12,7 +12,8 @@ description: >
   title, optionally a description, a leading element (Icon, Avatar), a trailing element (meta text, a Badge, an
   IconButton), an address and a disabled flag. A static list only shows the rows. An interactive list makes every
   row pressable: the row is one button, or a link when the item has an address, named by its title, and a press
-  anywhere on the row activates it; trailing controls are separate tab stops and never activate the row. Selecting
+  anywhere on the row activates it; trailing controls are separate tab stops and never activate the row. Next to the detail
+  of an item (MasterDetail, LAY-05) currentKey marks the open one. Selecting
   rows is a DataGrid (DAT-16, phase 2) or a Listbox (SEL-08); a bulleted text list is List (TYP-09).
 rationale: >
   Row lists are everywhere and easy to get wrong: a whole row wrapped in a button swallows its inner actions, or a
@@ -96,6 +97,12 @@ props:
     description: Rows are pressable (a button, or a link when the item has href).
     change: fixed
     rationale: Static and interactive rows are different accessibility contracts.
+  currentKey:
+    type: string
+    default: null
+    description: Key of the item that is open next to the list, set by the app. Only in an interactive list.
+    change: fixed
+    rationale: It says where the user is, it is not a selection; a press reports onAction as always.
   dividers:
     type: boolean
     default: false
@@ -125,6 +132,10 @@ states:
   pressed:
     from: PRI-12
     priority: 20
+  current:
+    from: DAT-07
+    priority: 30
+    description: The item's key is currentKey in an interactive list.
   disabled:
     from: DAT-07
     priority: 40
@@ -166,6 +177,11 @@ visual:
     focusVisible:
       item:
         focusRing: "{focus.ring.default}"
+    current:
+      item:
+        background: "{color.intent.primary.soft.bg}"
+      itemTitle:
+        foreground: "{color.intent.primary.soft.fg}"
     disabled:
       item:
         opacity: "{opacity.disabled}"
@@ -185,6 +201,10 @@ a11y:
     - keys: [Space]
       action: Activates a button row.
   attributes:
+    - name: current
+      value: true
+      target: action
+      when: { $state: current }
     - name: disabled
       value: true
       target: action
@@ -207,6 +227,8 @@ invariants:
     rationale: Nested interactive elements inside a row action are unreachable for screen readers.
   - id: static-rows
     rule: A static list has no row actions and fires nothing.
+  - id: current-row
+    rule: In an interactive list the row with currentKey is exposed as current and has the soft primary background; a press does not change it.
   - id: disabled-row
     rule: A disabled row is exposed as disabled, is skipped by Tab and fires nothing.
 
@@ -224,6 +246,7 @@ fixture:
     items: The four items.
     itemInbox: Row Inbox.
     actionInbox: The action of row Inbox (in an interactive list).
+    itemDrafts: Row Drafts.
     actionDrafts: The action of row Drafts.
     moreDrafts: The trailing IconButton “More” of row Drafts.
     actionArchive: The action of row Archive, disabled.
@@ -245,8 +268,8 @@ platforms:
       - { library: Compose Material 3, api: "ListItem(headlineContent, supportingContent, leadingContent, trailingContent) with Modifier.clickable" }
   figma:
     componentSetName: ListItem
-    stateAxis: [hover, pressed, focusVisible, disabled]
-    unsupportedProps: [children, label, interactive]
+    stateAxis: [hover, pressed, focusVisible, current, disabled]
+    unsupportedProps: [children, label, interactive, currentKey]
     notes: A ListItem component by size and state with leading and trailing slots; ItemList is a composed column.
 
 conformance:
@@ -317,6 +340,21 @@ conformance:
       - { do: press, target: actionArchive }
       - { expect: event, name: onAction, times: 0 }
       - { expect: attribute, target: actionArchive, name: disabled, value: true }
+
+  - id: current
+    title: The row with currentKey is exposed as current until the app changes it.
+    covers: [current-row]
+    given: { children: items, interactive: true, currentKey: inbox }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: actionInbox, name: current, value: true }
+      - { expect: style, target: itemInbox, property: background, value: "{color.intent.primary.soft.bg}" }
+      - { do: press, target: itemInbox }
+      - { do: press, target: itemDrafts }
+      - { expect: event, name: onAction, times: 2, with: { key: drafts } }
+      - { expect: attribute, target: actionInbox, name: current, value: true }
+      - { expect: attribute, target: actionDrafts, name: current, value: false }
 
   - id: static
     title: A static list fires nothing on press.

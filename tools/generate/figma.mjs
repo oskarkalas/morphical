@@ -407,6 +407,8 @@ export const FIGMA_GROUPS = [
   // E8 components. Prose instances List (group 9), Stat Sparkline (group 21), the others Avatar (group 10), Button and CopyButton.
   { file: '33-prose-code-stats', section: 'Prose, code and metrics', ids: ['TYP-12', 'DAT-17', 'DAT-09'] },
   { file: '34-people-activity', section: 'People, activity and trees', ids: ['DAT-02', 'COM-08', 'DAT-10', 'DAT-11', 'DAT-12'] },
+  // E9 components. DataGrid instances Checkbox, IconButton and Pagination, FilterBar SearchInput, FilterChip and MenuButton, MasterDetail ListItem and BackButton.
+  { file: '35-records', section: 'Records', ids: ['DAT-16', 'DAT-24', 'LAY-05'] },
 ];
 
 

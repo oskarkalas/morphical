@@ -176,7 +176,7 @@ invariants:
     rule: Below breakpoint opening the detail moves focus to its region (not when it is open on the first render); side by side focus stays in the list.
     rationale: On a phone the list with the focus has just disappeared; on a desktop people go on through the list with the arrows.
   - id: back
-    rule: The back button reports onDetailOpenChange with false and, once the list is shown, focus returns to the element that had it before the detail opened.
+    rule: The back button reports onDetailOpenChange with false and, once the list is shown, focus returns to the element that had it before the detail opened, or without one (the detail was open from the start) to the list's current row, otherwise its first control.
   - id: panes-stay-mounted
     rule: Hiding the list or crossing the breakpoint never removes the list from the tree, so its scroll position and state stay.
   - id: focus-after-resize
@@ -214,7 +214,8 @@ platforms:
     notes: list, detail and placeholder follow the namedContent idiom.
   react-native:
     notes: >
-      The hidden pane has display none and is out of the accessibility tree. The Android back button closes the detail while only it is shown.
+      The hidden pane has display none and is out of the accessibility tree. The rows of the list are not known to it, so without an
+      earlier focus back moves the screen reader to the list pane. The Android back button closes the detail while only it is shown.
   swiftui:
     implementation:
       - { library: SwiftUI, api: "NavigationSplitView with preferredCompactColumn" }
@@ -223,14 +224,15 @@ platforms:
       - { library: Compose Material 3 Adaptive, api: "ListDetailPaneScaffold with BackHandler" }
   figma:
     componentSetName: MasterDetail
+    stateAxis: [narrow, detailOnly]
     unsupportedProps: [list, detail, detailLabel, placeholder, backLabel, breakpoint, listSize, resizable, resizeLabel]
-    notes: Three composed frames, side by side, the list alone and the detail alone.
+    notes: Three variants, side by side (default), the list alone (narrow) and the detail alone (detailOnly).
 
 conformance:
   - id: side-by-side
     title: On a wide container both panes are shown and the placeholder gives way to the detail.
     covers: [side-by-side, detail-named]
-    given: { list: messages, detail: message, detailLabel: Message, placeholder: selectMessage }
+    given: { list: messages, detail: message, detailLabel: Message, placeholder: selectMessage, detailOpen: false }
     platforms: { exclude: [figma], reason: Runtime layout. }
     steps:
       - { do: resize, width: wide }

@@ -1,4 +1,4 @@
-// @morphical-generated SEL-11 FilterChip 0.1.0 inputs:4a56b2c3985f9205 output:8ca4ab3d680ae781
+// @morphical-generated SEL-11 FilterChip 0.1.0 inputs:4a56b2c3985f9205 output:7ef9dbfcb44e6284
 import { useRef, type Ref } from 'react';
 import { mergeProps, useFocusRing, useHover, usePress } from 'react-aria';
 import '../generated/FilterChip.css';
@@ -12,7 +12,7 @@ import { Icon } from './Icon';
  * Compact filter chip, an on/off toggle (SEL-11). A native button with aria-pressed true or false at all times; the name is the
  * label and never changes. Press, Enter and Space toggle; a controlled button only reports onSelectedChange.
  */
-export function FilterChip(props: FilterChipProps & { ref?: Ref<HTMLButtonElement> }) {
+export function FilterChip(props: FilterChipProps & { ref?: Ref<HTMLButtonElement>; 'data-fixture'?: string }) {
   const ref = useRef<HTMLButtonElement>(null);
   const disabled = props.disabled ?? false;
   const [selected, setSelected] = useControllableState(props.selected, props.defaultSelected ?? false, (v) => {
@@ -33,6 +33,7 @@ export function FilterChip(props: FilterChipProps & { ref?: Ref<HTMLButtonElemen
         else if (props.ref) props.ref.current = el;
       }}
       type="button"
+      data-fixture={props['data-fixture']}
       disabled={disabled}
       aria-pressed={selected}
       className={cx(filterChipClasses.root, props.className)}

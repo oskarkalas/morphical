@@ -13,9 +13,11 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
-- Specs of three components for working with records (E9), not implemented yet: DataGrid (DAT-16), FilterBar (DAT-24) and
-  MasterDetail (LAY-05). Accessibility states `sort`, `rowIndex` and `rowCount` in the vocabulary and the platform
-  profiles, token `size.dataGrid.column.minWidth`.
+- Three components for working with records (E9) on React, Angular, React Native and Figma (library group 35), 173 in total:
+  DataGrid (DAT-16), FilterBar (DAT-24) and MasterDetail (LAY-05). The grid reports sorting and never sorts, filters or
+  pages. Accessibility states `sort`, `rowIndex` and `rowCount` in the vocabulary and the platform profiles, token
+  `size.dataGrid.column.minWidth`.
+- ItemList (DAT-07) 0.2.0: `currentKey` marks the row whose detail is open, for assistive technologies too.
 - Nine components for text and data (E8) on React, Angular, React Native and Figma (library groups 33 and 34), 170 in total:
   Prose (TYP-12), Markdown (TYP-17, no look, so not in Figma), AvatarGroup (DAT-02), Stat (DAT-09), Feed (DAT-10), Timeline
   (DAT-11), TreeView (DAT-12), CodeBlock (DAT-17) and UserCard (COM-08). Roles `tree` and `treeItem`, adapter
@@ -38,6 +40,7 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 ### Fixed
 
 - Angular: the rule of Blockquote had zero height.
+- Generated tests (React, Angular, Compose) press Shift+Tab for `{ do: tab, modifiers: [shift] }`; the modifier was ignored.
 - Angular: the lockfile has the `@emnapi/*` entries again that npm on macOS drops, so `npm ci` passes on Linux.
 - Angular: a FocusScope (BHV-06) that has just closed no longer pulls focus back until the next render.
 - Figma scenario check and reverse import: the text color of an instance without an icon and the width of a line on one side

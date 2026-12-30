@@ -145,8 +145,12 @@ export async function mount(
     const rank = (e: TestInstance) => (e.props.accessible === true && e.type !== 'Text' ? 0 : labelled(e) ? 1 : 2);
     return matches.reduce<TestInstance | null>((best, e) => (best === null || rank(e) < rank(best) ? e : best), null);
   };
-  const find = (t: Target): TestInstance | null =>
-    screen.queryAllByTestId(idOf(c, t), ALL)[0] ?? (t && 'fixture' in t ? byName(t.fixture) : byPart(idOf(c, t))[0]) ?? null;
+  // A repeated part means its first item in tree order, whether or not that item carries an identity of its own.
+  const find = (t: Target): TestInstance | null => {
+    const id = idOf(c, t);
+    if (t && 'fixture' in t) return screen.queryAllByTestId(id, ALL)[0] ?? byName(t.fixture);
+    return r.container.queryAll((e) => e.props.testID === id || e.props.mfPart === id)[0] ?? null;
+  };
   const el = (t: Target) => {
     const e = find(t);
     if (!e) throw new Error(`Target ${JSON.stringify(t ?? 'root')} (${idOf(c, t)}) is not in the tree.`);

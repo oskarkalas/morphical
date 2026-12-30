@@ -254,3 +254,10 @@ diff marks it, a set without differences is only listed as "built from an older 
 - A paint bound to a color variable takes its opacity from the variable's alpha (a transparent token = opacity 0), except
   when it replaces the fill of an instance whose variant already had a fill: it then stays opaque (a ghost Button drawn
   black). `mfFill` sets the opacity from the resolved value (`resolveForConsumer`).
+- A cloned variant (`clone()` of a component inside a set) loses the references to the component properties
+  (`componentPropertyReferences`). When a state is added to a set in place, copy them layer by layer from the source variant,
+  otherwise the BOOLEAN and INSTANCE_SWAP properties do nothing in the new variant.
+- A state that builds on another state (`when: { $state: … }`, MasterDetail `detailOnly` on `narrow`) is not in `h.is()` of
+  its own variant, because only one state of the axis is active. The builder reads `h.state` instead.
+- A set that grew in place can reach into the next section: widen the section and move the sections to its right, or the
+  first section to the left.

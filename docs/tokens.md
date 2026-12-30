@@ -118,6 +118,7 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 | `size.tooltip.maxWidth` | maximum tooltip width (320 px), independent of density |
 | `size.fab.sm / md / lg` | floating action button diameter and height (40, 56, 72 px), FAB (ACT-08), independent of density |
 | `size.menu.minWidth` | minimum width of a Menu panel (180 px, OVL-04), independent of density |
+| `size.dataGrid.column.minWidth` | minimum width of a DataGrid column (120 px, DAT-16), independent of density |
 | `size.hoverCard.maxWidth` | maximum width of a HoverCard (320 px, OVL-03), independent of density |
 | `size.sheet.maxWidth`, `size.sheet.grip.width / height` | BottomSheet (OVL-10): maximum width on a wide window (640 px) and the grip of its handle (40 × 4 px), independent of density |
 | `size.drawer.sm / md / lg` | width of a side Drawer (320, 400, 560 px, OVL-09); on a narrower display the panel takes the window width |

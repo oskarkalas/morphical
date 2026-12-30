@@ -1,0 +1,179 @@
+/* @morphical-generated DAT-16 DataGrid 0.1.0 inputs:63352f3b711dee45 output:4ddf8a97e5143a54 */
+/* A fixed table layout with widths from the col elements, the sticky header and pinned columns, focus rings inside the cells. */
+@layer mf-reset {
+  .mf-DataGrid .mf-DataGrid__grid {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectAllCell, .mf-DataGrid__selectCell, .mf-DataGrid__cell) {
+    text-align: start;
+    vertical-align: middle;
+  }
+}
+@layer mf-base {
+  .mf-DataGrid {
+    position: relative;
+    overflow: clip;
+    /* In a container with a height the rows scroll and the header and the footer stay. */
+    max-block-size: 100%;
+  }
+  .mf-DataGrid[data-virtualized] {
+    block-size: 100%;
+  }
+  .mf-DataGrid .mf-DataGrid__loadingBar {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    z-index: 4;
+  }
+  .mf-DataGrid .mf-DataGrid__scroller {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+    overflow-anchor: none;
+    outline: none;
+    /* 100cqi is the width the columns share. */
+    container-type: inline-size;
+  }
+  .mf-DataGrid[data-virtualized] .mf-DataGrid__scroller {
+    flex: 1 1 0;
+  }
+  .mf-DataGrid .mf-DataGrid__footer {
+    flex-shrink: 0;
+  }
+
+  /* Widths: one percent of the scroller without the selection column, the selection column, the pinned columns together. */
+  .mf-DataGrid .mf-DataGrid__grid {
+    --mf-data-grid-select: 0px;
+    --mf-data-grid-percent: ((100cqi - var(--mf-data-grid-select)) / 100);
+    --mf-data-grid-pinned: 0px;
+  }
+  .mf-DataGrid[data-size="sm"] .mf-DataGrid__grid[data-selecting] {
+    --mf-data-grid-select: (var(--mf-size-icon-sm) + 2 * var(--mf-space-inset-sm));
+  }
+  .mf-DataGrid[data-size="md"] .mf-DataGrid__grid[data-selecting] {
+    --mf-data-grid-select: (var(--mf-size-icon-md) + 2 * var(--mf-space-inset-md));
+  }
+  .mf-DataGrid .mf-DataGrid__grid[data-pinned] {
+    --mf-data-grid-pinned: calc(var(--mf-data-grid-select) + var(--mf-data-grid-first));
+  }
+  /* What the columns leave free belongs to no column, so resizing one never moves the others. */
+  .mf-DataGrid :is(.mf-DataGrid__headerRow, .mf-DataGrid__row)::after {
+    content: "";
+    display: table-cell;
+    background-color: inherit;
+  }
+  .mf-DataGrid .mf-DataGrid__headerRow {
+    background-color: var(--mf-color-bg-subtle);
+  }
+
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectAllCell, .mf-DataGrid__selectCell, .mf-DataGrid__cell) {
+    box-sizing: border-box;
+    outline: none;
+    scroll-margin-inline-start: var(--mf-data-grid-pinned);
+  }
+  .mf-DataGrid :is(.mf-DataGrid__selectCell, .mf-DataGrid__cell) {
+    position: relative;
+    background-color: inherit;
+    scroll-margin-block-start: var(--mf-data-grid-header);
+  }
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectAllCell) {
+    display: table-cell;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectAllCell, .mf-DataGrid__selectCell, .mf-DataGrid__cell)[data-pinned] {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    scroll-margin-inline-start: 0;
+  }
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__cell)[data-pinned] {
+    inset-inline-start: calc(var(--mf-data-grid-select));
+  }
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectAllCell)[data-pinned] {
+    z-index: 3;
+  }
+
+  .mf-DataGrid .mf-DataGrid__headerContent {
+    display: flex;
+    align-items: center;
+    gap: var(--mf-space-1);
+  }
+  .mf-DataGrid .mf-DataGrid__headerLabel {
+    color: inherit;
+  }
+  /* A header may wrap; a word longer than its column ends with an ellipsis instead of breaking anywhere. */
+  .mf-DataGrid .mf-DataGrid__headerText {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mf-DataGrid [data-align="end"] {
+    text-align: end;
+  }
+  .mf-DataGrid [data-align="end"] > .mf-DataGrid__headerContent {
+    justify-content: flex-end;
+  }
+  .mf-DataGrid .mf-DataGrid__content {
+    overflow-wrap: break-word;
+  }
+  .mf-DataGrid .mf-DataGrid__columnHeader[data-sortable],
+  .mf-DataGrid .mf-DataGrid__row[data-pressable] {
+    cursor: pointer;
+  }
+
+  /* The checkbox takes a press anywhere in its cell. */
+  .mf-DataGrid :is(.mf-DataGrid__selectAll, .mf-DataGrid__rowCheckbox) {
+    display: flex;
+    gap: 0;
+  }
+  .mf-DataGrid :is(.mf-DataGrid__selectAll, .mf-DataGrid__rowCheckbox)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The edge of the header, with a pressable area as wide as size.target.min inside it. */
+  .mf-DataGrid .mf-DataGrid__resizeHandle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-DataGrid .mf-DataGrid__resizeHandle::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(100% - var(--mf-size-target-min)) 0;
+  }
+
+  .mf-DataGrid .mf-DataGrid__gap > td {
+    padding: 0;
+  }
+  .mf-DataGrid .mf-DataGrid__emptyArea {
+    display: flex;
+    position: sticky;
+    inset-inline-start: 0;
+    inline-size: 100%;
+  }
+}
+@layer mf-states {
+  /* Rings inside the cells: the neighbours and the scroller would cover them outside. */
+  .mf-DataGrid :is(.mf-DataGrid__columnHeader, .mf-DataGrid__selectAllCell, .mf-DataGrid__selectCell, .mf-DataGrid__cell)[data-state~="focusVisible"] {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+  /* Only the content of a disabled row fades: a see-through pinned cell would show the cells scrolled under it. */
+  .mf-DataGrid .mf-DataGrid__row[data-state~="disabled"] {
+    opacity: 1;
+  }
+  .mf-DataGrid .mf-DataGrid__row[data-state~="disabled"] .mf-DataGrid__content {
+    opacity: var(--mf-opacity-disabled);
+  }
+}

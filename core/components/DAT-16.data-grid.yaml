@@ -236,7 +236,7 @@ events:
     suppressedWhen: { rowAction: false }
     change: fixed
   onColumnResize:
-    description: A column has a new width in percent of the grid. Fires once, when the resizing ends; the place to store it.
+    description: A column has a new width in percent of the grid. Fires once, when the resizing ends. Columns without a width share what is left, so an app that stores widths stores those of all columns.
     payload: { key: key, width: number }
 
 variants:
@@ -402,7 +402,7 @@ a11y:
     - keys: [Shift+ArrowRight, Shift+ArrowLeft]
       action: On a resizable header makes the column wider / narrower by one step.
     - keys: [Shift+ArrowDown, Shift+ArrowUp]
-      action: Extends the selection by the adjacent row.
+      action: Moves to the adjacent row and adds it to the selection; it never removes a row.
       when: { selectionMode: multiple }
     - keys: [Mod+A]
       action: Selects all enabled rows shown.
@@ -452,13 +452,14 @@ invariants:
   - id: sort-exposed
     rule: Only the sorted column exposes the direction, other sortable ones none, and it has the direction icon.
   - id: selection
-    rule: A checkbox, Space, or without rowAction a press on the row changes the row's selection; the row exposes it.
+    rule: A checkbox, Space, or without rowAction a press on the row changes the row's selection; the row exposes it. A press anywhere on the selection cell does the same, also with rowAction.
+    rationale: Single selection has no checkbox, and a finger that misses a checkbox must not open the row.
   - id: select-all-shown
     rule: Select all adds the enabled rows shown, or removes them when all are selected, and is mixed when only some are.
   - id: selection-survives
     rule: Selected rows that are not shown (another page, a filter) stay in the selection.
   - id: row-action
-    rule: With rowAction a press on a row or Enter fires onAction and never changes the selection.
+    rule: With rowAction a press on a row outside its selection cell or Enter fires onAction and never changes the selection.
   - id: disabled-row
     rule: A disabled row can be read and focused, but not selected or opened.
     rationale: A row skipped by the arrows would hide its data from keyboard users.
@@ -477,7 +478,7 @@ invariants:
   - id: empty-message
     rule: Without rows the header stays and the empty content or emptyLabel is shown; while the first rows load, only the bar.
   - id: opaque-pinned
-    rule: Pinned cells and the header are never transparent, in any state of the row.
+    rule: Pinned cells and the header are never transparent, in any state of the row. The opacity of a disabled row therefore applies to the content of its cells, not to their background.
     verifiedBy: review
 
 mustNot:
@@ -532,11 +533,12 @@ platforms:
       header and the pinned column. Roving tabindex over cells; controls inside have tabindex -1 until the cell is entered.
   angular:
     notes: >
-      Columns and rows are directives with fixed selectors as in Table; with virtualized the cells are templates, as in VirtualList.
+      Columns and rows are templates with fixed selectors (ng-template mfDataGridColumn, ng-template mfDataGridRow with td mfDataGridCell), the
+      same with and without virtualized.
   react-native:
     notes: >
-      A View with role grid (no table on iOS), a vertical list inside a horizontal ScrollView; the pinned column is a second synchronized
-      column outside it. The direction is part of the header's name (ascendingLabel, descendingLabel). A row is a Pressable, the handle
+      A View with role grid (no table on iOS), a vertical list inside a horizontal ScrollView; the pinned cells
+      stay in their row and move against the sideways scroll by a native-driven translation. The direction is part of the header's name (ascendingLabel, descendingLabel). A row is a Pressable, the handle
       adjustable with increment and decrement.
   swiftui:
     implementation:
@@ -545,10 +547,9 @@ platforms:
     implementation:
       - { library: Compose, api: "LazyColumn of rows in horizontalScroll with collectionInfo and collectionItemInfo" }
   figma:
-    componentSetName: DataGrid Row
-    stateAxis: [hover, pressed, selected, disabled]
-    unsupportedProps: [label, children, selectedKeys, rowAction, sortKey, sortDirection, pinFirstColumn, virtualized, loading, empty, footer, selectAllLabel, selectRowLabel, resizeLabel, ascendingLabel, descendingLabel, loadingLabel, emptyLabel]
-    notes: A header cell (default, sorted, focused) and a row by size and state; DataGrid is a composed frame with a footer.
+    componentSetName: DataGrid
+    unsupportedProps: [label, children, selectionMode, selectedKeys, rowAction, sortKey, sortDirection, pinFirstColumn, virtualized, loading, empty, footer, selectAllLabel, selectRowLabel, resizeLabel, ascendingLabel, descendingLabel, loadingLabel, emptyLabel]
+    notes: The whole grid by size, with a sorted column, a selected row, a disabled row and a Pagination in the footer.
 
 conformance:
   - id: semantics
@@ -705,6 +706,30 @@ conformance:
       - { do: press, target: selectAll }
       - { expect: event, name: onSelectionChange, times: 2, with: { keys: [] } }
 
+  - id: selection-extend
+    title: Shift with an arrow moves to the next row and adds it.
+    covers: [selection]
+    given: { label: Invoices, children: invoices, selectionMode: multiple }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: cellFirstCustomer }
+      - { do: keyDown, key: ArrowDown, modifiers: [shift] }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1002] } }
+      - { expect: attribute, target: rowSecond, name: selected, value: true }
+      - { expect: focused, target: cellFirstCustomer, value: false }
+
+  - id: selection-all-keys
+    title: The shortcut selects all enabled rows shown.
+    covers: [select-all-shown]
+    given: { label: Invoices, children: invoices, selectionMode: multiple }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: cellFirstCustomer }
+      - { do: keyDown, key: a, modifiers: [ctrl] }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001, inv1002, inv1004] } }
+
   - id: selection-survives
     title: The selection keeps rows of another page.
     covers: [selection-survives]
@@ -731,6 +756,17 @@ conformance:
       - { do: press, target: checkboxFirst }
       - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001] } }
       - { expect: event, name: onAction, times: 1 }
+
+  - id: row-action-single
+    title: With rowAction and single selection a press on the selection cell selects the row instead of opening it.
+    covers: [selection, row-action]
+    given: { label: Invoices, children: invoices, selectionMode: single, rowAction: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: selectCell }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001] } }
+      - { expect: event, name: onAction, times: 0 }
 
   - id: row-action-enter
     title: Enter opens the row of the focused cell.
@@ -866,4 +902,4 @@ conformance:
       - { expect: style, target: columnHeader, property: background, value: "{color.bg.subtle}" }
       - { expect: style, target: headerLabel, property: typography, value: "{typography.label.md}" }
       - { expect: style, target: cell, property: typography, value: "{typography.body.md}" }
-      - { expect: style, target: rowFirst, property: background, value: "{color.intent.primary.soft.bg}" }
+      - { expect: style, target: row, property: background, value: "{color.intent.primary.soft.bg}" }

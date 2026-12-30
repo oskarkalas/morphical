@@ -346,7 +346,7 @@ function stepKotlin(spec, st) {
         return { code: `h.press(${T}, ${pointerArg(st, 'touch')})` };
       case 'focus': return { code: `h.focus(${T})` };
       case 'blur': return { code: 'h.blur()' };
-      case 'tab': return { code: `h.tab(shift = ${st.shift ? 'true' : 'false'})` };
+      case 'tab': return { code: `h.tab(shift = ${st.modifiers?.includes('shift') ? 'true' : 'false'})` };
       case 'keyDown': return KEYS[st.key] ? { code: `h.key(${KEYS[st.key]})` } : debt(`key ${st.key} has no translation`);
       case 'type': return { code: `h.type(${str(st.text)})` };
       case 'hover': return { code: `h.hover(${T})` };
