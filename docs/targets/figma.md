@@ -185,6 +185,8 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
 - **A builder used by another group:** the option `with` of a group in `tools/generate/figma.mjs` puts another component's builder
   and the part of its contract a style needs into the script without building the component again. The four charts draw
   their frame with `chart()` of ChartContainer's builder this way.
+- **Layout of a set:** the columns are the states. A set without a state axis has the values of its last axis in columns (the
+  charts: `size`), so many variants do not make one long column. Sets built before 2026-12-30 get this layout with their next rebuild.
 - **Chart marks:** lines, areas and slices are named after their series or category (`lineVisits`, `sliceDirect`), as in the
   fixtures. They have `SCALE` constraints, so the plot can be stretched. A grid line is a frame with one stroked side, a bar
   has square corners at the baseline and its thickness is read from `size.chart.bar.maxWidth`.

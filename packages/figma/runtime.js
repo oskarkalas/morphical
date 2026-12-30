@@ -492,19 +492,21 @@ function mfBuild(spec, builder, sectionName) {
     const cur = r.node.componentPropertyReferences || {};
     r.node.componentPropertyReferences = { ...cur, [r.field]: ids[r.prop + '|' + r.type] };
   }
-  // Grid: columns = state, rows = axis combinations.
+  // Grid: columns = state (without states the values of the last axis), rows = the other axis combinations.
   if (set.type === 'COMPONENT_SET') {
     const gap = 24;
+    const last = axes[axes.length - 1];
+    const cols = states.length > 1 || !last ? states.length : new Set(variants.map((v) => v.axes[last])).size;
     const colW = Math.max(...comps.map((c) => c.width)) + gap;
-    const rows = comps.length / states.length;
+    const rows = comps.length / cols;
     const rowH = [];
-    for (let r = 0; r < rows; r++) rowH.push(Math.max(...comps.slice(r * states.length, (r + 1) * states.length).map((c) => c.height)) + gap);
+    for (let r = 0; r < rows; r++) rowH.push(Math.max(...comps.slice(r * cols, (r + 1) * cols).map((c) => c.height)) + gap);
     let y = gap;
     for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < states.length; c++) { const n = comps[r * states.length + c]; n.x = gap + c * colW; n.y = y; }
+      for (let c = 0; c < cols; c++) { const n = comps[r * cols + c]; n.x = gap + c * colW; n.y = y; }
       y += rowH[r];
     }
-    set.resizeWithoutConstraints(gap + states.length * colW, y);
+    set.resizeWithoutConstraints(gap + cols * colW, y);
     set.layoutMode = 'NONE';
   }
   const section = mfSection(sectionName);

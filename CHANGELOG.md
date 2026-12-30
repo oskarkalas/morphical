@@ -46,6 +46,7 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   looked the same with protanopia or deuteranopia. Hues and order stay. `npm run tokens` now warns when neighboring series are too
   close, for typical vision and with both simulations.
 - For composition, React's Link takes `linkProps` and `extraStates`, List `rootProps`, Heading `ref` and `rootProps`, Form `id`.
+- Figma: a component set without states lays out the values of its last axis in columns.
 - React Native: `StickyScrollView` shares its scroll position and `scrollTo` with ScrollSpy.
 
 ### Fixed
