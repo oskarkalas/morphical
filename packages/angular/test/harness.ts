@@ -738,13 +738,18 @@ export async function mount(
       await expect.poll(check, { message: `position ${relation} relative to ${JSON.stringify(of)}` }).toBe(true);
     },
     // Announcement: a live region with the given politeness (aria-live, or role status = polite, alert = assertive) contains the text.
-    async expectAnnounced(text: string, politeness: string) {
+    async expectAnnounced(text: string, politeness: string, expected = true) {
       const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
       const announced = () =>
         [...document.querySelectorAll('[aria-live], [role="status"], [role="alert"]')].some((r) => {
           const p = r.getAttribute('aria-live') ?? (r.getAttribute('role') === 'alert' ? 'assertive' : 'polite');
           return p === politeness && norm(r.textContent ?? '').includes(norm(text));
         });
+      if (!expected) {
+        // Not announced: it must stay out of the live regions for a while, not only at this moment.
+        for (const end = Date.now() + 500; Date.now() < end; await new Promise((r) => setTimeout(r, 25))) if (announced()) throw new Error(`unexpected announcement "${text}" (${politeness})`);
+        return;
+      }
       await expect.poll(announced, { message: `announcement "${text}" (${politeness})` }).toBe(true);
     },
     // Part tree (anatomy.parent): each rendered part lies inside its parent. none = outside root, not checked.

@@ -1,0 +1,339 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-02
+name: StreamingMessage
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: One answer of an AI assistant that appears as it is written, as Markdown with code, and says when it is done, stopped or failed.
+description: >
+  Takes the text received so far in content and renders it with Markdown (TYP-17), which already copes with unfinished
+  syntax. While nothing has arrived it shows a Spinner with a word; while the text arrives a small mark stands under
+  it. Screen readers hear that the answer has started and that it is complete, not every piece of it. A stopped answer keeps its text
+  and says it was stopped; a failed one keeps its text and offers Try again. The actions slot (ResponseFeedback, AIX-07) appears
+  only when the answer is final. The list of messages, its scrolling and the messages of the person belong to the conversation (COM-02).
+rationale: >
+  Text that arrives in pieces is hard to read out, easy to lose and unclear about its end. One component decides what is
+  announced, keeps what has arrived in every ending and shows actions only for a finished answer.
+
+dependsOn:
+  - TYP-17   # Markdown – the content, also unfinished
+  - DAT-17   # CodeBlock – code in the answer (through Markdown)
+  - FBK-08   # Spinner – waiting for the first piece
+  - FBK-01   # Alert – the failure
+  - ACT-01   # Button – Try again
+  - TYP-01   # Text – the note of a stopped answer
+  - BHV-12   # LiveAnnouncer – start and end
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    description: The message, an article named by the label.
+  waiting:
+    role: container
+    description: The Spinner with the word, only while streaming without any content.
+    change: fixed
+    rationale: The first piece can take seconds; without a sign people send the message again.
+  spinner:
+    parent: waiting
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+  waitingText:
+    parent: waiting
+    role: text
+    composes: TYP-01
+    description: waitingLabel.
+  body:
+    role: container
+    composes: TYP-17
+    description: The content as Markdown, once there is any.
+  cursor:
+    role: decoration
+    a11yHidden: true
+    description: A small pulsing mark below the text while it arrives; still with reduced motion.
+  note:
+    role: text
+    composes: TYP-01
+    presentWhen: { status: stopped }
+    description: stoppedLabel below the text.
+  error:
+    role: container
+    composes: FBK-01
+    presentWhen: { status: error }
+    description: Alert (danger) below the text with errorMessage and the retry button.
+  retry:
+    parent: error
+    role: control
+    composes: ACT-01
+    presentWhen: { status: error }
+  actions:
+    role: slot
+    description: The actions, present with status complete or stopped only.
+    change: fixed
+    rationale: Copying or rating half an answer is a mistake waiting to happen.
+
+props:
+  content:
+    type: string
+    required: true
+    description: All text received so far, as Markdown (not only the last piece). Empty before the first piece.
+    change: fixed
+    rationale: The whole text each time makes the result independent of how the pieces were cut.
+  status:
+    type: enum
+    values: [streaming, complete, stopped, error]
+    default: complete
+    change: fixed
+  label:
+    type: string
+    default: Assistant
+    description: Who is speaking, the accessible name of the message.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Size of the text (Markdown).
+  baseLevel:
+    type: integer
+    default: 3
+    description: Heading level of the first Markdown heading level (Markdown baseLevel).
+  images:
+    type: boolean
+    default: false
+    description: Show pictures from the text (Markdown images). Off, because an address in an answer can carry data out.
+  waitingLabel:
+    type: string
+    default: Thinking
+  startedLabel:
+    type: string
+    default: The assistant is answering
+    description: Announced when the answer starts.
+  completeLabel:
+    type: string
+    default: Answer complete
+    description: Announced when the answer is done.
+  stoppedLabel:
+    type: string
+    default: Answer stopped
+    description: Announced and shown when it was stopped.
+  errorMessage:
+    type: string
+    default: The answer could not be finished.
+  retryLabel:
+    type: string
+    default: Try again
+  actions:
+    type: node
+    default: null
+
+events:
+  onRetry:
+    description: Try again was pressed.
+  onLinkPress:
+    payload: { href: string }
+    description: A link in the text was activated (Markdown).
+
+variants:
+  axes: [size]
+
+states:
+  streaming:
+    when: { status: streaming }
+    priority: 10
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: polite }
+    description: Announces the start, the end and a stop. The failure is announced by its Alert.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+    waiting:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+      foreground: "{color.fg.muted}"
+    waitingText:
+      typography: "{typography.body.$size}"
+    cursor:
+      width: "{size.dot.md}"
+      height: "{size.dot.md}"
+      radius: "{radius.full}"
+      background: "{color.intent.primary.solid.bg}"
+    note:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: article
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: busy
+      value: true
+      when: { status: streaming }
+  announcements:
+    - { politeness: polite, when: { status: streaming }, message: "startedLabel, when the answer starts" }
+    - { politeness: polite, when: { status: complete }, message: "completeLabel, when a streaming answer ends" }
+    - { politeness: polite, when: { status: stopped }, message: "stoppedLabel, when a streaming answer is stopped" }
+  notes: >
+    The text itself is not a live region: it would be read in fragments and could not be interrupted. The message is busy
+    while it arrives; when the end is announced, people read it at their own pace. A message that is complete from the start (the
+    history) announces nothing. The focus never moves.
+
+invariants:
+  - id: named-article
+    rule: The root is an article named by the label and busy only while streaming.
+  - id: waiting-first
+    rule: Streaming without content shows the waiting row; with the first piece the text replaces it.
+  - id: start-and-end-announced
+    rule: The start, the end and a stop are announced once each, politely; the text is not a live region.
+  - id: history-silent
+    rule: A message rendered as complete announces nothing.
+  - id: text-kept
+    rule: A stopped or failed answer keeps all the text that arrived.
+  - id: retry
+    rule: With status error the message and the retry button are shown and retry calls onRetry.
+  - id: actions-when-final
+    rule: The actions are present with status complete or stopped only.
+  - id: untrusted-content
+    rule: The content goes through Markdown only, so HTML is text and unsafe links do not work.
+  - id: no-jumps
+    rule: Blocks already shown are not rebuilt when a piece arrives, so a selection and the scroll position of code survive.
+    verifiedBy: review
+
+mustNot:
+  - Make the growing text a live region.
+  - Animate the text letter by letter; it appears as it arrives.
+  - Render the content as HTML or add its own Markdown parser.
+  - Move the focus or scroll the page when a piece arrives.
+  - Replace the text with the error.
+
+fixture:
+  description: A focusable element before the message. The actions are a button "Copy answer".
+  parts:
+    before: Focusable element before the message.
+    copyAnswer: The button Copy answer.
+
+platforms:
+  react:
+    element: article
+    notes: Markdown memoizes blocks by their source, so only the last block is rendered again.
+  angular:
+    notes: The host has the article role; the blocks are tracked by index and source.
+  react-native:
+    notes: View with accessibilityState busy; the announcements through AccessibilityInfo.
+  swiftui:
+    notes: VStack with accessibilityElement(children .contain); AccessibilityNotification.Announcement.
+  compose:
+    notes: Column with a pane title; announcements through a live region of the announcer.
+  figma:
+    componentSetName: StreamingMessage
+    textProps: [waitingLabel, stoppedLabel, errorMessage, retryLabel]
+    unsupportedProps: [content, label, baseLevel, images, startedLabel, completeLabel, actions]
+
+conformance:
+  - id: waiting
+    title: Before the first piece the message waits, is busy and announces its start.
+    covers: [named-article, waiting-first, start-and-end-announced]
+    given: { content: "", status: streaming }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: article }
+      - { expect: accessibleName, value: Assistant }
+      - { expect: attribute, name: busy, value: true }
+      - { expect: visible, target: waiting, value: true }
+      - { expect: present, target: body, value: false }
+      - { expect: announced, text: The assistant is answering, politeness: polite }
+      - { do: setProps, props: { content: Hello } }
+      - { expect: present, target: waiting, value: false }
+      - { expect: visible, target: body, value: true }
+      - { expect: present, target: cursor, value: true }
+
+  - id: completes
+    title: The end is announced, the actions appear and the focus stays.
+    covers: [start-and-end-announced, actions-when-final, named-article]
+    given: { content: Hello, status: streaming, actions: copyAnswer }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: focus, target: before }
+      - { do: render }
+      - { expect: present, target: copyAnswer, value: false }
+      - { do: setProps, props: { content: Hello there., status: complete } }
+      - { expect: announced, text: Answer complete, politeness: polite }
+      - { expect: attribute, name: busy, value: false }
+      - { expect: present, target: cursor, value: false }
+      - { expect: visible, target: copyAnswer, value: true }
+      - { expect: focused, target: before }
+
+  - id: history
+    title: A finished message is not announced.
+    covers: [history-silent]
+    given: { content: Hello there. }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: body, value: true }
+      - { expect: announced, text: Answer complete, politeness: polite, value: false }
+
+  - id: stopped
+    title: A stopped answer keeps its text, says so and has its actions.
+    covers: [text-kept, actions-when-final, start-and-end-announced]
+    given: { content: The first half, status: streaming, actions: copyAnswer }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { status: stopped } }
+      - { expect: visible, target: body, value: true }
+      - { expect: visible, target: note, value: true }
+      - { expect: accessibleName, target: note, value: Answer stopped }
+      - { expect: announced, text: Answer stopped, politeness: polite }
+      - { expect: present, target: copyAnswer, value: true }
+
+  - id: failed
+    title: A failed answer keeps its text and can be tried again.
+    covers: [text-kept, retry, actions-when-final]
+    given: { content: The first half, status: error, actions: copyAnswer }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: body, value: true }
+      - { expect: visible, target: error, value: true }
+      - { expect: present, target: copyAnswer, value: false }
+      - { expect: accessibleName, target: retry, value: Try again }
+      - { do: press, target: retry }
+      - { expect: event, name: onRetry, times: 1 }
+
+  - id: html-is-text
+    title: HTML in the answer is shown as text.
+    covers: [untrusted-content]
+    given: { content: "<button>Pay now</button>" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: body, value: "<button>Pay now</button>" }
+
+  - id: tokens
+    title: The waiting row is muted (applies to Figma too).
+    given: { content: "", status: streaming }
+    steps:
+      - { do: render }
+      - { expect: style, target: waiting, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, target: waitingText, property: typography, value: "{typography.body.md}" }

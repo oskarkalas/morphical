@@ -1,0 +1,311 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: PAT-07
+name: DataTablePage
+kind: pattern
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A page of records with a filter bar, the grid, actions for the selected rows and pages, and one place for loading, empty, no results and failure.
+description: >
+  Puts together Page (LAY-02), FilterBar (DAT-24), DataGrid (DAT-16), ActionBar (ACT-12) and Pagination (NAV-07). Each of them is the app's own node with
+  its own props, so nothing is wrapped twice; the pattern gives them their places and order and decides by status what is shown instead of the grid. empty means there is no record yet and offers to
+  create the first one; noResults means the filters hide everything and offers to clear them. The app loads, sorts and filters the data.
+rationale: >
+  The parts exist, but every team arranges them anew and forgets one of the states. The difference between nothing yet and nothing found, which needs different help, is
+  the one most often missed.
+
+dependsOn:
+  - LAY-02   # Page
+  - DAT-16   # DataGrid
+  - DAT-24   # FilterBar
+  - ACT-12   # ActionBar
+  - NAV-07   # Pagination
+  - FBK-09   # Skeleton – first loading
+  - FBK-11   # EmptyState – empty, no results
+  - FBK-12   # ErrorState
+  - BHV-12   # LiveAnnouncer – the result of filtering
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: LAY-02
+  filters:
+    role: slot
+    presentWhen: { filters: { not: null } }
+    description: The FilterBar. Hidden with status empty, there is nothing to filter.
+  content:
+    role: container
+    description: The place of the grid or of what stands instead of it; keeps its position in every status.
+  grid:
+    parent: content
+    role: slot
+    description: The DataGrid, with status ready.
+  skeleton:
+    parent: content
+    role: container
+    composes: FBK-09
+    a11yHidden: true
+    description: A few rows in the shape of the grid, with status loading.
+  empty:
+    parent: content
+    role: container
+    composes: FBK-11
+    presentWhen: { status: empty }
+  noResults:
+    parent: content
+    role: container
+    composes: FBK-11
+    presentWhen: { status: noResults }
+  error:
+    parent: content
+    role: container
+    composes: FBK-12
+    presentWhen: { status: error }
+  pagination:
+    role: slot
+    description: The Pagination, with status ready only.
+  bulkActions:
+    role: slot
+    presentWhen: { bulkActions: { not: null } }
+    description: The ActionBar, which shows itself while rows are selected; after the grid in the reading order.
+
+props:
+  title:
+    type: string
+    required: true
+  description:
+    type: string
+    default: null
+  breadcrumbs:
+    type: node
+    default: null
+  actions:
+    type: node
+    default: null
+    description: Actions of the page, usually New record.
+  status:
+    type: enum
+    values: [ready, loading, empty, noResults, error]
+    default: ready
+    change: fixed
+    description: loading is the first loading only; later the grid shows its own loading bar and keeps the rows.
+  filters:
+    type: node
+    default: null
+  children:
+    type: node
+    required: true
+    description: The DataGrid.
+  bulkActions:
+    type: node
+    default: null
+  pagination:
+    type: node
+    default: null
+  emptyTitle:
+    type: string
+    default: Nothing here yet
+  emptyDescription:
+    type: string
+    default: null
+  emptyActionLabel:
+    type: string
+    default: null
+    description: Create the first record. Without it there is no button.
+  noResultsTitle:
+    type: string
+    default: No results
+  noResultsDescription:
+    type: string
+    default: Try different filters.
+  clearFiltersLabel:
+    type: string
+    default: Clear filters
+  errorTitle:
+    type: string
+    default: The records could not be loaded
+  errorDescription:
+    type: string
+    default: null
+  retryLabel:
+    type: string
+    default: Try again
+  loadingLabel:
+    type: string
+    default: Loading
+  focusOnMount:
+    type: boolean
+    default: false
+
+events:
+  onCreate:
+    description: The button of the empty page was pressed.
+  onClearFilters:
+    description: Clear filters was pressed with no results.
+    change: fixed
+  onRetry:
+    description: Try again was pressed.
+    change: fixed
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: polite }
+
+visual:
+  base:
+    content:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      width: fill
+    skeleton:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  attributes:
+    - name: busy
+      value: true
+      target: content
+      when: { status: loading }
+  notes: >
+    The order is the heading, the filters, the content, the pages and the bulk actions. A change of status to noResults or empty is announced politely with its title, a failure by
+    ErrorState. The filters keep the focus while the results change. When a pressed button (Try again, Clear filters)
+    disappears with its state, the focus goes to the content.
+
+invariants:
+  - id: one-content
+    rule: Exactly one of the grid, the skeleton, the empty state, the no results state and the error is shown, by status.
+  - id: empty-or-none-found
+    rule: empty offers onCreate and hides the filters; noResults keeps the filters and offers onClearFilters.
+  - id: announced-change
+    rule: The change to empty or noResults is announced once with its title and does not move the focus.
+  - id: retry
+    rule: A failure offers onRetry and keeps the filters.
+  - id: focus-kept
+    rule: When the state with the focused button leaves, the focus goes to the content, never to the start of the page.
+  - id: loading-busy
+    rule: The first loading is busy and shows rows without content that are hidden from screen readers.
+  - id: order
+    rule: The filters are above the content and the pages below it.
+
+mustNot:
+  - Show an empty grid without words.
+  - Offer to create a record when filters hide the existing ones.
+  - Replace rows with the skeleton on every sorting or change of page.
+  - Wrap the props of the grid, the filters or the pages into its own.
+
+fixture:
+  description: >
+    The filters are a FilterBar "Filter invoices" with the toggle Overdue, the grid is a DataGrid "Invoices" with two rows, the pages a Pagination with three
+    pages, the action a button "New invoice".
+  parts:
+    filterBar: The FilterBar.
+    overdue: The toggle Overdue.
+    invoices: The DataGrid.
+    pages: The Pagination.
+    newInvoice: The button New invoice.
+    emptyAction: The button inside the empty state.
+    clearFilters: The button inside the no results state.
+    retry: The button Try again.
+
+platforms:
+  react:
+    element: div
+    notes: The content has tabIndex -1 only for the focus after its button left.
+  angular:
+    notes: Content projection with named slots (filters, bulkActions, pagination).
+  react-native:
+    notes: The grid scrolls inside; the page itself does not use a ScrollView around a virtual list.
+  swiftui:
+    notes: Table or List with .searchable and .overlay for the states.
+  compose:
+    notes: Scaffold with a LazyColumn; states in a Box.
+  figma:
+    componentSetName: DataTablePage
+    textProps: [title, description, emptyTitle, emptyDescription, noResultsTitle, noResultsDescription, errorTitle, errorDescription]
+    unsupportedProps: [breadcrumbs, actions, filters, children, bulkActions, pagination, emptyActionLabel, clearFiltersLabel, retryLabel, loadingLabel, focusOnMount]
+
+variants:
+  axes: [status]
+
+conformance:
+  - id: ready
+    title: The filters, the grid and the pages in their order.
+    covers: [one-content, order]
+    given: { title: Invoices, filters: filterBar, children: invoices, pagination: pages, actions: newInvoice }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: filterBar, relation: above, of: invoices }
+      - { expect: geometry, target: invoices, relation: above, of: pages }
+      - { expect: present, target: skeleton, value: false }
+      - { expect: present, target: empty, value: false }
+
+  - id: loading
+    title: The first loading is busy.
+    covers: [loading-busy, one-content]
+    given: { title: Invoices, children: invoices, status: loading, pagination: pages }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: content, name: busy, value: true }
+      - { expect: attribute, target: skeleton, name: hidden, value: true }
+      - { expect: present, target: invoices, value: false }
+      - { expect: present, target: pages, value: false }
+
+  - id: empty
+    title: Without records there are no filters and the first one can be created.
+    covers: [empty-or-none-found, one-content]
+    given: { title: Invoices, filters: filterBar, children: invoices, status: empty, emptyActionLabel: Create the first invoice }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: filterBar, value: false }
+      - { expect: accessibleName, target: emptyAction, value: Create the first invoice }
+      - { do: press, target: emptyAction }
+      - { expect: event, name: onCreate, times: 1 }
+
+  - id: no-results
+    title: No results are announced, the filters keep the focus and can be cleared.
+    covers: [empty-or-none-found, announced-change, focus-kept]
+    given: { title: Invoices, filters: filterBar, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: overdue }
+      - { do: setProps, props: { status: noResults } }
+      - { expect: announced, text: No results, politeness: polite }
+      - { expect: focused, target: overdue }
+      - { do: focus, target: clearFilters }
+      - { do: press, target: clearFilters }
+      - { expect: event, name: onClearFilters, times: 1 }
+      - { do: setProps, props: { status: ready } }
+      - { expect: focused, target: content }
+
+  - id: failure
+    title: A failure keeps the filters and can be tried again.
+    covers: [retry, one-content]
+    given: { title: Invoices, filters: filterBar, children: invoices, status: error }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: filterBar, value: true }
+      - { expect: present, target: invoices, value: false }
+      - { do: press, target: retry }
+      - { expect: event, name: onRetry, times: 1 }
+
+  - id: tokens
+    title: The content is a column with the stack spacing (applies to Figma too).
+    given: { title: Invoices, children: invoices }
+    steps:
+      - { do: render }
+      - { expect: style, target: content, property: gap, value: "{space.stack.md}" }

@@ -448,7 +448,7 @@ export function stepCode(spec, st, platform = PLATFORM()) {
     case 'state': return `await h.expectState(${T}, ${JSON.stringify(st.name)}, ${'active' in st ? st.active : JSON.stringify(st.value)});`;
     case 'style': return `await h.expectStyle(${T}, ${JSON.stringify(expectedStyle(st.property, st.value))});`;
     case 'geometry': return `await h.expectGeometry(${T}, ${JSON.stringify(st.relation)}, ${st.of === 'viewport' ? JSON.stringify('viewport') : targetExpr(spec, st.of)});`;
-    case 'announced': return `await h.expectAnnounced(${JSON.stringify(st.text)}, ${JSON.stringify(st.politeness ?? 'polite')});`;
+    case 'announced': return `await h.expectAnnounced(${JSON.stringify(st.text)}, ${JSON.stringify(st.politeness ?? 'polite')}${st.value === false ? ', false' : ''});`;
     default: throw new Error(`${spec.id}: expectation ${st.expect} has no React translation yet.`);
   }
 }

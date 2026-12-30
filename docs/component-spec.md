@@ -130,7 +130,7 @@ The value can also be `$prop` (e.g. `align: $align`): the value of the enum prop
 **A conformance scenario** is a list of steps. A step is either an action (`do`) or an expectation (`expect`):
 
 - actions: `render`, `unmount`, `setProps`, `press`, `longPress`, `secondaryPress` (the right button of a mouse or two fingers on a trackpad; capability `secondaryPointer`), `pointerDown`, `pointerUp`, `pointerLeave`, `pointerCancel`, `pressOutside`, `keyDown`, `type`, `paste` (`target` + `text`: clipboard text inserted in one step in place of the selection), `focus`, `blur`, `tab`, `hover`, `unhover`, `wait`, `scroll` (`target` + `to`: `intoView`, `outOfView`, `nearTop`, `nearBottom`, `nearStart`, `nearEnd`), `resize` (`width`: `narrow` 360 px, `medium` 768 px, `wide` 1280 px), `drop` and `chooseFiles` (`target` + `files`, see Files in scenarios), `drag` (`target` + `onto` or `toward`, see Dragging in scenarios); optionally `pointer` (input type) and `modifiers` (`shift`, `ctrl` = the platform's primary modifier, `alt`, `meta`)
-- expectations: `event` (optionally `with` = payload), `attribute` (abstract state, see Accessibility semantics), `role` (abstract role), `accessibleName`, `focused`, `state` (`active` for a boolean state, otherwise `value`; optionally `target` = item), `present` (is in the tree), `visible` (is visible), `announced`, `style`, `geometry` (`relation` to `of`: `inside`, `above`, `below`, `before`, `after`, `sameWidth`, `centeredOn`; `of` is a part, a scene part or `viewport`)
+- expectations: `event` (optionally `with` = payload), `attribute` (abstract state, see Accessibility semantics), `role` (abstract role), `accessibleName`, `focused`, `state` (`active` for a boolean state, otherwise `value`; optionally `target` = item), `present` (is in the tree), `visible` (is visible), `announced` (with `value: false` the text must not be announced), `style`, `geometry` (`relation` to `of`: `inside`, `above`, `below`, `before`, `after`, `sameWidth`, `centeredOn`; `of` is a part, a scene part or `viewport`)
 
 Steps before `render` set up the scene and the window before the component mounts: a `resize` picks the window width
 the component first measures, a `focus` on a scene part puts focus there before mount (so a scenario can check that
@@ -231,6 +231,17 @@ of the profile (`idioms.<name>.chosen`), see [targets.md](targets.md#platform-pr
 **Figma mapping (D5).** A generated element is recognized by its layer name (anatomy part), variant name (`intent=primary, emphasis=solid, size=md, state=hover`)
 and component set description (`ACT-01 Button 0.1.0`), see [targets/figma.md](targets/figma.md).
 The reverse import from Figma may change only values in `visual` (and tokens), never anatomy, props, a11y or conformance.
+
+## Patterns (PAT)
+
+A pattern (`kind: pattern`) is a whole screen or a dialog put together from components, such as Login (PAT-01) or DataTablePage
+(PAT-07). It uses the same schema as a component. What it owns is the arrangement, the states of the screen (loading, empty,
+failure), where the focus goes and the words, always as props with an English default the app can replace. What it leaves to the app:
+
+- **data and calls**: the pattern reports events (`onSubmit` with the values) and gets back props (`submitting`, `errorMessage`);
+- **addresses**: links are nodes from the app, the pattern knows no routes;
+- **parts with their own rich interface** (a grid, a filter bar, pages) are nodes too. The pattern gives them a place and does not
+  repeat their props.
 
 ## Guardrails (D11)
 

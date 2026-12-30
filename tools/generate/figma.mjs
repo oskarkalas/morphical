@@ -480,7 +480,7 @@ export async function generateFigmaComponents() {
   const importRuntime = await minify(importSrc);
   const fn = (src, name) => src.match(new RegExp(`^(?:async )?function ${name}\\([\\s\\S]*?^}`, 'm'))[0];
   // Icons added to the brand set after the library was built: only the missing ones, group 1 and its instances stay.
-  const allIcons = Object.fromEntries(Object.entries(ICONS).map(([k, v]) => [k, lucideSvg(v)]));
+  const allIcons = Object.fromEntries(Object.entries(ICONS).map(([k, v]) => [k, lucideSvg(v).replace(/^<svg[^>]*>|<\/svg>$/g, '')])); // mfIcon adds the svg element back
   const foundation = FIGMA_GROUPS.find((g) => g.foundation).section;
   const addRuntime = await minify(coreSrc.match(/^const MF = .*$/m)[0] + '\n' + ['mfInit', 'mfVar', 'mfColor', 'mfSection', 'mfRemove'].map((n) => fn(coreSrc, n)).join('\n') +
     '\n' + coreSrc.match(/^const mfSolid = .*$/m)[0] + '\n' + ['mfIcon', 'mfAddIcons'].map((n) => fn(iconsSrc, n)).join('\n'));
@@ -510,8 +510,8 @@ export async function generateFigmaComponents() {
     const main = `await mfInit(${JSON.stringify(PAGE)});\nconst out = [];\n` +
       (icons ? `out.push(mfIcons(ICONS, ${JSON.stringify(g.section)}));\n` : '') +
       `for (const id of ${JSON.stringify(ids)}) out.push(mfBuild(SPECS[id], BUILDERS[id], ${JSON.stringify(g.section)}));\nmfTidy(${JSON.stringify(g.section)});\nreturn out;\n`;
-    const body = await minify(`const SPECS = ${JSON.stringify(contracts)};\nconst BUILDERS = {};\n${icons ? `const ICONS = ${JSON.stringify(icons)};\n` : ''}${g.illustrations ? `const ILLUSTRATIONS = ${JSON.stringify(illustrations())};\n` : ''}${builders}`);
-    const script = `// ${GENERATED_HEADER(`Figma: section ${g.section} (${ids.join(', ')})`)}\n${runtime}\n${icons ? `${iconsRuntime}\n` : ''}${body}\n${main}`;
+    const body = await minify(`const SPECS = ${JSON.stringify(contracts)};\nconst BUILDERS = {};\n${g.illustrations ? `const ILLUSTRATIONS = ${JSON.stringify(illustrations())};\n` : ''}${builders}`);
+    const script = `// ${GENERATED_HEADER(`Figma: section ${g.section} (${ids.join(', ')})`)}\n${runtime}\n${icons ? `${iconsRuntime}\n` : ''}${icons ? `const ICONS = ${JSON.stringify(icons)};\n` : ''}${body}\n${main}`;
     if (script.length > 50000) throw new Error(`Figma: script ${g.file} has ${script.length} characters, the use_figma limit is 50,000 (split the group).`);
     written.push(writeFile(`build/figma/${g.file}.js`, script));
     // Reverse import of a group: the same data and builders, a comparison instead of a build (changes nothing, deletes virtual variants).

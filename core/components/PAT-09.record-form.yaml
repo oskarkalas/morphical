@@ -1,0 +1,343 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: PAT-09
+name: RecordForm
+kind: pattern
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The page for creating or editing one record, with fields in sections, Save and Cancel, and a question before unsaved changes are thrown away.
+description: >
+  A Page (LAY-02) with a Form (FRM-01) whose fields are the app's, grouped into Sections (LAY-03). Creating and editing look the same, only the words differ. The app says with dirty that something changed.
+  Cancel leaves at once when nothing changed, otherwise it asks in an AlertDialog. Leaving the page another way (the browser's back button, closing the window) is guarded by the app's router, which can open the same question with
+  askToLeave. A form of several steps is a Wizard (NAV-09).
+rationale: >
+  A lost form is the worst thing an app can do to a person's work. The pattern has one rule for leaving, one place for a failed save and one position of the buttons.
+
+dependsOn:
+  - LAY-02   # Page
+  - LAY-03   # Section
+  - FRM-01   # Form
+  - ACT-01   # Button
+  - FBK-01   # Alert – failed saving
+  - OVL-08   # AlertDialog – unsaved changes
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    composes: LAY-02
+  error:
+    role: container
+    composes: FBK-01
+    presentWhen: { errorMessage: { not: null } }
+    description: Alert (danger) above the fields.
+  form:
+    role: container
+    composes: FRM-01
+  fields:
+    parent: form
+    role: slot
+    description: Sections with the fields.
+  footer:
+    parent: form
+    role: container
+    description: Row at the end of the form with the buttons at the start, Save first.
+  save:
+    parent: footer
+    role: control
+    composes: ACT-01
+  cancel:
+    parent: footer
+    role: control
+    composes: ACT-01
+  extraActions:
+    parent: footer
+    role: slot
+    presentWhen: { extraActions: { not: null } }
+    description: For example Delete in editing, at the end of the row.
+  leaveDialog:
+    parent: none
+    role: container
+    composes: OVL-08
+    description: The question before unsaved changes are thrown away.
+    change: fixed
+    rationale: The only guard between a stray press and an hour of work.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What is happening ("New customer", "Edit Acme").
+  description:
+    type: string
+    default: null
+  breadcrumbs:
+    type: node
+    default: null
+  mode:
+    type: enum
+    values: [create, edit]
+    default: create
+    description: Chooses the default words of Save (Create, Save changes).
+  children:
+    type: node
+    required: true
+    description: The fields, usually in Sections.
+  dirty:
+    type: boolean
+    default: false
+    description: The values differ from the initial ones.
+    change: fixed
+  submitting:
+    type: boolean
+    default: false
+  errorMessage:
+    type: string
+    default: null
+  saveLabel:
+    type: string
+    default: null
+  cancelLabel:
+    type: string
+    default: Cancel
+  extraActions:
+    type: node
+    default: null
+  askToLeave:
+    type: boolean
+    description: The question is open. The router sets it when the person leaves another way.
+    controllable: { defaultProp: defaultAskToLeave, changeEvent: onAskToLeaveChange }
+  defaultAskToLeave:
+    type: boolean
+    default: false
+  leaveTitle:
+    type: string
+    default: Discard changes?
+  leaveDescription:
+    type: string
+    default: What you have written will be lost.
+  leaveConfirmLabel:
+    type: string
+    default: Discard changes
+  leaveCancelLabel:
+    type: string
+    default: Keep editing
+  focusOnMount:
+    type: boolean
+    default: false
+
+events:
+  onSave:
+    description: Every field is valid.
+    suppressedWhen: { submitting: true }
+    change: fixed
+  onInvalid:
+    description: Saving was blocked by an invalid field.
+  onLeave:
+    description: The person may leave, nothing was changed or the question was confirmed.
+    suppressedWhen: { submitting: true }
+    change: fixed
+  onAskToLeaveChange:
+    payload: { open: boolean }
+
+states:
+  submitting:
+    when: { submitting: true }
+    priority: 10
+
+visual:
+  base:
+    form:
+      width: fill
+      maxWidth: "{size.measure.prose}"
+    footer:
+      direction: horizontal
+      wrap: wrap
+      align: center
+      gap: "{space.inline.md}"
+      paddingY: "{space.inset.md}"
+      width: fill
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: In a single-line field saves, as in every Form.
+  attributes:
+    - name: busy
+      value: true
+      target: form
+      when: { submitting: true }
+  notes: >
+    Page gives the level 1 heading. Save comes before Cancel in the reading order, right after the last field. In the question the focus is on Keep editing (AlertDialog); after it the
+    focus returns to Cancel. A failed save is an assertive Alert and the focus stays; problems of single fields belong to the fields. Escape does not leave the form.
+
+invariants:
+  - id: save-gate
+    rule: Save calls onSave once with every field valid, otherwise onInvalid and the first invalid field takes the focus.
+  - id: leave-clean
+    rule: Without changes Cancel calls onLeave at once and asks nothing.
+  - id: leave-dirty
+    rule: With changes Cancel asks first; Discard changes calls onLeave, Keep editing calls nothing and returns the focus.
+  - id: words-by-mode
+    rule: Without saveLabel the button says Create or Save changes by mode.
+  - id: failure-keeps
+    rule: errorMessage is announced above the fields and the values and the focus stay.
+  - id: busy
+    rule: While submitting, neither saving nor leaving fires.
+  - id: router-can-ask
+    rule: askToLeave opens the same question from outside.
+
+mustNot:
+  - Throw away changes without asking.
+  - Ask when nothing was changed.
+  - Leave on Escape.
+  - Disable Save because the form is invalid or unchanged.
+  - Empty the fields after a failed save.
+
+fixture:
+  description: >
+    A Section "Contact" with the required TextField Name with the value "Acme". The question waits 1000 ms for its transitions.
+  parts:
+    contact: The section with the field.
+    emptyContact: The same section with an empty Name.
+    nameInput: The input Name.
+    deleteButton: The button Delete for the extra actions.
+    keepEditing: The button Keep editing in the question.
+    discardChanges: The button Discard changes in the question.
+
+platforms:
+  react:
+    element: div
+    notes: The app connects its router's blocker to askToLeave and beforeunload to dirty.
+  angular:
+    notes: A canDeactivate guard sets askToLeave.
+  react-native:
+    notes: The navigation's beforeRemove listener sets askToLeave.
+  swiftui:
+    notes: interactiveDismissDisabled(dirty) and a confirmation.
+  compose:
+    notes: BackHandler(enabled = dirty) sets askToLeave.
+  figma:
+    componentSetName: RecordForm
+    textProps: [title, description, saveLabel, cancelLabel, errorMessage]
+    unsupportedProps: [breadcrumbs, children, dirty, submitting, extraActions, askToLeave, defaultAskToLeave, leaveTitle, leaveDescription, leaveConfirmLabel, leaveCancelLabel, focusOnMount]
+
+variants:
+  axes: [mode]
+
+conformance:
+  - id: save
+    title: Save reports a valid form once.
+    covers: [save-gate, words-by-mode]
+    given: { title: New customer, children: contact }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: save, value: Create }
+      - { do: press, target: save }
+      - { expect: event, name: onSave, times: 1 }
+      - { do: setProps, props: { mode: edit } }
+      - { expect: accessibleName, target: save, value: Save changes }
+
+  - id: invalid
+    title: An invalid field blocks saving and takes the focus.
+    covers: [save-gate]
+    given: { title: New customer, children: emptyContact }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: save }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: event, name: onInvalid, times: 1 }
+      - { expect: focused, target: nameInput }
+
+  - id: cancel-clean
+    title: Without changes Cancel leaves at once.
+    covers: [leave-clean]
+    given: { title: Edit Acme, mode: edit, children: contact }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: cancel }
+      - { expect: event, name: onLeave, times: 1 }
+      - { expect: event, name: onAskToLeaveChange, times: 0 }
+
+  - id: cancel-dirty
+    title: With changes Cancel asks; keeping returns the focus, discarding leaves.
+    covers: [leave-dirty]
+    given: { title: Edit Acme, mode: edit, children: contact, dirty: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: cancel }
+      - { do: press, target: cancel }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLeave, times: 0 }
+      - { expect: role, target: leaveDialog, value: alertDialog }
+      - { expect: focused, target: keepEditing }
+      - { do: press, target: keepEditing }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: leaveDialog, value: false }
+      - { expect: focused, target: cancel }
+      - { expect: event, name: onLeave, times: 0 }
+      - { do: press, target: cancel }
+      - { do: wait, ms: 1000 }
+      - { do: press, target: discardChanges }
+      - { expect: event, name: onLeave, times: 1 }
+
+  - id: router
+    title: The router can open the question.
+    covers: [router-can-ask]
+    given: { title: Edit Acme, children: contact, dirty: true, askToLeave: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { askToLeave: true } }
+      - { do: wait, ms: 1000 }
+      - { expect: accessibleName, target: leaveDialog, value: Discard changes? }
+      - { do: press, target: keepEditing }
+      - { expect: event, name: onAskToLeaveChange, times: 1, with: { open: false } }
+
+  - id: failure
+    title: A failed save is announced and the focus stays.
+    covers: [failure-keeps]
+    given: { title: Edit Acme, children: contact }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: save }
+      - { do: setProps, props: { errorMessage: The customer was not saved. } }
+      - { expect: announced, text: The customer was not saved., politeness: assertive }
+      - { expect: visible, target: error, value: true }
+      - { expect: focused, target: save }
+
+  - id: busy
+    title: While saving, nothing else happens.
+    covers: [busy]
+    given: { title: Edit Acme, children: contact, submitting: true, extraActions: deleteButton }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: form, name: busy, value: true }
+      - { expect: attribute, target: save, name: busy, value: true }
+      - { do: press, target: save }
+      - { do: press, target: cancel }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: event, name: onLeave, times: 0 }
+
+  - id: tokens
+    title: The fields keep a readable width (applies to Figma too).
+    given: { title: New customer, children: contact }
+    steps:
+      - { do: render }
+      - { expect: style, target: form, property: maxWidth, value: "{size.measure.prose}" }
+      - { expect: style, target: footer, property: gap, value: "{space.inline.md}" }

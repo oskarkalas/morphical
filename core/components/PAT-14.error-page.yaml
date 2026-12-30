@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: PAT-14
+name: ErrorPage
+kind: pattern
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The page for an address that does not exist, a place without access, a failure of the app or a planned outage, with ready words and a way on.
+description: >
+  A ResultPage (FBK-13) with words and actions prepared by kind, so an app has all four pages from the first day. Each says what happened, what the person can do and offers a way
+  on. A failure can carry a reference people quote to support, a planned outage says when it ends. Without AppShell (a failure of the whole app) it fills the window by itself. A failed part of a page is an ErrorState (FBK-12).
+rationale: >
+  Error pages are written last and in the words of the server. Prepared ones speak to the person, never blame them and never show anything technical but a reference.
+
+dependsOn:
+  - FBK-13   # ResultPage
+  - ACT-01   # Button
+  - TYP-01   # Text – the reference
+  - ACT-10   # CopyButton – the reference
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: The whole space it is given, with the result in the middle.
+  result:
+    role: container
+    composes: FBK-13
+    description: The ResultPage with the status by kind.
+  reference:
+    role: container
+    presentWhen: { reference: { not: null } }
+    description: Row with referenceLabel, the reference and a copy button, below the result.
+  referenceText:
+    parent: reference
+    role: text
+    composes: TYP-01
+  copyReference:
+    parent: reference
+    role: control
+    composes: ACT-10
+
+props:
+  kind:
+    type: enum
+    values: [notFound, forbidden, serverError, maintenance]
+    required: true
+    change: fixed
+  title:
+    type: string
+    default: null
+    description: "Without it by kind: We could not find that page, You do not have access to this page, Something went wrong on our side, We are down for maintenance."
+  description:
+    type: string
+    default: null
+    description: "Without it by kind: The address may be wrong or the page may have moved. / Ask its owner for access, or sign in with another account. / Try again in a moment. / We will be back soon."
+  showCode:
+    type: boolean
+    default: true
+    description: The small 404, 403 or 500 above the title. A planned outage has none.
+  actionLabel:
+    type: string
+    default: null
+    description: "Without it by kind: Go to the home page (notFound, forbidden), Try again (serverError, maintenance)."
+  actions:
+    type: node
+    default: null
+    description: Further ways on (search, a link to support or to the status page).
+  media:
+    type: node
+    default: null
+  reference:
+    type: string
+    default: null
+    description: The number of the failure for support.
+  referenceLabel:
+    type: string
+    default: Reference
+  focusOnMount:
+    type: boolean
+    default: false
+
+events:
+  onAction:
+    description: The main button was pressed. The app goes home or loads the page again.
+    change: fixed
+
+variants:
+  axes: [kind]
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: center
+      justify: center
+      gap: "{space.stack.md}"
+      width: fill
+      height: fill
+    reference:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+      foreground: "{color.fg.muted}"
+    referenceText:
+      typography: "{typography.body.sm}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    ResultPage gives the group and the level 1 heading. The code is text next to the heading, never the only words. focusOnMount is for a page shown without a page load. On the web the
+    app also returns the right response status and sets the title of the window.
+
+invariants:
+  - id: words-by-kind
+    rule: Without title, description and actionLabel each kind has its own words.
+  - id: own-words
+    rule: The app's own title, description and actionLabel replace the prepared ones.
+  - id: code
+    rule: The code is shown by kind next to the title, never for maintenance and never with showCode off.
+  - id: way-on
+    rule: There is always a main button and it calls onAction once.
+  - id: reference
+    rule: The reference is shown with its label and can be copied; without it the row is not there.
+  - id: nothing-technical
+    rule: Nothing technical but the reference is shown.
+    verifiedBy: review
+
+mustNot:
+  - Show a stack trace, a query or the name of a server.
+  - Blame the person ("You entered a wrong address").
+  - Say that a page exists when the person has no access and must not know it; the app then uses notFound.
+  - Redirect by itself after a while.
+
+fixture:
+  description: The link "Contact support" for the further ways on.
+  parts:
+    support: The link Contact support.
+    heading: The level 1 heading.
+    actionButton: The main button.
+    codeText: The code above the heading.
+
+platforms:
+  react:
+    element: div
+    notes: min-block-size 100 % of the parent; used in the router's error and not found routes.
+  angular:
+    notes: For the wildcard route and the global ErrorHandler's page.
+  react-native:
+    notes: For the navigation's fallback and an ErrorBoundary; notFound is rare there (deep links).
+  swiftui:
+    notes: ContentUnavailableView gives the same structure.
+  compose:
+    notes: A Column centered in the Scaffold.
+  figma:
+    componentSetName: ErrorPage
+    textProps: [title, description, actionLabel, reference]
+    unsupportedProps: [showCode, actions, media, referenceLabel, focusOnMount]
+
+conformance:
+  - id: not-found
+    title: A missing page has its words, its code and the way home.
+    covers: [words-by-kind, code, way-on]
+    given: { kind: notFound, actions: support }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: heading, value: We could not find that page }
+      - { expect: attribute, target: heading, name: level, value: 1 }
+      - { expect: accessibleName, target: codeText, value: "404" }
+      - { expect: accessibleName, target: actionButton, value: Go to the home page }
+      - { expect: present, target: support, value: true }
+      - { do: press, target: actionButton }
+      - { expect: event, name: onAction, times: 1 }
+
+  - id: server-error
+    title: A failure can be tried again and has a reference to copy.
+    covers: [words-by-kind, reference]
+    given: { kind: serverError, reference: A7-2291 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: actionButton, value: Try again }
+      - { expect: accessibleName, target: codeText, value: "500" }
+      - { expect: accessibleName, target: referenceText, value: Reference A7-2291 }
+      - { expect: role, target: copyReference, value: button }
+
+  - id: forbidden
+    title: A place without access has its own words.
+    covers: [words-by-kind, code]
+    given: { kind: forbidden, showCode: false }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: heading, value: You do not have access to this page }
+      - { expect: present, target: codeText, value: false }
+      - { expect: present, target: reference, value: false }
+
+  - id: maintenance
+    title: The app's own words replace the prepared ones and an outage has no code.
+    covers: [own-words, code]
+    given: { kind: maintenance, title: Back at 14:00, description: We are moving to faster servers., actionLabel: Check again }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: heading, value: Back at 14:00 }
+      - { expect: accessibleName, target: actionButton, value: Check again }
+      - { expect: present, target: codeText, value: false }
+
+  - id: tokens
+    title: The result stands in the middle (applies to Figma too).
+    given: { kind: notFound, reference: A7-2291 }
+    steps:
+      - { do: render }
+      - { expect: style, property: align, value: center }
+      - { expect: style, target: referenceText, property: typography, value: "{typography.body.sm}" }

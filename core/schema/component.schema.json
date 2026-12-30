@@ -885,7 +885,8 @@
           "properties": {
             "expect": { "const": "announced" },
             "text": { "type": "string" },
-            "politeness": { "enum": ["polite", "assertive"] }
+            "politeness": { "enum": ["polite", "assertive"] },
+            "value": { "description": "false = the text was not announced (checked after a short wait).", "type": "boolean", "default": true }
           },
           "required": ["text"]
         },

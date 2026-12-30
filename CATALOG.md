@@ -365,13 +365,13 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| AIX-01 | PromptInput | Prompt input: attachments, commands, send/stop | FRM-08, FRM-22, ACT-02 | 2 | ☐ |
-| AIX-02 | StreamingMessage | Progressively rendered response (Markdown, code) | TYP-17, DAT-17 | 2 | ☐ |
-| AIX-03 | SuggestionChips | Suggested prompts/actions | SEL-11 | 2 | ☐ |
+| AIX-01 | PromptInput | Prompt input: attachments, commands, send/stop | FRM-08, FRM-22, ACT-02 | 2 | ◐ |
+| AIX-02 | StreamingMessage | Progressively rendered response (Markdown, code) | TYP-17, DAT-17 | 2 | ◐ |
+| AIX-03 | SuggestionChips | Suggested prompts/actions | SEL-11 | 2 | ◐ |
 | AIX-04 | Citation / SourceCard | Source reference in a response | OVL-03, TYP-05 | 3 | ☐ |
 | AIX-05 | ReasoningDisclosure | Expandable reasoning progress | DAT-14 | 3 | ☐ |
 | AIX-06 | ToolCallView | Tool call and result display | DAT-14, DAT-19 | 3 | ☐ |
-| AIX-07 | ResponseFeedback | Thumbs up/down, copy, regenerate | ACT-02, ACT-10 | 2 | ☐ |
+| AIX-07 | ResponseFeedback | Thumbs up/down, copy, regenerate | ACT-02, ACT-10 | 2 | ◐ |
 | AIX-08 | ModelSelector | Model/mode selection | SEL-05 | 3 | ☐ |
 | AIX-09 | AIGeneratingState | Generation indicator (shimmer, steps) | FBK-09, NAV-08 | 3 | ☐ |
 
@@ -413,26 +413,26 @@ of Icon (PRI-15), with the adapters for the whole app in one place (`MorphicalAd
 
 | ID | Pattern | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| PAT-01 | Login | Sign-in (email/password, SSO, remember me) | FRM-01, FRM-06, FRM-09, ACT-01, FBK-01 | 2 | ☐ |
-| PAT-02 | Sign-up | Sign-up with consents | PAT-01, SEL-01 | 2 | ☐ |
-| PAT-03 | Forgot / Reset password | Password recovery | FRM-01, FRM-12 | 2 | ☐ |
+| PAT-01 | Login | Sign-in (email/password, SSO, remember me) | FRM-01, FRM-06, FRM-09, ACT-01, FBK-01 | 2 | ◐ |
+| PAT-02 | Sign-up | Sign-up with consents | PAT-01, SEL-01 | 2 | ◐ |
+| PAT-03 | ResetPassword | Password recovery | FRM-01, FRM-12 | 2 | ◐ |
 | PAT-04 | Two-factor auth | Verification by code | FRM-12 | 3 | ☐ |
-| PAT-05 | Settings page | Settings page with sections | LAY-02, NAV-05, FRM-*, SEL-04 | 2 | ☐ |
+| PAT-05 | Settings page | Settings page with sections | LAY-02, NAV-05, FRM-*, SEL-04 | 2 | ◐ |
 | PAT-06 | Profile page | User profile | COM-08, FRM-23, DAT-08 | 3 | ☐ |
-| PAT-07 | Data table page | Table with filters, search, bulk actions | DAT-16, DAT-24, ACT-12 | 2 | ☐ |
-| PAT-08 | Detail page | Record detail with actions and tabs | NAV-20, DAT-08, NAV-05 | 2 | ☐ |
-| PAT-09 | Create/Edit form | Record form with validation and saving | FRM-01, LAY-03 | 2 | ☐ |
+| PAT-07 | Data table page | Table with filters, search, bulk actions | DAT-16, DAT-24, ACT-12 | 2 | ◐ |
+| PAT-08 | Detail page | Record detail with actions and tabs | NAV-20, DAT-08, NAV-05 | 2 | ◐ |
+| PAT-09 | RecordForm | Record form with validation and saving | FRM-01, LAY-03 | 2 | ◐ |
 | PAT-10 | Dashboard | Overview with KPIs, charts, activity | LAY-09, DAT-09, VIZ-01, DAT-10 | 3 | ☐ |
 | PAT-11 | Search results | Results with facets and sorting | FRM-11, DAT-24, DAT-07, NAV-07 | 3 | ☐ |
 | PAT-12 | Onboarding flow | First steps for a new user | NAV-09, OVL-12, MED-08 | 3 | ☐ |
 | PAT-13 | Checkout | Cart → shipping → payment → confirmation | NAV-09, MKT-12, FRM-13 | 3 | ☐ |
-| PAT-14 | Error pages | 404, 403, 500, maintenance | FBK-13 | 2 | ☐ |
+| PAT-14 | ErrorPage | 404, 403, 500, maintenance | FBK-13 | 2 | ◐ |
 | PAT-15 | File manager | File browsing, previews, uploading | DAT-12, DAT-16, FRM-22 | 3 | ☐ |
 | PAT-16 | Chat app | Conversation list + thread + composer | COM-09, COM-02, COM-03, LAY-05 | 3 | ☐ |
 | PAT-17 | AI assistant | AI chat, sources, tools | AIX-*, COM-02 | 3 | ☐ |
 | PAT-18 | Notification settings | Matrix of channels × notification types | DAT-15, SEL-04 | 3 | ☐ |
 | PAT-19 | Landing page | Hero, features, pricing, testimonials, FAQ, CTA | MKT-* | 3 | ☐ |
-| PAT-20 | Confirmation of destructive action | Deletion confirmed by typing the name | OVL-08, FRM-06 | 2 | ☐ |
+| PAT-20 | DestructiveConfirmation | Deletion confirmed by typing the name | OVL-08, FRM-06 | 2 | ◐ |
 
 ---
 

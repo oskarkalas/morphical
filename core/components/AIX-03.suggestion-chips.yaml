@@ -1,0 +1,276 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-03
+name: SuggestionChips
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A few suggested prompts or next steps as pills; pressing one reports its text.
+description: >
+  For the start of a conversation with an assistant ("Summarize this page") and for next steps below an answer. Each
+  suggestion is an action, not a choice: a press reports its text and nothing stays selected. The app decides whether it
+  is sent at once or put into the PromptInput (AIX-01). The pills wrap to more lines, or with layout stack stand below each other
+  over the full width, which suits whole sentences on a phone. Filters that stay on or off are FilterChips (SEL-11).
+rationale: >
+  An empty prompt field does not say what the assistant can do; examples in people's own words do. They look like
+  FilterChip but must not be announced as toggles, so they are a component of their own.
+
+dependsOn:
+  - PRI-12   # Pressable
+  - SEL-11   # FilterChip – the shape of the pill
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The list of suggestions, named by the label.
+  item:
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: One suggestion, a button in a list item. A long text wraps inside the pill.
+    change: fixed
+    rationale: A suggestion is a one-time action, so it has no pressed state.
+
+props:
+  suggestions:
+    type: list
+    items: string
+    required: true
+    description: The texts in order, at most a handful. With an empty list nothing is rendered.
+  label:
+    type: string
+    default: Suggestions
+  layout:
+    type: enum
+    values: [wrap, stack]
+    default: wrap
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+  disabled:
+    type: boolean
+    default: false
+    description: For the time the assistant answers.
+
+events:
+  onSelect:
+    payload: { value: string }
+    description: A suggestion was pressed; value is its text.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+variants:
+  axes: [layout, size]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, pressed, focusVisible]
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      wrap: wrap
+      align: center
+      gap: "{space.2}"
+      width: fill
+    item:
+      minHeight: "{size.control.sm.height}"
+      paddingX: "{space.control.sm.paddingX}"
+      paddingY: "{space.1}"
+      radius: "{radius.lg}"
+      background: "{color.intent.neutral.outline.bg}"
+      foreground: "{color.intent.neutral.outline.fg}"
+      borderColor: "{color.intent.neutral.outline.border}"
+      borderWidth: "{border.width.control}"
+      typography: "{typography.label.$size}"
+      textAlign: start
+      transition: "{motion.transition.fast}"
+      width: hug
+  variants:
+    - when: { layout: stack }
+      parts:
+        root:
+          direction: vertical
+          wrap: nowrap
+          align: stretch
+        item:
+          width: fill
+  states:
+    hover:
+      item:
+        background: "{color.intent.neutral.outline.bgHover}"
+    pressed:
+      item:
+        background: "{color.intent.neutral.outline.bgPressed}"
+    focusVisible:
+      item:
+        focusRing: "{focus.ring.default}"
+    disabled:
+      item:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: list
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space]
+      action: Selects the suggestion.
+      when: { disabled: false }
+    - keys: [Tab, Shift+Tab]
+      action: Moves between the suggestions; each is a tab stop.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A list, so the number of suggestions is announced. Each item is a button named by its whole text, without a pressed
+    state. When the app removes the suggestions after a press, it moves the focus to the prompt field.
+
+invariants:
+  - id: named-list
+    rule: The root is a list named by the label with one button per suggestion, named by its text.
+  - id: reports-text
+    rule: A press calls onSelect once with the text and leaves nothing selected.
+  - id: disabled-inert
+    rule: When disabled, no suggestion fires and Tab skips them.
+  - id: empty-renders-nothing
+    rule: With an empty list nothing is rendered.
+  - id: whole-text
+    rule: A long suggestion wraps, it is never cut off.
+    verifiedBy: review
+  - id: layout
+    rule: With layout stack the suggestions are below each other over the full width.
+
+mustNot:
+  - Announce a suggestion as pressed or selected.
+  - Shorten the text with an ellipsis.
+  - Send the message itself; the app decides.
+  - Put suggestions into a row that scrolls sideways without a sign that there are more.
+
+fixture:
+  description: The suggestions are "Summarize this page" and "Write a reply"; a focusable element follows them.
+  parts:
+    summarize: The button Summarize this page.
+    reply: The button Write a reply.
+    after: Focusable element after the suggestions.
+
+platforms:
+  react:
+    element: ul
+    notes: role list stays explicit, list-style none removes it in Safari.
+  angular:
+    notes: The host has the list role, the items the listitem role.
+  react-native:
+    notes: View with role list; Pressable items.
+  swiftui:
+    notes: A flow layout (or VStack for stack) of Buttons.
+  compose:
+    notes: FlowRow (or Column for stack) with collectionInfo semantics.
+  figma:
+    componentSetName: SuggestionChips
+    stateAxis: [hover, focusVisible, pressed, disabled]
+    unsupportedProps: [suggestions, label]
+
+conformance:
+  - id: semantics
+    title: A named list of buttons.
+    covers: [named-list]
+    given: { suggestions: [Summarize this page, Write a reply] }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: list }
+      - { expect: accessibleName, value: Suggestions }
+      - { expect: role, target: summarize, value: button }
+      - { expect: accessibleName, target: summarize, value: Summarize this page }
+
+  - id: select
+    title: A press reports the text, again each time.
+    covers: [reports-text]
+    given: { suggestions: [Summarize this page, Write a reply] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: reply }
+      - { expect: event, name: onSelect, times: 1, with: { value: Write a reply } }
+      - { do: press, target: reply }
+      - { expect: event, name: onSelect, times: 2, with: { value: Write a reply } }
+
+  - id: keyboard
+    title: Tab goes through the suggestions and Enter selects.
+    covers: [reports-text]
+    given: { suggestions: [Summarize this page, Write a reply] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { do: tab }
+      - { expect: focused, target: reply }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSelect, times: 1, with: { value: Write a reply } }
+
+  - id: disabled
+    title: Disabled suggestions do nothing.
+    covers: [disabled-inert]
+    given: { suggestions: [Summarize this page, Write a reply], disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: summarize }
+      - { expect: event, name: onSelect, times: 0 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: empty
+    title: Without suggestions there is no list.
+    covers: [empty-renders-nothing]
+    given: { suggestions: [] }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: false }
+
+  - id: stack
+    title: Stacked suggestions stand below each other.
+    covers: [layout]
+    given: { suggestions: [Summarize this page, Write a reply], layout: stack }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: summarize, relation: above, of: reply }
+      - { expect: geometry, target: summarize, relation: sameWidth, of: reply }
+
+  - id: tokens
+    title: An outlined pill (applies to Figma too).
+    given: { suggestions: [Summarize this page, Write a reply] }
+    steps:
+      - { do: render }
+      - { expect: style, target: item, property: borderColor, value: "{color.intent.neutral.outline.border}" }
+      - { expect: style, target: item, property: typography, value: "{typography.label.md}" }
+      - { expect: style, property: gap, value: "{space.2}" }

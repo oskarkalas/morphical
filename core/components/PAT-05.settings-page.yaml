@@ -1,0 +1,349 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: PAT-05
+name: SettingsPage
+kind: pattern
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A page of settings in titled sections, below each other or in tabs, saved either at once or together with a bar that says there are unsaved changes.
+description: >
+  A Page (LAY-02) whose content are sections of settings. Each section has a key, a title, an optional description and the project's fields
+  (Switch, Select, TextField). saving says when changes apply. With immediate each control saves by itself and the app confirms it next to it with
+  InlineConfirmation (FBK-17). With manual the app says with dirty that something changed, and a bar at the bottom offers Save and Discard for the whole page. One page has one way of saving.
+rationale: >
+  People leave settings without knowing whether they were saved, because one page mixes switches that apply at once with fields that wait for a button.
+  The pattern makes the page choose one and say it.
+
+dependsOn:
+  - LAY-02   # Page
+  - LAY-03   # Section
+  - NAV-05   # Tabs – layout tabs
+  - SEL-04   # Switch – the usual setting
+  - FRM-01   # Form – manual saving
+  - ACT-01   # Button – save, discard
+  - FBK-01   # Alert – failed saving
+  - BHV-12   # LiveAnnouncer – unsaved changes, saved
+  - PRI-17   # Transition – the bar
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-07   # Elevation
+
+anatomy:
+  root:
+    role: container
+    composes: LAY-02
+  tabs:
+    role: container
+    composes: NAV-05
+    presentWhen: { layout: tabs }
+    description: One tab per section, its panel stays mounted so that nothing written is lost.
+  section:
+    role: container
+    composes: LAY-03
+    repeat: true
+    description: The section with its title and description; in tabs the heading stays inside the panel.
+  error:
+    role: container
+    composes: FBK-01
+    presentWhen: { errorMessage: { not: null } }
+    description: Alert (danger) above the sections.
+  saveBar:
+    role: container
+    description: Bar held at the bottom of the window, present only with saving manual and dirty.
+    change: fixed
+    rationale: It appears where the person is on a long page, not only at its end.
+  saveText:
+    parent: saveBar
+    role: text
+    composes: TYP-01
+  discard:
+    parent: saveBar
+    role: control
+    composes: ACT-01
+  save:
+    parent: saveBar
+    role: control
+    composes: ACT-01
+
+props:
+  title:
+    type: string
+    default: Settings
+  description:
+    type: string
+    default: null
+  breadcrumbs:
+    type: node
+    default: null
+  children:
+    type: node
+    required: true
+    description: The sections, each with a key, a title, an optional description and its content.
+  layout:
+    type: enum
+    values: [stacked, tabs]
+    default: stacked
+    description: stacked = all sections below each other; tabs = one at a time, for more than about five sections.
+  section:
+    type: string
+    description: Key of the section shown in tabs.
+    controllable: { defaultProp: defaultSection, changeEvent: onSectionChange }
+  defaultSection:
+    type: string
+    default: null
+    description: Without it the first one.
+  saving:
+    type: enum
+    values: [immediate, manual]
+    default: immediate
+    change: fixed
+  dirty:
+    type: boolean
+    default: false
+    description: Something differs from what is saved (saving manual).
+  submitting:
+    type: boolean
+    default: false
+  errorMessage:
+    type: string
+    default: null
+  unsavedLabel:
+    type: string
+    default: You have unsaved changes
+  saveLabel:
+    type: string
+    default: Save changes
+  discardLabel:
+    type: string
+    default: Discard
+  savedMessage:
+    type: string
+    default: Changes saved
+    description: Announced when dirty turns off after a save.
+  focusOnMount:
+    type: boolean
+    default: false
+
+events:
+  onSectionChange:
+    payload: { key: key }
+  onSave:
+    description: Save was pressed (or Enter in a field) and every field is valid.
+    suppressedWhen: { submitting: true }
+    change: fixed
+  onDiscard:
+    description: Discard was pressed. The app returns the saved values.
+    suppressedWhen: { submitting: true }
+    change: fixed
+
+variants:
+  axes: [layout]
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: polite }
+
+visual:
+  base:
+    saveBar:
+      direction: horizontal
+      wrap: wrap
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.sm}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      radius: "{radius.lg}"
+      shadow: "{shadow.lg}"
+      width: fill
+    saveText:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    Page gives the level 1 heading and the sections are level 2. The bar is a group named by its text and comes after the sections in the reading order; when it
+    appears, its text is announced politely and the focus stays in the field. After saving or discarding from the bar the focus moves to the
+    page title, because the pressed button is gone. A saved page is announced once.
+
+invariants:
+  - id: sections
+    rule: Every section is shown under its heading; with layout tabs one at a time behind a tab with its title.
+  - id: bar-when-dirty
+    rule: The bar is present only with saving manual and dirty, and its appearing is announced without moving the focus.
+  - id: save-all
+    rule: Save calls onSave once for the whole page, also for sections in other tabs; an invalid field blocks it, opens its tab and takes the focus.
+  - id: discard
+    rule: Discard calls onDiscard once.
+  - id: focus-after-bar
+    rule: When the bar leaves while it has the focus, the focus goes to the page title.
+  - id: saved-announced
+    rule: The end of a save is announced once.
+  - id: busy
+    rule: While submitting, save is loading and neither button fires.
+  - id: tabs-keep-values
+    rule: Switching tabs keeps what was written.
+  - id: one-way-of-saving
+    rule: A page saves either at once or together, never both.
+    verifiedBy: review
+
+mustNot:
+  - Show a save button on a page that saves at once.
+  - Move the focus when the bar appears.
+  - Cover the last field with the bar; the content has room below it.
+  - Lose written values when the tab changes.
+
+fixture:
+  description: >
+    Section Profile (key profile) with a required TextField Name with the value "Eva", section Notifications (key notifications) with a Switch
+    "Weekly summary". Leaving of the bar waits 1000 ms.
+  parts:
+    sections: Both sections.
+    incompleteSections: Both sections with an empty Name.
+    nameInput: The input Name.
+    weekly: The switch Weekly summary.
+    headingProfile: The heading Profile.
+    headingNotifications: The heading Notifications.
+    tabNotifications: The tab Notifications.
+    pageTitle: The level 1 heading.
+
+platforms:
+  react:
+    element: div
+    notes: The bar is position sticky at the bottom inside the page.
+  angular:
+    notes: Sections through a SettingsSection directive with a key, a title and content.
+  react-native:
+    notes: The bar is outside the ScrollView, above the keyboard and the safe area.
+  swiftui:
+    notes: Form with Sections; the bar in safeAreaInset(edge .bottom).
+  compose:
+    notes: Scaffold with a bottomBar.
+  figma:
+    componentSetName: SettingsPage
+    textProps: [title, description, unsavedLabel, saveLabel, discardLabel, errorMessage]
+    booleanProps: [dirty]
+    unsupportedProps: [breadcrumbs, children, section, defaultSection, saving, submitting, savedMessage, focusOnMount]
+
+conformance:
+  - id: stacked
+    title: Sections stand below each other under their headings, without a bar.
+    covers: [sections, bar-when-dirty]
+    given: { children: sections }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: pageTitle, name: level, value: 1 }
+      - { expect: attribute, target: headingProfile, name: level, value: 2 }
+      - { expect: geometry, target: headingProfile, relation: above, of: headingNotifications }
+      - { expect: present, target: saveBar, value: false }
+
+  - id: bar
+    title: Unsaved changes bring the bar, the focus stays in the field.
+    covers: [bar-when-dirty]
+    given: { children: sections, saving: manual }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: nameInput }
+      - { do: setProps, props: { dirty: true } }
+      - { expect: visible, target: saveBar, value: true }
+      - { expect: announced, text: You have unsaved changes, politeness: polite }
+      - { expect: focused, target: nameInput }
+
+  - id: immediate-no-bar
+    title: A page that saves at once never shows the bar.
+    covers: [bar-when-dirty]
+    given: { children: sections, saving: immediate, dirty: true }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: saveBar, value: false }
+
+  - id: save
+    title: Save reports once; when saved, it is announced and the focus goes to the title.
+    covers: [save-all, focus-after-bar, saved-announced]
+    given: { children: sections, saving: manual, dirty: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: save }
+      - { do: press, target: save }
+      - { expect: event, name: onSave, times: 1 }
+      - { do: setProps, props: { dirty: false } }
+      - { expect: announced, text: Changes saved, politeness: polite }
+      - { expect: focused, target: pageTitle }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: saveBar, value: false }
+
+  - id: invalid-in-other-tab
+    title: An invalid field in another tab blocks saving and is shown.
+    covers: [save-all]
+    given: { children: incompleteSections, layout: tabs, saving: manual, dirty: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: tabNotifications }
+      - { expect: event, name: onSectionChange, times: 1, with: { key: notifications } }
+      - { do: press, target: save }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: focused, target: nameInput }
+
+  - id: tabs
+    title: Tabs show one section and keep what was written.
+    covers: [sections, tabs-keep-values]
+    given: { children: sections, layout: tabs, defaultSection: notifications }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: weekly, value: true }
+      - { expect: visible, target: nameInput, value: false }
+      - { do: press, target: weekly }
+      - { do: setProps, props: { section: profile } }
+      - { expect: visible, target: nameInput, value: true }
+      - { do: setProps, props: { section: notifications } }
+      - { expect: attribute, target: weekly, name: checked, value: true }
+
+  - id: discard
+    title: Discard reports once.
+    covers: [discard]
+    given: { children: sections, saving: manual, dirty: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: discard }
+      - { expect: event, name: onDiscard, times: 1 }
+      - { expect: event, name: onSave, times: 0 }
+
+  - id: busy
+    title: While saving, neither button fires.
+    covers: [busy]
+    given: { children: sections, saving: manual, dirty: true, submitting: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: save, name: busy, value: true }
+      - { do: press, target: save }
+      - { do: press, target: discard }
+      - { expect: event, name: onSave, times: 0 }
+      - { expect: event, name: onDiscard, times: 0 }
+
+  - id: tokens
+    title: The bar is a raised surface (applies to Figma too).
+    given: { children: sections, saving: manual, dirty: true }
+    steps:
+      - { do: render }
+      - { expect: style, target: saveBar, property: shadow, value: "{shadow.lg}" }
+      - { expect: style, target: saveBar, property: background, value: "{color.bg.default}" }

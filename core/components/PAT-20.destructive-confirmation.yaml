@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: PAT-20
+name: DestructiveConfirmation
+kind: pattern
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A question before something that cannot be taken back, confirmed by typing the name of what will be deleted.
+description: >
+  An AlertDialog (OVL-08, danger) with a TextField in it. The person types the name of the project, the account or the database; only
+  the same name lets the action through. For the few actions that destroy much and cannot be undone. A single record is confirmed by a plain AlertDialog or a ConfirmButton (ACT-14), and
+  what can be taken back needs no question, only a Toast with Undo.
+rationale: >
+  People confirm dialogs without reading them. Typing the name makes them look at what they are about to lose; used for everything it would lose that effect.
+
+dependsOn:
+  - OVL-08   # AlertDialog
+  - FRM-06   # TextField
+  - FRM-01   # Form – Enter and the check of the name
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: OVL-08
+    description: AlertDialog with the intent danger.
+    change: fixed
+    rationale: The focus on the safe action and no dismissal by a stray press come from it.
+  consequences:
+    role: slot
+    presentWhen: { consequences: { not: null } }
+    description: What will be lost (a List).
+  field:
+    role: control
+    composes: FRM-06
+    description: TextField whose label contains the name to type.
+
+props:
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+  title:
+    type: string
+    required: true
+    description: The question with the name ("Delete Atlas?").
+  description:
+    type: string
+    required: true
+    description: What will happen and that it cannot be undone.
+  confirmationText:
+    type: string
+    required: true
+    description: What has to be typed, the name of the thing, not a word like DELETE.
+    change: fixed
+    rationale: A fixed word is typed from habit without looking at what is being deleted.
+  consequences:
+    type: node
+    default: null
+  fieldLabel:
+    type: string
+    default: "Type {name} to confirm"
+    description: "{name} is replaced by confirmationText."
+  mismatchMessage:
+    type: string
+    default: "This is not the same as {name}"
+  confirmLabel:
+    type: string
+    required: true
+    description: The action by its name ("Delete project").
+  cancelLabel:
+    type: string
+    default: Cancel
+  loading:
+    type: boolean
+    default: false
+  errorMessage:
+    type: string
+    default: null
+    description: Why the deletion failed; the dialog stays open.
+
+events:
+  onConfirm:
+    description: The typed name is the same.
+    suppressedWhen: { loading: true }
+    change: fixed
+  onCancel:
+    suppressedWhen: { loading: true }
+  onOpenChange:
+    payload: { open: boolean }
+    description: Asks to close after Cancel and Escape. After onConfirm the app closes it when the deletion is done.
+
+states:
+  loading:
+    when: { loading: true }
+    priority: 40
+
+visual:
+  base:
+    consequences:
+      typography: "{typography.body.md}"
+    field:
+      width: fill
+
+a11y:
+  role: alertDialog
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: In the field confirms, if the name is the same.
+    - keys: [Escape]
+      action: Cancels, unless loading.
+  attributes:
+    - name: modal
+      value: true
+  notes: >
+    On open the focus is on Cancel, as in every AlertDialog; the field comes before it, so Shift+Tab reaches it. The confirming button is never disabled, pressing it
+    with another name shows the error at the field and moves the focus there, so a screen reader says what is missing. The name in the label can be selected and copied. White space around the typed text does not count, upper
+    and lower case do.
+
+invariants:
+  - id: named-alert
+    rule: The root is a modal alert dialog named by the title with the focus on Cancel.
+  - id: only-same-name
+    rule: onConfirm is called only when the typed text is confirmationText, by the button or by Enter in the field.
+  - id: mismatch
+    rule: With another text or none, confirming shows mismatchMessage at the field, moves the focus there and calls nothing.
+  - id: comparison
+    rule: White space around the text does not count, the case of letters does.
+  - id: empty-on-open
+    rule: The field is empty on every opening.
+  - id: stays-until-done
+    rule: Confirming does not ask to close; the app closes it when the deletion is done.
+  - id: loading-blocks
+    rule: While loading neither confirming nor cancelling fires.
+  - id: failure
+    rule: errorMessage is shown at the field and the dialog stays open.
+  - id: paste-allowed
+    rule: The name may be pasted; the point is to look at it, not to type well.
+
+mustNot:
+  - Ask for a word like DELETE or for a password.
+  - Fill in the name or offer to complete it.
+  - Block paste.
+  - Use it for actions that can be taken back.
+
+fixture:
+  description: >
+    A button of the page that opens it. The question "Delete Atlas?", the text to type "Atlas", the action "Delete project". Transitions wait 1000 ms.
+  parts:
+    opener: The button Delete project on the page.
+    fieldInput: The input of the field.
+    cancelButton: The button Cancel in the dialog.
+    confirmButton: The button Delete project in the dialog.
+    lossList: The text "12 files and 3 members".
+
+platforms:
+  react:
+    element: div
+    notes: AlertDialog with children; autocomplete off and spellcheck off on the input.
+  angular:
+    notes: As React.
+  react-native:
+    notes: autoCapitalize none, autoCorrect off.
+  swiftui:
+    notes: A sheet, not .alert, which cannot show an error at its field.
+  compose:
+    notes: AlertDialog with a text field; KeyboardOptions without autocorrect.
+  figma:
+    componentSetName: DestructiveConfirmation
+    textProps: [title, description, fieldLabel, confirmLabel, cancelLabel]
+    unsupportedProps: [open, defaultOpen, confirmationText, consequences, mismatchMessage, loading, errorMessage]
+
+conformance:
+  - id: semantics
+    title: A named alert dialog with the focus on Cancel and the name in the label.
+    covers: [named-alert]
+    given: { open: true, title: Delete Atlas?, description: This cannot be undone., confirmationText: Atlas, confirmLabel: Delete project, consequences: lossList }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: alertDialog }
+      - { expect: accessibleName, value: Delete Atlas? }
+      - { expect: attribute, name: modal, value: true }
+      - { expect: focused, target: cancelButton }
+      - { expect: accessibleName, target: fieldInput, value: Type Atlas to confirm }
+      - { expect: visible, target: lossList, value: true }
+
+  - id: mismatch
+    title: Another name does nothing but show the error.
+    covers: [mismatch, only-same-name, comparison]
+    given: { open: true, title: Delete Atlas?, description: This cannot be undone., confirmationText: Atlas, confirmLabel: Delete project }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: confirmButton }
+      - { expect: event, name: onConfirm, times: 0 }
+      - { expect: attribute, target: fieldInput, name: invalid, value: true }
+      - { expect: focused, target: fieldInput }
+      - { do: type, text: atlas }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onConfirm, times: 0 }
+      - { expect: attribute, target: fieldInput, name: invalid, value: true }
+
+  - id: confirm
+    title: The same name, also pasted with spaces around, confirms and the dialog waits.
+    covers: [only-same-name, comparison, paste-allowed, stays-until-done]
+    given: { open: true, title: Delete Atlas?, description: This cannot be undone., confirmationText: Atlas, confirmLabel: Delete project }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: fieldInput }
+      - { do: paste, target: fieldInput, text: " Atlas " }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onConfirm, times: 1 }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: reopen
+    title: Every opening starts with an empty field.
+    covers: [empty-on-open]
+    given: { open: true, title: Delete Atlas?, description: This cannot be undone., confirmationText: Atlas, confirmLabel: Delete project }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: fieldInput }
+      - { do: type, text: Atlas }
+      - { do: setProps, props: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { do: setProps, props: { open: true } }
+      - { do: wait, ms: 1000 }
+      - { do: press, target: confirmButton }
+      - { expect: event, name: onConfirm, times: 0 }
+
+  - id: loading
+    title: While deleting, nothing fires.
+    covers: [loading-blocks]
+    given: { open: true, title: Delete Atlas?, description: This cannot be undone., confirmationText: Atlas, confirmLabel: Delete project, loading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: confirmButton, name: busy, value: true }
+      - { do: keyDown, key: Escape }
+      - { do: press, target: confirmButton }
+      - { expect: event, name: onCancel, times: 0 }
+      - { expect: event, name: onConfirm, times: 0 }
+
+  - id: failure
+    title: A failure is shown at the field and the dialog stays.
+    covers: [failure]
+    given: { open: true, title: Delete Atlas?, description: This cannot be undone., confirmationText: Atlas, confirmLabel: Delete project, errorMessage: The project could not be deleted. }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: fieldInput, name: invalid, value: true }
+      - { expect: present, target: root, value: true }
+
+  - id: tokens
+    title: The field fills the dialog (applies to Figma too).
+    given: { open: true, title: Delete Atlas?, description: This cannot be undone., confirmationText: Atlas, confirmLabel: Delete project }
+    steps:
+      - { do: render }
+      - { expect: style, target: field, property: width, value: fill }

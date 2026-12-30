@@ -705,7 +705,7 @@ function mfStructure(spec, opts, set) {
 /** One Icon/<name> component in the icon row of the section. */
 function mfIcon(section, name, svg, x) {
   mfRemove('Icon/' + name);
-  const frame = figma.createNodeFromSvg(svg);
+  const frame = figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + svg + '</svg>');
   const glyph = figma.flatten(frame.children, frame);
   glyph.name = 'glyph';
   glyph.strokes = [mfSolid('color.fg.default')];

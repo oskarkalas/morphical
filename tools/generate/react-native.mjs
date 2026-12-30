@@ -278,7 +278,7 @@ function stepCode(spec, st) {
       if (isTokenRef(st.value) && !TOKENS.has(v)) throw new Error(`${spec.id}: token ${st.value} does not exist.`);
       return code(`await h.expectStyle(${T}, ${J(st.property)}, ${J(v)});`);
     }
-    case 'announced': return code(`await h.expectAnnounced(${J(st.text)}, ${J(st.politeness ?? 'polite')});`);
+    case 'announced': return code(`await h.expectAnnounced(${J(st.text)}, ${J(st.politeness ?? 'polite')}${st.value === false ? ', false' : ''});`);
     default: return debt(`expectation ${st.expect} has no React Native translation`);
   }
 }

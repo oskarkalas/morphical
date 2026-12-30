@@ -1,0 +1,377 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: PAT-01
+name: Login
+kind: pattern
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The sign-in form with an email or a user name, a password, an optional stay signed in, other ways to sign in and one place for a failure.
+description: >
+  The content of a sign-in page or dialog, placed by the app into a Card or a Center. The person's values are in the fields
+  and arrive with onSubmit; the app signs in and gives back submitting and errorMessage. A refused sign-in says one sentence for
+  both fields, it never says which of them was wrong. The provider buttons (SSO, passkey), the link to a forgotten password and the link to
+  sign up are the app's own nodes, because only the app knows the addresses. A one-time code is a step of its own (PAT-04).
+rationale: >
+  Sign-in is the most used form there is. The pattern fixes what password managers, screen readers and security need, the
+  autofill purposes, one neutral failure message and what happens to the fields after it, and leaves the brand to the app.
+
+dependsOn:
+  - FRM-01   # Form – validation, submit gate, busy
+  - FRM-06   # TextField – email or user name
+  - FRM-09   # PasswordInput
+  - SEL-01   # Checkbox – stay signed in
+  - ACT-01   # Button – submit
+  - FBK-01   # Alert – the failure
+  - TYP-02   # Heading
+  - TYP-03   # Paragraph
+  - PRI-07   # Divider – between the form and the providers
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+
+anatomy:
+  root:
+    role: container
+    description: Column with the heading, the failure, the form, the providers and the footer.
+  header:
+    role: container
+    description: The heading and the description.
+  title:
+    parent: header
+    role: text
+    composes: TYP-02
+  description:
+    parent: header
+    role: text
+    composes: TYP-03
+    presentWhen: { description: { not: null } }
+  error:
+    role: container
+    composes: FBK-01
+    presentWhen: { errorMessage: { not: null } }
+    description: Alert (danger) above the form, announced at once.
+  form:
+    role: container
+    composes: FRM-01
+  identifier:
+    parent: form
+    role: control
+    composes: FRM-06
+    description: The email or the user name, required.
+  password:
+    parent: form
+    role: control
+    composes: FRM-09
+    description: PasswordInput with the purpose current, required.
+  options:
+    parent: form
+    role: container
+    description: Row with stay signed in at the start and the forgotten password link at the end; it wraps on a narrow width.
+  remember:
+    parent: options
+    role: control
+    composes: SEL-01
+    presentWhen: { rememberable: true }
+    description: Checkbox, off by default.
+  forgotPassword:
+    parent: options
+    role: slot
+    presentWhen: { forgotPassword: { not: null } }
+    description: Link to the password recovery.
+  submit:
+    parent: form
+    role: control
+    composes: ACT-01
+    description: Primary solid Button over the full width.
+  divider:
+    role: decoration
+    composes: PRI-07
+    presentWhen: { providers: { not: null } }
+    description: Divider with dividerLabel in the middle of the row.
+  providers:
+    role: slot
+    presentWhen: { providers: { not: null } }
+    description: Buttons of other ways to sign in, below each other.
+  footer:
+    role: slot
+    presentWhen: { footer: { not: null } }
+    description: A sentence with a link to sign up.
+
+props:
+  title:
+    type: string
+    default: Sign in
+  description:
+    type: string
+    default: null
+  headingLevel:
+    type: integer
+    default: 1
+    description: 1 on a page of its own, 2 in a dialog.
+  identifierType:
+    type: enum
+    values: [email, username]
+    default: email
+    description: email checks the format; username takes anything. Both offer the saved user name.
+  identifierLabel:
+    type: string
+    default: null
+    description: Without it Email or User name.
+  passwordLabel:
+    type: string
+    default: Password
+  defaultIdentifier:
+    type: string
+    default: ""
+    description: A known email, for example from a link.
+  rememberable:
+    type: boolean
+    default: false
+  rememberLabel:
+    type: string
+    default: Stay signed in
+  submitLabel:
+    type: string
+    default: Sign in
+  submitting:
+    type: boolean
+    default: false
+    description: The app is signing in.
+  errorMessage:
+    type: string
+    default: null
+    description: Why it failed, in one sentence that does not say which field was wrong ("The email or the password is not right.").
+    change: fixed
+    rationale: Saying that an email is unknown tells a stranger who has an account.
+  dividerLabel:
+    type: string
+    default: or
+  forgotPassword:
+    type: node
+    default: null
+  providers:
+    type: node
+    default: null
+  footer:
+    type: node
+    default: null
+
+events:
+  onSubmit:
+    payload: { identifier: string, password: string, remember: boolean }
+    description: Both fields are valid. The identifier is without white space around it, the password exactly as typed.
+    suppressedWhen: { submitting: true }
+    change: fixed
+
+states:
+  submitting:
+    when: { submitting: true }
+    priority: 10
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.lg}"
+      width: fill
+      maxWidth: "{size.dialog.sm}"
+    header:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+    options:
+      direction: horizontal
+      wrap: wrap
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+    providers:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: In a field submits the form.
+  attributes:
+    - name: busy
+      value: true
+      target: form
+      when: { submitting: true }
+  notes: >
+    The group is named by the heading. Nothing takes the focus by itself on a page. The failure is an assertive Alert; the
+    focus then goes to the password, which is emptied, so the person can type at once. The identifier has the autofill purpose username (also
+    for an email), the password current-password. Paste and password managers always work.
+
+invariants:
+  - id: named-group
+    rule: The root is a group named by the title, which is a heading of headingLevel.
+  - id: submit-values
+    rule: A valid submit calls onSubmit once with the identifier, the password and remember.
+  - id: gate
+    rule: An empty or malformed field blocks the submit, shows its error and takes the focus.
+  - id: failure
+    rule: When errorMessage appears, it is shown above the form and announced, the password is emptied and focused and the identifier stays.
+  - id: busy
+    rule: While submitting, the button is loading, the form busy and a further submit does nothing.
+  - id: remember-off
+    rule: Stay signed in is there only with rememberable and is off by default.
+  - id: autofill
+    rule: The fields have the autofill purposes username and current-password, and paste is never blocked.
+    verifiedBy: review
+  - id: neutral-failure
+    rule: The failure never says whether the account exists.
+    verifiedBy: review
+
+mustNot:
+  - Say which of the two fields was wrong.
+  - Turn on stay signed in by default.
+  - Split the email and the password into two steps or block paste.
+  - Store, log or send the password anywhere but onSubmit.
+  - Build the provider buttons with logos of its own; they are the app's.
+
+fixture:
+  description: >
+    The link "Forgot your password?", the provider button "Continue with SSO" and the footer link "Create an account". The parts for typing are
+    the inputs themselves.
+  parts:
+    identifierInput: The input Email (or User name).
+    passwordInput: The input Password.
+    forgotLink: The link Forgot your password?
+    ssoButton: The button Continue with SSO.
+    signUpLink: The link Create an account.
+
+platforms:
+  react:
+    element: section
+    notes: Fields named username and password; autocomplete username and current-password.
+  angular:
+    notes: The host is the group; as React.
+  react-native:
+    notes: autoComplete and textContentType username and password; submit from the keyboard on the password.
+  swiftui:
+    notes: textContentType(.username) and (.password); .onSubmit.
+  compose:
+    notes: contentType semantics Username and Password for autofill.
+  figma:
+    componentSetName: Login
+    textProps: [title, description, passwordLabel, rememberLabel, submitLabel, errorMessage, dividerLabel]
+    booleanProps: [rememberable]
+    unsupportedProps: [headingLevel, identifierType, identifierLabel, defaultIdentifier, submitting, forgotPassword, providers, footer]
+
+conformance:
+  - id: semantics
+    title: A group named by its level 1 heading with both fields and the button.
+    covers: [named-group, remember-off]
+    given: { forgotPassword: forgotLink, providers: ssoButton, footer: signUpLink }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Sign in }
+      - { expect: attribute, target: title, name: level, value: 1 }
+      - { expect: accessibleName, target: identifierInput, value: Email }
+      - { expect: accessibleName, target: passwordInput, value: Password }
+      - { expect: present, target: remember, value: false }
+      - { expect: present, target: forgotLink, value: true }
+      - { expect: geometry, target: form, relation: above, of: ssoButton }
+
+  - id: submit
+    title: Enter in the password submits the values.
+    covers: [submit-values, remember-off]
+    given: { rememberable: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: identifierInput }
+      - { do: type, text: eva@example.com }
+      - { do: focus, target: passwordInput }
+      - { do: type, text: secret 1 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 1, with: { identifier: eva@example.com, password: secret 1, remember: false } }
+
+  - id: remember
+    title: Stay signed in is reported when chosen.
+    covers: [submit-values]
+    given: { rememberable: true, defaultIdentifier: eva@example.com }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: passwordInput }
+      - { do: type, text: secret }
+      - { do: press, target: remember }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 1, with: { remember: true } }
+
+  - id: blocked
+    title: An empty form is not submitted and the first field takes the focus.
+    covers: [gate]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 0 }
+      - { expect: attribute, target: identifierInput, name: invalid, value: true }
+      - { expect: focused, target: identifierInput }
+
+  - id: username
+    title: A user name needs no email format.
+    covers: [submit-values]
+    given: { identifierType: username }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: identifierInput, value: User name }
+      - { do: focus, target: identifierInput }
+      - { do: type, text: eva }
+      - { do: focus, target: passwordInput }
+      - { do: type, text: secret }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 1, with: { identifier: eva } }
+
+  - id: failure
+    title: A failure is announced, the password is emptied and focused, the email stays.
+    covers: [failure, gate]
+    given: { defaultIdentifier: eva@example.com }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: passwordInput }
+      - { do: type, text: wrong }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 1 }
+      - { do: setProps, props: { errorMessage: The email or the password is not right. } }
+      - { expect: visible, target: error, value: true }
+      - { expect: announced, text: The email or the password is not right., politeness: assertive }
+      - { expect: focused, target: passwordInput }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 1 }
+      - { expect: attribute, target: identifierInput, name: invalid, value: false }
+
+  - id: busy
+    title: While signing in, nothing is submitted again.
+    covers: [busy]
+    given: { submitting: true, defaultIdentifier: eva@example.com }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: form, name: busy, value: true }
+      - { expect: attribute, target: submit, name: busy, value: true }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 0 }
+
+  - id: tokens
+    title: The column keeps the spacing between its blocks (applies to Figma too).
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.stack.lg}" }
+      - { expect: style, target: header, property: gap, value: "{space.2}" }

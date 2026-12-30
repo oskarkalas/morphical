@@ -1,0 +1,532 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-01
+name: PromptInput
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The field for writing to an AI assistant, growing with the text, with attachments, the project's own actions and one button that sends or stops.
+description: >
+  The bottom of an AI conversation or the start of one. The text grows from one line up to maxRows and then scrolls. Enter
+  sends, Shift+Enter adds a line. The button at the end sends; while the assistant answers (generating) the same place
+  holds Stop, and people can go on writing the next message. Files come from the attach button, from the clipboard or by
+  dropping them on the field; the app keeps them and shows them in the attachments slot. The actions slot is for the
+  project's own controls (a model Select, a ToggleButton for search). Commands offered while typing ("/") follow as a
+  minor version. Long text in a form is a TextArea (FRM-08).
+rationale: >
+  Every AI product has this field and each gets the same details wrong: a send in the middle of composing a word, a lost
+  text after an error, no way to stop. One component fixes when a message is sent, what happens to the text and where the
+  focus is.
+
+dependsOn:
+  - FRM-08   # TextArea – growth with the text, line breaks
+  - FRM-22   # FileUpload – checks of files, the filePicker adapter
+  - ACT-02   # IconButton – attach, send, stop
+  - FRM-04   # ErrorMessage
+  - BHV-01   # Interactions – hover, focus
+  - BHV-02   # ControllableState – the text
+  - BHV-12   # LiveAnnouncer – added files
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-13   # Iconography – paperclip, send, stop
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The frame and the error below it, a group named by the label.
+  frame:
+    role: container
+    description: The bordered field with the attachments, the text and the bar. A press on its empty area focuses the text.
+  attachments:
+    parent: frame
+    role: slot
+    presentWhen: { attachments: { not: null } }
+    description: The files of the message above the text (Chips or small Cards of the project).
+  input:
+    parent: frame
+    role: control
+    description: The multi-line text without a frame of its own.
+  bar:
+    parent: frame
+    role: container
+    description: Row with the attach button and the actions at the start and the send button at the end.
+  attach:
+    parent: bar
+    role: control
+    composes: ACT-02
+    presentWhen: { attachable: true }
+    description: IconButton (paperclip, ghost) that opens the file picker.
+  actions:
+    parent: bar
+    role: slot
+    presentWhen: { actions: { not: null } }
+  send:
+    parent: bar
+    role: control
+    composes: ACT-02
+    presentWhen: { generating: false }
+    description: IconButton (send, primary, solid), last in the bar.
+    change: fixed
+    rationale: The way to send is visible, Enter alone is not discoverable and does not exist on a touch keyboard.
+  stop:
+    parent: bar
+    role: control
+    composes: ACT-02
+    presentWhen: { generating: true }
+    description: IconButton (stop, neutral, solid) in the place of send.
+    change: fixed
+    rationale: An answer that goes the wrong way must be stoppable from the place people are looking at.
+  error:
+    role: text
+    composes: FRM-04
+    presentWhen: { errorMessage: { not: null } }
+    description: Why the message was not sent, below the frame.
+
+props:
+  label:
+    type: string
+    required: true
+    description: Accessible name of the field ("Message the assistant"). Not shown.
+    change: fixed
+    rationale: The field has no visible label, so its name must always be given.
+  value:
+    type: string
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+    default: ""
+  placeholder:
+    type: string
+    default: null
+    description: A short hint ("Ask anything"). Does not replace the label.
+  maxRows:
+    type: integer
+    default: 8
+    description: Lines the text grows to before it scrolls.
+  submitKey:
+    type: enum
+    values: [enter, modEnter]
+    default: enter
+    description: enter = Enter sends, Shift+Enter adds a line. modEnter = Ctrl or Command with Enter sends, Enter adds a line; for long prompts.
+  generating:
+    type: boolean
+    default: false
+    description: The assistant is answering. Stop replaces send and nothing can be sent.
+  attachable:
+    type: boolean
+    default: false
+    description: Files can be attached (the attach button, paste, drop).
+  accept:
+    type: list
+    items: string
+    default: null
+    description: Accepted file types, as in FileUpload.
+  maxSize:
+    type: number
+    default: null
+    description: Maximum size of one file in bytes, as in FileUpload.
+  attachments:
+    type: node
+    default: null
+    description: The files already attached. With attachments a message can be sent without any text.
+  actions:
+    type: node
+    default: null
+    description: The project's own controls in the bar.
+  errorMessage:
+    type: string
+    default: null
+    description: Why sending failed. Shown below the frame; the text stays.
+  sendLabel:
+    type: string
+    default: Send
+  stopLabel:
+    type: string
+    default: Stop
+  attachLabel:
+    type: string
+    default: Attach files
+  disabled:
+    type: boolean
+    default: false
+
+events:
+  onChange:
+    payload: { value: string }
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onSubmit:
+    payload: { value: string }
+    description: The message, without white space around it. An uncontrolled field is emptied afterwards; a controlled one keeps its text until the app changes value.
+    suppressedWhen: { $state: [disabled, generating] }
+    change: fixed
+  onStop:
+    description: Stop was pressed. The app ends the answer and sets generating to false.
+    change: fixed
+  onFilesAdd:
+    payload: { files: files }
+    description: Accepted files from the picker, the clipboard or a drop.
+    suppressedWhen: { attachable: false }
+  onFilesReject:
+    payload: { files: files, reason: string }
+    description: Refused files with the reason type or size. The app says it with errorMessage.
+    suppressedWhen: { attachable: false }
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+  focused:
+    from: BHV-01
+    priority: 20
+    description: The text has the focus (also from a mouse, a field always shows it).
+  dragOver:
+    from: AIX-01
+    priority: 25
+    description: Files from the system are over the field.
+  generating:
+    when: { generating: true }
+    priority: 27
+  invalid:
+    when: { errorMessage: { not: null } }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focused, dragOver]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+    frame:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      paddingX: "{space.inset.sm}"
+      paddingY: "{space.inset.sm}"
+      radius: "{radius.lg}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+      width: fill
+    input:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+      width: fill
+    bar:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+      width: fill
+  states:
+    hover:
+      frame:
+        borderColor: "{color.border.strong}"
+    focused:
+      frame:
+        borderColor: "{color.intent.primary.solid.bg}"
+        focusRing: "{focus.ring.default}"
+    dragOver:
+      frame:
+        borderColor: "{color.intent.primary.solid.bg}"
+        background: "{color.intent.primary.soft.bg}"
+    invalid:
+      frame:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      frame:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: Sends (submitKey enter) or adds a line (modEnter). While a word is being composed with an input method, Enter only confirms the word.
+      when: { disabled: false }
+    - keys: [Shift+Enter]
+      action: Adds a line.
+      when: { disabled: false }
+    - keys: [Ctrl+Enter, Meta+Enter]
+      action: Sends, with either submitKey.
+      when: { disabled: false }
+  attributes:
+    - name: invalid
+      value: true
+      target: input
+      when: { errorMessage: { not: null } }
+    - name: disabled
+      value: true
+      target: input
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The text is a text field with the same name as the group; the error describes it. After sending, the focus is on the text,
+    also when the button was pressed, so it never falls on Stop by itself. Send is disabled while there is nothing to send. Files
+    added are announced politely with their count. That an answer has started or ended is announced by StreamingMessage (AIX-02).
+
+invariants:
+  - id: named-field
+    rule: The root is a group and the text a text field, both named by the label.
+  - id: enter-sends
+    rule: With submitKey enter, Enter calls onSubmit once and adds no line; Shift+Enter adds a line and sends nothing.
+  - id: mod-enter-sends
+    rule: With submitKey modEnter, Enter adds a line and Ctrl or Command with Enter sends.
+  - id: composition-safe
+    rule: Enter that confirms a word in an input method (Japanese, Chinese, Korean) never sends.
+    verifiedBy: review
+  - id: nothing-to-send
+    rule: Without text (white space does not count) and without attachments send is disabled and Enter calls nothing; with attachments an empty text can be sent.
+  - id: text-after-send
+    rule: After sending an uncontrolled field is empty and a controlled one keeps the value from outside.
+  - id: focus-in-text
+    rule: After sending, the focus is on the text.
+  - id: stop-replaces-send
+    rule: While generating, stop is in the place of send and calls onStop; the text stays editable and Enter sends nothing and keeps the text.
+  - id: files-one-way
+    rule: Files from the picker, the clipboard and a drop go through the same checks (accept, maxSize) and events.
+  - id: error-keeps-text
+    rule: errorMessage is shown below the frame, describes the text and never changes the text.
+  - id: disabled-inert
+    rule: When disabled, the text and the buttons are disabled and Tab skips them.
+  - id: grows-to-max
+    rule: The text starts at one line, grows with its content up to maxRows and then scrolls.
+    verifiedBy: review
+
+mustNot:
+  - Send on Enter while a word is being composed.
+  - Empty the text when sending failed.
+  - Block writing while the assistant answers.
+  - Call the assistant or upload files; the app does that.
+  - Put a file picker that ignores accept or maxSize behind the attach button.
+
+adapters:
+  filePicker:
+    description: Opens the platform's file picker and returns the picked files (empty when cancelled). The same adapter as in FileUpload.
+    params:
+      accept: { type: list, items: string }
+      multiple: { type: boolean }
+    returns: files
+    fallback: The platform's built-in picker. React Native has none, the attach button stays disabled without the adapter.
+
+fixture:
+  description: The field named "Message the assistant" and a focusable element after it.
+  parts:
+    after: Focusable element after the field.
+    fileChip: One attached file, the text "notes.txt".
+    webSearch: ToggleButton "Search the web" for the actions slot.
+
+platforms:
+  react:
+    element: div
+    notes: >
+      A textarea sized from its scrollHeight; Enter is checked against isComposing and keyCode 229. Paste reads clipboardData.files, drop
+      dataTransfer.files. The hidden input type file is the picker.
+  angular:
+    notes: As React; the host is the group, a (keydown) handler checks isComposing.
+  react-native:
+    notes: >
+      TextInput multiline; Enter on the touch keyboard always adds a line, sending is on the button. A hardware keyboard sends through
+      onKeyPress where the platform reports it. Files only through the filePicker adapter.
+  swiftui:
+    notes: TextField(axis .vertical) with lineLimit, .onKeyPress(.return) for hardware keyboards; .fileImporter for files.
+  compose:
+    notes: BasicTextField with maxLines and onPreviewKeyEvent; OpenMultipleDocuments for files.
+  figma:
+    componentSetName: PromptInput
+    stateAxis: [hover, focused, dragOver, invalid, disabled]
+    textProps: [placeholder, errorMessage]
+    booleanProps: [attachable]
+    unsupportedProps: [label, value, defaultValue, maxRows, submitKey, accept, maxSize, attachments, actions, sendLabel, stopLabel, attachLabel]
+
+conformance:
+  - id: semantics
+    title: A named group with a named text field and a disabled send button.
+    covers: [named-field, nothing-to-send]
+    given: { label: Message the assistant }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Message the assistant }
+      - { expect: role, target: input, value: textField }
+      - { expect: accessibleName, target: input, value: Message the assistant }
+      - { expect: accessibleName, target: send, value: Send }
+      - { expect: attribute, target: send, name: disabled, value: true }
+
+  - id: enter
+    title: Enter sends the text once and empties the field.
+    covers: [enter-sends, text-after-send, focus-in-text]
+    given: { label: Message the assistant }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: Hello }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 1, with: { value: Hello } }
+      - { expect: event, name: onChange, times: 6, with: { value: "" } }
+      - { expect: attribute, target: send, name: disabled, value: true }
+      - { expect: focused, target: input }
+
+  - id: shift-enter
+    title: Shift+Enter adds a line and sends nothing.
+    covers: [enter-sends]
+    given: { label: Message the assistant }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: Hi }
+      - { do: keyDown, key: Enter, modifiers: [shift] }
+      - { expect: event, name: onSubmit, times: 0 }
+      - { expect: event, name: onChange, times: 3, with: { value: "Hi\n" } }
+
+  - id: mod-enter
+    title: With modEnter only Ctrl+Enter sends.
+    covers: [mod-enter-sends]
+    given: { label: Message the assistant, submitKey: modEnter }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: Hi }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 0 }
+      - { do: keyDown, key: Enter, modifiers: [ctrl] }
+      - { expect: event, name: onSubmit, times: 1, with: { value: Hi } }
+
+  - id: send-button
+    title: The button sends and the focus goes to the text.
+    covers: [focus-in-text, text-after-send]
+    given: { label: Message the assistant, value: " Summarize this " }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: send }
+      - { expect: event, name: onSubmit, times: 1, with: { value: Summarize this } }
+      - { expect: event, name: onChange, times: 1, with: { value: "" } }
+      - { expect: attribute, target: send, name: disabled, value: false }
+      - { expect: focused, target: input }
+
+  - id: blank
+    title: White space alone is not sent.
+    covers: [nothing-to-send]
+    given: { label: Message the assistant, defaultValue: "   " }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: send, name: disabled, value: true }
+      - { do: focus, target: input }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 0 }
+
+  - id: attachment-only
+    title: With an attachment an empty text can be sent.
+    covers: [nothing-to-send]
+    given: { label: Message the assistant, attachable: true, attachments: fileChip }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: fileChip, value: true }
+      - { do: press, target: send }
+      - { expect: event, name: onSubmit, times: 1, with: { value: "" } }
+
+  - id: generating
+    title: While the assistant answers, Stop is there, writing goes on and Enter sends nothing.
+    covers: [stop-replaces-send]
+    given: { label: Message the assistant, generating: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: send, value: false }
+      - { expect: accessibleName, target: stop, value: Stop }
+      - { do: focus, target: input }
+      - { do: type, text: Ok }
+      - { expect: event, name: onChange, times: 2, with: { value: Ok } }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 0 }
+      - { expect: event, name: onChange, times: 2 }
+      - { do: press, target: stop }
+      - { expect: event, name: onStop, times: 1 }
+
+  - id: files
+    title: Picked files are checked and reported.
+    covers: [files-one-way]
+    given: { label: Message the assistant, attachable: true, accept: [image/*] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: chooseFiles, target: attach, files: [test-file-image] }
+      - { expect: event, name: onFilesAdd, times: 1 }
+      - { expect: announced, text: 1 file added, politeness: polite }
+      - { do: chooseFiles, target: attach, files: [test-file-text] }
+      - { expect: event, name: onFilesReject, times: 1, with: { reason: type } }
+      - { expect: event, name: onFilesAdd, times: 1 }
+
+  - id: drop
+    title: Dropped files go the same way.
+    covers: [files-one-way]
+    given: { label: Message the assistant, attachable: true, maxSize: 1048576 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drop, target: frame, files: [test-file-text, test-file-large] }
+      - { expect: event, name: onFilesAdd, times: 1 }
+      - { expect: event, name: onFilesReject, times: 1, with: { reason: size } }
+
+  - id: error
+    title: An error is shown and the text stays.
+    covers: [error-keeps-text]
+    given: { label: Message the assistant, defaultValue: Hello }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { errorMessage: The message was not sent. Try again. } }
+      - { expect: visible, target: error, value: true }
+      - { expect: attribute, target: input, name: invalid, value: true }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: press, target: send }
+      - { expect: event, name: onSubmit, times: 1, with: { value: Hello } }
+
+  - id: disabled
+    title: A disabled field is skipped.
+    covers: [disabled-inert]
+    given: { label: Message the assistant, defaultValue: Hello, attachable: true, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: input, name: disabled, value: true }
+      - { expect: attribute, target: send, name: disabled, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: One rounded frame around the text and the bar (applies to Figma too).
+    given: { label: Message the assistant }
+    steps:
+      - { do: render }
+      - { expect: style, target: frame, property: radius, value: "{radius.lg}" }
+      - { expect: style, target: frame, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: input, property: typography, value: "{typography.body.md}" }

@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: PAT-08
+name: DetailPage
+kind: pattern
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The page of one record with its name, state and actions, a summary of the main facts, tabs and an optional side column.
+description: >
+  A Page (LAY-02) for an invoice, a customer or an order. The title is the name of the record, the status a Badge next to it. The summary, usually a
+  DescriptionList (DAT-08), stands above the tabs, so the main facts are visible in all of them. The aside holds related things; on a narrow width it moves below the content. While the record loads, its title may already be known from the
+  list. A record that does not exist and one that failed to load have their own states.
+rationale: >
+  Detail pages in one app should be read the same way, what it is, how it stands, what can be done and the rest. The states of loading and
+  a missing record belong to the pattern, because they are the ones that get forgotten.
+
+dependsOn:
+  - LAY-02   # Page
+  - NAV-20   # PageHeader – title, actions
+  - DAT-08   # DescriptionList – summary
+  - NAV-05   # Tabs
+  - DAT-03   # Badge – state of the record
+  - FBK-09   # Skeleton
+  - FBK-12   # ErrorState
+  - FBK-13   # ResultPage – a missing record
+  - BHV-12   # LiveAnnouncer
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-10   # Breakpoints
+
+anatomy:
+  root:
+    role: container
+    composes: LAY-02
+  badge:
+    role: slot
+    presentWhen: { badge: { not: null } }
+    description: The Badge with the state of the record, above the summary at the start.
+  columns:
+    role: container
+    description: The main column and the aside, next to each other from the breakpoint expanded.
+  main:
+    parent: columns
+    role: container
+    description: The summary, then the tabs or the content.
+  summary:
+    parent: main
+    role: slot
+    presentWhen: { summary: { not: null } }
+  body:
+    parent: main
+    role: slot
+    description: Tabs (NAV-05) or Sections.
+  aside:
+    parent: columns
+    role: container
+    presentWhen: { aside: { not: null } }
+    description: A complementary landmark named by asideLabel.
+  skeleton:
+    role: container
+    composes: FBK-09
+    a11yHidden: true
+    presentWhen: { status: loading }
+  error:
+    role: container
+    composes: FBK-12
+    presentWhen: { status: error }
+  notFound:
+    role: container
+    composes: FBK-13
+    presentWhen: { status: notFound }
+    description: ResultPage instead of the whole page.
+
+props:
+  title:
+    type: string
+    required: true
+    description: The name of the record ("Invoice 1042"). While loading, what is known, at least the kind of the record.
+  description:
+    type: string
+    default: null
+  breadcrumbs:
+    type: node
+    default: null
+    description: The way back to the list.
+  actions:
+    type: node
+    default: null
+    description: One or two Buttons, the rest in a MenuButton. Absent while the record is not there.
+  badge:
+    type: node
+    default: null
+  summary:
+    type: node
+    default: null
+  children:
+    type: node
+    required: true
+  aside:
+    type: node
+    default: null
+  asideLabel:
+    type: string
+    default: Related
+  status:
+    type: enum
+    values: [ready, loading, notFound, error]
+    default: ready
+    change: fixed
+  loadingLabel:
+    type: string
+    default: Loading
+  errorTitle:
+    type: string
+    default: The record could not be loaded
+  retryLabel:
+    type: string
+    default: Try again
+  notFoundTitle:
+    type: string
+    default: This record does not exist
+  notFoundDescription:
+    type: string
+    default: It may have been deleted, or you may not have access to it.
+  notFoundActionLabel:
+    type: string
+    default: null
+    description: The way back ("All invoices").
+  focusOnMount:
+    type: boolean
+    default: false
+
+events:
+  onRetry:
+    description: Try again was pressed.
+  onBack:
+    description: The button of the missing record was pressed.
+
+variants:
+  axes: [status]
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: polite }
+
+visual:
+  base:
+    columns:
+      direction: horizontal
+      wrap: wrap
+      align: start
+      gap: "{space.stack.lg}"
+      width: fill
+    main:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.lg}"
+      width: fill
+    aside:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      width: "{size.sideNav.width}"
+    skeleton:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  attributes:
+    - name: busy
+      value: true
+      when: { status: loading }
+  notes: >
+    The title is the level 1 heading in every status, with notFound it is the title of the ResultPage. The aside follows the main column in the reading
+    order also when it stands next to it. The end of loading is not announced, the record is read from its title; a failure is announced by ErrorState. When
+    the page was opened with focusOnMount, the focus stays on the title while the content arrives.
+
+invariants:
+  - id: one-heading
+    rule: There is one level 1 heading in every status.
+  - id: summary-above
+    rule: The summary stands above the body.
+  - id: aside-moves
+    rule: From the breakpoint expanded the aside is next to the main column, below it it is under it; the reading order does not change.
+  - id: aside-named
+    rule: The aside is a complementary landmark named by asideLabel.
+  - id: loading
+    rule: While loading, the page is busy, the title is shown and the body, the summary and the actions are not.
+  - id: missing
+    rule: With notFound only the ResultPage is shown, with a way back when it has a label; it does not say which of the two reasons it was.
+  - id: failure
+    rule: With error the title stays, the ErrorState is in the place of the content and offers onRetry.
+
+mustNot:
+  - Hide the main facts inside a tab.
+  - Show actions for a record that is not there.
+  - Put the aside before the main column in the reading order.
+  - Tell a person without access that the record exists.
+
+fixture:
+  description: >
+    The record "Invoice 1042" with the summary of two facts, the body with the text "Items", the aside with the text "Customer" and the action Send.
+  parts:
+    facts: The summary.
+    items: The body.
+    customer: The content of the aside.
+    paid: Badge Paid.
+    sendButton: The button Send.
+    heading: The level 1 heading.
+    retry: The button Try again.
+    backButton: The button of the missing record.
+
+platforms:
+  react:
+    element: div
+    notes: The columns by a container query, as the page may stand next to a SideNav.
+  angular:
+    notes: As React; named slots summary, aside, badge.
+  react-native:
+    notes: The width from onLayout; the aside under the body on phones.
+  swiftui:
+    notes: ScrollView with ViewThatFits or a Grid by the size class.
+  compose:
+    notes: BoxWithConstraints; the columns by the window size class.
+  figma:
+    componentSetName: DetailPage
+    textProps: [title, description, asideLabel, errorTitle, notFoundTitle, notFoundDescription]
+    unsupportedProps: [breadcrumbs, actions, badge, summary, children, aside, loadingLabel, retryLabel, notFoundActionLabel, focusOnMount]
+
+conformance:
+  - id: wide
+    title: In a wide window the aside is next to the content.
+    covers: [one-heading, summary-above, aside-moves, aside-named]
+    given: { title: Invoice 1042, badge: paid, summary: facts, children: items, aside: customer, actions: sendButton }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: attribute, target: heading, name: level, value: 1 }
+      - { expect: geometry, target: facts, relation: above, of: items }
+      - { expect: geometry, target: main, relation: before, of: aside }
+      - { expect: role, target: aside, value: complementary }
+      - { expect: accessibleName, target: aside, value: Related }
+
+  - id: narrow
+    title: In a narrow window it is below it.
+    covers: [aside-moves]
+    given: { title: Invoice 1042, summary: facts, children: items, aside: customer }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: geometry, target: main, relation: above, of: aside }
+
+  - id: loading
+    title: While loading, the title is there and the rest is not.
+    covers: [loading, one-heading]
+    given: { title: Invoice 1042, summary: facts, children: items, actions: sendButton, status: loading }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, name: busy, value: true }
+      - { expect: accessibleName, target: heading, value: Invoice 1042 }
+      - { expect: present, target: items, value: false }
+      - { expect: present, target: facts, value: false }
+      - { expect: present, target: sendButton, value: false }
+      - { expect: attribute, target: skeleton, name: hidden, value: true }
+
+  - id: missing
+    title: A missing record has one heading and a way back.
+    covers: [missing, one-heading]
+    given: { title: Invoice, children: items, actions: sendButton, status: notFound, notFoundActionLabel: All invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: heading, value: This record does not exist }
+      - { expect: attribute, target: heading, name: level, value: 1 }
+      - { expect: present, target: sendButton, value: false }
+      - { do: press, target: backButton }
+      - { expect: event, name: onBack, times: 1 }
+
+  - id: failure
+    title: A failure keeps the title and can be tried again.
+    covers: [failure]
+    given: { title: Invoice 1042, children: items, status: error }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: heading, value: Invoice 1042 }
+      - { expect: present, target: items, value: false }
+      - { do: press, target: retry }
+      - { expect: event, name: onRetry, times: 1 }
+
+  - id: tokens
+    title: The columns keep the large spacing (applies to Figma too).
+    given: { title: Invoice 1042, children: items }
+    steps:
+      - { do: render }
+      - { expect: style, target: columns, property: gap, value: "{space.stack.lg}" }
+      - { expect: style, target: main, property: gap, value: "{space.stack.lg}" }

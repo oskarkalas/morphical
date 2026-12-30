@@ -363,7 +363,7 @@ export async function mount(
       });
     },
     // Announcement: a live region with the given politeness that contains the text, or an AccessibilityInfo announcement.
-    async expectAnnounced(text: string, politeness: string) {
+    async expectAnnounced(text: string, politeness: string, expected = true) {
       const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
       const textOf = (e: TestInstance): string => e.children.map((x) => (typeof x === 'string' ? x : textOf(x))).join('');
       const live = () =>
@@ -371,8 +371,14 @@ export async function mount(
           const p = e.props['aria-live'] ?? e.props.accessibilityLiveRegion ?? (e.props.role === 'alert' ? 'assertive' : e.props.role === 'status' ? 'polite' : null);
           return p === politeness && norm(textOf(e)).includes(norm(text));
         }).length > 0;
+      const found = () => live() || announced.some((a) => a.politeness === politeness && norm(a.text).includes(norm(text)));
+      if (!expected) {
+        // Not announced: it must stay silent for a while, not only at this moment.
+        for (const end = Date.now() + 300; Date.now() < end; ) { await act(async () => { await new Promise((r) => setTimeout(r, 25)); }); if (found()) throw new Error(`unexpected announcement "${text}" (${politeness})`); }
+        return;
+      }
       await waitFor(() => {
-        if (!live() && !announced.some((a) => a.politeness === politeness && norm(a.text).includes(norm(text)))) throw new Error(`announcement "${text}" (${politeness}) not found`);
+        if (!found()) throw new Error(`announcement "${text}" (${politeness}) not found`);
       });
     },
     // Part tree (anatomy.parent): each rendered part lies inside its parent. none = outside root, not checked.

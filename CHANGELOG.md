@@ -13,6 +13,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- Specs of thirteen items for AI interfaces and screen patterns (E11): PromptInput (AIX-01), StreamingMessage (AIX-02), SuggestionChips
+  (AIX-03), ResponseFeedback (AIX-07), Login (PAT-01), SignUp (PAT-02), ResetPassword (PAT-03), SettingsPage (PAT-05),
+  DataTablePage (PAT-07), DetailPage (PAT-08), RecordForm (PAT-09), ErrorPage (PAT-14) and DestructiveConfirmation (PAT-20). They are the
+  first specs of the kind `pattern`: layout, states, focus and default words, with data, addresses and server calls left to the app.
+- Scenario expectation `announced` with `value: false`: the text must not be announced (React, Angular, React Native).
+- Icons `send`, `stop`, `paperclip`, `thumbsUp`, `thumbsDown` and `refresh`.
 - Ten components for charts and media (E10) on React, Angular, React Native and Figma (library groups 36 to 38), 183 in total: ChartContainer (VIZ-01), LineChart (VIZ-02), AreaChart (VIZ-03), BarChart
   (VIZ-04), PieChart (VIZ-05), ChartLegend (VIZ-09), ChartTooltip (VIZ-10), Carousel (MED-03), ImageGallery (MED-04) and
   Illustration (MED-08), with the adapter `illustrationArtwork` and the tokens `size.chart.*`, `size.carousel.*`, `size.gallery.*`,

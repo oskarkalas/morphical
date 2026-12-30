@@ -1346,7 +1346,7 @@
       "id": "PRI-15",
       "version": "0.3.0",
       "inputs": "47ba15022b3da8fe",
-      "output": "574e8b98fe8706d1",
+      "output": "f78093fd473eb55e",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -11294,16 +11294,16 @@
       "output": "6e6e8c010cc1079b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Icon.tsx": {
       "id": "PRI-15",
       "version": "0.3.0",
       "inputs": "47ba15022b3da8fe",
-      "output": "f5a5fdc3a1a47744",
+      "output": "d1806e47a5c63178",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/IconButton.tsx": {
       "id": "ACT-02",
@@ -13679,7 +13679,7 @@
       "output": "c66bcbb528145bf1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/IconButton.fixture.tsx": {
       "id": "ACT-02",
@@ -15196,6 +15196,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "f2015ea"
+    "morphical": "cfb2f4c"
   }
 }
