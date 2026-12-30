@@ -1,0 +1,40 @@
+/* @morphical-generated PAT-05 SettingsPage 0.1.0 inputs:0409caab6732db8a output:b064ab3e015e82d5 */
+/* The bar is held at the bottom of the window and stands below the last section at the end of the page, so it covers nothing there.
+   A field that takes the focus while the bar is shown scrolls clear of it (up to three rows of the bar on a narrow window). */
+@layer mf-base {
+  .mf-SettingsPage .mf-SettingsPage-form {
+    gap: var(--mf-space-stack-lg);
+  }
+  .mf-SettingsPage .mf-SettingsPage-dock {
+    position: sticky;
+    inset-block-end: var(--mf-space-inset-sm);
+    z-index: var(--mf-layer-sticky);
+    transition-property: opacity, translate;
+    transition-duration: var(--mf-motion-duration-fast);
+  }
+  .mf-SettingsPage .mf-SettingsPage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mf-space-inline-sm);
+    margin-inline-start: auto;
+  }
+  .mf-SettingsPage form:has(> .mf-SettingsPage-dock) :is(input, textarea, select, button, a, [tabindex]) {
+    scroll-margin-block-end: calc(3 * var(--mf-size-control-md-height) + 4 * var(--mf-space-inset-sm));
+  }
+  .mf-SettingsPage .mf-PageHeader__title:focus {
+    outline: none;
+  }
+}
+@layer mf-variants {
+  .mf-SettingsPage .mf-SettingsPage-dock[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-SettingsPage .mf-SettingsPage-dock[data-shown="false"] {
+    opacity: 0;
+    translate: 0 var(--mf-motion-distance-sm);
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-SettingsPage .mf-SettingsPage-dock[data-reduced] {
+    transition: none;
+  }
+}

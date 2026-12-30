@@ -1,0 +1,30 @@
+/* @morphical-generated AIX-03 SuggestionChips 0.1.0 inputs:381fe34be5867a2b output:b8c3e2372beb181e */
+/* The list without markers and the native button without its own look. The list items keep a long text inside the row. */
+@layer mf-reset {
+  .mf-SuggestionChips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-SuggestionChips .mf-SuggestionChips__item {
+    appearance: none;
+    margin: 0;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-SuggestionChips > li {
+    display: flex;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .mf-SuggestionChips .mf-SuggestionChips__item {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .mf-SuggestionChips .mf-SuggestionChips__item[data-state~="disabled"] {
+    cursor: default;
+  }
+}

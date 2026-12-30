@@ -252,7 +252,7 @@ invariants:
   - id: terms-required
     rule: With termsLabel a submit without the consent is blocked, the error is shown and the checkbox takes the focus.
   - id: server-errors
-    rule: emailError and passwordError are shown at their field and keep all values.
+    rule: emailError and passwordError are shown at their field and keep all values. The error leaves when the field is edited, and the next submit is allowed. The app clears both on every submit, so the same error can appear again.
   - id: busy
     rule: While submitting, the button is loading and a further submit does nothing.
   - id: one-password

@@ -11,6 +11,7 @@ description: >
   A Page (LAY-02) whose content are sections of settings. Each section has a key, a title, an optional description and the project's fields
   (Switch, Select, TextField). saving says when changes apply. With immediate each control saves by itself and the app confirms it next to it with
   InlineConfirmation (FBK-17). With manual the app says with dirty that something changed, and a bar at the bottom offers Save and Discard for the whole page. One page has one way of saving.
+  Section sets no gap between the fields: several fields in one section are put into a Stack (PRI-02) by the project.
 rationale: >
   People leave settings without knowing whether they were saved, because one page mixes switches that apply at once with fields that wait for a button.
   The pattern makes the page choose one and say it.
@@ -64,6 +65,7 @@ anatomy:
     parent: saveBar
     role: control
     composes: ACT-01
+    description: Neutral outline Button before Save.
   save:
     parent: saveBar
     role: control
@@ -176,7 +178,7 @@ a11y:
   notes: >
     Page gives the level 1 heading and the sections are level 2. The bar is a group named by its text and comes after the sections in the reading order; when it
     appears, its text is announced politely and the focus stays in the field. After saving or discarding from the bar the focus moves to the
-    page title, because the pressed button is gone. A saved page is announced once.
+    page title, because the pressed button is gone. A saved page is announced once, a discard is not.
 
 invariants:
   - id: sections
@@ -299,12 +301,13 @@ conformance:
       - { expect: event, name: onSectionChange, times: 1, with: { key: notifications } }
       - { do: press, target: save }
       - { expect: event, name: onSave, times: 0 }
+      - { expect: event, name: onSectionChange, times: 2, with: { key: profile } }
       - { expect: focused, target: nameInput }
 
   - id: tabs
     title: Tabs show one section and keep what was written.
     covers: [sections, tabs-keep-values]
-    given: { children: sections, layout: tabs, defaultSection: notifications }
+    given: { children: sections, layout: tabs, section: notifications }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
       - { do: render }
@@ -326,6 +329,8 @@ conformance:
       - { do: press, target: discard }
       - { expect: event, name: onDiscard, times: 1 }
       - { expect: event, name: onSave, times: 0 }
+      - { do: setProps, props: { dirty: false } }
+      - { expect: announced, text: Changes saved, politeness: polite, value: false }
 
   - id: busy
     title: While saving, neither button fires.

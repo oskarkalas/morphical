@@ -365,6 +365,26 @@ export class MfPresent {
   }
 }
 
+/**
+ * Whether an element of the template holds content (an element or non-blank text), projected or drawn by mfOutlet: for a part that
+ * depends on a named content standing elsewhere (Login's divider above the providers). Read after render and on every change of
+ * its children. Call in an injection context.
+ */
+export function hasContent(element: () => Element | null | undefined): Signal<boolean> {
+  const filled = signal(false);
+  const destroyRef = inject(DestroyRef);
+  afterNextRender(() => {
+    const el = element();
+    if (!el) return;
+    const read = () => filled.set(!!el.firstElementChild || (el.textContent ?? '').trim() !== '');
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(el, { childList: true, characterData: true, subtree: true });
+    destroyRef.onDestroy(() => mo.disconnect());
+  });
+  return filled.asReadonly();
+}
+
 // --- adapters (D13) -------------------------------------------------------------------
 
 /** A component's adapter implementations, e.g. { iconArtwork: (p) => MyIconComponent }. */

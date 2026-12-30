@@ -50,6 +50,10 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `36-chart-parts.js` | VIZ-09, VIZ-10, VIZ-01 |
 | `37-charts.js` | VIZ-02, VIZ-03, VIZ-04, VIZ-05 (with the frame of VIZ-01) |
 | `38-media.js` | MED-08 (with the drawings of the basic set), MED-03, MED-04 |
+| `39-ai.js` | AIX-03, AIX-07, AIX-02, AIX-01 |
+| `40-sign-in.js` | PAT-01, PAT-02, PAT-03 |
+| `41-forms-errors.js` | PAT-14, PAT-20, PAT-09, PAT-05 |
+| `42-record-pages.js` | PAT-07, PAT-08 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -159,6 +163,8 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
 - **Nested instances after a swap:** a swap renames the layer; find the nested instance by its component properties
   (the one with an `icon` property), not by name. `isExposedInstance` cannot be set from a builder (the node is not
   inside a component yet when `build()` runs), so a composed control's labels are text overrides on the instance.
+- **Texts of a composed instance:** `mfText(instance, layer, text)` overrides one text inside an instance (the labels of a pattern's
+  fields and buttons). A state of a given text (`when: { errorMessage: { not: null } }`) is drawn too, the prop then reads `…`.
 - **Children of a hidden instance cannot be found:** `findOne` and `findAll` return nothing inside an instance that is
   hidden (behind a BOOLEAN toggle). Show it while working on it, then restore its visibility (TopBar's menu button,
   Carousel's play button). The same goes for a hidden layer inside a visible instance (ChartLegend's `value`): set

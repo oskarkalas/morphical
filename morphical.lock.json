@@ -23,10 +23,10 @@
       "id": "BHV-02",
       "version": "0.2.0",
       "inputs": "1ad25a0d9d9083ce",
-      "output": "fb4c8fae0e0e093f",
+      "output": "3694cb4b1113dc00",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/behaviors/dismissableLayer.ts": {
       "id": "BHV-05",
@@ -59,10 +59,10 @@
       "id": "BHV-13",
       "version": "0.1.0",
       "inputs": "d26b70a88329200c",
-      "output": "03b63abd6ffea750",
+      "output": "47e38564b0de904d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/behaviors/gestures.ts": {
       "id": "BHV-24",
@@ -276,27 +276,27 @@
       "version": "0.3.0",
       "inputs": "d04fcdff25c7300d",
       "output": "770d5d98f0d050af",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Alert.ts": {
       "id": "FBK-01",
       "version": "0.3.0",
       "inputs": "d04fcdff25c7300d",
-      "output": "592a9a2d66f1543e",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "output": "a69e72ab20dfa30a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/AlertDialog.ts": {
       "id": "OVL-08",
       "version": "0.1.0",
       "inputs": "a3e47c36555cb594",
-      "output": "043a65581c63f27c",
+      "output": "a574f90fbbe72746",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/AppShell.css": {
       "id": "LAY-01",
@@ -608,10 +608,10 @@
       "id": "ACT-09",
       "version": "0.2.0",
       "inputs": "0ccc40817b819f0a",
-      "output": "9249042917a6ad74",
+      "output": "d13c0fff2f5c61be",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Code.css": {
       "id": "TYP-06",
@@ -802,6 +802,24 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/angular/src/components/DataTablePage.css": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "c332b588afa8e7fd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/DataTablePage.ts": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "83aa263fb872d37e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/DateField.css": {
       "id": "DTM-03",
       "version": "0.2.0",
@@ -901,6 +919,42 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/DestructiveConfirmation.css": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "d8cef808daacbb88",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/DestructiveConfirmation.ts": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "0f055fec3d4fd011",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/DetailPage.css": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "fd7148c72e265b84",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/DetailPage.ts": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "3c6001e6288513e6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/Dialog.css": {
       "id": "OVL-07",
       "version": "0.3.1",
@@ -991,6 +1045,24 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/ErrorPage.css": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "14c006533ec9ef3d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ErrorPage.ts": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "65d4e35a2ec0de6d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/ErrorState.ts": {
       "id": "FBK-12",
       "version": "0.1.0",
@@ -1076,10 +1148,10 @@
       "id": "FRM-22",
       "version": "0.1.0",
       "inputs": "09f7448163c32a2a",
-      "output": "84c17dc5b79196bc",
+      "output": "77f4e811b1b17a8e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/FilterBar.css": {
       "id": "DAT-24",
@@ -1484,16 +1556,16 @@
       "output": "ad5aa69f266390f7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/InputGroup.ts": {
       "id": "FRM-07",
       "version": "0.1.0",
       "inputs": "97fef5dc88849a8b",
-      "output": "f014636d38051cdb",
+      "output": "d080c192f24c88c4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/ItemList.css": {
       "id": "DAT-07",
@@ -1656,6 +1728,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/angular/src/components/Login.ts": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "48bfa1028fa0d6a2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Logo.css": {
       "id": "MED-12",
@@ -1931,10 +2012,10 @@
       "id": "LAY-02",
       "version": "0.1.0",
       "inputs": "5799e6836ea34f6e",
-      "output": "bf956529be94626f",
-      "model": "claude-opus-5-5",
+      "output": "f88958d631aefdf0",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/PageHeader.css": {
       "id": "NAV-20",
@@ -1994,10 +2075,10 @@
       "id": "FRM-09",
       "version": "0.1.0",
       "inputs": "6a47f6dd00e8eab4",
-      "output": "6e520fe76a3c0b80",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "output": "38209a33761ec6c7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/PhoneInput.css": {
       "id": "FRM-14",
@@ -2042,16 +2123,16 @@
       "output": "87d47a1a03107ec4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/PinInput.ts": {
       "id": "FRM-12",
       "version": "0.1.0",
       "inputs": "492b519db499ee37",
-      "output": "b932018e90c779ed",
+      "output": "b5b10d5d7cb3cea3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Popover.css": {
       "id": "OVL-01",
@@ -2115,6 +2196,24 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/PromptInput.css": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "6c464bbf9556493a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/PromptInput.ts": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "1ff7af1dec2f23a1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Prose.css": {
       "id": "TYP-12",
@@ -2206,6 +2305,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/components/RecordForm.css": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "45c250c18fff6c46",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/RecordForm.ts": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "2bc70a934646b13b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/RelativeTime.ts": {
       "id": "TYP-15",
       "version": "0.1.0",
@@ -2233,6 +2350,42 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/components/ResetPassword.css": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "950dffc1a8f118f1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ResetPassword.ts": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "9ad5c9c9fd3e4d5a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ResponseFeedback.css": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "6af09fe4b675949b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ResponseFeedback.ts": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "78e07a56f504020e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/ResultPage.css": {
       "id": "FBK-13",
       "version": "0.1.0",
@@ -2240,16 +2393,16 @@
       "output": "b780609fc8a455b2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/ResultPage.ts": {
       "id": "FBK-13",
       "version": "0.1.0",
       "inputs": "b484bb7201145aea",
-      "output": "0af53735f9596703",
+      "output": "0ed4f168d4e89be6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/ScrollArea.css": {
       "id": "PRI-11",
@@ -2359,6 +2512,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/components/SettingsPage.css": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "b064ab3e015e82d5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/SettingsPage.ts": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "7f7734e3cc9e5df2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/Show.ts": {
       "id": "PRI-18",
       "version": "0.1.0",
@@ -2385,6 +2556,24 @@
       "model": "claude-opus-5-5",
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/angular/src/components/SignUp.css": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "8aa8ccdc21203629",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/SignUp.ts": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "a304677aba3110f4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Skeleton.css": {
       "id": "FBK-09",
@@ -2638,6 +2827,42 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/StreamingMessage.css": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "4120ac3483ec43fe",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/StreamingMessage.ts": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "f6e358898de71911",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/SuggestionChips.css": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "b8c3e2372beb181e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/SuggestionChips.ts": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "3371463a561022b9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/Surface.ts": {
       "id": "PRI-10",
       "version": "0.2.1",
@@ -2724,18 +2949,18 @@
       "version": "0.2.0",
       "inputs": "778b90a18a4a93ca",
       "output": "b3b6e25e30905fa1",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Tabs.ts": {
       "id": "NAV-05",
       "version": "0.2.0",
       "inputs": "778b90a18a4a93ca",
-      "output": "eb7b29f8f5651fc1",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "output": "4abd67b4238f9504",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Tag.css": {
       "id": "DAT-04",
@@ -2796,36 +3021,36 @@
       "version": "0.1.0",
       "inputs": "4537eff6fb4290c2",
       "output": "bade36a7b221a8f6",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/TextArea.ts": {
       "id": "FRM-08",
       "version": "0.1.0",
       "inputs": "4537eff6fb4290c2",
-      "output": "c39655ca7fffed8b",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "output": "ec61a50c968446c3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/TextField.css": {
       "id": "FRM-06",
       "version": "0.2.0",
       "inputs": "44eb6895aba8ed78",
       "output": "df3e5af994850634",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/TextField.ts": {
       "id": "FRM-06",
       "version": "0.2.0",
       "inputs": "44eb6895aba8ed78",
-      "output": "2df3df967ead3145",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "output": "c8365f6f83e36d22",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/ThemeProvider.ts": {
       "id": "SYS-01",
@@ -3095,16 +3320,16 @@
       "output": "dd860dd238311964",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Wizard.ts": {
       "id": "NAV-09",
       "version": "0.1.0",
       "inputs": "f1ff6c0edd3e1cda",
-      "output": "5fbde46db6493f81",
+      "output": "18e1a0afc64a0771",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Accordion.fixture.ts": {
       "id": "DAT-13",
@@ -3129,9 +3354,9 @@
       "version": "0.3.0",
       "inputs": "d04fcdff25c7300d",
       "output": "21e1f104e91fe254",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/AlertDialog.fixture.ts": {
       "id": "OVL-08",
@@ -3140,7 +3365,7 @@
       "output": "1f0e2fee48d7ed07",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/AppShell.fixture.ts": {
       "id": "LAY-01",
@@ -3403,6 +3628,15 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/angular/src/fixtures/DataTablePage.fixture.ts": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "440e552da7f46e29",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/DateField.fixture.ts": {
       "id": "DTM-03",
       "version": "0.2.0",
@@ -3457,6 +3691,24 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/DestructiveConfirmation.fixture.ts": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "d4426067157eb015",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/DetailPage.fixture.ts": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "af9d760d541fc1c1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/Dialog.fixture.ts": {
       "id": "OVL-07",
       "version": "0.3.1",
@@ -3501,6 +3753,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/ErrorPage.fixture.ts": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "25e887c9f6e0fde2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/ErrorState.fixture.ts": {
       "id": "FBK-12",
@@ -3554,7 +3815,7 @@
       "output": "fdff009f54941caa",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/FilterBar.fixture.ts": {
       "id": "DAT-24",
@@ -3761,7 +4022,7 @@
       "output": "702c9e4fbdb02115",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/ItemList.fixture.ts": {
       "id": "DAT-07",
@@ -3861,6 +4122,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/angular/src/fixtures/Login.fixture.ts": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "2096ba682b953942",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Logo.fixture.ts": {
       "id": "MED-12",
@@ -4002,9 +4272,9 @@
       "version": "0.1.0",
       "inputs": "5799e6836ea34f6e",
       "output": "016e3385a9574898",
-      "model": "claude-opus-5-5",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/PageHeader.fixture.ts": {
       "id": "NAV-20",
@@ -4038,9 +4308,9 @@
       "version": "0.1.0",
       "inputs": "6a47f6dd00e8eab4",
       "output": "e150ec9950975e04",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/PhoneInput.fixture.ts": {
       "id": "FRM-14",
@@ -4067,7 +4337,7 @@
       "output": "ac64052e9c059b76",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Popover.fixture.ts": {
       "id": "OVL-01",
@@ -4086,6 +4356,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/PromptInput.fixture.ts": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "0b847f53158e9814",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Prose.fixture.ts": {
       "id": "TYP-12",
@@ -4132,6 +4411,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/fixtures/RecordForm.fixture.ts": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "6c8244c786cfdc0b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/RemovableChip.fixture.ts": {
       "id": "DAT-05",
       "version": "0.1.0",
@@ -4141,6 +4429,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/fixtures/ResetPassword.fixture.ts": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "04c40f2b4934d432",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/ResponseFeedback.fixture.ts": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "302d281d15d3f8b8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/ResultPage.fixture.ts": {
       "id": "FBK-13",
       "version": "0.1.0",
@@ -4148,7 +4454,7 @@
       "output": "0dd5d9a0b3a1c549",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/ScrollArea.fixture.ts": {
       "id": "PRI-11",
@@ -4204,6 +4510,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/fixtures/SettingsPage.fixture.ts": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "f8c0673d7cfe6fd9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/Show.fixture.ts": {
       "id": "PRI-18",
       "version": "0.1.0",
@@ -4221,6 +4536,15 @@
       "model": "claude-opus-5-5",
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/angular/src/fixtures/SignUp.fixture.ts": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "1041b7bc17b948bd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Skeleton.fixture.ts": {
       "id": "FBK-09",
@@ -4321,6 +4645,24 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/StreamingMessage.fixture.ts": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "afad5d08bb0364cb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/SuggestionChips.fixture.ts": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "b1fff7870f04fef7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/SuspenseFallback.fixture.ts": {
       "id": "SYS-04",
       "version": "0.1.0",
@@ -4362,9 +4704,9 @@
       "version": "0.2.0",
       "inputs": "778b90a18a4a93ca",
       "output": "afbdcdfdd668c93b",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/TagsInput.fixture.ts": {
       "id": "FRM-16",
@@ -4389,18 +4731,18 @@
       "version": "0.1.0",
       "inputs": "4537eff6fb4290c2",
       "output": "dbd127b67d194571",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/TextField.fixture.ts": {
       "id": "FRM-06",
       "version": "0.2.0",
       "inputs": "44eb6895aba8ed78",
       "output": "bfb8dd6125743efb",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/ThemeProvider.fixture.ts": {
       "id": "SYS-01",
@@ -4562,7 +4904,7 @@
       "output": "49a0139003aa9baa",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-30"
     },
     "packages/compose/morphical/src/main/kotlin/dev/morphical/behaviors/Collection.kt": {
       "id": "BHV-09",
@@ -5491,6 +5833,15 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/figma/components/DataTablePage.js": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "4264cd3822d18a6a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/DateField.js": {
       "id": "DTM-03",
       "version": "0.2.0",
@@ -5536,6 +5887,24 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/figma/components/DestructiveConfirmation.js": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "77f19d4c6e209870",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/figma/components/DetailPage.js": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "c91a8736e4292f21",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/Dialog.js": {
       "id": "OVL-07",
       "version": "0.3.1",
@@ -5580,6 +5949,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/ErrorPage.js": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "8a152eccf9bc9c6b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/ErrorState.js": {
       "id": "FBK-12",
@@ -5914,6 +6292,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/figma/components/Login.js": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "0bf45ea6edb44377",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/Logo.js": {
       "id": "MED-12",
       "version": "0.1.1",
@@ -6139,6 +6526,15 @@
       "via": "figma-builders",
       "stamped": "2026-12-21"
     },
+    "packages/figma/components/PromptInput.js": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "eaf7bf4ccc789d3f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/Prose.js": {
       "id": "TYP-12",
       "version": "0.1.0",
@@ -6184,6 +6580,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/figma/components/RecordForm.js": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "11e7028f3f8fd9e9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/RemovableChip.js": {
       "id": "DAT-05",
       "version": "0.1.0",
@@ -6192,6 +6597,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/figma/components/ResetPassword.js": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "a6eabdb0d949f85c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/figma/components/ResponseFeedback.js": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "c433c4dd3c1a01c1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/ResultPage.js": {
       "id": "FBK-13",
@@ -6238,6 +6661,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/figma/components/SettingsPage.js": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "fd6750325fa0ddb2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/SideNav.js": {
       "id": "NAV-02",
       "version": "0.1.0",
@@ -6246,6 +6678,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-20"
+    },
+    "packages/figma/components/SignUp.js": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "46c1b8c4bd6842e3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/Skeleton.js": {
       "id": "FBK-09",
@@ -6354,6 +6795,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-15"
+    },
+    "packages/figma/components/StreamingMessage.js": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "12394e0d9e92dde0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/figma/components/SuggestionChips.js": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "26515f3db488d63c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/Surface.js": {
       "id": "PRI-10",
@@ -6611,10 +7070,10 @@
       "id": "BHV-13",
       "version": "0.1.0",
       "inputs": "d26b70a88329200c",
-      "output": "ad92ddd92dbeb6a5",
+      "output": "e2c068b311963944",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/behaviors/gestures.ts": {
       "id": "BHV-24",
@@ -7084,6 +7543,15 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/react-native/src/components/DataTablePage.tsx": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "9c684676dbb018bc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/DateField.tsx": {
       "id": "DTM-03",
       "version": "0.2.0",
@@ -7138,14 +7606,32 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/DestructiveConfirmation.tsx": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "4fdc6885e7d935a4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/components/DetailPage.tsx": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "565294eb706c4a55",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/Dialog.tsx": {
       "id": "OVL-07",
       "version": "0.3.1",
       "inputs": "bc6080b0226e22dc",
-      "output": "d0b0fb7f228c2026",
+      "output": "02d12779ae9b2b86",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Divider.tsx": {
       "id": "PRI-07",
@@ -7191,6 +7677,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/ErrorPage.tsx": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "68bf825c025353d1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/ErrorState.tsx": {
       "id": "FBK-12",
@@ -7241,10 +7736,10 @@
       "id": "FRM-22",
       "version": "0.1.0",
       "inputs": "09f7448163c32a2a",
-      "output": "ea91eb23065ffadd",
+      "output": "04b4ed8e37838606",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/FilterBar.tsx": {
       "id": "DAT-24",
@@ -7304,10 +7799,10 @@
       "id": "FRM-02",
       "version": "0.3.0",
       "inputs": "18b45670514dd0e1",
-      "output": "d4fb9470ea643784",
+      "output": "b45e6713e4c21cd0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Grid.tsx": {
       "id": "PRI-04",
@@ -7376,8 +7871,8 @@
       "id": "SEL-01",
       "version": "0.3.0",
       "inputs": "907d4405a4766abb",
-      "output": "d404c2ae84d9380b",
-      "model": "claude-opus-5-6",
+      "output": "5fa30f29ea2ec99f",
+      "model": null,
       "via": null,
       "stamped": "2026-12-30"
     },
@@ -7507,6 +8002,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/keptFocus.ts": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "1b7aed013437a5e1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/Label.tsx": {
       "id": "TYP-04",
       "version": "0.2.1",
@@ -7587,6 +8091,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/react-native/src/components/Login.tsx": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "1a57f57cad6c1551",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Logo.tsx": {
       "id": "MED-12",
@@ -7745,19 +8258,19 @@
       "id": "LAY-02",
       "version": "0.1.0",
       "inputs": "5799e6836ea34f6e",
-      "output": "bee7139665b385f0",
+      "output": "03a84b31044f0b88",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/PageHeader.tsx": {
       "id": "NAV-20",
       "version": "0.1.0",
       "inputs": "97dcb1fb6ad0380d",
-      "output": "f0e8c9cff02fa44e",
+      "output": "2dcf7b6420b6e2f5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Pagination.tsx": {
       "id": "NAV-07",
@@ -7781,10 +8294,10 @@
       "id": "FRM-09",
       "version": "0.1.0",
       "inputs": "6a47f6dd00e8eab4",
-      "output": "b5b46b4a810a3c12",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react-native.md",
-      "stamped": "2026-12-14"
+      "output": "7b8954c6cd3b6f5d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/PhoneInput.tsx": {
       "id": "FRM-14",
@@ -7808,10 +8321,10 @@
       "id": "FRM-12",
       "version": "0.1.0",
       "inputs": "492b519db499ee37",
-      "output": "465c6f1c5486bac3",
+      "output": "6ca6956028b0f299",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Popover.tsx": {
       "id": "OVL-01",
@@ -7848,6 +8361,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-react-native",
       "stamped": "2026-12-21"
+    },
+    "packages/react-native/src/components/PromptInput.tsx": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "9ec2c7a3b41facbf",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Prose.tsx": {
       "id": "TYP-12",
@@ -7894,6 +8416,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/components/RecordForm.tsx": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "e13e360d3ea712de",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/RelativeTime.tsx": {
       "id": "TYP-15",
       "version": "0.1.0",
@@ -7911,6 +8442,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/ResetPassword.tsx": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "5e36680cfc628b6d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/components/ResponseFeedback.tsx": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "616689f8afc27580",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/ResultPage.tsx": {
       "id": "FBK-13",
@@ -7975,6 +8524,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/components/SettingsPage.tsx": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "d4683a17dc9789d5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/Show.tsx": {
       "id": "PRI-18",
       "version": "0.1.0",
@@ -7992,6 +8550,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/react-native/src/components/SignUp.tsx": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "7a209166c2715254",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Skeleton.tsx": {
       "id": "FBK-09",
@@ -8136,6 +8703,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/components/StreamingMessage.tsx": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "3c014864cc2d4e0d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/components/SuggestionChips.tsx": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "f5bd5227e5f716cf",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Surface.tsx": {
       "id": "PRI-10",
@@ -8695,6 +9280,15 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/react-native/src/fixtures/DataTablePage.fixture.tsx": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "9815cfbbfe06d8d6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/DateField.fixture.tsx": {
       "id": "DTM-03",
       "version": "0.2.0",
@@ -8749,6 +9343,24 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/fixtures/DestructiveConfirmation.fixture.tsx": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "c1fe5d15d7b67400",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/DetailPage.fixture.tsx": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "8bcafd2d70f9053e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/Dialog.fixture.tsx": {
       "id": "OVL-07",
       "version": "0.3.1",
@@ -8756,7 +9368,7 @@
       "output": "f52bc1c07690b22f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Drawer.fixture.tsx": {
       "id": "OVL-09",
@@ -8793,6 +9405,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/fixtures/ErrorPage.fixture.tsx": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "5130102d876d06b1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/ErrorState.fixture.tsx": {
       "id": "FBK-12",
@@ -8846,7 +9467,7 @@
       "output": "55e41b16f13d88e3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/FilterBar.fixture.tsx": {
       "id": "DAT-24",
@@ -8891,7 +9512,7 @@
       "output": "b38c394151d2bcb3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Grid.fixture.tsx": {
       "id": "PRI-04",
@@ -9154,6 +9775,15 @@
       "via": null,
       "stamped": "2026-12-16"
     },
+    "packages/react-native/src/fixtures/Login.fixture.tsx": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "c684aaf9d395b1c2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/Logo.fixture.tsx": {
       "id": "MED-12",
       "version": "0.1.1",
@@ -9296,7 +9926,7 @@
       "output": "dc6102949387014d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/PageHeader.fixture.tsx": {
       "id": "NAV-20",
@@ -9305,7 +9935,7 @@
       "output": "f953beb34a79ee44",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Pagination.fixture.tsx": {
       "id": "NAV-07",
@@ -9330,9 +9960,9 @@
       "version": "0.1.0",
       "inputs": "6a47f6dd00e8eab4",
       "output": "5b035fa885fccbbd",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react-native.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/PhoneInput.fixture.tsx": {
       "id": "FRM-14",
@@ -9359,7 +9989,7 @@
       "output": "a661513ee1e75ca9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Popover.fixture.tsx": {
       "id": "OVL-01",
@@ -9378,6 +10008,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/PromptInput.fixture.tsx": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "605ebacf4ad247e3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Prose.fixture.tsx": {
       "id": "TYP-12",
@@ -9424,6 +10063,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/fixtures/RecordForm.fixture.tsx": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "473880cb5a1d997f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/RemovableChip.fixture.tsx": {
       "id": "DAT-05",
       "version": "0.1.0",
@@ -9432,6 +10080,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/ResetPassword.fixture.tsx": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "c726fc89586224d2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/ResponseFeedback.fixture.tsx": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "8ecf2eef97a829cd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/ResultPage.fixture.tsx": {
       "id": "FBK-13",
@@ -9496,6 +10162,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/fixtures/SettingsPage.fixture.tsx": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "7f9a62fdcd760be6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/Show.fixture.tsx": {
       "id": "PRI-18",
       "version": "0.1.0",
@@ -9513,6 +10188,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/react-native/src/fixtures/SignUp.fixture.tsx": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "e7a535f95780eedb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Skeleton.fixture.tsx": {
       "id": "FBK-09",
@@ -9603,6 +10287,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
+    },
+    "packages/react-native/src/fixtures/StreamingMessage.fixture.tsx": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "2bf8176e6e775a67",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/SuggestionChips.fixture.tsx": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "a59e618e0b79ed1c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/SuspenseFallback.fixture.tsx": {
       "id": "SYS-04",
@@ -9923,10 +10625,10 @@
       "id": "BHV-13",
       "version": "0.1.0",
       "inputs": "d26b70a88329200c",
-      "output": "d83f211d71b976e0",
+      "output": "c288599705500a71",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/behaviors/gestures.ts": {
       "id": "BHV-24",
@@ -10117,6 +10819,15 @@
       "via": null,
       "stamped": "2026-12-17"
     },
+    "packages/react/src/components/accountForm.tsx": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "a50789dbbdcf0d26",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/ActionBar.css": {
       "id": "ACT-12",
       "version": "0.1.0",
@@ -10157,10 +10868,10 @@
       "id": "OVL-08",
       "version": "0.1.0",
       "inputs": "a3e47c36555cb594",
-      "output": "44d24126e956314c",
+      "output": "2ffde0be859a234d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/AppShell.css": {
       "id": "LAY-01",
@@ -10702,6 +11413,24 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/react/src/components/DataTablePage.css": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "c332b588afa8e7fd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/DataTablePage.tsx": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "a830bc3fd23b9882",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/DateField.css": {
       "id": "DTM-03",
       "version": "0.2.0",
@@ -10810,6 +11539,42 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/DestructiveConfirmation.css": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "d8cef808daacbb88",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/DestructiveConfirmation.tsx": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "3af5351eeda39524",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/DetailPage.css": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "9de66063da1a679f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/DetailPage.tsx": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "b004613a42caa2a1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/Dialog.css": {
       "id": "OVL-07",
       "version": "0.3.1",
@@ -10909,6 +11674,24 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/ErrorPage.css": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "14c006533ec9ef3d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ErrorPage.tsx": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "91b92283dde8c59b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/ErrorState.tsx": {
       "id": "FBK-12",
       "version": "0.1.0",
@@ -10994,10 +11777,10 @@
       "id": "FRM-22",
       "version": "0.1.0",
       "inputs": "09f7448163c32a2a",
-      "output": "06f0760ed03736e1",
+      "output": "5ee6f2b64d83d9ba",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/FilterBar.css": {
       "id": "DAT-24",
@@ -11057,10 +11840,10 @@
       "id": "FRM-01",
       "version": "0.1.0",
       "inputs": "477b08f6a838c683",
-      "output": "4ba50e42379fc5b2",
+      "output": "3f551481b7ccbe0e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/FormattedDate.tsx": {
       "id": "TYP-14",
@@ -11255,7 +12038,7 @@
       "id": "SEL-01",
       "version": "0.3.0",
       "inputs": "907d4405a4766abb",
-      "output": "d86ebdfabffa10fd",
+      "output": "52658e1ef7cfba3c",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -11467,6 +12250,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/keptFocus.ts": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "39b40ce08c86b4a8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/Label.tsx": {
       "id": "TYP-04",
       "version": "0.2.1",
@@ -11601,6 +12393,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/react/src/components/Login.tsx": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "e4ccc52f95610bbf",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Logo.css": {
       "id": "MED-12",
@@ -11903,10 +12704,10 @@
       "id": "LAY-02",
       "version": "0.1.0",
       "inputs": "5799e6836ea34f6e",
-      "output": "08718e48381a654c",
+      "output": "dbba5572c5cef136",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/PageHeader.css": {
       "id": "NAV-20",
@@ -11966,10 +12767,10 @@
       "id": "FRM-09",
       "version": "0.1.0",
       "inputs": "6a47f6dd00e8eab4",
-      "output": "b64647db36a82f24",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "output": "badbf1bfa981e6fd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/PhoneInput.css": {
       "id": "FRM-14",
@@ -12097,6 +12898,24 @@
       "via": "morphical-react",
       "stamped": "2026-12-21"
     },
+    "packages/react/src/components/PromptInput.css": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "82f45076de904694",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/PromptInput.tsx": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "ea58374d3f547b2a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/Prose.css": {
       "id": "TYP-12",
       "version": "0.1.0",
@@ -12187,6 +13006,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/components/RecordForm.css": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "45c250c18fff6c46",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/RecordForm.tsx": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "81d94a6b74cbbf89",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/RelativeTime.tsx": {
       "id": "TYP-15",
       "version": "0.1.0",
@@ -12213,6 +13050,42 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/components/ResetPassword.css": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "80e9d6497a776087",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ResetPassword.tsx": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "985493be504a3060",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ResponseFeedback.css": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "6af09fe4b675949b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ResponseFeedback.tsx": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "58dda767de7d6949",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/ResultPage.css": {
       "id": "FBK-13",
@@ -12331,6 +13204,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/components/SettingsPage.css": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "570d36bb039773ea",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/SettingsPage.tsx": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "4f899bd00dfed3b6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/Show.tsx": {
       "id": "PRI-18",
       "version": "0.1.0",
@@ -12357,6 +13248,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/react/src/components/SignUp.css": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "8aa8ccdc21203629",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/SignUp.tsx": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "791c12c6ba4d6f6e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Skeleton.css": {
       "id": "FBK-09",
@@ -12618,6 +13527,42 @@
       "model": "claude-sonnet-5-5",
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/StreamingMessage.css": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "4120ac3483ec43fe",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/StreamingMessage.tsx": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "99d84a877d5825d3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/SuggestionChips.css": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "b8c3e2372beb181e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/SuggestionChips.tsx": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "f6e2f71a6413c0bb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Surface.tsx": {
       "id": "PRI-10",
@@ -13130,7 +14075,7 @@
       "output": "5ab8d9070524ad8d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/AppShell.fixture.tsx": {
       "id": "LAY-01",
@@ -13393,6 +14338,15 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/react/src/fixtures/DataTablePage.fixture.tsx": {
+      "id": "PAT-07",
+      "version": "0.1.0",
+      "inputs": "a917f7ddd8ff836c",
+      "output": "fd1facef3704ae62",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/DateField.fixture.tsx": {
       "id": "DTM-03",
       "version": "0.2.0",
@@ -13447,6 +14401,24 @@
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
     },
+    "packages/react/src/fixtures/DestructiveConfirmation.fixture.tsx": {
+      "id": "PAT-20",
+      "version": "0.1.0",
+      "inputs": "55e112cfd2fc9699",
+      "output": "b0d259491f78aa16",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/fixtures/DetailPage.fixture.tsx": {
+      "id": "PAT-08",
+      "version": "0.1.0",
+      "inputs": "66aceea6b493f968",
+      "output": "79c5a385da4898fc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/Dialog.fixture.tsx": {
       "id": "OVL-07",
       "version": "0.3.1",
@@ -13491,6 +14463,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/ErrorPage.fixture.tsx": {
+      "id": "PAT-14",
+      "version": "0.1.0",
+      "inputs": "5a420a54710677cd",
+      "output": "9d8fcba4a887bc6b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/ErrorState.fixture.tsx": {
       "id": "FBK-12",
@@ -13544,7 +14525,7 @@
       "output": "5a887d0014b4f1b7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/FilterBar.fixture.tsx": {
       "id": "DAT-24",
@@ -13580,7 +14561,7 @@
       "output": "b61c0dcf573dd27b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/FormField.fixture.tsx": {
       "id": "FRM-02",
@@ -13852,6 +14833,15 @@
       "via": null,
       "stamped": "2026-12-16"
     },
+    "packages/react/src/fixtures/Login.fixture.tsx": {
+      "id": "PAT-01",
+      "version": "0.1.0",
+      "inputs": "f947e0020b1ebffe",
+      "output": "98f3f404820be00b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/Logo.fixture.tsx": {
       "id": "MED-12",
       "version": "0.1.1",
@@ -13994,7 +14984,7 @@
       "output": "e424f5390be08117",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/PageHeader.fixture.tsx": {
       "id": "NAV-20",
@@ -14028,9 +15018,9 @@
       "version": "0.1.0",
       "inputs": "6a47f6dd00e8eab4",
       "output": "49f56ac1659e7219",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/PhoneInput.fixture.tsx": {
       "id": "FRM-14",
@@ -14077,6 +15067,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react/src/fixtures/PromptInput.fixture.tsx": {
+      "id": "AIX-01",
+      "version": "0.1.0",
+      "inputs": "e91289f663fe303d",
+      "output": "f682aa9f5f3e91bf",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/Prose.fixture.tsx": {
       "id": "TYP-12",
       "version": "0.1.0",
@@ -14122,6 +15121,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/fixtures/RecordForm.fixture.tsx": {
+      "id": "PAT-09",
+      "version": "0.1.0",
+      "inputs": "434c50a16c76b0e1",
+      "output": "3d8c47c455dce021",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/RemovableChip.fixture.tsx": {
       "id": "DAT-05",
       "version": "0.1.0",
@@ -14130,6 +15138,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/fixtures/ResetPassword.fixture.tsx": {
+      "id": "PAT-03",
+      "version": "0.1.0",
+      "inputs": "d578ec6f0be66eb7",
+      "output": "4ead7c9998068e0a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/fixtures/ResponseFeedback.fixture.tsx": {
+      "id": "AIX-07",
+      "version": "0.1.0",
+      "inputs": "df6c34ecda019708",
+      "output": "a037211d5f645595",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/ResultPage.fixture.tsx": {
       "id": "FBK-13",
@@ -14194,6 +15220,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/fixtures/SettingsPage.fixture.tsx": {
+      "id": "PAT-05",
+      "version": "0.1.0",
+      "inputs": "0409caab6732db8a",
+      "output": "d1447078e943e906",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/Show.fixture.tsx": {
       "id": "PRI-18",
       "version": "0.1.0",
@@ -14211,6 +15246,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/react/src/fixtures/SignUp.fixture.tsx": {
+      "id": "PAT-02",
+      "version": "0.1.0",
+      "inputs": "ba19c97922442f23",
+      "output": "667d593236121351",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/Skeleton.fixture.tsx": {
       "id": "FBK-09",
@@ -14310,6 +15354,24 @@
       "model": "claude-sonnet-5-5",
       "via": "morphical-<target> (D2 platform agents)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/StreamingMessage.fixture.tsx": {
+      "id": "AIX-02",
+      "version": "0.1.0",
+      "inputs": "6570ddc86afa272f",
+      "output": "e77d09ecea03828f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/fixtures/SuggestionChips.fixture.tsx": {
+      "id": "AIX-03",
+      "version": "0.1.0",
+      "inputs": "381fe34be5867a2b",
+      "output": "f2d63d7ab82e80db",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/SuspenseFallback.fixture.tsx": {
       "id": "SYS-04",
@@ -15196,6 +16258,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "cfb2f4c"
+    "morphical": "da3fcb9"
   }
 }

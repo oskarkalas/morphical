@@ -9,7 +9,7 @@ status: draft
 summary: The page for an address that does not exist, a place without access, a failure of the app or a planned outage, with ready words and a way on.
 description: >
   A ResultPage (FBK-13) with words and actions prepared by kind, so an app has all four pages from the first day. Each says what happened, what the person can do and offers a way
-  on. A failure can carry a reference people quote to support, a planned outage says when it ends. Without AppShell (a failure of the whole app) it fills the window by itself. A failed part of a page is an ErrorState (FBK-12).
+  on. A failure can carry a reference people quote to support, a planned outage says when it ends. Without AppShell (a failure of the whole app) it fills the window when the project gives it the height of the window. A failed part of a page is an ErrorState (FBK-12).
 rationale: >
   Error pages are written last and in the words of the server. Prepared ones speak to the person, never blame them and never show anything technical but a reference.
 

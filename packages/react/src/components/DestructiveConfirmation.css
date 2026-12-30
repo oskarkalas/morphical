@@ -1,0 +1,12 @@
+/* @morphical-generated PAT-20 DestructiveConfirmation 0.1.0 inputs:55e112cfd2fc9699 output:d8cef808daacbb88 */
+/* The body of the dialog scrolls: the padding leaves room for the focus ring of the field. A long name wraps in its label. */
+@layer mf-base {
+  .mf-DestructiveConfirmation .mf-DestructiveConfirmation-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-stack-md);
+    padding: var(--mf-space-1);
+    margin-inline: calc(-1 * var(--mf-space-1));
+    overflow-wrap: anywhere;
+  }
+}

@@ -414,6 +414,12 @@ export const FIGMA_GROUPS = [
   { file: '36-chart-parts', section: 'Chart parts', ids: ['VIZ-09', 'VIZ-10', 'VIZ-01'] },
   { file: '37-charts', section: 'Charts', ids: ['VIZ-02', 'VIZ-03', 'VIZ-04', 'VIZ-05'], with: ['VIZ-01'] },
   { file: '38-media', section: 'Illustrations, galleries and carousels', ids: ['MED-08', 'MED-03', 'MED-04'], illustrations: true },
+  // E11 components and patterns. PromptInput and ResponseFeedback use new icons (icons.js), StreamingMessage instances Prose and ResponseFeedback. The
+  // patterns are composed of instances: their words are overrides, their own texts properties.
+  { file: '39-ai', section: 'AI conversation', ids: ['AIX-03', 'AIX-07', 'AIX-02', 'AIX-01'] },
+  { file: '40-sign-in', section: 'Signing in', ids: ['PAT-01', 'PAT-02', 'PAT-03'] },
+  { file: '41-forms-errors', section: 'Record forms, errors and confirmation', ids: ['PAT-14', 'PAT-20', 'PAT-09', 'PAT-05'] },
+  { file: '42-record-pages', section: 'Record pages', ids: ['PAT-07', 'PAT-08'] },
 ];
 
 

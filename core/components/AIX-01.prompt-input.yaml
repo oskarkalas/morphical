@@ -143,7 +143,7 @@ props:
   errorMessage:
     type: string
     default: null
-    description: Why sending failed. Shown below the frame; the text stays.
+    description: Why sending failed. Shown below the frame and announced; the text stays.
   sendLabel:
     type: string
     default: Send
@@ -283,7 +283,8 @@ a11y:
   minTargetSize: "{size.target.min}"
   notes: >
     The text is a text field with the same name as the group; the error describes it. After sending, the focus is on the text,
-    also when the button was pressed, so it never falls on Stop by itself. Send is disabled while there is nothing to send. Files
+    also when the button was pressed, so it never falls on Stop by itself. The focus is already on the text when sending fails, so errorMessage
+    is announced assertively. Send is disabled while there is nothing to send. Files
     added are announced politely with their count. That an answer has started or ended is announced by StreamingMessage (AIX-02).
 
 invariants:
@@ -307,7 +308,7 @@ invariants:
   - id: files-one-way
     rule: Files from the picker, the clipboard and a drop go through the same checks (accept, maxSize) and events.
   - id: error-keeps-text
-    rule: errorMessage is shown below the frame, describes the text and never changes the text.
+    rule: errorMessage is shown below the frame, describes the text, is announced when it appears and never changes the text.
   - id: disabled-inert
     rule: When disabled, the text and the buttons are disabled and Tab skips them.
   - id: grows-to-max
@@ -505,6 +506,7 @@ conformance:
       - { do: render }
       - { do: setProps, props: { errorMessage: The message was not sent. Try again. } }
       - { expect: visible, target: error, value: true }
+      - { expect: announced, text: The message was not sent. Try again., politeness: assertive }
       - { expect: attribute, target: input, name: invalid, value: true }
       - { expect: event, name: onChange, times: 0 }
       - { do: press, target: send }

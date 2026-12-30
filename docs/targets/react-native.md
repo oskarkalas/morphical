@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 183 components (34 MVP, phase 1 and phase 2 up to session E10), 768 scenarios full, 72 partial, 16 N/A and 439 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 196 components (34 MVP, phase 1 and phase 2 up to session E11), 817 scenarios full, 87 partial, 17 N/A and 471 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -406,6 +406,17 @@ because its focus cannot be seen; the play button starts it. React Native has no
 still be reached with a hardware keyboard. Jest's window has `fontScale` 2, so layouts that use it look twice as tall in tests.
 Internal props: ChartContainer `mfCursor`, `mfMinBand`, `mfPie` and `mfOver`; TableCell `mfLabel`; the number option `compact` in `i18n.ts`.
 
+**E11.** AI components and screen patterns. Where they belong: SettingsPage (with `saving: manual`) and DataTablePage straight on a screen, not in
+a ScrollView, because they scroll inside; DetailPage and RecordForm in the screen's ScrollView; ErrorPage in a parent with a height
+(`flexGrow: 1`). AppShell's own ScrollView gives its content no bounded height, so the first two do not go into it yet. RecordForm asks about
+unsaved changes when the app sets `askToLeave` from the navigation's `beforeRemove`. PromptInput: iOS and Android report Enter without
+its modifiers, so Enter adds a line and the button sends; `submitKey` counts only on React Native for Web and desktop. Files
+come from the `filePicker` adapter only, without it the attach button is disabled. React Native cannot tell which element has the focus,
+so it returns only after a press: `keptFocus.ts` (Try again, Clear filters) and SettingsPage (its bar). Dialog avoids the software
+keyboard (`KeyboardAvoidingView`), so its content stays visible while a field in it is edited. Internal props: PasswordInput and
+PinInput `mfInputRef` and `mfValidation` (with `revision`, which clears the shown error of a field the app has emptied), Checkbox `mfHint`,
+Page and PageHeader `mfTitleRef`, Page `mfFill`.
+
 ## Fields
 
 React Native has no `<label for>`. A label names a field through `aria-labelledby` (read by Android) pointing at the
@@ -485,7 +496,7 @@ so these scenarios count as passed for ☑ but are not verified. They are the ga
   the number to 0 once the list is measured, so the first rows leave the tree like any other.
 - `fill="currentColor"` in `react-native-svg` resolves to the `color` of the `Svg`, not to its stroke (starFilled).
 - Tooltip's wrapper is `alignSelf: 'flex-start'`, so an IconButton in a centered row needs a wrapper with
-  `alignSelf: 'center'`.
+  `alignSelf: 'center'`. `Text` is the same: pass `mfStyle={{ alignSelf: 'center' }}`.
 - The velocity of `PanResponder` is that of the last move: treat it as 0 when the finger rested before the release.
 - In tests, state updates inside one long `act` are applied only at its end: wait in short steps when timers follow each
   other.

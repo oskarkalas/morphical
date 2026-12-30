@@ -54,6 +54,7 @@ anatomy:
     parent: footer
     role: control
     composes: ACT-01
+    description: Neutral outline Button after Save.
   extraActions:
     parent: footer
     role: slot

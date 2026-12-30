@@ -220,7 +220,7 @@ invariants:
   - id: gate
     rule: An empty or malformed field blocks the submit, shows its error and takes the focus.
   - id: failure
-    rule: When errorMessage appears, it is shown above the form and announced, the password is emptied and focused and the identifier stays.
+    rule: When errorMessage appears, it is shown above the form and announced, the password is emptied and focused without an error of its own and the identifier stays. The app clears it on every submit, so the same failure twice is a new one.
   - id: busy
     rule: While submitting, the button is loading, the form busy and a further submit does nothing.
   - id: remember-off
@@ -353,6 +353,7 @@ conformance:
       - { expect: visible, target: error, value: true }
       - { expect: announced, text: The email or the password is not right., politeness: assertive }
       - { expect: focused, target: passwordInput }
+      - { expect: attribute, target: passwordInput, name: invalid, value: false }
       - { do: press, target: submit }
       - { expect: event, name: onSubmit, times: 1 }
       - { expect: attribute, target: identifierInput, name: invalid, value: false }

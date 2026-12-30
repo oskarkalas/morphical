@@ -137,6 +137,9 @@ export async function mount(
   // previous test clears meanwhile would leave the hover waiting for a page that is gone.
   document.body.dataset.testid = 'page';
   await userEvent.hover(document.body, { position: { x: 1, y: 1 }, force: true });
+  // The live regions are shared by all tests of the page and keep a message for seconds: a check that something is not
+  // announced would find the one of the previous test.
+  for (const region of document.querySelectorAll('[data-mf-announcer]')) region.textContent = '';
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ providers: [provideMorphicalAdapters(testAdapters(c.fixture?.adapters, adapters))] });
   const sceneFixture = TestBed.createComponent(TestScene);

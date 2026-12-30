@@ -1,0 +1,31 @@
+/* @morphical-generated PAT-08 DetailPage 0.1.0 inputs:66aceea6b493f968 output:9de66063da1a679f */
+/* The aside keeps its width beside the main column in a wide page; otherwise both take the full width below each other. The content
+   and the title take the focus only by script and show no ring. */
+@layer mf-base {
+  .mf-DetailPage .mf-DetailPage-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--mf-space-stack-md);
+    outline: none;
+  }
+  .mf-DetailPage .mf-DetailPage__main,
+  .mf-DetailPage .mf-DetailPage__aside {
+    min-inline-size: 0;
+  }
+  .mf-DetailPage .mf-DetailPage__columns[data-wide="true"] {
+    flex-wrap: nowrap;
+  }
+  .mf-DetailPage .mf-DetailPage__columns[data-wide="true"] > .mf-DetailPage__main {
+    flex: 1 1 0;
+  }
+  .mf-DetailPage .mf-DetailPage__columns[data-wide="true"] > .mf-DetailPage__aside {
+    flex: none;
+  }
+  .mf-DetailPage .mf-DetailPage__columns[data-wide="false"] > .mf-DetailPage__aside {
+    inline-size: 100%;
+  }
+  .mf-DetailPage .mf-DetailPage-short {
+    max-inline-size: 40%;
+  }
+}

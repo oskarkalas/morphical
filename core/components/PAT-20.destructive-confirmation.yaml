@@ -222,6 +222,8 @@ conformance:
       - { do: paste, target: fieldInput, text: " Atlas " }
       - { do: keyDown, key: Enter }
       - { expect: event, name: onConfirm, times: 1 }
+      - { do: press, target: confirmButton }
+      - { expect: event, name: onConfirm, times: 2 }
       - { expect: event, name: onOpenChange, times: 0 }
 
   - id: reopen

@@ -91,7 +91,10 @@ function mfDefaults(spec) {
 function mfActive(spec, props, state) {
   const order = Object.entries(spec.states).sort((a, b) => a[1].priority - b[1].priority);
   const def = spec.states[state];
-  if (def && def.when) for (const [k, c] of Object.entries(def.when)) if (k !== '$state' && (c === null || typeof c !== 'object')) props[k] = c;
+  if (def && def.when) for (const [k, c] of Object.entries(def.when)) {
+    if (k !== '$state' && (c === null || typeof c !== 'object')) props[k] = c;
+    else if (c && c.not === null && props[k] == null) props[k] = '…'; // a state of a given text (PromptInput's errorMessage)
+  }
   let active = [];
   for (const [n, d] of order) {
     if (d.from ? n === state : mfMatch(d.when, props, active)) active.push(n);
@@ -261,6 +264,13 @@ function mfRecolor(node, color) {
 
 /** The icon layer of a composed control drawn as a frame (its layer named icon), or null. */
 const mfIconOf = (node) => ('findOne' in node ? node.findOne((n) => n.type === 'INSTANCE' && n.name === 'icon') : null);
+
+/** Text of a layer inside an instance (an override: Figma does not bind it to the set's own TEXT property). */
+function mfText(inst, layer, text) {
+  const t = inst && inst.findAllWithCriteria({ types: ['TEXT'] }).find((n) => !layer || n.name === layer);
+  if (t) t.characters = text;
+  return inst;
+}
 
 /** Size bound to a token (iconSize). */
 function mfBindSize(node, ref) {

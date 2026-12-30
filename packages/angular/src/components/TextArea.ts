@@ -1,4 +1,4 @@
-// @morphical-generated FRM-08 TextArea 0.1.0 inputs:4537eff6fb4290c2 output:c39655ca7fffed8b
+// @morphical-generated FRM-08 TextArea 0.1.0 inputs:4537eff6fb4290c2 output:ec61a50c968446c3
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, effect, signal, viewChild, afterRenderEffect } from '@angular/core';
 import { TextAreaContract, textAreaSelector, type TextAreaProps } from '../generated/TextArea.contract';
 import { formFieldClasses } from '../generated/FormField.contract';
@@ -7,6 +7,24 @@ import { controllableState } from '../behaviors/controllableState';
 import { fieldAttributes, fieldIds } from './FormField';
 import { MfIconGlyph } from './Icon';
 import { MfAttrs } from '../runtime';
+
+/** The height of a textarea follows its content (scrollHeight) up to maxRows lines, then it scrolls. Shared with PromptInput. */
+export function fitTextArea(el: HTMLTextAreaElement, o: { autoResize: boolean; maxRows: number | null | undefined }) {
+  el.style.blockSize = '';
+  el.style.overflowY = '';
+  if (!o.autoResize) return;
+  el.style.blockSize = 'auto';
+  let h = el.scrollHeight;
+  if (o.maxRows != null) {
+    const cs = getComputedStyle(el);
+    const max = parseFloat(cs.lineHeight) * o.maxRows + parseFloat(cs.paddingBlockStart) + parseFloat(cs.paddingBlockEnd);
+    if (h > max) {
+      h = max;
+      el.style.overflowY = 'auto';
+    }
+  }
+  el.style.blockSize = h + 'px';
+}
 
 /**
  * Multi-line text field (FRM-08) in a FormField: the root is the FormField root with both classes and the field parts
@@ -138,21 +156,8 @@ export class TextArea extends TextAreaContract {
   /** autoResize: the height follows the content (scrollHeight) up to maxRows lines, then the field scrolls. */
   private resize() {
     const el = this.input().nativeElement;
-    const { autoResize, maxRows } = this.contract().props;
-    el.style.blockSize = '';
-    el.style.overflowY = '';
-    if (!autoResize) return;
-    el.style.blockSize = 'auto';
-    let h = el.scrollHeight;
-    if (maxRows != null) {
-      const cs = getComputedStyle(el);
-      const max = parseFloat(cs.lineHeight) * maxRows + parseFloat(cs.paddingBlockStart) + parseFloat(cs.paddingBlockEnd);
-      if (h > max) {
-        h = max;
-        el.style.overflowY = 'auto';
-      }
-    }
-    el.style.blockSize = h + 'px';
+    const p = this.contract().props;
+    fitTextArea(el, { autoResize: p.autoResize, maxRows: p.maxRows });
   }
 
   /** A press on the frame (outside the input) moves focus into the input. */

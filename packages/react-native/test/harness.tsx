@@ -135,6 +135,10 @@ export async function mount(
   const byName = (part: string): TestInstance | null => {
     const named = c.fixture?.names?.[part];
     if (!named) return null;
+    if (typeof named !== 'string' && 'part' in named) {
+      const ids = ([] as string[]).concat(named.part).map((x) => `mf.${x}`);
+      return r.container.queryAll((e) => ids.includes(e.props.testID))[0] ?? null;
+    }
     const { name, within } = typeof named === 'string' ? { name: named, within: null } : named;
     const scope = within ? screen.queryAllByTestId(`mf.${c.name}.${within}`, ALL)[0] : r.container;
     if (!scope) return null;
@@ -374,7 +378,7 @@ export async function mount(
       const found = () => live() || announced.some((a) => a.politeness === politeness && norm(a.text).includes(norm(text)));
       if (!expected) {
         // Not announced: it must stay silent for a while, not only at this moment.
-        for (const end = Date.now() + 300; Date.now() < end; ) { await act(async () => { await new Promise((r) => setTimeout(r, 25)); }); if (found()) throw new Error(`unexpected announcement "${text}" (${politeness})`); }
+        for (const end = Date.now() + 300; Date.now() < end; ) { await act(async () => { await new Promise<void>((r) => setTimeout(r, 25)); }); if (found()) throw new Error(`unexpected announcement "${text}" (${politeness})`); }
         return;
       }
       await waitFor(() => {

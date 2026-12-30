@@ -1,0 +1,16 @@
+/* @morphical-generated PAT-09 RecordForm 0.1.0 inputs:434c50a16c76b0e1 output:45c250c18fff6c46 */
+/* The fields keep the spacing of sections; the further actions stand at the end of the row. */
+@layer mf-base {
+  .mf-RecordForm .mf-RecordForm__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-stack-lg);
+    min-inline-size: 0;
+  }
+  .mf-RecordForm .mf-RecordForm__extraActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mf-space-inline-md);
+    margin-inline-start: auto;
+  }
+}

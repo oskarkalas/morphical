@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(183 components after session E10, 1299 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(196 components after session E11, 1396 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -599,6 +599,18 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   `<ng-template mfFilterToggle="overdue" label="Overdue" />` and
   `<ng-template mfFilterSelect="status" label="Status" selectionMode="multiple" [options]="states" />`. An array input `filters` is not
   possible, the contract already has that name as content.
+- **AI components and screen patterns (E11):** patterns are composed from internal `mf-*-part` components (`mf-page-part`,
+  `mf-text-field-part`, `mf-password-input-part`, `mf-pin-input-part`, `mf-alert-dialog-part`), because the public selectors follow the project's selector idiom.
+  - `ownState()` (BHV-02) holds the state of such a part inside the pattern, `hasContent()` in `runtime.ts` tells whether a slot is filled, and
+    `MfWizardForm.reveal` shows a hidden field (SettingsPage: another tab) before it takes the focus.
+  - TextField, PasswordInput and PinInput register with the validation of Form themselves; `settled()` empties a refused value without
+    a "required" error.
+  - A component `effect` runs before the view is updated and sees the old DOM and focus. `afterRenderEffect` sees the new one, the parent's before
+    its children's.
+  - Do not append a mounted tab panel again, it loses the focus.
+  - A conditional `ng-content` is passed on inside `<ng-container ngProjectAs="…">`.
+  - `mfCompose` adds the class after insertion, so markers in fixtures also watch `class`.
+  - Sections of SettingsPage are `<ng-template mfSettingsSection key="…" title="…" description="…">`.
 - **Charts (E10):** `mf-chart-part` is the frame. Marks read its scale, spans and the category being read; series are data-only
   directives (`<span mfChartSeries="visits" name="Visits" [values]="…"></span>`). Whether the cursor is a line or a band is an
   internal input, BarChart sets it.

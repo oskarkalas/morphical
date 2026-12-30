@@ -104,6 +104,8 @@ export async function mount(
   // previous test clears meanwhile would leave the hover waiting for a page that is gone.
   document.body.dataset.testid = 'page';
   await userEvent.hover(document.body, { position: { x: 1, y: 1 }, force: true });
+  // The live regions of the announcer outlive the previous test; its last message must not count as announced in this one.
+  for (const region of document.querySelectorAll('[data-mf-layer="announcer"] [aria-live]')) region.textContent = '';
   const screen = await render(ui());
   const scene = screen.container.querySelector('[data-testid="mf-scene"]') as HTMLElement;
   // The test page must not navigate away (link, form submission). The Navigation API cancels navigation only after all

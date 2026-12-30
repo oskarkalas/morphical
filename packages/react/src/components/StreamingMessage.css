@@ -1,0 +1,26 @@
+/* @morphical-generated AIX-02 StreamingMessage 0.1.0 inputs:6570ddc86afa272f output:4120ac3483ec43fe */
+/* The mark below the text pulses while the answer arrives and stands still with reduced motion. */
+@layer mf-base {
+  .mf-StreamingMessage {
+    outline: none;
+  }
+  .mf-StreamingMessage .mf-StreamingMessage__cursor {
+    display: block;
+    flex: none;
+    animation: mf-streaming-message-pulse 1.2s ease-in-out infinite;
+  }
+  .mf-StreamingMessage .mf-StreamingMessage__note {
+    margin: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mf-StreamingMessage .mf-StreamingMessage__cursor {
+      animation: none;
+    }
+  }
+}
+@keyframes mf-streaming-message-pulse {
+  50% {
+    opacity: var(--mf-opacity-muted);
+    scale: 0.75;
+  }
+}

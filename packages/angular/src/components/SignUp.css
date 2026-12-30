@@ -1,0 +1,10 @@
+/* @morphical-generated PAT-02 SignUp 0.1.0 inputs:ba19c97922442f23 output:8aa8ccdc21203629 */
+/* The consent and its links share a row that wraps on a narrow width. */
+@layer mf-base {
+  .mf-SignUp .mf-SignUp-consent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mf-space-1) var(--mf-space-inline-md);
+  }
+}

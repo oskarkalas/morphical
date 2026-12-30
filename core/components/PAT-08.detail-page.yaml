@@ -8,7 +8,7 @@ phase: "2"
 status: draft
 summary: The page of one record with its name, state and actions, a summary of the main facts, tabs and an optional side column.
 description: >
-  A Page (LAY-02) for an invoice, a customer or an order. The title is the name of the record, the status a Badge next to it. The summary, usually a
+  A Page (LAY-02) for an invoice, a customer or an order. The title is the name of the record, the status a Badge below it, above the summary. The summary, usually a
   DescriptionList (DAT-08), stands above the tabs, so the main facts are visible in all of them. The aside holds related things; on a narrow width it moves below the content. While the record loads, its title may already be known from the
   list. A record that does not exist and one that failed to load have their own states.
 rationale: >
@@ -197,6 +197,9 @@ invariants:
     rule: With notFound only the ResultPage is shown, with a way back when it has a label; it does not say which of the two reasons it was.
   - id: failure
     rule: With error the title stays, the ErrorState is in the place of the content and offers onRetry.
+  - id: focus-kept
+    rule: When the pressed Try again leaves with its state, the focus goes to the content, never to the start of the window.
+    verifiedBy: review
 
 mustNot:
   - Hide the main facts inside a tab.

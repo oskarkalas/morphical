@@ -1,0 +1,25 @@
+/* @morphical-generated PAT-07 DataTablePage 0.1.0 inputs:a917f7ddd8ff836c output:c332b588afa8e7fd */
+/* The content takes the focus only by script and shows no ring. The placeholder rows have the height and the lines of the grid. */
+@layer mf-base {
+  .mf-DataTablePage .mf-DataTablePage__content {
+    min-inline-size: 0;
+    outline: none;
+  }
+  .mf-DataTablePage .mf-DataTablePage__grid {
+    min-inline-size: 0;
+    inline-size: 100%;
+  }
+  .mf-DataTablePage .mf-DataTablePage__skeleton {
+    gap: 0;
+  }
+  .mf-DataTablePage .mf-DataTablePage-row {
+    display: flex;
+    align-items: center;
+    block-size: var(--mf-size-control-lg-height);
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-default);
+  }
+  /* The bar places itself; the empty slot takes no space in the column. */
+  .mf-DataTablePage .mf-DataTablePage__bulkActions {
+    display: contents;
+  }
+}

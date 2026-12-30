@@ -195,7 +195,7 @@ a11y:
   notes: >
     The text itself is not a live region: it would be read in fragments and could not be interrupted. The message is busy
     while it arrives; when the end is announced, people read it at their own pace. A message that is complete from the start (the
-    history) announces nothing. The focus never moves.
+    history) announces nothing. The focus never moves, except from Try again to the message when the button leaves. The failure is announced politely.
 
 invariants:
   - id: named-article

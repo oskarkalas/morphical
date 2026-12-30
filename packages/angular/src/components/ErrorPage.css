@@ -1,0 +1,14 @@
+/* @morphical-generated PAT-14 ErrorPage 0.1.0 inputs:5a420a54710677cd output:14c006533ec9ef3d */
+/* At least the height of the parent; a page taller than that grows instead of running over its edges. */
+@layer mf-base {
+  .mf-ErrorPage {
+    block-size: auto;
+    min-block-size: 100%;
+  }
+  .mf-ErrorPage .mf-ErrorPage__reference {
+    max-inline-size: 100%;
+  }
+  .mf-ErrorPage .mf-ErrorPage__referenceText {
+    overflow-wrap: anywhere;
+  }
+}

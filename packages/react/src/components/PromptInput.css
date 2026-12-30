@@ -1,0 +1,57 @@
+/* @morphical-generated AIX-01 PromptInput 0.1.0 inputs:e91289f663fe303d output:82f45076de904694 */
+/* The textarea sits in the frame without a look of its own. Send and Stop stand at the end of the bar; the project's actions wrap
+   inside the space that is left. */
+@layer mf-reset {
+  .mf-PromptInput .mf-PromptInput__input {
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+    resize: none;
+    min-inline-size: 0;
+  }
+}
+@layer mf-base {
+  .mf-PromptInput .mf-PromptInput__frame {
+    cursor: text;
+  }
+  .mf-PromptInput .mf-PromptInput__input {
+    padding-inline: var(--mf-space-1);
+    overflow-wrap: anywhere;
+  }
+  .mf-PromptInput .mf-PromptInput__input::placeholder {
+    color: var(--mf-color-fg-muted);
+    opacity: 1;
+  }
+  .mf-PromptInput .mf-PromptInput__attachments,
+  .mf-PromptInput .mf-PromptInput__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mf-space-inline-sm);
+    min-inline-size: 0;
+  }
+  .mf-PromptInput .mf-PromptInput__actions {
+    flex: 1 1 0;
+  }
+  .mf-PromptInput .mf-PromptInput__bar > .mf-IconButton {
+    flex: none;
+  }
+  .mf-PromptInput :is(.mf-PromptInput__send, .mf-PromptInput__stop) {
+    margin-inline-start: auto;
+    align-self: flex-end;
+  }
+  .mf-PromptInput[data-state~="disabled"] .mf-PromptInput__frame {
+    cursor: default;
+  }
+}
+/* The frame of a disabled field is faded as a whole, its buttons are not faded a second time. */
+@layer mf-states {
+  .mf-PromptInput[data-state~="disabled"] .mf-PromptInput__bar > .mf-IconButton {
+    opacity: 1;
+  }
+}

@@ -13,10 +13,11 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
-- Specs of thirteen items for AI interfaces and screen patterns (E11): PromptInput (AIX-01), StreamingMessage (AIX-02), SuggestionChips
-  (AIX-03), ResponseFeedback (AIX-07), Login (PAT-01), SignUp (PAT-02), ResetPassword (PAT-03), SettingsPage (PAT-05),
-  DataTablePage (PAT-07), DetailPage (PAT-08), RecordForm (PAT-09), ErrorPage (PAT-14) and DestructiveConfirmation (PAT-20). They are the
-  first specs of the kind `pattern`: layout, states, focus and default words, with data, addresses and server calls left to the app.
+- Thirteen items for AI interfaces and screen patterns (E11) on React, Angular, React Native and Figma (library groups 39 to 42),
+  196 in total: PromptInput (AIX-01), StreamingMessage (AIX-02), SuggestionChips (AIX-03), ResponseFeedback (AIX-07), Login (PAT-01),
+  SignUp (PAT-02), ResetPassword (PAT-03), SettingsPage (PAT-05), DataTablePage (PAT-07), DetailPage (PAT-08), RecordForm
+  (PAT-09), ErrorPage (PAT-14) and DestructiveConfirmation (PAT-20). They include the first specs of the kind `pattern`: layout,
+  states, focus and default words, with data, addresses and server calls left to the app.
 - Scenario expectation `announced` with `value: false`: the text must not be announced (React, Angular, React Native).
 - Icons `send`, `stop`, `paperclip`, `thumbsUp`, `thumbsDown` and `refresh`.
 - Ten components for charts and media (E10) on React, Angular, React Native and Figma (library groups 36 to 38), 183 in total: ChartContainer (VIZ-01), LineChart (VIZ-02), AreaChart (VIZ-03), BarChart
@@ -54,11 +55,16 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - For composition, React's Link takes `linkProps` and `extraStates`, List `rootProps`, Heading `ref` and `rootProps`, Form `id`.
 - Figma: a component set without states lays out the values of its last axis in columns.
 - React Native: `StickyScrollView` shares its scroll position and `scrollTo` with ScrollSpy.
+- React: AlertDialog gives Cancel the initial focus also when its content has a field, as the spec says.
+- Angular: TextField, PasswordInput and PinInput register with the validation of a surrounding Form themselves.
+- React Native: a Dialog moves above the software keyboard while a field in it is edited.
+- Figma: states that depend on a given text are drawn (`errorMessage` of PromptInput), and `mfText` overrides a text inside an instance.
 
 ### Fixed
 
 - Angular: the rule of Blockquote had zero height.
 - Generated tests (React, Angular, Compose) press Shift+Tab for `{ do: tab, modifiers: [shift] }`; the modifier was ignored.
+- React and Angular test harness: the last announcement of a test no longer counts in the next one.
 - React and Angular test harness: resetting the pointer before a test no longer waits for a page whose live region has just
   been cleared (an occasional 15 s timeout).
 - Angular: the lockfile has the `@emnapi/*` entries again that npm on macOS drops, so `npm ci` passes on Linux.

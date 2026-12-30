@@ -449,6 +449,20 @@ the logic. It is LLM output with a header and hash.
     not on the play button.
   - ImageGallery: a ResizeObserver counts the columns from `size.gallery.<size>` and the real gap. Grid has the internal props `as`, `ref` and
     `rootProps`.
+- **AI components and screen patterns (E11):**
+  - Composing components use internal props that are not part of the contracts: `rootProps` (Page, Checkbox), `inputProps` and `inputRef`
+    (PasswordInput), `revealField` (Form). `revealField` gets the first invalid field before it takes the focus; SettingsPage
+    switches the tab there inside `flushSync`, so the field is visible in time.
+  - `accountForm.tsx` is the column shared by Login, SignUp and ResetPassword. A refused password or code is emptied by giving the field a new
+    `key`: the fresh field has no "required" error. An error from the server (`emailError`) hides once the field is edited, until the
+    prop brings another value; otherwise it would block the next submit.
+  - `keptFocus.ts`: when a change of status removes the element with the focus (Try again, Clear filters), the focus goes to the
+    content (`tabindex` -1), on a missing record to its heading.
+  - `SettingsSection` is a data element with `id`, `title`, `description` and children.
+  - PromptInput announces an `errorMessage` that appears later, not one present at the first render. A pasted piece of a document or a
+    spreadsheet (text with a picture of itself) stays text. Safari ends a composition before the keydown of its Enter, only key code
+    229 tells it.
+  - AlertDialog gives Cancel the initial focus also when its content has a field (`data-autofocus`).
 - **Hotkeys (BHV-15, `src/behaviors/hotkeys.ts`):** `useHotkeys(options, host)` listens on the host (region) or the document
   (global) in the bubble phase, so the innermost instance wins. A global shortcut is blocked while the topmost
   `aria-modal` element does not contain the host. `formatHotkey` and `hotkeyCaps` give the displayed keys.

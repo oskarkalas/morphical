@@ -1,0 +1,58 @@
+/* @morphical-generated AIX-01 PromptInput 0.1.0 inputs:e91289f663fe303d output:6c464bbf9556493a */
+/* The textarea has no look of its own, the frame carries it; its height is set from its content. Send and Stop stand at the end
+   of the bar. The paper plane of Send points along the text. */
+@layer mf-reset {
+  .mf-PromptInput .mf-PromptInput__input {
+    appearance: none;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+    resize: none;
+    overflow-y: hidden;
+    box-sizing: border-box;
+  }
+}
+@layer mf-base {
+  .mf-PromptInput .mf-PromptInput__frame {
+    cursor: text;
+  }
+  .mf-PromptInput[data-state~="disabled"] .mf-PromptInput__frame {
+    cursor: default;
+  }
+  .mf-PromptInput .mf-PromptInput__input::placeholder {
+    color: var(--mf-color-fg-muted);
+    opacity: 1;
+  }
+  .mf-PromptInput .mf-PromptInput__attachments {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mf-space-2);
+    min-inline-size: 0;
+  }
+  .mf-PromptInput .mf-PromptInput__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mf-space-inline-sm);
+    min-inline-size: 0;
+  }
+  .mf-PromptInput .mf-PromptInput__bar .mf-IconButton {
+    flex-shrink: 0;
+  }
+  .mf-PromptInput :is(.mf-PromptInput__send, .mf-PromptInput__stop) {
+    margin-inline-start: auto;
+  }
+  .mf-PromptInput .mf-PromptInput__send:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+}
+@layer mf-states {
+  /* The frame already fades everything in it. */
+  .mf-PromptInput[data-state~="disabled"] .mf-PromptInput__bar .mf-IconButton {
+    opacity: 1;
+  }
+}
