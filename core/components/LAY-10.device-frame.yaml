@@ -1,0 +1,204 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: LAY-10
+name: DeviceFrame
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A plain outline of a phone, a tablet or a browser window around a screenshot or a live preview, for showcases.
+description: >
+  For a product page, a documentation or a preview in an editor. The frame is a neutral outline in the brand's tokens, not a picture
+  of a certain product. With label the whole thing is one picture: the content is only looked at, it cannot be reached
+  or pressed. Without label the content is live. The screen has the proportions of the device and cuts what does not
+  fit; nothing is scaled, a screenshot fits by itself with Image (PRI-16).
+rationale: >
+  Realistic device pictures age every year and belong to their makers. An outline says "this is an app on a phone" and stays. A
+  preview full of buttons that do nothing is a trap for the keyboard, hence the picture mode.
+
+dependsOn:
+  - PRI-10   # Surface
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.deviceFrame.*, size.dot.sm
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-10
+    description: The body of the device.
+  bar:
+    role: decoration
+    a11yHidden: true
+    presentWhen: { device: browser }
+    description: The bar of a browser window with three dots, without an address.
+  dot:
+    parent: bar
+    role: decoration
+    repeat: true
+    a11yHidden: true
+    presentWhen: { device: browser }
+  screen:
+    role: slot
+    description: The content, cut by the edge of the screen.
+
+props:
+  children:
+    type: node
+    required: true
+  device:
+    type: enum
+    values: [phone, tablet, browser]
+    default: phone
+    description: The outline and the proportions of the screen (phone 9 to 19.5, tablet 3 to 4, browser 16 to 10).
+  orientation:
+    type: enum
+    values: [portrait, landscape]
+    default: portrait
+    description: Turns a phone or a tablet. A browser window is always wide.
+  label:
+    type: string
+    default: null
+    description: Description of the picture ("The checkout in the app"). With it the content is hidden and cannot be used, without it the content is live.
+
+variants:
+  axes: [device, orientation]
+  exclude:
+    - { device: browser, orientation: landscape }
+
+visual:
+  base:
+    root:
+      background: "{color.bg.subtle}"
+      borderColor: "{color.border.strong}"
+      borderWidth: "{border.width.thick}"
+      radius: "{radius.xl}"
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+      width: fill
+      maxWidth: "{size.deviceFrame.$device}"
+      direction: vertical
+      align: stretch
+    bar:
+      height: "{size.deviceFrame.bar}"
+      paddingX: "{space.3}"
+      gap: "{space.inline.sm}"
+      direction: horizontal
+      align: center
+    dot:
+      width: "{size.dot.sm}"
+      height: "{size.dot.sm}"
+      radius: "{radius.full}"
+      background: "{color.border.strong}"
+    screen:
+      background: "{color.bg.default}"
+      radius: "{radius.lg}"
+      width: fill
+  variants:
+    - when: { device: browser }
+      parts:
+        root:
+          radius: "{radius.lg}"
+          paddingX: "{space.0}"
+          paddingY: "{space.0}"
+        screen:
+          radius: "{radius.none}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: hidden
+      value: true
+      target: screen
+      when: { label: { not: null } }
+  notes: >
+    With label the root is an image named by it and the content is out of the tree and out of the focus order. Without it
+    the frame has no role and the content speaks for itself.
+
+fixture:
+  description: A screen with a button inside the frame and a button after it.
+  parts:
+    preview: The content of the screen.
+    inside: The button on the screen.
+    after: The button after the frame.
+
+invariants:
+  - id: picture-with-label
+    rule: With label the whole is one named image and nothing in it can be focused, pressed or read.
+  - id: live-without-label
+    rule: Without label the frame has no semantics and the content works as anywhere else.
+  - id: neutral-outline
+    rule: The outline shows no maker, model, logo, notch or address.
+    verifiedBy: review
+  - id: proportions
+    rule: The screen keeps the proportions of the device at every width and cuts content over its edge.
+    verifiedBy: review
+  - id: not-wider
+    rule: The frame fills its parent up to size.deviceFrame.<device>.
+
+mustNot:
+  - Imitate a certain product or use its picture.
+  - Scale live content down with a transform; small text cannot be read and targets are too small.
+  - Leave buttons of a mere demonstration in the focus order; give it a label.
+  - Show an invented address in the bar.
+
+platforms:
+  react:
+    notes: aspect-ratio on the screen, overflow hidden; with label role img on the root and inert on the screen.
+  angular:
+    notes: The same, inert as an attribute.
+  react-native:
+    notes: aspectRatio on the screen; with label accessible on the root, accessibilityElementsHidden and pointerEvents none on the screen.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "RoundedRectangle strokeBorder, aspectRatio, accessibilityElement(children: .ignore), allowsHitTesting(false)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Modifier.border, aspectRatio, clearAndSetSemantics" }
+  figma:
+    componentSetName: DeviceFrame
+    unsupportedProps: [children, label]
+    notes: The screen is an empty frame to put a design into.
+
+conformance:
+  - id: picture
+    title: With label it is a named image and the content cannot be reached.
+    covers: [picture-with-label]
+    given: { children: preview, label: The checkout in the app }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: image }
+      - { expect: accessibleName, value: The checkout in the app }
+      - { expect: attribute, target: screen, name: hidden, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: live
+    title: Without label the content is live.
+    covers: [live-without-label]
+    given: { children: preview, device: browser }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, value: none }
+      - { expect: present, target: bar, value: true }
+      - { do: tab }
+      - { expect: focused, target: inside }
+
+  - id: tokens
+    title: The outline and the largest width come from the tokens (applies to Figma too).
+    covers: [not-wider]
+    given: { children: preview, device: phone }
+    steps:
+      - { do: render }
+      - { expect: style, property: borderColor, value: "{color.border.strong}" }
+      - { expect: style, property: radius, value: "{radius.xl}" }
+      - { expect: style, property: maxWidth, value: "{size.deviceFrame.phone}" }

@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-16
+name: OfflineIndicator
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A bar that says the connection is lost and, when it returns, that it is back, then goes away by itself.
+description: >
+  Once near the root of the app, at the top of the content. It watches the connection the platform reports, or the app says
+  it through online, which is more reliable (a platform knows about the network, not about the server). A short
+  drop shows nothing. The bar is a Banner (FBK-02) in the normal flow, so it covers nothing. What the app does
+  without a connection (kept drafts, disabled actions) is the app's job, the message only describes it.
+rationale: >
+  Without a word about the connection people take a slow app for a broken one and repeat what they did. The
+  return matters as much as the loss, otherwise they do not know when to go on.
+
+dependsOn:
+  - FBK-02   # Banner
+  - FND-09   # Motion – motion.hold.normal, motion.dwell.short
+
+anatomy:
+  root:
+    role: container
+    composes: FBK-02
+    description: The Banner, warning while offline and success after the return. Nothing is rendered while the connection holds.
+  message:
+    role: text
+    description: message or restoredMessage.
+
+props:
+  online:
+    type: boolean
+    default: null
+    description: The connection as the app knows it. null = what the platform reports.
+  message:
+    type: string
+    default: null
+    description: Text while offline. Without it the localized "You are offline. Some things may not work."
+  restoredMessage:
+    type: string
+    default: null
+    description: Text after the return. Without it the localized "You are back online."
+
+states:
+  offline:
+    from: FBK-16
+    priority: 10
+    description: The connection has been lost for longer than motion.hold.normal.
+  restored:
+    from: FBK-16
+    priority: 11
+    description: The connection is back after an announced loss, for motion.dwell.short.
+
+visual:
+  base:
+    root:
+      background: "{color.intent.warning.soft.bg}"
+      foreground: "{color.intent.warning.soft.fg}"
+      width: fill
+  states:
+    restored:
+      root:
+        background: "{color.intent.success.soft.bg}"
+        foreground: "{color.intent.success.soft.fg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    Both messages are announced politely, a loss is not worth interrupting. The bar has no control and takes no focus.
+
+invariants:
+  - id: only-when-offline
+    rule: With a connection from the start nothing is rendered.
+  - id: short-drop
+    rule: A loss shorter than motion.hold.normal shows and announces nothing.
+    rationale: Phones lose and find the network all the time, a flashing bar is worse than none.
+  - id: loss-announced
+    rule: A longer loss shows the message and announces it politely; it stays as long as the loss.
+  - id: return-announced
+    rule: The return is shown and announced politely only after an announced loss, and goes away after motion.dwell.short.
+  - id: app-wins
+    rule: online from the app always wins over what the platform reports.
+    verifiedBy: review
+  - id: in-flow
+    rule: The bar sits in the flow and pushes the content, it covers nothing.
+    verifiedBy: review
+
+mustNot:
+  - Block the app or cover the content while offline.
+  - Ask a server on a timer to find out about the connection; that is the app's decision.
+  - Let people dismiss the message while the loss lasts.
+  - Use it for an error of one request (ErrorState, Alert).
+
+platforms:
+  react:
+    notes: navigator.onLine with the online and offline events; on the server it is taken as online.
+  angular:
+    notes: The same events in a signal.
+  react-native:
+    notes: React Native itself does not report the connection; without online it is taken as connected. The app passes online from its library (for example @react-native-community/netinfo).
+  swiftui:
+    implementation:
+      - { library: Network, api: "NWPathMonitor" }
+  compose:
+    implementation:
+      - { library: Android, api: "ConnectivityManager.registerDefaultNetworkCallback" }
+  figma:
+    componentSetName: OfflineIndicator
+    stateAxis: [restored]
+    textProps: [message]
+    unsupportedProps: [online, restoredMessage]
+
+conformance:
+  - id: online
+    title: With a connection there is nothing.
+    covers: [only-when-offline]
+    given: { online: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 3000 }
+      - { expect: present, target: root, value: false }
+
+  - id: loss
+    title: A loss is shown after a while and announced politely.
+    covers: [loss-announced, short-drop]
+    given: { online: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { online: false } }
+      - { expect: present, target: root, value: false }
+      - { do: wait, ms: 3000 }
+      - { expect: state, name: offline, active: true }
+      - { expect: announced, text: You are offline, politeness: polite }
+
+  - id: short-drop
+    title: A short drop shows and announces nothing.
+    covers: [short-drop]
+    given: { online: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { online: false } }
+      - { do: wait, ms: 500 }
+      - { do: setProps, props: { online: true } }
+      - { do: wait, ms: 3000 }
+      - { expect: present, target: root, value: false }
+      - { expect: announced, text: back online, value: false }
+
+  - id: return
+    title: The return is announced and the bar goes away.
+    covers: [return-announced]
+    given: { online: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 3000 }
+      - { do: setProps, props: { online: true } }
+      - { expect: state, name: restored, active: true }
+      - { expect: announced, text: You are back online, politeness: polite }
+      - { do: wait, ms: 5000 }
+      - { expect: present, target: root, value: false }
+
+  - id: own-text
+    title: The app's own message is used.
+    covers: [loss-announced]
+    given: { online: false, message: No connection. Your notes are kept. }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 3000 }
+      - { expect: announced, text: Your notes are kept, politeness: polite }
+
+  - id: tokens
+    title: The bar has the warning surface (applies to Figma too).
+    given: { online: false }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 3000 }
+      - { expect: style, property: background, value: "{color.intent.warning.soft.bg}" }

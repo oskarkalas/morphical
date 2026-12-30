@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: TYP-16
+name: Abbreviation
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A short form in running text (HTML, VAT) with its full wording on hover, focus or press, or written out at the first mention.
+description: >
+  For short forms a reader may not know. display short shows the short form with an underline; its full wording appears in
+  a small bubble on hover, on keyboard focus and on a press, so it works with a finger too. display full writes the full
+  wording with the short form in parentheses, which is the better choice at the first mention in a text. A term that needs
+  a sentence or a link is a Popover (OVL-01), a description of a button is a Tooltip (OVL-02).
+rationale: >
+  The browser's own title on an abbreviation cannot be reached by the keyboard or a finger, so the people who need the
+  wording do not get it. One component makes it available to everyone in the same way.
+
+dependsOn:
+  - TYP-01   # Text
+  - OVL-02   # Tooltip – the bubble
+  - BHV-01   # Interactions – press, focus
+  - FND-01   # Color
+  - FND-05   # Radius
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: Inline text, it inherits the typography and color of the text around it.
+  short:
+    role: control
+    presentWhen: { display: short }
+    description: The short form, underlined, which shows the bubble.
+    change: fixed
+    rationale: Without a focusable element the wording is lost for the keyboard.
+  full:
+    role: text
+    presentWhen: { display: full }
+    description: The full wording followed by the short form in parentheses.
+  bubble:
+    parent: none
+    role: container
+    composes: OVL-02
+    presentWhen: { $state: open }
+    description: The full wording, above the short form.
+
+props:
+  children:
+    type: string
+    required: true
+    description: The short form as it is written in the text ("VAT").
+  title:
+    type: string
+    required: true
+    description: The full wording ("value-added tax").
+    change: fixed
+  display:
+    type: enum
+    values: [short, full]
+    default: short
+    description: short = the short form with the bubble; full = "value-added tax (VAT)", plain text without a bubble.
+
+states:
+  open:
+    from: TYP-16
+    priority: 5
+    description: The bubble is shown.
+  focusVisible:
+    from: BHV-01
+    priority: 15
+
+behaviors:
+  - id: BHV-01
+    description: Press, hover and focus on the short form.
+
+visual:
+  base:
+    short:
+      textDecoration: underline
+      radius: "{radius.sm}"
+  states:
+    focusVisible:
+      short:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: true
+    skipWhen: { display: full }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space]
+      action: Shows or hides the bubble.
+    - keys: [Escape]
+      action: Hides the bubble, focus stays.
+  notes: >
+    The short form is a button named by itself, with the full wording as its description, so a screen reader says the
+    wording without opening anything. The underline is dotted, to differ from a link. An inline target may be smaller than
+    the minimum target size.
+
+invariants:
+  - id: wording-for-everyone
+    rule: The full wording is shown on hover, on keyboard focus and on a press with any pointer, a finger too.
+    rationale: The Tooltip alone never opens on touch, because there it describes a control that acts on press. Here the press has no other meaning.
+  - id: described
+    rule: The short form is the name and the full wording the description, never the other way round.
+  - id: dismissable
+    rule: Escape, a second press and a press elsewhere hide the bubble; focus stays on the short form.
+  - id: written-out
+    rule: display full is plain text without a bubble and without a focus stop.
+  - id: inherits-text
+    rule: The text keeps the typography, the color and the line height of the text around it.
+    verifiedBy: review
+
+mustNot:
+  - Use the platform's title hint as the only way to the full wording.
+  - Look like a link, or navigate.
+  - Mark every occurrence in a text; the first one on a page is enough.
+  - Put the wording into the accessible name in place of the short form.
+
+fixture:
+  description: The abbreviation inside a sentence and a focusable element outside.
+  parts:
+    outside: Button after the sentence.
+
+platforms:
+  react:
+    element: abbr
+    notes: An abbr without title around a button without its own look; the Tooltip controlled by open, the press toggles it.
+  angular:
+    notes: The same elements; the Tooltip controlled by a signal.
+  react-native:
+    notes: A nested Text with onPress and accessibilityHint; the bubble anchored to the line of the short form.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Button with .popover and .presentationCompactAdaptation(.popover); accessibilityHint" }
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "TooltipBox opened from a clickable text" }
+  figma:
+    componentSetName: Abbreviation
+    stateAxis: [focusVisible]
+    textProps: [children, title]
+
+conformance:
+  - id: press
+    title: A press with a finger shows the full wording and a second one hides it.
+    covers: [wording-for-everyone, dismissable]
+    given: { children: VAT, title: value-added tax }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: short, value: button }
+      - { expect: accessibleName, target: short, value: VAT }
+      - { do: press, target: short, pointer: touch }
+      - { expect: present, target: bubble, value: true }
+      - { do: press, target: short, pointer: touch }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: bubble, value: false }
+
+  - id: focus
+    title: Keyboard focus shows the wording, Escape hides it and focus stays.
+    covers: [wording-for-everyone, dismissable, described]
+    given: { children: VAT, title: value-added tax }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: short }
+      - { expect: present, target: bubble, value: true }
+      - { expect: accessibleName, target: short, value: VAT }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: bubble, value: false }
+      - { expect: focused, target: short }
+
+  - id: hover
+    title: The pointer over the short form shows the wording.
+    covers: [wording-for-everyone]
+    given: { children: VAT, title: value-added tax }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: short, pointer: mouse }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: bubble, value: true }
+
+  - id: outside
+    title: A press elsewhere hides the wording.
+    covers: [dismissable]
+    given: { children: VAT, title: value-added tax }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: short }
+      - { expect: present, target: bubble, value: true }
+      - { do: press, target: outside }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: bubble, value: false }
+
+  - id: full
+    title: Written out it is plain text without a focus stop.
+    covers: [written-out]
+    given: { children: VAT, title: value-added tax, display: full }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: full, value: true }
+      - { expect: present, target: short, value: false }
+      - { do: tab }
+      - { expect: focused, target: outside }
+
+  - id: underline
+    title: The short form is underlined (applies to Figma too).
+    given: { children: VAT, title: value-added tax }
+    steps:
+      - { do: render }
+      - { expect: style, target: short, property: textDecoration, value: underline }

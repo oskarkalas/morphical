@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: ACT-13
+name: ShareButton
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A button that shares an address through the system's share sheet, or a menu with Copy link and Email where there is none.
+description: >
+  For sharing a page, an article or a product. Where the system has a share sheet, the button opens it, because it knows
+  the person's apps and contacts. Elsewhere it opens a Menu (OVL-04) with Copy link and Email and with the items the app
+  adds. method menu always uses the menu. No social networks are built in. Copying a value alone is a CopyButton (ACT-10).
+rationale: >
+  Rows of social network buttons are out of date the day they ship and often bring tracking scripts. The system sheet
+  has what the person really uses, and a short menu covers the rest.
+
+dependsOn:
+  - ACT-01   # Button
+  - ACT-02   # IconButton – without a visible label
+  - ACT-10   # CopyButton – how a copy is confirmed
+  - OVL-04   # Menu
+  - BHV-12   # LiveAnnouncer – Link copied
+  - BHV-22   # Clipboard
+  - FND-09   # Motion – motion.hold.normal
+
+anatomy:
+  root:
+    role: control
+    description: The button, a Button with the icon share or an IconButton without a visible label.
+  menu:
+    parent: none
+    role: container
+    composes: OVL-04
+    presentWhen: { $state: expanded }
+    description: The menu in place of the system sheet.
+  copyItem:
+    parent: menu
+    role: control
+    description: Copy link, always the first item.
+    change: fixed
+    rationale: A link is the one thing that can be shared anywhere.
+  emailItem:
+    parent: menu
+    role: control
+    description: Email, opens a new message in the person's mail app.
+
+props:
+  url:
+    type: string
+    required: true
+    description: The full address that is shared.
+  title:
+    type: string
+    required: true
+    description: What is shared, the subject of the email and the title in the system sheet.
+  text:
+    type: string
+    default: null
+    description: A sentence sent along with the address.
+  label:
+    type: string
+    default: null
+    description: Text of the button. Without it the localized "Share".
+  labelVisible:
+    type: boolean
+    default: true
+    description: Without it an IconButton; the label stays its name.
+  method:
+    type: enum
+    values: [auto, menu]
+    default: auto
+    description: auto = the system sheet where there is one, otherwise the menu; menu = always the menu.
+  items:
+    type: node
+    default: null
+    description: More MenuItems after Copy link and Email. They are not in the system sheet.
+  intent:
+    type: enum
+    values: [neutral, primary]
+    default: neutral
+  emphasis:
+    type: enum
+    values: [solid, soft, outline, ghost]
+    default: outline
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  disabled:
+    type: boolean
+    default: false
+
+events:
+  onShare:
+    description: >
+      Something was done with the address, "system" (the sheet reported it), "copy" or "email". A dismissed sheet reports
+      nothing. It does not prove that anybody received it.
+    payload: { method: string }
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onAction:
+    description: One of the app's own items was chosen.
+    payload: { key: key }
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [intent, emphasis, size]
+
+states:
+  expanded:
+    from: OVL-04
+    priority: 10
+  copied:
+    from: BHV-22
+    priority: 12
+    description: The address was just copied, the icon is a check.
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+behaviors:
+  - id: BHV-12
+    description: Announces that the link was copied, or that it could not be.
+  - id: BHV-22
+    config: { timeout: normal }
+    description: Copies the address.
+
+visual:
+  base:
+    root:
+      height: "{size.control.$size.height}"
+      background: "{color.intent.$intent.$emphasis.bg}"
+      foreground: "{color.intent.$intent.$emphasis.fg}"
+
+adapters:
+  shareSheet:
+    description: Opens the system's share sheet and answers "shared", "dismissed" or "unavailable".
+    params:
+      url: { type: string, required: true }
+      title: { type: string, required: true }
+      text: { type: string }
+    returns: string
+    async: true
+    fallback: The share sheet the platform offers itself (Web Share, Share in React Native, ShareLink, the Android chooser). Where there is none, the menu.
+
+a11y:
+  role: button
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space]
+      action: Opens the system sheet or the menu.
+  attributes:
+    - name: disabled
+      value: true
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    With the menu the button carries the expanded state and follows the contract of MenuButton (ACT-07). The name stays
+    the label while the icon is a check; "Link copied" is announced politely.
+
+fixture:
+  description: >
+    The button with the title "Annual report" and one more item "Send to a colleague" (colleague). The test
+    implementation of shareSheet answers "shared" at once and the clipboard of the harness always works. Closing waits 1000 ms.
+  parts:
+    moreItems: The item "Send to a colleague".
+    itemColleague: That item in the open menu.
+
+invariants:
+  - id: named-button
+    rule: It is a button named by the label or else by the localized Share, with or without a visible text.
+  - id: system-first
+    rule: With method auto the system sheet opens where there is one and the menu does not; an unavailable sheet falls back to the menu.
+  - id: menu-content
+    rule: The menu has Copy link first, then Email, then the app's items.
+  - id: copy-confirmed
+    rule: Copying closes the menu, shows a check in the button for a while and is announced politely; a failed copy is announced too and reports nothing.
+  - id: reported-once
+    rule: onShare fires once for a completed way of sharing and never for a dismissed sheet.
+  - id: no-network
+    rule: The button loads nothing from other services and contacts none.
+    verifiedBy: review
+  - id: disabled-inert
+    rule: A disabled button opens nothing.
+
+mustNot:
+  - Build in buttons or scripts of social networks.
+  - Claim that something was sent; the sheet does not say so.
+  - Show the menu over an open system sheet.
+  - Open the sheet without a press of the person.
+
+platforms:
+  react:
+    implementation:
+      - { library: Web Share API, api: "navigator.canShare + navigator.share in the press handler; AbortError = dismissed" }
+    notes: mailto with subject and body for Email.
+  angular:
+    notes: The same browser functions.
+  react-native:
+    implementation:
+      - { library: React Native, api: "Share.share({ title, message, url }); Linking.openURL for mailto" }
+    notes: Android has no url field, the address goes at the end of message.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "ShareLink(item:subject:message:)" }
+    unsupportedProps: [method, items]
+    notes: ShareLink does not report the result, onShare is not called.
+  compose:
+    implementation:
+      - { library: Android, api: "Intent.createChooser(ACTION_SEND)" }
+  figma:
+    componentSetName: ShareButton
+    stateAxis: [copied, disabled]
+    textProps: [label]
+    booleanProps: [labelVisible]
+    unsupportedProps: [url, title, text, method, items]
+
+conformance:
+  - id: menu
+    title: The menu has Copy link, Email and the app's items.
+    covers: [named-button, menu-content]
+    given: { url: "https://example.com/report", title: Annual report, method: menu, items: moreItems }
+    platforms: { exclude: [figma, swiftui], reason: Runtime behavior; ShareLink always opens the system sheet. }
+    steps:
+      - { do: render }
+      - { expect: role, value: button }
+      - { expect: accessibleName, value: Share }
+      - { do: press }
+      - { expect: attribute, name: expanded, value: true }
+      - { expect: focused, target: copyItem }
+      - { expect: accessibleName, target: copyItem, value: Copy link }
+      - { expect: accessibleName, target: emailItem, value: Email }
+      - { do: press, target: itemColleague }
+      - { expect: event, name: onAction, times: 1, with: { key: colleague } }
+      - { expect: event, name: onShare, times: 0 }
+
+  - id: copy
+    title: Copy link closes the menu and confirms the copy.
+    covers: [copy-confirmed, reported-once]
+    given: { url: "https://example.com/report", title: Annual report, method: menu }
+    platforms: { exclude: [figma, swiftui] }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { do: press, target: copyItem }
+      - { expect: event, name: onShare, times: 1, with: { method: copy } }
+      - { expect: state, name: copied, active: true }
+      - { expect: announced, text: Link copied, politeness: polite }
+      - { do: wait, ms: 3000 }
+      - { expect: state, name: copied, active: false }
+      - { expect: present, target: menu, value: false }
+
+  - id: system
+    title: The system sheet opens in place of the menu.
+    covers: [system-first, reported-once]
+    given: { url: "https://example.com/report", title: Annual report }
+    adapters: [shareSheet]
+    platforms: { exclude: [figma, swiftui] }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { do: wait, ms: 500 }
+      - { expect: event, name: onShare, times: 1, with: { method: system } }
+      - { expect: present, target: menu, value: false }
+
+  - id: icon-only
+    title: Without a visible label the name stays.
+    covers: [named-button]
+    given: { url: "https://example.com/report", title: Annual report, label: Share report, labelVisible: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: Share report }
+
+  - id: disabled
+    title: A disabled button opens nothing.
+    covers: [disabled-inert]
+    given: { url: "https://example.com/report", title: Annual report, method: menu, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { expect: present, target: menu, value: false }
+      - { expect: attribute, name: disabled, value: true }
+
+  - id: tokens
+    title: The button has the control height (applies to Figma too).
+    given: { url: "https://example.com/report", title: Annual report, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, property: height, value: "{size.control.md.height}" }

@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: LAY-07
+name: Masonry
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Items of different heights in columns of equal width, each placed in the shortest column, for browsing rather than comparing.
+description: >
+  For pictures, notes and cards whose heights differ. The number of columns follows from the width of the container and the smallest
+  width of a column, not from the window. Every item goes to the column that is shortest at that moment, so the order stays
+  roughly from the start to the end and from the top down. When the order matters exactly (results, prices, steps), use Grid (PRI-04)
+  or ItemList (DAT-07). Thousands of items are not covered, all of them are in the tree.
+rationale: >
+  Columns filled one after another send the second item far below the first one, and the keyboard with it. Placing by
+  height keeps neighbours in the data near each other on the screen.
+
+dependsOn:
+  - PRI-04   # Grid – equal columns, gaps
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.masonry.*
+
+anatomy:
+  root:
+    role: container
+    description: The area with the columns, as tall as the tallest one.
+  item:
+    role: container
+    repeat: true
+    description: The frame of one child, as wide as its column and as tall as its content.
+
+props:
+  children:
+    type: node
+    required: true
+  minColumnWidth:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: The smallest width of a column (size.masonry.<value>). As many columns as fit, at least one.
+  gap:
+    type: enum
+    values: [sm, md, lg]
+    default: lg
+    description: Gap between columns and between items in a column, from space.inline.*.
+
+visual:
+  base:
+    root:
+      gap: "{space.inline.$gap}"
+      width: fill
+    item:
+      width: fill
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The reading and focus order is the order of the children. The layout has no role; when the items are a list, the app
+    gives the list role to the area around it and the items theirs.
+
+fixture:
+  description: >
+    An area as wide as two columns of sm with the gap and four boxes, a tall A, short B, short C and short D. A is taller than B, C and
+    the gaps together.
+  parts:
+    items: The four boxes.
+    itemA: The tall box A.
+    itemB: Box B.
+    itemC: Box C.
+    itemD: Box D.
+
+invariants:
+  - id: shortest-column
+    rule: Every item goes to the shortest column, the first of them from the start edge when more are equal.
+  - id: order-kept
+    rule: The order in the tree, for reading and for focus is the order of the children.
+    verifiedBy: review
+  - id: equal-columns
+    rule: All columns have the same width, whatever is in them.
+  - id: container-decides
+    rule: The number of columns follows from the width of the container, at least one.
+  - id: loads-in-place
+    rule: When the height of an item changes (a picture has loaded), the others move without a change of their column until the width changes.
+    verifiedBy: review
+    rationale: Items jumping between columns while pictures load are lost for the eye.
+  - id: gap-from-tokens
+    rule: The gap comes from space.inline.<gap> in both directions.
+
+mustNot:
+  - Change the order of the children in the tree to fit the columns.
+  - Fill the columns one after another (multi-column text layout).
+  - Stretch or crop items to even the columns.
+  - Hide the items until all pictures have loaded; items with a known ratio have their height at once.
+
+platforms:
+  react:
+    notes: One list of children positioned in a grid with measured row spans, ResizeObserver on the container and the items. Before the first measurement a plain Grid. The browser's own masonry is not used yet.
+  angular:
+    notes: The same layout, items through content projection.
+  react-native:
+    notes: Heights from onLayout, items placed absolutely in an area with the computed height; the children keep their order.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "A custom Layout with sizeThatFits and placeSubviews" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "A custom Layout; LazyVerticalStaggeredGrid for long lists" }
+  figma:
+    notes: Columns as vertical auto layouts in a horizontal one; no component set.
+
+conformance:
+  - id: placement
+    title: Every item goes under the shortest column.
+    covers: [shortest-column, equal-columns]
+    given: { children: items, minColumnWidth: sm }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: itemB, relation: after, of: itemA }
+      - { expect: geometry, target: itemC, relation: below, of: itemB }
+      - { expect: geometry, target: itemD, relation: below, of: itemC }
+      - { expect: geometry, target: itemB, relation: sameWidth, of: itemA }
+
+  - id: one-column
+    title: Where two columns do not fit there is one.
+    covers: [container-decides]
+    given: { children: items, minColumnWidth: lg }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: itemB, relation: below, of: itemA }
+      - { expect: geometry, target: itemC, relation: below, of: itemB }
+
+  - id: gap
+    title: The gap comes from the token (also applies to Figma).
+    covers: [gap-from-tokens]
+    given: { children: items, gap: md }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.inline.md}" }

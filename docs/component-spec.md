@@ -141,7 +141,7 @@ itself (`tabindex -1` on the web). `{ expect: focused, value: false }` also hold
 
 **External resources in scenarios.** A component that loads content by address (Image, PRI-16; Avatar, DAT-01) gets
 named test sources in `given` that every harness resolves locally, never a network URL: `test-image-ok` loads a small
-landscape (4:3) picture quickly, `test-image-missing` fails. The fixture description names them, and a `wait` of
+landscape (4:3) picture quickly, `test-image-missing` fails. For Embed (MED-05) `test-embed-ok` is a small page every harness serves itself. The fixture description names them, and a `wait` of
 1000 ms covers either outcome.
 
 **Files in scenarios.** A component that takes files (FileUpload, FRM-22) is tested with named test files every
@@ -319,7 +319,9 @@ types it (`<Name>Adapters`) and the app plugs implementations in once near its r
 `provideMorphicalAdapters`, see the platform documents); every adapter is optional and the component uses the `fallback`
 without it. Core adapters: `iconArtwork` (Icon), `logoArtwork` (Logo), `imageSource` (Image), `filePicker` (FileUpload),
 `datePicker` (DatePicker, the system date picker on React Native), `timePicker` (TimePicker, the system time picker there),
-`highlighter` (CodeBlock, the project's syntax highlighter), `illustrationArtwork` (Illustration, the project's drawings). An app-wide setting the
+`highlighter` (CodeBlock, the project's syntax highlighter), `illustrationArtwork` (Illustration, the project's drawings),
+`shareSheet` (ShareButton, the system's share sheet), `embedView` (Embed, a web view on React Native), `animationPlayer` (Animation, the
+project's Lottie player). An app-wide setting the
 project supplies as code is an adapter of the component that uses it, not a provider component (SYS-07 IconProvider was
 dropped for `iconArtwork`).
 

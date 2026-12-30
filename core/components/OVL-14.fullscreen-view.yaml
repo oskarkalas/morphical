@@ -1,0 +1,303 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: OVL-14
+name: FullscreenView
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One piece of content (a table, a chart, an editor) over the whole window of the app, with a title, actions and a visible way back.
+description: >
+  For work that needs more room than the page gives it. The app opens it from its own button (icon maximize) and passes the content; what has to
+  survive the change (a filter, a text being written) the app keeps in its own state. It fills the window of the app, not
+  the whole screen of the device, so it works the same everywhere, on a phone too, and needs no permission. Pictures are for Lightbox
+  (OVL-11), a question or a short form is a Dialog (OVL-07), a video has its own full screen.
+rationale: >
+  The system's full screen is not available everywhere, hides the clock and the address and can be left behind the
+  app's back. The window of the app is enough and keeps one contract, that of a dialog.
+
+dependsOn:
+  - OVL-07   # Dialog – the contract of a modal window
+  - ACT-02   # IconButton – the look of the actions
+  - ACT-09   # CloseButton
+  - TYP-02   # Heading
+  - BHV-02   # ControllableState – open
+  - BHV-03   # Portal
+  - BHV-05   # DismissableLayer
+  - BHV-06   # FocusScope
+  - BHV-10   # Presence
+  - BHV-11   # ScrollLock
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.topBar.height
+  - FND-06   # Border
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    description: The window over the whole app, inside the safe area of the device.
+  bar:
+    role: container
+    description: The row at the top with the title, the actions and the close button.
+  title:
+    parent: bar
+    role: text
+    composes: TYP-02
+    description: The heading that names the window, cut to one line.
+  actions:
+    parent: bar
+    role: slot
+    presentWhen: { actions: { not: null } }
+    description: Actions with the content (a filter, a download).
+  close:
+    parent: bar
+    role: control
+    composes: ACT-09
+    description: Goes back to the page. Always there, at the end of the bar.
+    change: fixed
+    rationale: A window over everything without a visible way out is a trap.
+  body:
+    role: slot
+    description: The content, it takes the rest of the window and scrolls when it is taller.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What is shown ("Orders 2026").
+  children:
+    type: node
+    required: true
+  actions:
+    type: node
+    default: null
+    description: IconButtons or small Buttons.
+  padding:
+    type: enum
+    values: [none, md]
+    default: md
+    description: Space around the content. none for a map, a canvas or a table to the edges.
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+
+events:
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+
+variants:
+  axes: [padding]
+
+behaviors:
+  - id: BHV-02
+    description: open / defaultOpen / onOpenChange.
+  - id: BHV-03
+    config: { layer: modal }
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: false }
+  - id: BHV-06
+    config: { contain: true, autoFocus: true, restoreFocus: true }
+  - id: BHV-10
+    config: { present: $open, speed: normal }
+  - id: BHV-11
+    description: Locks page scroll while the window is open.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      direction: vertical
+      align: stretch
+      width: fill
+      height: fill
+      transition: "{motion.transition.normal}"
+    bar:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+      minHeight: "{size.topBar.height}"
+      paddingX: "{space.inset.md}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.thin}"
+      width: fill
+    title:
+      typography: "{typography.heading.sm}"
+      width: fill
+    actions:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+    body:
+      width: fill
+      height: fill
+  variants:
+    - when: { padding: md }
+      parts:
+        body:
+          paddingX: "{space.inset.md}"
+          paddingY: "{space.inset.md}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Escape]
+      action: Closes the window, unless something open inside it (a menu, an editor of a cell) takes the key first.
+    - keys: [Tab, Shift+Tab]
+      action: Cycles only inside the window.
+  attributes:
+    - name: modal
+      value: true
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A modal dialog named by its heading. On open focus goes to the close button, after closing back to the element that
+    opened it. The border of the bar is only on its lower edge.
+
+fixture:
+  description: A button on the page that opens the window, a content with a text field and one action "Download". Closing waits 1000 ms.
+  parts:
+    opener: Button on the page.
+    content: The content with the text field.
+    field: The text field in the content.
+    download: IconButton "Download" for actions.
+
+invariants:
+  - id: modal-dialog
+    rule: The open window is a modal dialog named by title, over everything, and Tab stays in it.
+  - id: focus-in-and-back
+    rule: On open focus goes to the close button, after closing back to the element that opened the window.
+  - id: always-closable
+    rule: The close button is always present and visible, also when the content scrolls, and Escape closes the window.
+  - id: fills-window
+    rule: The window fills the whole app on every size, without margins, radius and shadow.
+  - id: content-only-open
+    rule: The content is in the tree only while the window is open.
+  - id: controlled-respected
+    rule: A controlled window only reports and closes when open changes from outside.
+  - id: not-system-fullscreen
+    rule: The system's full screen is never requested.
+    verifiedBy: review
+
+mustNot:
+  - Hide the bar after a while or on scroll.
+  - Ask for the full screen of the system.
+  - Nest one full screen window in another.
+  - Use it for a short task that fits a Dialog.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-aria, api: "useModalOverlay + useDialog" }
+    notes: A portal, height 100dvh with the safe area insets.
+  angular:
+    notes: Reuses the Dialog behaviors.
+  react-native:
+    notes: A full screen Modal with safe area insets; the Android back button closes it.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".fullScreenCover with NavigationStack and a toolbar" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Dialog(properties = DialogProperties(usePlatformDefaultWidth = false))" }
+  figma:
+    componentSetName: FullscreenView
+    textProps: [title]
+    unsupportedProps: [children, actions, open, defaultOpen]
+
+conformance:
+  - id: open
+    title: The window is a named modal dialog with focus on the close button.
+    covers: [modal-dialog, focus-in-and-back]
+    given: { title: Orders, children: content, actions: download, open: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: dialog }
+      - { expect: accessibleName, value: Orders }
+      - { expect: attribute, name: modal, value: true }
+      - { expect: focused, target: close }
+      - { expect: present, target: download, value: true }
+
+  - id: focus-trap
+    title: Tab stays in the window.
+    covers: [modal-dialog]
+    given: { title: Orders, children: content, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: field }
+      - { do: tab }
+      - { expect: focused, target: close }
+
+  - id: escape-restores
+    title: Escape closes the window and focus returns to the opener.
+    covers: [always-closable, focus-in-and-back, content-only-open]
+    given: { title: Orders, children: content, open: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: content, value: false }
+      - { do: focus, target: opener }
+      - { do: setProps, props: { open: true } }
+      - { expect: present, target: content, value: true }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: setProps, props: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: content, value: false }
+      - { expect: focused, target: opener }
+
+  - id: close-button
+    title: The close button closes the window.
+    covers: [always-closable]
+    given: { title: Orders, children: content, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: close }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: controlled
+    title: A controlled window closes only from outside.
+    covers: [controlled-respected]
+    given: { title: Orders, children: content, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: close }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { expect: present, target: root, value: true }
+
+  - id: fills
+    title: The window is as wide as the app on a narrow and a wide display.
+    covers: [fills-window]
+    given: { title: Orders, children: content, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: root, relation: sameWidth, of: viewport }
+      - { do: resize, width: narrow }
+      - { expect: geometry, target: root, relation: sameWidth, of: viewport }
+
+  - id: tokens
+    title: The bar has the height of a top bar (applies to Figma too).
+    given: { title: Orders, children: content, open: true }
+    steps:
+      - { do: render }
+      - { expect: style, target: bar, property: minHeight, value: "{size.topBar.height}" }
+      - { expect: style, property: background, value: "{color.bg.default}" }

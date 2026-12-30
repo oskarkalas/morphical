@@ -1,0 +1,384 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-10
+name: DurationInput
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A field for a length of time in hours, minutes and seconds, whose value is a whole number of seconds.
+description: >
+  For how long something takes (a workout, a timer, time spent on a task). It looks and works like the TimeField
+  (DTM-04), a FormField with spin-button segments followed by their units, but a duration is not a time of day: hours go over 24,
+  there is no AM/PM and 90 minutes is a valid entry that becomes 1 h 30 min. An empty segment next to a filled
+  one counts as zero. Days and longer are not covered in 0.1; a time of day is a TimeField, a span between two times are two
+  TimeFields.
+rationale: >
+  A text field for a duration has to guess what "1:30" means. Segments with units say it, and one number of seconds in the
+  data can be added, compared and stored without parsing.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - BHV-14   # I18n – unit names, digits
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+    description: Label, the field, description and error message.
+  field:
+    role: container
+    description: The input box holding the segments, a group named by the label.
+    change: fixed
+    rationale: The group gives the segments a common name.
+  segment:
+    parent: field
+    role: control
+    repeat: true
+    description: One editable unit (hours, minutes, seconds), a spin button named by it.
+    change: fixed
+    rationale: Each segment is a spin button with its own value and name.
+  unit:
+    parent: field
+    role: text
+    repeat: true
+    a11yHidden: true
+    description: The short unit after its segment ("hr", "min", "sec") in the locale.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: integer
+    description: The duration in whole seconds (5400 = 1 h 30 min). null = empty.
+    nullable: true
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+    change: fixed
+    rationale: One number that every platform and database can add and compare.
+  defaultValue:
+    type: integer
+  units:
+    type: enum
+    values: [hoursMinutes, hoursMinutesSeconds, minutesSeconds]
+    default: hoursMinutes
+    description: The segments. The first one takes up to three digits. Seconds a value has but the field does not show are kept until it is edited.
+  minValue:
+    type: integer
+    default: 0
+    description: Shortest valid duration in seconds.
+  maxValue:
+    type: integer
+    default: null
+    description: Longest valid duration in seconds.
+  minuteStep:
+    type: integer
+    default: 1
+    description: What an arrow key adds to the minutes, a divisor of 60. It stops on multiples of the step; typed minutes are not rounded.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    description: The duration changed, by an arrow key at once, by typing when the segment is full or left; null when the last filled segment is cleared.
+    payload: { value: integer? }
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  focusVisible:
+    from: DTM-10
+    priority: 15
+    description: A segment has focus.
+  placeholder:
+    from: DTM-10
+    priority: 18
+    description: The segment is empty and shows its placeholder.
+  outOfRange:
+    from: DTM-10
+    priority: 28
+    description: The duration is shorter than minValue or longer than maxValue.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  readOnly:
+    when: { readOnly: true }
+    priority: 35
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [focusVisible]
+
+behaviors:
+  - id: BHV-14
+    config: { locale: $locale }
+    description: Names of the units, short and long, and digits of the locale.
+
+visual:
+  base:
+    field:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+      width: fill
+    segment:
+      radius: "{radius.sm}"
+    unit:
+      foreground: "{color.fg.muted}"
+  states:
+    focusVisible:
+      segment:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    placeholder:
+      segment:
+        foreground: "{color.fg.subtle}"
+    outOfRange:
+      field:
+        borderColor: "{color.intent.danger.solid.bg}"
+    invalid:
+      field:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      field:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowUp, ArrowDown]
+      action: Adds or takes one of the focused unit (minutes by minuteStep) and carries into the others; stops at zero and at maxValue.
+    - keys: [ArrowLeft, ArrowRight]
+      action: Previous / next segment (in visual order, swapped in right-to-left text).
+    - keys: ["digit"]
+      action: Types into the segment; when no further digit can fit, focus moves to the next segment.
+    - keys: [Backspace]
+      action: Clears the last digit, then the segment.
+    - keys: [Tab]
+      action: Moves through the segments in order, then out of the field.
+  attributes:
+    - name: invalid
+      value: true
+      target: field
+      when: { $state: [invalid, outOfRange] }
+    - name: required
+      value: true
+      target: field
+      when: { required: true }
+    - name: disabled
+      value: true
+      target: segment
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The field is a group named by the label and described by description and the error. Each segment is a spin button named by
+    its unit in the locale ("hours", "minutes", "seconds") with the shown number as valueNow; an empty one has no
+    valueNow and reads its placeholder. The visible units are hidden, the names say them.
+
+fixture:
+  description: The field alone with the label "Time spent". Segments are found by their accessible name.
+  parts:
+    segHours: The hours segment.
+    segMinutes: The minutes segment.
+    segSeconds: The seconds segment.
+
+invariants:
+  - id: unit-segments
+    rule: The segments follow units, each is a spin button named by its unit with the shown number as valueNow.
+  - id: seconds-value
+    rule: The value is always the whole duration in seconds, whatever segments are shown.
+  - id: empty-is-zero
+    rule: An empty segment counts as zero as soon as another one is filled; with all segments empty the value is null.
+  - id: overflow-carries
+    rule: Minutes or seconds typed over 59 are valid and carry into the larger unit when the segment is full or left.
+    rationale: People know that a film takes 90 minutes, not that it takes 1 hour 30.
+  - id: arrows-add
+    rule: An arrow key adds one unit to the whole duration, carries between units and never goes under zero or over maxValue.
+  - id: minute-step
+    rule: With minuteStep an arrow key moves the minutes to the next multiple of the step; typed minutes stay as typed.
+  - id: out-of-range-invalid
+    rule: A duration outside minValue and maxValue marks the field invalid; the value is still reported.
+  - id: disabled-inert
+    rule: A disabled field cannot be edited and fires nothing.
+
+mustNot:
+  - Use a time of day control, or show a clock or AM and PM.
+  - Reject typed 90 minutes, or cut them to 59.
+  - Report text such as "1:30" or a platform duration object.
+  - Clamp a typed duration outside the limits silently.
+
+platforms:
+  react:
+    notes: The segment part of DateField with its own arithmetic; unit names from Intl.NumberFormat (style unit) with formatToParts.
+  angular:
+    notes: Shares the segment part of DateField.
+  react-native:
+    notes: A row of small TextInputs (number pad) with role adjustable, like TimeField.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TextFields with keyboardType(.numberPad) and accessibilityAdjustableAction; names from Duration.UnitsFormatStyle" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "BasicTextFields with KeyboardType.Number; names from android.icu MeasureFormat" }
+  figma:
+    componentSetName: DurationInput
+    stateAxis: [focusVisible, invalid, disabled]
+    textProps: [label, description, errorMessage]
+    unsupportedProps: [value, defaultValue, units, minValue, maxValue, minuteStep, locale]
+
+conformance:
+  - id: structure
+    title: The segments follow units and show the duration.
+    covers: [unit-segments, seconds-value]
+    given: { label: Time spent, value: 5400, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: field, value: group }
+      - { expect: accessibleName, target: field, value: Time spent }
+      - { expect: role, target: segHours, value: spinButton }
+      - { expect: attribute, target: segHours, name: valueNow, value: 1 }
+      - { expect: attribute, target: segMinutes, name: valueNow, value: 30 }
+      - { expect: present, target: segSeconds, value: false }
+      - { do: setProps, props: { units: minutesSeconds } }
+      - { expect: attribute, target: segMinutes, name: valueNow, value: 90 }
+      - { expect: attribute, target: segSeconds, name: valueNow, value: 0 }
+
+  - id: overflow
+    title: Ninety typed minutes become one hour and thirty minutes.
+    covers: [overflow-carries, empty-is-zero, seconds-value]
+    given: { label: Time spent, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, target: segMinutes, name: placeholder, active: true }
+      - { do: focus, target: segMinutes }
+      - { do: type, text: "90" }
+      - { expect: event, name: onChange, times: 1, with: { value: 5400 } }
+      - { expect: attribute, target: segHours, name: valueNow, value: 1 }
+      - { expect: attribute, target: segMinutes, name: valueNow, value: 30 }
+
+  - id: cleared
+    title: Clearing the last filled segment reports null.
+    covers: [empty-is-zero]
+    given: { label: Time spent, defaultValue: 300, locale: en-US, units: minutesSeconds }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segSeconds }
+      - { do: keyDown, key: Backspace }
+      - { do: keyDown, key: Backspace }
+      - { expect: state, target: segSeconds, name: placeholder, active: true }
+      - { do: focus, target: segMinutes }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: null } }
+
+  - id: arrows
+    title: An arrow key carries into the hours and stops at zero.
+    covers: [arrows-add]
+    given: { label: Time spent, defaultValue: 3540, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segMinutes }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 1, with: { value: 3600 } }
+      - { do: focus, target: segHours }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onChange, times: 2, with: { value: 0 } }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onChange, times: 2 }
+
+  - id: minute-step
+    title: An arrow key goes to the next multiple of minuteStep.
+    covers: [minute-step]
+    given: { label: Time spent, defaultValue: 420, minuteStep: 15, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: segMinutes, name: valueNow, value: 7 }
+      - { do: focus, target: segMinutes }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 1, with: { value: 900 } }
+
+  - id: out-of-range
+    title: A duration over maxValue marks the field invalid.
+    covers: [out-of-range-invalid]
+    given: { label: Time spent, value: 7200, maxValue: 3600, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: state, name: outOfRange, active: true }
+      - { expect: attribute, target: field, name: invalid, value: true }
+
+  - id: disabled
+    title: A disabled field cannot be stepped.
+    covers: [disabled-inert]
+    given: { label: Time spent, value: 5400, locale: en-US, disabled: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: segHours, name: disabled, value: true }
+      - { do: press, target: segHours }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: tokens
+    title: The field has the control height and border (applies to Figma too).
+    given: { label: Time spent, value: 5400, locale: en-US, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: field, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: field, property: borderColor, value: "{color.border.default}" }

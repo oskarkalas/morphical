@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-13
+name: Countdown
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The time left until an instant, counting down in the locale's units or as a clock, and saying once when it is over.
+description: >
+  For the start of a sale or an event, the end of an auction, a code that expires. The value is an ISO 8601 instant, as in
+  RelativeTime (TYP-15). display units writes "2 days 3 hr 5 min 10 sec" from the largest unit that is not zero; display clock
+  writes 51:05:10. With precision minute the seconds are left out, which is calmer for anything longer than an hour. The time
+  left is rounded up, so zero is reached exactly at the instant. Then completedText takes its place, if there is one. A
+  stopwatch and a timer the person starts and pauses are not covered.
+rationale: >
+  A home-made countdown drifts, runs on after the end and is either silent or reads every second aloud. Here the clock
+  is an input, the end is one event and one announcement.
+
+dependsOn:
+  - TYP-13   # FormattedNumber – numbers with units (and BHV-14 through it)
+  - BHV-12   # LiveAnnouncer – the end
+  - BHV-14   # I18n
+
+anatomy:
+  root:
+    role: text
+    description: Inline text with the time left, it inherits typography and color. Digits have the same width, so the text does not jump.
+  completed:
+    role: text
+    presentWhen: { $state: completed, completedText: { not: null } }
+    description: completedText in place of the time.
+
+props:
+  value:
+    type: string
+    required: true
+    description: The instant it counts to, ISO 8601 with an offset or Z. Any other text renders nothing.
+    change: fixed
+  now:
+    type: string
+    default: null
+    description: The current instant at mount, ISO 8601 with an offset or Z; the clock starts there and advances in real time. null = the device clock.
+    change: fixed
+    rationale: The device clock can be wrong; an app that knows the server's time passes it here.
+  display:
+    type: enum
+    values: [units, clock]
+    default: units
+    description: units = numbers with units in the locale; clock = hours, minutes and seconds with colons, hours go over 24.
+  precision:
+    type: enum
+    values: [second, minute]
+    default: second
+    description: The smallest unit shown with display units. A clock always has seconds.
+  completedText:
+    type: string
+    default: null
+    description: Text after the end ("The sale is on"). Without it the zero stays.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+events:
+  onComplete:
+    description: The instant was reached while the countdown was shown. It does not fire when it had passed before mount.
+    payload: {}
+    change: fixed
+
+states:
+  completed:
+    from: DTM-13
+    priority: 10
+    description: The instant has passed.
+
+behaviors:
+  - id: BHV-12
+    description: Announces completedText once at the end.
+  - id: BHV-14
+    config: { locale: $locale }
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    Screen readers read the time left with full unit names ("2 hours 5 minutes 10 seconds") in both displays, when the
+    person gets to it. The counting is silent. The end is announced politely with completedText; without it the app says
+    in its own words what ended.
+
+invariants:
+  - id: units-of-locale
+    rule: Units are shown from the largest that is not zero down to the precision, zeros in between included, in the locale's words.
+  - id: rounded-up
+    rule: The smallest unit is rounded up, so zero is shown only when the instant has come.
+  - id: clock-input
+    rule: The clock starts at now and advances in real time; the time left is always computed from the clock and never by counting ticks.
+  - id: read-in-full
+    rule: The text for screen readers has the full unit names in both displays.
+  - id: silent-counting
+    rule: A tick is never announced.
+  - id: ends-once
+    rule: At the end the counting stops, onComplete fires once and completedText is shown and announced politely.
+  - id: already-over
+    rule: An instant that had passed before mount shows the end at once without the event and the announcement.
+  - id: refresh-cadence
+    rule: The text refreshes at most once a second, with precision minute once a minute, and stops when unmounted or completed.
+    verifiedBy: review
+
+mustNot:
+  - Count down by subtracting a second on each tick.
+  - Make the text a live region.
+  - Rely on the countdown to close an offer or a session; the server decides.
+  - Flash, change color or pulse as the end gets near.
+
+platforms:
+  react:
+    element: time
+    implementation:
+      - { library: Intl, api: "Intl.NumberFormat(locale, { style: unit, unit, unitDisplay: short | long })" }
+    notes: The visible text is hidden from assistive technologies next to a visually hidden one with full names; font-variant-numeric tabular-nums; one timer to the next change.
+  angular:
+    notes: The same elements; the timer outside change detection.
+  react-native:
+    notes: accessibilityLabel with the full names; fontVariant tabular-nums; the time is computed again when the app returns to the foreground.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TimelineView(.periodic) with Duration.UnitsFormatStyle / TimeFormatStyle, monospacedDigit()" }
+  compose:
+    implementation:
+      - { library: Android, api: "android.icu MeasureFormat, LaunchedEffect with delay to the next change" }
+  figma:
+    notes: A text layer, no component set.
+
+conformance:
+  - id: units
+    title: The time left is read with full unit names.
+    covers: [units-of-locale, read-in-full, rounded-up]
+    given: { value: "2026-12-16T14:03:05Z", now: "2026-12-16T13:00:00Z", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime formatting. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: 1 hour 3 minutes 5 seconds }
+      - { do: setProps, props: { display: clock } }
+      - { expect: accessibleName, value: 1 hour 3 minutes 5 seconds }
+
+  - id: minutes
+    title: With precision minute the minutes are rounded up.
+    covers: [rounded-up, units-of-locale]
+    given: { value: "2026-12-18T13:03:05Z", now: "2026-12-16T13:00:00Z", locale: en-US, precision: minute }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: 2 days 0 hours 4 minutes }
+
+  - id: counts
+    title: The clock advances and a tick is not announced.
+    covers: [clock-input, silent-counting]
+    given: { value: "2026-12-16T13:01:00Z", now: "2026-12-16T13:00:00Z", locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: 1 minute 0 seconds }
+      - { do: wait, ms: 1500 }
+      - { expect: accessibleName, value: 59 seconds }
+      - { expect: announced, text: 59 seconds, value: false }
+
+  - id: end
+    title: At the end the text changes, is announced and onComplete fires once.
+    covers: [ends-once]
+    given: { value: "2026-12-16T13:00:02Z", now: "2026-12-16T13:00:00Z", locale: en-US, completedText: The sale is on }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: completed, value: false }
+      - { do: wait, ms: 3000 }
+      - { expect: event, name: onComplete, times: 1 }
+      - { expect: present, target: completed, value: true }
+      - { expect: announced, text: The sale is on, politeness: polite }
+      - { do: wait, ms: 2000 }
+      - { expect: event, name: onComplete, times: 1 }
+
+  - id: over
+    title: An instant in the past shows the end without the event.
+    covers: [already-over]
+    given: { value: "2026-12-16T12:00:00Z", now: "2026-12-16T13:00:00Z", locale: en-US, completedText: The sale is on }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: completed, value: true }
+      - { expect: event, name: onComplete, times: 0 }
+      - { expect: announced, text: The sale is on, value: false }

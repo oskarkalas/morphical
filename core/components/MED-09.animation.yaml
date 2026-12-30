@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-09
+name: Animation
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A vector animation (Lottie) that plays once or in a loop, stands still with reduced motion and can be paused while it loops.
+description: >
+  For a finished order, an empty screen, a short explanation of a gesture. Morphical has no player of its own: the
+  project plugs in the one it uses through an adapter, so nobody who does not need it carries its weight. Without a player the
+  poster is shown. An animation plays once by default; a looping one has a pause button. With reduced motion it stays on its first
+  picture. Something with sound or longer than a few seconds is a video (VideoPlayer, MED-01), waiting is a Spinner (FBK-08).
+rationale: >
+  Animations are added for joy and forgotten by the rules: they keep moving next to a text and ignore people whom motion makes
+  ill. The component guards both, whatever player is behind it.
+
+dependsOn:
+  - ACT-02   # IconButton – pause and play
+  - BHV-02   # ControllableState – playing
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.illustration.*
+  - FND-09   # Motion – reduced motion
+
+anatomy:
+  root:
+    role: container
+    description: The square box of the animation, with its size before anything is loaded.
+  artwork:
+    role: slot
+    description: The player of the animationPlayer adapter, or the poster. Carries the role and the name when there is one.
+  playPause:
+    role: control
+    composes: ACT-02
+    presentWhen: { loop: true }
+    description: Pauses and plays a looping animation, in the bottom corner at the end.
+    change: fixed
+    rationale: WCAG 2.2.2, motion longer than five seconds needs a way to stop it.
+
+props:
+  src:
+    type: string
+    required: true
+    description: Address or name of the animation file, passed to the player.
+  alt:
+    type: string
+    default: ""
+    description: What the animation says that the text next to it does not. Empty (the default) hides it from assistive technologies.
+  poster:
+    type: node
+    default: null
+    description: A still picture (an Illustration) shown without a player.
+  loop:
+    type: boolean
+    default: false
+  playing:
+    type: boolean
+    controllable: { defaultProp: defaultPlaying, changeEvent: onPlayingChange }
+  defaultPlaying:
+    type: boolean
+    default: true
+    description: Plays as soon as it is shown. Ignored with reduced motion, where it starts still.
+  size:
+    type: enum
+    values: [sm, md, lg, xl]
+    default: md
+    description: Side of the box (size.illustration.<size>). On a narrower space the box shrinks with it.
+
+events:
+  onPlayingChange:
+    description: The person paused or played the animation.
+    payload: { playing: boolean }
+    change: fixed
+
+variants:
+  axes: [size]
+
+behaviors:
+  - id: BHV-02
+    description: playing / defaultPlaying / onPlayingChange.
+
+visual:
+  base:
+    root:
+      width: "{size.illustration.$size}"
+      height: "{size.illustration.$size}"
+      maxWidth: fill
+    artwork:
+      width: fill
+      height: fill
+
+adapters:
+  animationPlayer:
+    description: The project's player. It fills the box, plays only while playing is true and shows the first picture otherwise until it has played.
+    params:
+      src: { type: string, required: true }
+      playing: { type: boolean, required: true }
+      loop: { type: boolean }
+    returns: node
+    fallback: The poster; without it the empty box and a warning in development builds.
+
+a11y:
+  role: image
+  accessibleName:
+    required: false
+    sources: [alt]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: On the button pauses or plays.
+  attributes:
+    - name: hidden
+      value: true
+      target: artwork
+      when: { alt: "" }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The artwork is an image named by alt, or hidden without it. The button is outside the image and named "Pause
+    animation" or "Play animation" (localized), also when the picture itself is hidden.
+
+fixture:
+  description: >
+    The test implementation of animationPlayer draws a shape marked ownPlayer, which carries whether it plays. The poster is a
+    plain shape.
+  parts:
+    ownPlayer: The drawing of the test player.
+    still: The poster.
+
+invariants:
+  - id: decorative-by-default
+    rule: Without alt the artwork is hidden from assistive technologies; with alt it is one image named by it.
+  - id: plays-once
+    rule: The animation plays once unless loop is set.
+    verifiedBy: review
+  - id: loop-can-stop
+    rule: A looping animation always has the visible button that pauses and plays it; another one has no button.
+  - id: reduced-motion
+    rule: With reduced motion nothing plays by itself; only the button or the app's playing starts it.
+    verifiedBy: review
+  - id: poster-without-player
+    rule: Without a player the poster is shown, without the button.
+  - id: controlled-respected
+    rule: A controlled playing changes only from outside, the button only reports.
+  - id: off-screen
+    rule: The animation does not play while it is outside the visible area or the app is in the background.
+    verifiedBy: review
+
+mustNot:
+  - Bundle a player into Morphical or load one from the web.
+  - Loop without the button, or hide it until hover.
+  - Say something only by the motion.
+  - Play sound.
+
+platforms:
+  react:
+    notes: The adapter with @lottiefiles/dotlottie-react or lottie-react in the app; IntersectionObserver and prefers-reduced-motion here.
+  angular:
+    notes: The adapter with ngx-lottie or the dotLottie web component.
+  react-native:
+    notes: The adapter with lottie-react-native; AccessibilityInfo.isReduceMotionEnabled here.
+  swiftui:
+    implementation:
+      - { library: lottie-ios, api: "LottieView(animation:).playbackMode(…)" }
+  compose:
+    implementation:
+      - { library: lottie-compose, api: "LottieAnimation(composition, isPlaying, iterations)" }
+  figma:
+    componentSetName: Animation
+    booleanProps: [loop]
+    unsupportedProps: [src, alt, poster, playing, defaultPlaying]
+    notes: The illustration "success" in the box, with the button when loop is on.
+
+conformance:
+  - id: once
+    title: An animation without a loop has no button and is hidden without alt.
+    covers: [decorative-by-default, loop-can-stop]
+    given: { src: test-animation }
+    adapters: [animationPlayer]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: ownPlayer, value: true }
+      - { expect: attribute, target: artwork, name: hidden, value: true }
+      - { expect: present, target: playPause, value: false }
+
+  - id: named
+    title: With alt it is a named image.
+    covers: [decorative-by-default]
+    given: { src: test-animation, alt: Swipe left to delete }
+    adapters: [animationPlayer]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, target: artwork, value: image }
+      - { expect: accessibleName, target: artwork, value: Swipe left to delete }
+
+  - id: loop
+    title: A looping animation can be paused and played.
+    covers: [loop-can-stop]
+    given: { src: test-animation, loop: true }
+    adapters: [animationPlayer]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: playPause, value: Pause animation }
+      - { do: press, target: playPause }
+      - { expect: event, name: onPlayingChange, times: 1, with: { playing: false } }
+      - { expect: accessibleName, target: playPause, value: Play animation }
+      - { do: press, target: playPause }
+      - { expect: event, name: onPlayingChange, times: 2, with: { playing: true } }
+
+  - id: controlled
+    title: A controlled animation only reports the press.
+    covers: [controlled-respected]
+    given: { src: test-animation, loop: true, playing: true }
+    adapters: [animationPlayer]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: playPause }
+      - { expect: event, name: onPlayingChange, times: 1, with: { playing: false } }
+      - { expect: accessibleName, target: playPause, value: Pause animation }
+
+  - id: poster
+    title: Without a player the poster is shown and there is no button.
+    covers: [poster-without-player]
+    given: { src: test-animation, loop: true, poster: still }
+    platforms: { exclude: [figma, swiftui, compose], reason: The native targets bring their player themselves. }
+    steps:
+      - { do: render }
+      - { expect: present, target: still, value: true }
+      - { expect: present, target: playPause, value: false }
+
+  - id: size
+    title: The side of the box comes from the token (applies to Figma too).
+    given: { src: test-animation, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: width, value: "{size.illustration.lg}" }

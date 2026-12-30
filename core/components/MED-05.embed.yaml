@@ -1,0 +1,290 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-05
+name: Embed
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Content of another site (a video, a map, a form) in a box with a fixed ratio, loaded only after a press unless the app decides otherwise.
+description: >
+  Nothing of the other site is loaded until the person presses Load, because an embedded page sets cookies, runs scripts
+  and slows the page down. activation visible loads it when it comes into view, for content the app trusts. Under the
+  box there is always a link to the content itself, which also helps where it cannot be shown. Own video is VideoPlayer
+  (MED-01), a picture is Image (PRI-16).
+rationale: >
+  An embedded page is the app's responsibility but not under its control. Waiting for a press keeps the page fast and the person's
+  privacy, a name and a link keep the content reachable for everyone.
+
+dependsOn:
+  - PRI-08   # AspectRatio
+  - ACT-01   # Button – Load
+  - TYP-05   # Link – the content itself
+  - TYP-01   # Text
+  - FBK-08   # Spinner – while it loads
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-17   # Illustration & imagery – color.media.placeholder
+
+anatomy:
+  root:
+    role: container
+    description: The box and the link under it.
+  box:
+    role: container
+    composes: PRI-08
+    description: The box with the ratio, it has its size before anything is loaded.
+  placeholder:
+    parent: box
+    role: container
+    presentWhen: { $state: idle }
+    description: The poster with the note and the button.
+  poster:
+    parent: placeholder
+    role: slot
+    a11yHidden: true
+    presentWhen: { poster: { not: null }, $state: idle }
+    description: A picture of the app's own in place of the content.
+  note:
+    parent: placeholder
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: idle }
+    description: Where the content comes from ("Content from maps.example.com").
+  load:
+    parent: placeholder
+    role: control
+    composes: ACT-01
+    presentWhen: { $state: idle }
+    description: Loads the content.
+  spinner:
+    parent: box
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+    presentWhen: { $state: loading }
+  frame:
+    parent: box
+    role: container
+    presentWhen: { $state: active }
+    description: The embedded content.
+  link:
+    role: control
+    composes: TYP-05
+    description: Opens the content on its own site.
+    change: fixed
+    rationale: Embedding can be refused by the other site and nothing on the page can tell.
+
+props:
+  src:
+    type: string
+    required: true
+    description: Address of the embedded content, https only.
+    change: fixed
+  title:
+    type: string
+    required: true
+    description: What the content is ("Map of our offices"), the name of the frame and part of the names of the button and the link.
+    change: fixed
+  href:
+    type: string
+    default: null
+    description: Address for the link when it differs from src (the page of a video in place of its player).
+  ratio:
+    type: number
+    default: 1.7778
+    description: Width divided by height.
+  activation:
+    type: enum
+    values: [press, visible]
+    default: press
+    description: press = after the press on Load; visible = when the box comes near the visible area.
+  poster:
+    type: node
+    default: null
+    description: The app's own picture under the button, never one loaded from the other site.
+  allowFullscreen:
+    type: boolean
+    default: false
+  radius:
+    type: enum
+    values: [none, sm, md, lg, xl]
+    default: md
+
+events:
+  onActivate:
+    description: The content started to load, after the press or in view.
+    payload: {}
+    change: fixed
+
+states:
+  idle:
+    from: MED-05
+    priority: 5
+    description: Nothing has been loaded yet.
+  loading:
+    from: MED-05
+    priority: 6
+    description: The content is loading.
+  active:
+    from: MED-05
+    priority: 7
+    description: The frame is in the tree, loading or loaded.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: start
+      gap: "{space.stack.sm}"
+      width: fill
+    box:
+      width: fill
+      radius: "{radius.$radius}"
+      background: "{color.media.placeholder}"
+    placeholder:
+      direction: vertical
+      align: center
+      justify: center
+      gap: "{space.stack.sm}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      width: fill
+      height: fill
+    note:
+      foreground: "{color.fg.default}"
+      textAlign: center
+    frame:
+      width: fill
+      height: fill
+
+adapters:
+  embedView:
+    description: Shows a web page in the app where the platform has no such view itself.
+    params:
+      src: { type: string, required: true }
+      title: { type: string, required: true }
+      allowFullscreen: { type: boolean }
+    returns: node
+    fallback: The platform's own view (an iframe, WKWebView, WebView). React Native has none; without the adapter the box shows the note and only the link stays.
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: On Load loads the content, focus moves to the frame.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The frame is named by title. The button is named "Load" with the title ("Load Map of our offices"), the link "Open" with the title
+    and says that it opens a new window. After the press the button is gone, so focus moves to the frame.
+
+fixture:
+  description: >
+    The address test-embed-ok is a small local page of the harness with a button, never the network. The test
+    implementation of embedView draws a named box. The harness serves the page from localhost, which counts as safe.
+  parts:
+    after: Button after the component.
+
+invariants:
+  - id: nothing-before-activation
+    rule: Before the activation nothing is requested from the other site, not even a picture or a name of its address.
+  - id: press-loads
+    rule: A press on Load puts the frame in the tree, reports onActivate once and moves focus to the frame.
+  - id: visible-loads
+    rule: With activation visible the content loads by itself near the visible area and focus does not move.
+  - id: named-frame
+    rule: The frame is always named by title.
+  - id: link-always
+    rule: The link to the content is always present, before and after loading.
+  - id: https-only
+    rule: An address that is not https (http only on localhost) is never loaded or linked; the box shows the note without the button and development builds log a warning.
+  - id: least-rights
+    rule: The frame gets only the rights it needs, scripts and its own origin; full screen only with allowFullscreen, never the camera, the microphone, the location or navigation of the app.
+    verifiedBy: review
+  - id: size-reserved
+    rule: The box has its size before loading and never changes with the content.
+    verifiedBy: review
+
+mustNot:
+  - Load a poster, a font or a script from the other site before the activation.
+  - Take the content's own HTML code as a prop.
+  - Embed a page of the app itself without the restrictions of the frame.
+  - Claim that the content failed or loaded when the platform cannot tell.
+
+platforms:
+  react:
+    notes: iframe with title, sandbox (allow-scripts allow-same-origin allow-popups allow-forms), referrerpolicy strict-origin-when-cross-origin; IntersectionObserver for visible.
+  angular:
+    notes: The same iframe; bypassSecurityTrustResourceUrl only after the check of the address.
+  react-native:
+    notes: The adapter with react-native-webview in the app; Linking.openURL for the link.
+  swiftui:
+    implementation:
+      - { library: WebKit, api: "WebView (iOS 26) or WKWebView in UIViewRepresentable" }
+  compose:
+    implementation:
+      - { library: Android, api: "WebView in AndroidView" }
+  figma:
+    componentSetName: Embed
+    textProps: [title]
+    unsupportedProps: [src, href, ratio, activation, poster, allowFullscreen, radius]
+    notes: The state before loading.
+
+conformance:
+  - id: press
+    title: Nothing loads before the press, then the frame appears with focus.
+    covers: [nothing-before-activation, press-loads, named-frame, link-always]
+    given: { src: test-embed-ok, title: Map of our offices }
+    adapters: [embedView]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: frame, value: false }
+      - { expect: present, target: link, value: true }
+      - { expect: accessibleName, target: load, value: Load Map of our offices }
+      - { do: press, target: load }
+      - { expect: event, name: onActivate, times: 1 }
+      - { expect: present, target: load, value: false }
+      - { expect: accessibleName, target: frame, value: Map of our offices }
+      - { expect: focused, target: frame }
+      - { expect: present, target: link, value: true }
+
+  - id: visible
+    title: With activation visible the content in view loads without a press.
+    covers: [visible-loads]
+    given: { src: test-embed-ok, title: Map of our offices, activation: visible }
+    adapters: [embedView]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onActivate, times: 1 }
+      - { expect: present, target: frame, value: true }
+      - { expect: focused, target: frame, value: false }
+
+  - id: unsafe
+    title: An address that is not https cannot be loaded.
+    covers: [https-only]
+    given: { src: "javascript:alert(1)", title: Map of our offices, activation: visible }
+    adapters: [embedView]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: frame, value: false }
+      - { expect: present, target: load, value: false }
+      - { expect: present, target: link, value: false }
+      - { expect: event, name: onActivate, times: 0 }
+
+  - id: tokens
+    title: The box has the color of an empty medium (applies to Figma too).
+    given: { src: test-embed-ok, title: Map of our offices }
+    steps:
+      - { do: render }
+      - { expect: style, target: box, property: background, value: "{color.media.placeholder}" }
+      - { expect: style, target: box, property: radius, value: "{radius.md}" }

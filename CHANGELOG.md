@@ -11,6 +11,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+### Added
+
+- Specs of thirteen items, the first ones of phase 3 (F1): Abbreviation (TYP-16), ShareButton (ACT-13), DurationInput (DTM-10), Countdown
+  (DTM-13), Embed (MED-05), QRCode (MED-06), Animation (MED-09), Masonry (LAY-07), DeviceFrame (LAY-10), OfflineIndicator (FBK-16),
+  TypingIndicator (COM-04), Coachmark (OVL-13) and FullscreenView (OVL-14).
+- Adapters `shareSheet`, `embedView` and `animationPlayer`; tokens `size.qrCode`, `size.masonry`, `size.deviceFrame` and
+  `size.coachmark`.
+
 ## [0.8.0] - 2026-12-30
 
 Forty-three new components, 196 in total on React, Angular and React Native: navigation (NavigationRail, Wizard, NavigationMenu,

@@ -1,0 +1,294 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: OVL-13
+name: Coachmark
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A one-time hint next to an element that points out something new, without taking the focus or blocking the page.
+description: >
+  For a new or easily missed function. It opens by itself, or when the app decides, beside the element it is about and
+  stays until the person confirms it, presses Escape or uses the element. The page stays usable all the time. The app remembers that it has been
+  seen. A tour of several steps is Tour (OVL-12), help on request is a Popover (OVL-01) or a Tooltip (OVL-02).
+rationale: >
+  A hint nobody asked for must not interrupt. So it never moves the focus, never darkens the page and goes away for good
+  with one press.
+
+dependsOn:
+  - OVL-01   # Popover – the look of the panel and the arrow
+  - ACT-01   # Button – Got it
+  - TYP-01   # Text
+  - TYP-02   # Heading
+  - BHV-02   # ControllableState – open
+  - BHV-04   # Positioning
+  - BHV-05   # DismissableLayer – Escape
+  - BHV-10   # Presence
+  - BHV-12   # LiveAnnouncer
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.coachmark.maxWidth, size.arrow
+  - FND-05   # Radius
+  - FND-07   # Elevation
+  - FND-09   # Motion
+
+anatomy:
+  target:
+    parent: none
+    role: slot
+    description: The element the hint is about (children). It works as usual.
+  root:
+    role: container
+    description: The floating panel, following the target in the order of focus and reading.
+  arrow:
+    role: decoration
+    a11yHidden: true
+    description: Points at the target.
+  title:
+    role: text
+    composes: TYP-02
+    description: What is new, in a few words.
+  message:
+    role: text
+    composes: TYP-01
+    presentWhen: { message: { not: null } }
+  confirm:
+    role: control
+    composes: ACT-01
+    description: Closes the hint.
+    change: fixed
+    rationale: A hint without a visible way out follows people through the app.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The target, one element.
+  title:
+    type: string
+    required: true
+  message:
+    type: string
+    default: null
+    description: One or two sentences.
+  confirmLabel:
+    type: string
+    default: null
+    description: Text of the button. Without it the localized "Got it".
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+    description: true shows the hint at mount; the app passes it only until it has been seen.
+  side:
+    type: enum
+    values: [top, bottom, start, end]
+    default: bottom
+  align:
+    type: enum
+    values: [start, center, end]
+    default: center
+
+events:
+  onOpenChange:
+    description: The hint was closed by the button, Escape or the use of the target. The app stores that it has been seen.
+    payload: { open: boolean }
+    change: fixed
+
+behaviors:
+  - id: BHV-02
+    description: open / defaultOpen / onOpenChange.
+  - id: BHV-04
+    config: { side: $side, align: $align, arrow: true, offset: sm, hideWhenDetached: true }
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: false, closeOnBlur: false }
+  - id: BHV-10
+    config: { present: $open, speed: normal }
+  - id: BHV-12
+    description: Announces the title and the message when the hint opens.
+
+visual:
+  base:
+    root:
+      background: "{color.intent.primary.solid.bg}"
+      foreground: "{color.intent.primary.solid.fg}"
+      radius: "{radius.md}"
+      shadow: "{shadow.lg}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      direction: vertical
+      align: start
+      gap: "{space.stack.sm}"
+      width: hug
+      maxWidth: "{size.coachmark.maxWidth}"
+      transition: "{motion.transition.normal}"
+    arrow:
+      background: "{color.intent.primary.solid.bg}"
+      width: "{size.arrow.md.width}"
+      height: "{size.arrow.md.height}"
+    title:
+      typography: "{typography.label.lg}"
+      foreground: "{color.intent.primary.solid.fg}"
+    message:
+      typography: "{typography.body.md}"
+      foreground: "{color.intent.primary.solid.fg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Escape]
+      action: Closes the hint from anywhere on the page, unless a layer above it takes the key; focus stays.
+    - keys: [Tab]
+      action: From the target to the button of the hint and on through the page.
+    - keys: [Enter, Space]
+      action: On the button closes the hint, focus goes to the target.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A group named by the title. On open the title and the message are announced politely and the focus stays where it is.
+    When the button closes the hint, focus goes to the target, so it is not lost.
+
+fixture:
+  description: A button "Export" as the target and a text field elsewhere on the page. Closing waits 1000 ms.
+  parts:
+    export: The target.
+    field: The text field before the target.
+
+invariants:
+  - id: focus-untouched
+    rule: Opening never moves the focus and the page stays usable.
+  - id: announced
+    rule: The title and the message are announced politely once on open.
+  - id: next-to-target
+    rule: In the order of focus the button of the hint follows right after the target.
+  - id: closes-for-good
+    rule: The button, Escape and a press on the target close the hint and report it once; a press elsewhere does not.
+    rationale: A person who works on is not finished with the hint, one who used the target is.
+  - id: target-works
+    rule: A press on the target does what it always does, the hint does not swallow it.
+    verifiedBy: review
+  - id: focus-after-confirm
+    rule: After the button focus goes to the target.
+  - id: controlled-respected
+    rule: A controlled hint only reports and closes when open changes from outside.
+  - id: one-at-a-time
+    rule: A screen shows at most one hint.
+    verifiedBy: review
+
+mustNot:
+  - Move or trap the focus, darken the page or lock the scroll.
+  - Close by itself after a while.
+  - Show the hint again after it was closed; the app remembers it.
+  - Put forms, links to elsewhere or more buttons into it.
+
+platforms:
+  react:
+    notes: The panel in a portal, with the order of focus kept by the positioning behavior as in Popover; aria-describedby is not used, the announcement says it once.
+  angular:
+    notes: The Popover overlay without its focus handling.
+  react-native:
+    notes: An absolutely positioned view over the screen, not a Modal, which would block the page.
+  swiftui:
+    implementation:
+      - { library: TipKit, api: "popoverTip(_:arrowEdge:) with a custom TipViewStyle" }
+    unsupportedProps: [align]
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "TooltipBox with RichTooltip(isPersistent = true)" }
+  figma:
+    componentSetName: Coachmark
+    textProps: [title, message, confirmLabel]
+    unsupportedProps: [children, open, defaultOpen, align]
+    notes: Variants by side.
+
+conformance:
+  - id: opens-quietly
+    title: The open hint is announced and the focus stays.
+    covers: [focus-untouched, announced]
+    given: { children: export, title: New export, message: You can save the table as a file., open: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: setProps, props: { open: true } }
+      - { expect: present, target: root, value: true }
+      - { expect: role, target: root, value: group }
+      - { expect: accessibleName, target: root, value: New export }
+      - { expect: announced, text: New export, politeness: polite }
+      - { expect: focused, target: field }
+
+  - id: confirm
+    title: The button closes the hint and focus goes to the target.
+    covers: [closes-for-good, focus-after-confirm]
+    given: { children: export, title: New export, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: confirm, value: Got it }
+      - { do: press, target: confirm }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+      - { expect: focused, target: export }
+
+  - id: tab-order
+    title: The button of the hint follows the target.
+    covers: [next-to-target]
+    given: { children: export, title: New export, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: export }
+      - { do: tab }
+      - { expect: focused, target: confirm }
+
+  - id: escape
+    title: Escape closes the hint from elsewhere on the page.
+    covers: [closes-for-good, focus-untouched]
+    given: { children: export, title: New export, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { expect: focused, target: field }
+
+  - id: presses
+    title: A press elsewhere leaves the hint, the use of the target closes it.
+    covers: [closes-for-good]
+    given: { children: export, title: New export, defaultOpen: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: field }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: press, target: export }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+
+  - id: controlled
+    title: A controlled hint closes only from outside.
+    covers: [controlled-respected]
+    given: { children: export, title: New export, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: confirm }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { expect: present, target: root, value: true }
+
+  - id: tokens
+    title: The panel has the primary color and the largest width (applies to Figma too).
+    given: { children: export, title: New export, open: true }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, property: maxWidth, value: "{size.coachmark.maxWidth}" }

@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-06
+name: QRCode
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A QR code of a text or an address, drawn by the component itself, dark on light in every mode so that phones can read it.
+description: >
+  For moving something from a screen to a phone (signing in on another device, a ticket, a payment, a link on a poster).
+  The code is computed on the device, nothing is sent anywhere. It is always black on white with a white margin, also in the dark mode,
+  because many readers fail on the reverse. The same content should be reachable without a camera, as a link or a text
+  next to it. A logo in the middle, other colors and rounded dots are not in 0.1. Reading codes with a camera is not covered.
+rationale: >
+  A code that does not scan is only a decoration. Fixed colors, the margin and a smallest size are what makes it work, so
+  none of them is a prop.
+
+dependsOn:
+  - FND-01   # Color – color.black, color.white
+  - FND-04   # Sizing – size.qrCode.*
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: container
+    description: The white square with the margin of four modules around the code. Carries the role and the name.
+    change: fixed
+    rationale: The margin belongs to the standard, readers find the code by it.
+  modules:
+    role: decoration
+    a11yHidden: true
+    description: The dark squares of the code as one shape.
+
+props:
+  value:
+    type: string
+    required: true
+    description: What the code holds, up to about 1000 characters (a shorter text gives larger squares). Not a password in the clear.
+    change: fixed
+  label:
+    type: string
+    required: true
+    description: What the code is for ("QR code to sign in on your phone").
+    change: fixed
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Side of the square with the margin (size.qrCode.<size>). A long value needs lg.
+  errorCorrection:
+    type: enum
+    values: [low, medium, quartile, high]
+    default: medium
+    description: How much of the code may be damaged (about 7, 15, 25, 30 %). More of it makes the squares smaller; high is for print.
+
+variants:
+  axes: [size]
+
+visual:
+  base:
+    root:
+      width: "{size.qrCode.$size}"
+      height: "{size.qrCode.$size}"
+      background: "{color.white}"
+      radius: "{radius.sm}"
+    modules:
+      foreground: "{color.black}"
+      width: fill
+      height: fill
+
+a11y:
+  role: image
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  notes: >
+    An image named by the label. The content is not read out; next to the code there is a link or a text with the same
+    content, for people without a camera and for those reading the page on the phone itself.
+
+invariants:
+  - id: named-image
+    rule: The code is one image named by the label.
+  - id: valid-code
+    rule: The code is a standard QR code (ISO/IEC 18004) that holds exactly value, in UTF-8, in the smallest version that fits.
+    verifiedBy: review
+    rationale: The scenario language cannot read a code; the shared encoder has its own tests that decode it.
+  - id: always-dark-on-light
+    rule: The code is black on white in the light, dark and high contrast mode.
+  - id: quiet-zone
+    rule: A white margin of four modules is part of the square.
+    verifiedBy: review
+  - id: sharp-squares
+    rule: All squares are of one size without gaps between them, at any pixel density.
+    verifiedBy: review
+  - id: too-long
+    rule: An empty value or one that does not fit renders nothing and never throws; development builds log a warning.
+  - id: on-device
+    rule: The value never leaves the device to draw the code.
+    verifiedBy: review
+
+mustNot:
+  - Use a service on the web to draw the code.
+  - Invert the code in the dark mode, or color it by the brand.
+  - Cut or cover the margin, or put anything over the squares.
+  - Offer the code as the only way to its content.
+
+platforms:
+  react:
+    notes: The encoder src/behaviors/qr.ts, the same file in the three packages, without a dependency; one SVG path with shape-rendering crispEdges.
+  angular:
+    notes: The same encoder and path.
+  react-native:
+    notes: The same encoder, one Path of react-native-svg.
+  swiftui:
+    implementation:
+      - { library: Core Image, api: "CIFilter.qrCodeGenerator() scaled without interpolation" }
+  compose:
+    notes: The encoder ported to Kotlin, drawn as one Path in Canvas.
+  figma:
+    componentSetName: QRCode
+    unsupportedProps: [value, label, errorCorrection]
+    notes: A real code of the address of the website in every size.
+
+conformance:
+  - id: named
+    title: The code is an image named by the label.
+    covers: [named-image]
+    given: { value: "https://example.com", label: Link to our website }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: image }
+      - { expect: accessibleName, value: Link to our website }
+      - { expect: present, target: modules, value: true }
+      - { do: tab }
+      - { expect: focused, value: false }
+
+  - id: colors
+    title: The code is black on white with the side from the token (applies to Figma too).
+    covers: [always-dark-on-light]
+    given: { value: "https://example.com", label: Link to our website, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.white}" }
+      - { expect: style, target: modules, property: foreground, value: "{color.black}" }
+      - { expect: style, property: width, value: "{size.qrCode.lg}" }
+
+  - id: empty
+    title: Without a value nothing is rendered.
+    covers: [too-long]
+    given: { value: "", label: Link to our website }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: false }

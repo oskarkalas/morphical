@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-04
+name: TypingIndicator
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A line under a conversation that says who is typing, with three quietly moving dots.
+description: >
+  Under the list of messages, above the field for a new one. It names one or two people, more of them are "Several people".
+  The line keeps its height when nobody types, so the messages do not jump. The app decides who is typing and for how
+  long. An AI assistant preparing an answer is a StreamingMessage (AIX-02), work of the system is a Spinner (FBK-08).
+rationale: >
+  Dots alone say nothing to a screen reader and not who is meant. A name says it, and a fixed line keeps the conversation
+  still.
+
+dependsOn:
+  - TYP-01   # Text
+  - BHV-12   # LiveAnnouncer
+  - BHV-14   # I18n – joining names
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.dot.sm
+  - FND-05   # Radius
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    description: The line. It stays, with its height, when nobody types.
+    change: fixed
+    rationale: A line that comes and goes moves the messages a person is reading.
+  dots:
+    role: decoration
+    a11yHidden: true
+    presentWhen: { $state: typing }
+    description: Three dots moving one after another, still with reduced motion.
+  dot:
+    parent: dots
+    role: decoration
+    repeat: true
+    a11yHidden: true
+    presentWhen: { $state: typing }
+  label:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: typing }
+    description: Who is typing.
+
+props:
+  names:
+    type: list
+    items: string
+    default: []
+    description: Names of the people who are typing, in the order they started. Empty = nobody.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+states:
+  typing:
+    from: COM-04
+    priority: 5
+    description: Somebody is typing.
+
+behaviors:
+  - id: BHV-12
+    description: Announces the line when somebody starts and nobody was typing.
+  - id: BHV-14
+    config: { locale: $locale }
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+      minHeight: "{size.icon.md}"
+    dots:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+    dot:
+      width: "{size.dot.sm}"
+      height: "{size.dot.sm}"
+      radius: "{radius.full}"
+      background: "{color.fg.subtle}"
+      transition: "{motion.transition.slow}"
+    label:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    "Anna is typing" is announced politely when the first person starts. Other people joining and the end are silent, the
+    message itself is news enough. The dots are hidden.
+
+invariants:
+  - id: who-is-typing
+    rule: One person is named, two are both named, three and more are "Several people are typing".
+  - id: line-stays
+    rule: The line keeps its place and height when nobody types.
+  - id: announced-once
+    rule: Only the change from nobody to somebody is announced, politely; joining and leaving are not.
+  - id: reduced-motion
+    rule: With reduced motion the dots stand still.
+    verifiedBy: review
+  - id: not-focusable
+    rule: The line is never a focus stop.
+
+mustNot:
+  - Show the dots without a text.
+  - Announce every change of the list.
+  - Decide by a timer of its own that somebody stopped typing.
+
+platforms:
+  react:
+    notes: Names joined in the locale's sentence; the dots animated with opacity in CSS under prefers-reduced-motion no-preference.
+  angular:
+    notes: The same CSS.
+  react-native:
+    notes: Animated opacity with the native driver, stopped when nobody types.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "PhaseAnimator on three Circles, accessibilityReduceMotion" }
+  compose:
+    implementation:
+      - { library: Compose Animation, api: "rememberInfiniteTransition with a delay per dot" }
+  figma:
+    componentSetName: TypingIndicator
+    unsupportedProps: [names, locale]
+    notes: One component with "Anna is typing".
+
+conformance:
+  - id: names
+    title: The text names one or two people, more are several.
+    covers: [who-is-typing]
+    given: { names: [Anna], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: label, value: Anna is typing }
+      - { do: setProps, props: { names: [Anna, Ben] } }
+      - { expect: accessibleName, target: label, value: Anna and Ben are typing }
+      - { do: setProps, props: { names: [Anna, Ben, Carla] } }
+      - { expect: accessibleName, target: label, value: Several people are typing }
+
+  - id: line-stays
+    title: When nobody types the line stays, the dots and the text do not.
+    covers: [line-stays]
+    given: { names: [], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: true }
+      - { expect: present, target: dots, value: false }
+      - { expect: present, target: label, value: false }
+      - { expect: style, property: minHeight, value: "{size.icon.md}" }
+
+  - id: announced
+    title: Only the first person who starts is announced.
+    covers: [announced-once]
+    given: { names: [], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { names: [Anna] } }
+      - { expect: announced, text: Anna is typing, politeness: polite }
+      - { do: setProps, props: { names: [Anna, Ben] } }
+      - { expect: announced, text: Anna and Ben are typing, value: false }
+
+  - id: not-focusable
+    title: The line is not a focus stop.
+    covers: [not-focusable]
+    given: { names: [Anna], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }
+
+  - id: tokens
+    title: The dots have the size and color of the tokens (applies to Figma too).
+    given: { names: [Anna], locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: dot, property: width, value: "{size.dot.sm}" }
+      - { expect: style, target: dot, property: background, value: "{color.fg.subtle}" }

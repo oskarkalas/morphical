@@ -436,6 +436,31 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 24, md: 40, lg: 60, xl: 80 } }
 
+  # QRCode (MED-06): side of the code with its quiet zone; sm is the smallest that scans well from a screen. Independent of density.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.qrCode.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 32, md: 48, lg: 64 } }
+
+  # Masonry (LAY-07): the smallest width of a column, the number of columns follows.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.masonry.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 40, md: 60, lg: 80 } }
+
+  # DeviceFrame (LAY-10): the bar of a browser window and the largest width of each device. Coachmark (OVL-13): maximum width.
+  - type: dimension
+    set:
+      size.deviceFrame.bar: { fn: grid, units: 8 }
+      size.deviceFrame.phone: { fn: grid, units: 80 }
+      size.deviceFrame.tablet: { fn: grid, units: 160 }
+      size.deviceFrame.browser: { fn: grid, units: 256 }
+      size.coachmark.maxWidth: { fn: grid, units: 80 }
+
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension
     each: { r: [sm, md, lg, xl] }
