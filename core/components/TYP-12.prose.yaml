@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: TYP-12
+name: Prose
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A column of running content (headings, paragraphs, lists, quotes, code, figures) with one reading width and one vertical rhythm.
+description: >
+  For articles, documentation, help pages and any longer text. The app puts typographic components inside (Heading,
+  Paragraph, List, Blockquote, Figure, CodeBlock, Table, Divider) and Prose spaces them: an even gap between blocks and
+  more space above a heading than below it, so a heading belongs to the text it introduces. Where the platform has
+  semantic text elements (the web), plain ones inside get the same look, so content that comes from a CMS fits in
+  too. Prose takes nodes, never a string of markup: turning Markdown into components is Markdown (TYP-17), and
+  sanitizing foreign HTML before it gets here is the app's job.
+rationale: >
+  Spacing set block by block drifts apart from page to page. One container that owns the rhythm lets the blocks stay free of
+  margins and keeps every article alike.
+
+dependsOn:
+  - TYP-01   # Text
+  - TYP-02   # Heading
+  - TYP-03   # Paragraph – reading style and measure
+  - TYP-05   # Link – look of plain links
+  - TYP-06   # Code – look of plain inline code
+  - TYP-08   # Blockquote
+  - TYP-09   # List
+  - PRI-07   # Divider
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.measure.prose
+
+anatomy:
+  root:
+    role: container
+    description: The column of blocks. It sets the width, the text style and the gaps and nothing else.
+    change: fixed
+
+props:
+  children:
+    type: node
+    required: true
+    description: The blocks in reading order, typographic components or, on the web, plain semantic elements.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Size of the running text and of the gaps. Components inside keep their own size; pass them the same one.
+  measure:
+    type: boolean
+    default: true
+    description: Limit the column to the reading width. Off inside narrow containers that already limit it.
+
+variants:
+  axes: [size]
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.$size}"
+      width: fill
+      typography: "{typography.prose.$size}"
+      foreground: "{color.fg.default}"
+  variants:
+    - when: { measure: true }
+      parts:
+        root:
+          maxWidth: "{size.measure.prose}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    Prose adds no role and no name; the headings, lists and quotes inside carry the structure. Whether the text is an
+    article or a section is decided around it.
+
+invariants:
+  - id: rhythm
+    rule: Blocks follow one another in a column with the gap space.stack.<size>, whatever component they are.
+  - id: heading-space
+    rule: A heading that is not the first block has the block gap twice above it and once below it.
+    rationale: Even gaps make a heading float between two sections.
+    verifiedBy: review
+  - id: no-outer-space
+    rule: The first block has no space above it and the last none below it; space around Prose belongs to its parent.
+    verifiedBy: review
+  - id: reading-width
+    rule: With measure the column is at most size.measure.prose wide, without it it fills the parent.
+  - id: plain-elements
+    rule: On platforms with semantic text elements a plain heading, paragraph, list, quote, link, code and rule inside looks like the matching component.
+    verifiedBy: review
+  - id: transparent
+    rule: Prose adds no role, name or focus stop and does not reorder or wrap what is inside.
+
+mustNot:
+  - Take a string of HTML or insert markup as HTML.
+  - Change the look of components that are not text (a Button or a Card inside keeps its own).
+  - Let the look of plain elements leak out of Prose or into components nested in it.
+  - Set space with margins on the blocks themselves.
+
+fixture:
+  description: A level 2 heading "Getting started", a paragraph, a list of two items and a last paragraph with a link "Read the guide".
+  parts:
+    article: All four blocks.
+    title: The heading.
+    intro: The first paragraph.
+    steps: The list.
+    outro: The last paragraph.
+    guideLink: The link in the last paragraph.
+
+platforms:
+  react:
+    element: div
+    notes: >
+      Selectors for plain elements have the lowest specificity (:where) and skip anything with a component's data
+      attribute. The extra space above a heading is a margin set by Prose on its direct child, not by Heading.
+  angular:
+    notes: The styles for plain elements are not encapsulated (they target projected content) and are limited by the host's selector.
+  react-native:
+    notes: A View with gap; there are no plain elements, so plain-elements does not apply. Text style does not inherit from a View, components bring their own.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack(alignment: .leading, spacing:) with frame(maxWidth:)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column(verticalArrangement = spacedBy()) with widthIn(max)" }
+  figma:
+    componentSetName: Prose
+    unsupportedProps: [children, measure]
+    notes: A sample article by size, composed of the text components.
+
+conformance:
+  - id: order
+    title: Blocks are stacked in reading order.
+    covers: [rhythm, transparent]
+    given: { children: article }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: intro, relation: below, of: title }
+      - { expect: geometry, target: steps, relation: below, of: intro }
+      - { expect: geometry, target: outro, relation: below, of: steps }
+
+  - id: transparent
+    title: Semantics inside stay as they are and Prose is not a focus stop.
+    covers: [transparent]
+    given: { children: article }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: none }
+      - { expect: role, target: title, value: heading }
+      - { expect: role, target: steps, value: list }
+      - { do: tab }
+      - { expect: focused, target: guideLink }
+
+  - id: measure
+    title: The reading width can be turned off.
+    covers: [reading-width]
+    given: { children: article }
+    platforms: { exclude: [figma], reason: Figma has no measure property. }
+    steps:
+      - { do: render }
+      - { expect: style, property: maxWidth, value: "{size.measure.prose}" }
+      - { do: setProps, props: { measure: false } }
+      - { expect: style, property: maxWidth, value: none }
+
+  - id: tokens
+    title: The gap follows the size (also applies to Figma).
+    covers: [rhythm]
+    given: { children: article, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: direction, value: vertical }
+      - { expect: style, property: gap, value: "{space.stack.lg}" }

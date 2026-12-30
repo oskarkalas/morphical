@@ -1,0 +1,308 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-09
+name: Stat
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: One metric with its label, a large value, a change against an earlier period and an optional small chart.
+description: >
+  For dashboards, reports and account overviews: revenue this month, open tickets, average response time. The value is
+  usually a FormattedNumber (TYP-13), but may be any short text ("3 h 20 min"). The change is a fraction (0.12 is 12 %) and
+  shows a direction icon, the signed percentage and what it is compared with. Whether growth is good depends on the metric,
+  so the app says it (goodWhen); the color follows from that, the direction and the sign carry the same without color. A
+  Sparkline (VIZ-08) can show the shape of the period. A frame around it is a Card (DAT-06), a row of them a Grid (PRI-04).
+rationale: >
+  Dashboards tend to paint every rise green, also a rise in errors. Asking for the good direction once keeps color honest, and a
+  spoken direction keeps the change understandable without it.
+
+dependsOn:
+  - TYP-13   # FormattedNumber – value and change
+  - PRI-15   # Icon – direction
+  - VIZ-08   # Sparkline – the chart slot
+  - TYP-01   # Text
+  - PRI-14   # VisuallyHidden – spoken change
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: Column of the label, the value, the change and the chart; a group named by label.
+  label:
+    role: text
+    composes: TYP-01
+    description: What is measured.
+  value:
+    role: text
+    description: The value, large. A FormattedNumber inside takes its typography.
+  changeRow:
+    role: container
+    presentWhen: { change: { not: null } }
+    description: Direction icon, change and comparison in one line, wrapping when narrow.
+  trendIcon:
+    parent: changeRow
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    description: trendingUp, trendingDown, or minus for no change.
+  changeValue:
+    parent: changeRow
+    role: text
+    composes: TYP-13
+    a11yHidden: true
+    description: The signed percentage with at most one decimal.
+  changeText:
+    parent: changeRow
+    role: text
+    composes: PRI-14
+    description: The change in words for screen readers, instead of the icon and the sign.
+  comparison:
+    parent: changeRow
+    role: text
+    composes: TYP-01
+    presentWhen: { comparison: { not: null } }
+    description: What the change is measured against.
+  chart:
+    role: slot
+    presentWhen: { chart: { not: null } }
+    description: A Sparkline across the full width.
+
+props:
+  label:
+    type: string
+    required: true
+    description: What is measured ("Revenue").
+  children:
+    type: node
+    required: true
+    description: The value, a FormattedNumber or a short text.
+  change:
+    type: number
+    default: null
+    description: Relative change as a fraction (0.12 = 12 % more, -0.05 = 5 % less).
+  goodWhen:
+    type: enum
+    values: [up, down, none]
+    default: up
+    description: Which direction is good news. none = the change is neither (neutral color).
+  comparison:
+    type: string
+    default: null
+    description: What the change is measured against ("vs. last month"). Give it whenever change is set.
+  chart:
+    type: node
+    default: null
+    description: A Sparkline with its own label and summary.
+  size:
+    type: enum
+    values: [md, lg]
+    default: md
+  upLabel:
+    type: string
+    default: Up {change}
+    description: Spoken change for a rise, localized by the app. {change} is the percentage without a sign.
+  downLabel:
+    type: string
+    default: Down {change}
+    description: Spoken change for a fall.
+  flatLabel:
+    type: string
+    default: No change
+    description: Spoken and shown for a change that rounds to zero.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider for the change.
+
+variants:
+  axes: [size]
+
+states:
+  good:
+    from: DAT-09
+    priority: 10
+    description: The change goes in the direction of goodWhen.
+  bad:
+    from: DAT-09
+    priority: 20
+    description: The change goes against goodWhen.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    label:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.muted}"
+    value:
+      typography: "{typography.heading.lg}"
+      foreground: "{color.fg.default}"
+    changeRow:
+      direction: horizontal
+      align: center
+      wrap: wrap
+      gap: "{space.1}"
+      foreground: "{color.fg.muted}"
+    trendIcon:
+      iconSize: "{size.icon.sm}"
+    changeValue:
+      typography: "{typography.label.sm}"
+    comparison:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    chart:
+      width: fill
+      paddingY: "{space.2}"
+  variants:
+    - when: { size: lg }
+      parts:
+        value:
+          typography: "{typography.heading.xxl}"
+  states:
+    good:
+      changeRow:
+        foreground: "{color.intent.success.ghost.fg}"
+    bad:
+      changeRow:
+        foreground: "{color.intent.danger.ghost.fg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  notes: >
+    Read in order: label, value, change in words, comparison, chart. The sign and the icon are hidden, because screen readers
+    often skip a minus. The value is text, not a heading. Values that change live are not announced.
+
+invariants:
+  - id: named-group
+    rule: The metric is a group named by label, and the label comes before the value.
+  - id: spoken-direction
+    rule: The change is exposed in words with its direction (upLabel, downLabel, flatLabel); the icon and the signed number are hidden.
+  - id: never-color-alone
+    rule: The direction always shows as an icon and a sign, not only as a color.
+  - id: good-direction
+    rule: A change toward goodWhen is good, one against it bad; no change, or goodWhen none, is neither.
+    rationale: Fewer errors is good news.
+  - id: flat
+    rule: A change that rounds to zero shows the minus icon and flatLabel.
+  - id: optional-change
+    rule: Without change there is no icon, no percentage and no comparison.
+
+mustNot:
+  - Derive good or bad from the sign alone.
+  - Compute the change from the values; the app knows the periods.
+  - Count the value up with an animation.
+  - Make the value a heading.
+
+fixture:
+  description: The value is a FormattedNumber 48200; the chart a Sparkline of four values named "Revenue by week".
+  parts:
+    amount: The value.
+    trend: The Sparkline.
+
+platforms:
+  react:
+    element: div
+    notes: role group with aria-labelledby to the label.
+  angular:
+    notes: The value is projected content, the chart a template.
+  react-native:
+    notes: The root is not one accessible element (accessible false), so the chart keeps its own name; the change row is one element whose label is changeText and comparison.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack with .accessibilityElement(children: .contain)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column with semantics on the change row" }
+  figma:
+    componentSetName: Stat
+    stateAxis: [good, bad]
+    textProps: [label, comparison]
+    unsupportedProps: [children, change, goodWhen, upLabel, downLabel, flatLabel, locale]
+    notes: The sample value and change are text layers; the chart a boolean layer with a Sparkline.
+
+conformance:
+  - id: semantics
+    title: The metric is a named group and a rise is spoken in words.
+    covers: [named-group, spoken-direction]
+    given: { label: Revenue, children: amount, change: 0.12, comparison: vs. last month, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Revenue }
+      - { expect: accessibleName, target: changeText, value: Up 12% }
+      - { expect: attribute, target: trendIcon, name: hidden, value: true }
+      - { expect: attribute, target: changeValue, name: hidden, value: true }
+      - { expect: geometry, target: value, relation: below, of: label }
+
+  - id: good
+    title: A rise is good by default.
+    covers: [good-direction, never-color-alone]
+    given: { label: Revenue, children: amount, change: 0.12, locale: en-US }
+    platforms: { exclude: [figma], reason: The state comes from a value Figma does not have. }
+    steps:
+      - { do: render }
+      - { expect: state, name: good, active: true }
+      - { expect: visible, target: trendIcon, value: true }
+      - { expect: style, target: changeRow, property: foreground, value: "{color.intent.success.ghost.fg}" }
+
+  - id: rise-is-bad
+    title: A rise in errors is bad, a fall good.
+    covers: [good-direction]
+    given: { label: Errors, children: amount, change: 0.12, goodWhen: down, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: state, name: bad, active: true }
+      - { do: setProps, props: { change: -0.05 } }
+      - { expect: state, name: good, active: true }
+      - { expect: state, name: bad, active: false }
+      - { expect: accessibleName, target: changeText, value: Down 5% }
+
+  - id: neutral
+    title: With goodWhen none the change is neither good nor bad.
+    covers: [good-direction]
+    given: { label: Visits, children: amount, change: 0.12, goodWhen: none, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: state, name: good, active: false }
+      - { expect: state, name: bad, active: false }
+
+  - id: flat
+    title: A change that rounds to zero is no change.
+    covers: [flat, good-direction]
+    given: { label: Revenue, children: amount, change: 0.0001, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: changeText, value: No change }
+      - { expect: state, name: good, active: false }
+
+  - id: value-only
+    title: Without a change there is only the label and the value.
+    covers: [optional-change]
+    given: { label: Revenue, children: amount }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: changeRow, value: false }
+
+  - id: tokens
+    title: The label is muted and the value has the heading style by size (also applies to Figma).
+    given: { label: Revenue, children: amount, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, target: label, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, target: value, property: typography, value: "{typography.heading.xxl}" }

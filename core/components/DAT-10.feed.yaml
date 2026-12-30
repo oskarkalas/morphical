@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-10
+name: Feed
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: List of activity items, each saying who did what and when, with optional content below.
+description: >
+  For the activity of a project, the history of a document, recent events in a dashboard. Each item has an actor (name
+  and picture), a sentence written by the app ("Eva Nováková commented on Invoice 12", with links in it), the time as RelativeTime
+  (TYP-15) and optionally content such as the comment itself. The app writes the whole sentence, because the order of who and
+  what differs between languages. Items keep the given order, usually newest first; loading more is a Button or InfiniteLoading
+  (BHV-21) after the list. Steps of a process with a line between them are Timeline (DAT-11), rows with one action ItemList
+  (DAT-07).
+rationale: >
+  An activity item assembled from separate fields for actor, verb and object breaks as soon as it is translated. One sentence
+  plus a time stays readable in every language and to a screen reader.
+
+dependsOn:
+  - DAT-01   # Avatar – the actor
+  - TYP-15   # RelativeTime – when
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: The list.
+  item:
+    role: container
+    repeat: true
+    description: One activity, the avatar beside its text.
+  avatar:
+    parent: item
+    role: indicator
+    composes: DAT-01
+    repeat: true
+    description: Decorative avatar of the actor; the sentence already names them.
+  itemBody:
+    parent: item
+    role: container
+    repeat: true
+    description: Sentence, time and content stacked.
+  text:
+    parent: itemBody
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The sentence, who did what.
+  time:
+    parent: itemBody
+    role: text
+    composes: TYP-15
+    repeat: true
+    description: When, relative to now.
+  content:
+    parent: itemBody
+    role: slot
+    repeat: true
+    description: Optional content (a comment, a Figure, buttons).
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The items: key, actor (name), src, text, timestamp (ISO 8601 with an offset or Z) and optionally content."
+  label:
+    type: string
+    default: Activity
+    description: Accessible name of the list (localized by the app).
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+    description: Text and avatar size.
+  now:
+    type: string
+    default: null
+    description: The current instant for all times (RelativeTime). null = the device clock.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider for the times.
+
+variants:
+  axes: [size]
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.lg}"
+      width: fill
+    item:
+      direction: horizontal
+      align: start
+      gap: "{space.inline.md}"
+      width: fill
+    itemBody:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    text:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+    time:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    content:
+      paddingY: "{space.1}"
+      width: fill
+
+a11y:
+  role: list
+  accessibleName:
+    required: false   # label defaults to the localized "Activity"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the links and controls inside the items.
+  notes: >
+    A list of items, read as the sentence, the time and the content. The avatar is hidden, because the sentence names the actor.
+    New items are not announced; an app that wants it says so itself.
+
+invariants:
+  - id: list-semantics
+    rule: The feed is a list named by label and every activity one list item.
+  - id: actor-once
+    rule: The avatar is hidden from assistive technologies; the actor is named by the sentence.
+  - id: time-shown
+    rule: Every item shows its timestamp as a RelativeTime below the sentence; all items count from the same now.
+  - id: given-order
+    rule: Items keep the given order; the feed does not sort or group them.
+  - id: static
+    rule: The feed and its items are not focus stops, only controls inside them are.
+
+mustNot:
+  - Assemble the sentence from actor, verb and object.
+  - Sort items by time.
+  - Make the whole item pressable; put a link in the sentence.
+  - Load more items by itself.
+
+fixture:
+  description: >
+    Two items, now is 2026-12-16T12:00:00Z: Eva Nováková (key comment, 5 minutes earlier, text "Eva Nováková commented on
+    Invoice 12" where Invoice 12 is a link, content "Looks good.") and Jan Malý (key upload, 3 hours earlier, text
+    "Jan Malý uploaded a file").
+  parts:
+    items: The two items.
+    itemComment: The item of Eva Nováková.
+    itemUpload: The item of Jan Malý.
+    avatarEva: Avatar of Eva Nováková.
+    timeComment: Time of the first item.
+    timeUpload: Time of the second item.
+    invoiceLink: The link Invoice 12.
+    comment: The content of the first item.
+
+platforms:
+  react:
+    element: ul
+    notes: ul with aria-label, items li; the role feed is not used, it expects its own Page Up and Page Down navigation.
+  angular:
+    notes: Items are directives with a fixed selector ([mfFeedItem]) in the projected content.
+  react-native:
+    notes: Views with roles list and listitem; for long feeds put the items into VirtualList (DAT-20).
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "LazyVStack of rows" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column or LazyColumn with collectionInfo" }
+  figma:
+    componentSetName: Feed
+    unsupportedProps: [children, label, now, locale]
+    notes: Three sample items by size.
+
+conformance:
+  - id: semantics
+    title: The feed is a named list and the avatar is hidden.
+    covers: [list-semantics, actor-once]
+    given: { children: items, now: "2026-12-16T12:00:00Z", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: list }
+      - { expect: accessibleName, value: Activity }
+      - { expect: role, target: itemComment, value: listItem }
+      - { expect: attribute, target: avatarEva, name: hidden, value: true }
+
+  - id: times
+    title: Times are relative to the same now and stand below the sentence.
+    covers: [time-shown]
+    given: { children: items, now: "2026-12-16T12:00:00Z", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: timeComment, value: 5 minutes ago }
+      - { expect: accessibleName, target: timeUpload, value: 3 hours ago }
+      - { expect: geometry, target: comment, relation: below, of: timeComment }
+
+  - id: order
+    title: Items keep the given order.
+    covers: [given-order]
+    given: { children: items, now: "2026-12-16T12:00:00Z" }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: itemUpload, relation: below, of: itemComment }
+
+  - id: static
+    title: Only the link inside an item is a focus stop.
+    covers: [static]
+    given: { children: items, now: "2026-12-16T12:00:00Z" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: invoiceLink }
+
+  - id: tokens
+    title: The sentence and the time have their styles (also applies to Figma).
+    given: { children: items, now: "2026-12-16T12:00:00Z", size: md }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.stack.lg}" }
+      - { expect: style, target: text, property: typography, value: "{typography.body.md}" }
+      - { expect: style, target: time, property: foreground, value: "{color.fg.muted}" }

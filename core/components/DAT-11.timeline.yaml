@@ -1,0 +1,329 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-11
+name: Timeline
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Dated events in order, joined by a line, each with a marker, a title, a date and an optional description.
+description: >
+  For the history of an order, a project plan, a changelog, a company's story. Every event has a title, a timestamp
+  shown as a date (FormattedDate, TYP-14), optionally a description and a marker: a dot, or an icon in a circle. An intent
+  colors the marker; what it means must also be in the title ("Payment failed"). Events keep the given order, oldest or newest
+  first. Progress through steps the user completes is Stepper (NAV-08), a stream of who did what Feed (DAT-10).
+rationale: >
+  The line says that events belong to one sequence, so it must be unbroken and end with the last event. Everything else is a
+  plain ordered list, which is also how it is read aloud.
+
+dependsOn:
+  - PRI-02   # Stack
+  - PRI-15   # Icon – marker
+  - TYP-14   # FormattedDate
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border – line
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-02
+    description: The ordered list.
+  item:
+    role: container
+    repeat: true
+    description: One event, the track beside its text.
+  track:
+    parent: item
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: Column of the marker and the connector, as tall as the event.
+  marker:
+    parent: track
+    role: indicator
+    repeat: true
+    description: A dot, or a circle with an icon when the event has one.
+  markerIcon:
+    parent: marker
+    role: icon
+    composes: PRI-15
+    repeat: true
+    description: The event's icon.
+  connector:
+    parent: track
+    role: decoration
+    repeat: true
+    description: Line from this marker to the next one. The last event has none.
+  itemBody:
+    parent: item
+    role: container
+    repeat: true
+    description: Title, date and description stacked.
+  itemTitle:
+    parent: itemBody
+    role: text
+    composes: TYP-01
+    repeat: true
+  time:
+    parent: itemBody
+    role: text
+    composes: TYP-14
+    repeat: true
+    description: The date of the event, when it has a timestamp.
+  itemDescription:
+    parent: itemBody
+    role: slot
+    repeat: true
+    description: Text or content below the date.
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The events: key, title, optionally timestamp (ISO 8601 date or instant), description, icon and intent (neutral, primary, success, warning, danger)."
+  label:
+    type: string
+    default: Timeline
+    description: Accessible name of the list (localized by the app).
+  dateStyle:
+    type: enum
+    values: [none, short, medium, long, full]
+    default: medium
+    description: Length of the date (FormattedDate).
+  timeStyle:
+    type: enum
+    values: [none, short, medium]
+    default: none
+    description: Length of the time (FormattedDate). Ignored for a calendar date.
+  timeZone:
+    type: string
+    default: null
+    description: IANA time zone of the dates (FormattedDate).
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider for the dates.
+
+states:
+  withIcon:
+    from: DAT-11
+    priority: 10
+    description: The event has an icon.
+  primary:
+    from: DAT-11
+    priority: 20
+    description: The event's intent is primary.
+  success:
+    from: DAT-11
+    priority: 21
+    description: The event's intent is success.
+  warning:
+    from: DAT-11
+    priority: 22
+    description: The event's intent is warning.
+  danger:
+    from: DAT-11
+    priority: 23
+    description: The event's intent is danger.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+    item:
+      direction: horizontal
+      align: stretch
+      gap: "{space.inline.md}"
+      width: fill
+    track:
+      direction: vertical
+      align: center
+      width: "{size.timeline.track}"
+    marker:
+      width: "{size.timeline.dot}"
+      height: "{size.timeline.dot}"
+      radius: "{radius.full}"
+      background: "{color.border.strong}"
+      foreground: "{color.intent.neutral.soft.fg}"
+      justify: center
+      align: center
+    markerIcon:
+      iconSize: "{size.icon.sm}"
+    connector:
+      width: "{border.width.thick}"
+      height: fill
+      background: "{color.border.default}"
+    itemBody:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      paddingY: "{space.2}"
+      width: fill
+    itemTitle:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    time:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    itemDescription:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.default}"
+  states:
+    primary:
+      marker:
+        background: "{color.intent.primary.solid.bg}"
+        foreground: "{color.intent.primary.solid.fg}"
+    success:
+      marker:
+        background: "{color.intent.success.solid.bg}"
+        foreground: "{color.intent.success.solid.fg}"
+    warning:
+      marker:
+        background: "{color.intent.warning.solid.bg}"
+        foreground: "{color.intent.warning.solid.fg}"
+    danger:
+      marker:
+        background: "{color.intent.danger.solid.bg}"
+        foreground: "{color.intent.danger.solid.fg}"
+    withIcon:
+      marker:
+        width: "{size.timeline.track}"
+        height: "{size.timeline.track}"
+
+a11y:
+  role: list
+  accessibleName:
+    required: false   # label defaults to the localized "Timeline"
+    sources: [label]
+  focus:
+    focusable: false
+  notes: >
+    An ordered list; each item reads as its title, date and description. Markers and lines are hidden, so the title must say what
+    a color or an icon suggests.
+
+invariants:
+  - id: list-semantics
+    rule: The timeline is an ordered list named by label and every event one list item.
+  - id: hidden-track
+    rule: Markers, icons and lines are hidden from assistive technologies.
+  - id: line
+    rule: A line joins each marker to the next without a gap, whatever the height of the event; the last event has none.
+  - id: given-order
+    rule: Events keep the given order; the timeline does not sort them.
+  - id: dates
+    rule: Every date uses the same style, time zone and locale; an event without a timestamp shows none.
+  - id: static
+    rule: The timeline adds no focus stop.
+
+mustNot:
+  - Convey the outcome of an event by color or icon alone.
+  - Sort or group events.
+  - Use a timeline for steps the user goes through (Stepper).
+  - Put events alternately left and right of the line; the reading order would jump from side to side.
+
+fixture:
+  description: >
+    Three events: "Order placed" (key placed, 2026-12-14), "Payment failed" (failed, 2026-12-15, icon
+    alertCircle, intent danger, description "The card was declined.") and "Delivery planned" (planned, no
+    timestamp).
+  parts:
+    events: The three events.
+    eventPlaced: The event Order placed.
+    eventFailed: The event Payment failed.
+    timePlaced: The date of Order placed.
+    markerPlaced: The marker of Order placed.
+    markerFailed: The marker of Payment failed.
+    linePlaced: The line after Order placed.
+    linePlanned: The line after Delivery planned, which must not exist.
+
+platforms:
+  react:
+    element: ol
+    notes: ol with aria-label and role list (Safari drops the role of a list without markers); the track is a flex column with aria-hidden.
+  angular:
+    notes: Events are directives with a fixed selector ([mfTimelineItem]) in the projected content.
+  react-native:
+    notes: Views with roles list and listitem; the track is hidden with importantForAccessibility and accessibilityElementsHidden.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack(spacing: 0) of HStacks, the line a Rectangle with maxHeight infinity" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column of Rows with IntrinsicSize.Min for the line" }
+  figma:
+    componentSetName: Timeline Item
+    stateAxis: [withIcon, primary, success, warning, danger]
+    unsupportedProps: [children, label, dateStyle, timeStyle, timeZone, locale]
+    notes: The event is a component by state; Timeline is a composed column of three events.
+
+conformance:
+  - id: semantics
+    title: The timeline is a named list with hidden markers.
+    covers: [list-semantics, hidden-track]
+    given: { children: events, label: Order history }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: list }
+      - { expect: accessibleName, value: Order history }
+      - { expect: role, target: eventFailed, value: listItem }
+      - { expect: attribute, target: track, name: hidden, value: true }
+
+  - id: dates
+    title: Dates are formatted by one style and locale.
+    covers: [dates]
+    given: { children: events, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: timePlaced, value: "Dec 14, 2026" }
+      - { do: setProps, props: { dateStyle: long } }
+      - { expect: accessibleName, target: timePlaced, value: "December 14, 2026" }
+
+  - id: line
+    title: The line runs between markers and ends with the last event.
+    covers: [line, given-order]
+    given: { children: events }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: linePlaced, relation: below, of: markerPlaced }
+      - { expect: geometry, target: markerFailed, relation: below, of: linePlaced }
+      - { expect: geometry, target: linePlaced, relation: centeredOn, of: markerPlaced }
+      - { expect: present, target: linePlanned, value: false }
+
+  - id: intent
+    title: An event with an icon and an intent has a larger colored marker.
+    given: { children: events }
+    platforms: { exclude: [figma], reason: The fixture item; Figma checks the variants below. }
+    steps:
+      - { do: render }
+      - { expect: state, target: eventFailed, name: danger, active: true }
+      - { expect: style, target: markerFailed, property: background, value: "{color.intent.danger.solid.bg}" }
+      - { expect: style, target: markerFailed, property: width, value: "{size.timeline.track}" }
+
+  - id: static
+    title: The timeline is not a focus stop.
+    covers: [static]
+    given: { children: events }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }
+
+  - id: tokens
+    title: The title, date and marker have their styles (also applies to Figma).
+    given: { children: events }
+    steps:
+      - { do: render }
+      - { expect: style, target: itemTitle, property: typography, value: "{typography.label.md}" }
+      - { expect: style, target: time, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, target: marker, property: background, value: "{color.border.strong}" }

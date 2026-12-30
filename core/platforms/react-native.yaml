@@ -66,6 +66,8 @@ semantics:
     complementary: complementary
     contentInfo: contentinfo
     toolbar: toolbar
+    tree: [tree, list]
+    treeItem: [treeitem, button]   # neither system has a tree item; a row is a button with the expand and collapse actions
     none: [none, presentation, text]
   states:
     disabled: disabled

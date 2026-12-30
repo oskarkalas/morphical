@@ -13,6 +13,10 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- Specs of nine components for text and data (E8), not implemented yet: Prose (TYP-12), Markdown (TYP-17), AvatarGroup
+  (DAT-02), Stat (DAT-09), Feed (DAT-10), Timeline (DAT-11), TreeView (DAT-12), CodeBlock (DAT-17) and UserCard (COM-08).
+  Roles `tree` and `treeItem`, adapter `highlighter`, tokens `color.syntax.*` (with a contrast check),
+  `size.avatarGroup.*.overlap`, `size.timeline.dot` and `size.timeline.track`.
 - Eight navigation components (E7) on React, Angular, React Native and Figma (library groups 31 and 32), 161 in total:
   NavigationRail (NAV-03), Wizard (NAV-09), NavigationMenu (NAV-11), TableOfContents (NAV-14), ScrollSpy (NAV-15, no look, so not
   in Figma), CommandPalette (NAV-17), LinkList (NAV-19) and Footer (LAY-08). Tokens `size.navigationRail.width`,

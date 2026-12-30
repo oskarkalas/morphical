@@ -1,0 +1,321 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-08
+name: UserCard
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Card of one person with a picture, a name, a role, an optional status, a short text and actions.
+description: >
+  For team pages, search results of people, the author of an article, the content of a HoverCard. The name is a heading and,
+  with href, a link to the profile; the card itself is not pressable, because it usually has actions of its own (Follow, Message).
+  The layout is horizontal (picture beside the text) or vertical (centered under each other, for a grid). A status is a line
+  with a dot and words, not a dot on the picture alone. Details such as email and phone are a DescriptionList (DAT-08) next to
+  it, several people in rows an ItemList (DAT-07).
+rationale: >
+  Cards of people mix one identity with several actions. A single link on the name and separate buttons keep each of them
+  reachable and named.
+
+dependsOn:
+  - PRI-10   # Surface – the card
+  - DAT-01   # Avatar
+  - TYP-02   # Heading – name
+  - TYP-05   # Link – name with href
+  - TYP-01   # Text
+  - FBK-14   # StatusIndicator
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-10
+    description: The card, an article named by the person's name.
+  avatar:
+    role: indicator
+    composes: DAT-01
+    description: Decorative avatar, size lg; the name stands beside it.
+  body:
+    role: container
+    description: Name, role, status, text and actions stacked.
+  name:
+    parent: body
+    role: text
+    composes: TYP-02
+    description: The name as a heading.
+  nameLink:
+    parent: name
+    role: control
+    composes: TYP-05
+    presentWhen: { href: { not: null } }
+    description: Link to the profile around the name.
+  subtitle:
+    parent: body
+    role: text
+    composes: TYP-01
+    presentWhen: { subtitle: { not: null } }
+    description: Role, team or company.
+  status:
+    parent: body
+    role: indicator
+    composes: FBK-14
+    presentWhen: { status: { not: null } }
+    description: Dot and words.
+  description:
+    parent: body
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null } }
+    description: A sentence or two.
+  actions:
+    parent: body
+    role: slot
+    presentWhen: { actions: { not: null } }
+    description: Row of buttons, wrapping when narrow.
+
+props:
+  name:
+    type: string
+    required: true
+    description: The person's full name.
+  src:
+    type: string
+    default: null
+    description: The picture. Without it the avatar shows initials.
+  subtitle:
+    type: string
+    default: null
+    description: Role, team or company ("Product designer").
+  status:
+    type: enum
+    values: [neutral, info, success, warning, danger]
+    description: Color of the status dot (StatusIndicator). Unset = no status. Requires statusLabel.
+  statusLabel:
+    type: string
+    description: The status in words ("On vacation").
+  description:
+    type: string
+    default: null
+  actions:
+    type: node
+    default: null
+    description: Buttons, at most two or three. Their names should say whom they concern when several cards are on one page ("Follow Eva").
+  href:
+    type: string
+    default: null
+    description: Address of the profile; the name becomes a link.
+  headingLevel:
+    type: integer
+    default: 3
+    description: Level of the name in the page outline.
+  layout:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+  elevation:
+    type: enum
+    values: [flat, raised]
+    default: flat
+    description: Surface elevation, as in Card.
+
+events:
+  onPress:
+    description: The name was activated (Link). Fires only with href.
+    payload: { pointerType: pointerType }
+    suppressedWhen: { href: null }
+
+variants:
+  axes: [layout, elevation]
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      radius: "{radius.lg}"
+      direction: horizontal
+      align: start
+      gap: "{space.inline.lg}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      width: fill
+    body:
+      direction: vertical
+      align: start
+      gap: "{space.1}"
+      width: fill
+    name:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    subtitle:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    description:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.default}"
+    actions:
+      direction: horizontal
+      wrap: wrap
+      gap: "{space.inline.md}"
+      paddingY: "{space.2}"
+  variants:
+    - when: { layout: vertical }
+      parts:
+        root:
+          direction: vertical
+          align: center
+        body:
+          align: center
+          textAlign: center
+        actions:
+          justify: center
+
+a11y:
+  role: article
+  accessibleName:
+    required: true
+    sources: [name]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves to the name (with href), then to the actions.
+    - keys: [Enter]
+      action: Follows the link on the name.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    An article named by the name, which is a heading of headingLevel. The avatar is hidden, because the name is next to it. The
+    status is read from its words.
+
+invariants:
+  - id: named-article
+    rule: The card is an article named by name, and the name is a heading of headingLevel.
+  - id: name-once
+    rule: The avatar is hidden from assistive technologies.
+  - id: one-link
+    rule: With href the name is the only link the card adds; without it the card adds no focus stop.
+  - id: card-not-pressable
+    rule: A press outside the name and the actions does nothing.
+  - id: status-in-words
+    rule: The status is always shown with statusLabel.
+  - id: layout
+    rule: Horizontal puts the avatar before the text, vertical above it with everything centered.
+
+mustNot:
+  - Make the whole card pressable.
+  - Show the status as a dot without words.
+  - Fetch the person's data.
+  - Put contact details or other fields into the card as new props; use DescriptionList beside it or in the description.
+
+fixture:
+  description: >
+    The actions are one Button "Follow Eva" (part follow). The profile link does not leave the test page.
+  parts:
+    before: Focusable element before the card.
+    buttons: The actions.
+    follow: The button Follow Eva.
+    after: Focusable element after the card.
+
+platforms:
+  react:
+    element: article
+    notes: aria-labelledby to the heading; the link is inside the heading.
+  angular:
+    notes: The actions are projected content ([mfUserCardActions]).
+  react-native:
+    notes: The root is a View with role article, not one accessible element, so the buttons stay reachable.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack or VStack in a Surface, .accessibilityElement(children: .contain)" }
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "Surface with Row or Column" }
+  figma:
+    componentSetName: UserCard
+    textProps: [name, subtitle, description]
+    unsupportedProps: [src, status, statusLabel, href, headingLevel, actions]
+    notes: Layout and elevation are variants; status and actions boolean layers.
+
+conformance:
+  - id: semantics
+    title: The card is an article named by a heading and the avatar is hidden.
+    covers: [named-article, name-once]
+    given: { name: Eva Nováková, subtitle: Product designer }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: article }
+      - { expect: accessibleName, value: Eva Nováková }
+      - { expect: role, target: name, value: heading }
+      - { expect: attribute, target: name, name: level, value: 3 }
+      - { expect: attribute, target: avatar, name: hidden, value: true }
+
+  - id: profile-link
+    title: With href the name is a link before the actions.
+    covers: [one-link]
+    given: { name: Eva Nováková, href: /people/eva, actions: buttons }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: nameLink, value: link }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: nameLink }
+      - { do: tab }
+      - { expect: focused, target: follow }
+      - { do: press, target: nameLink }
+      - { expect: event, name: onPress, times: 1 }
+
+  - id: no-link
+    title: Without href and actions the card has no focus stop.
+    covers: [one-link]
+    given: { name: Eva Nováková }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: nameLink, value: false }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: not-pressable
+    title: A press on the role does not follow the link.
+    covers: [card-not-pressable]
+    given: { name: Eva Nováková, subtitle: Product designer, href: /people/eva }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: subtitle }
+      - { expect: event, name: onPress, times: 0 }
+
+  - id: status
+    title: The status is shown in words.
+    covers: [status-in-words]
+    given: { name: Eva Nováková, status: warning, statusLabel: On vacation }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: status, value: true }
+      - { expect: accessibleName, target: status, value: On vacation }
+
+  - id: layouts
+    title: The avatar stands before the text, or above it.
+    covers: [layout]
+    given: { name: Eva Nováková, subtitle: Product designer }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: avatar, relation: before, of: body }
+      - { do: setProps, props: { layout: vertical } }
+      - { expect: geometry, target: avatar, relation: above, of: body }
+
+  - id: tokens
+    title: The card has the surface look and the name its heading style (also applies to Figma).
+    given: { name: Eva Nováková, layout: vertical }
+    steps:
+      - { do: render }
+      - { expect: style, property: direction, value: vertical }
+      - { expect: style, property: radius, value: "{radius.lg}" }
+      - { expect: style, target: name, property: typography, value: "{typography.heading.sm}" }

@@ -62,6 +62,8 @@ semantics:
     complementary: { na: "iOS has no complementary landmark; the aside is read in order after the main content." }
     contentInfo: { na: "iOS has no content info landmark; the footer is read in order at the end." }
     toolbar: { na: "iOS has no toolbar role for a view; the actions are read in order as buttons." }
+    tree: [outline, table, collectionView]
+    treeItem: [outlineRow, cell, button]
     none: [other, staticText]
   states:
     disabled: isEnabled

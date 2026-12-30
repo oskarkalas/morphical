@@ -53,6 +53,8 @@ semantics:
     complementary: complementary
     contentInfo: contentinfo
     toolbar: toolbar
+    tree: tree
+    treeItem: treeitem
     none: generic
   states:
     busy: aria-busy

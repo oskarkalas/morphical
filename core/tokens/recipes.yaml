@@ -283,6 +283,19 @@ rules:
       size.navigationMenu.panel.width: { fn: grid, units: 80 }
       size.commandPalette.list.height: { fn: grid, units: 90 }
 
+  # Data display (E8): how far an avatar covers the previous one in an AvatarGroup (DAT-02), the dot of a Timeline event
+  # (DAT-11) and the column it stands in, which is also the diameter of a marker with an icon. Independent of density.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.avatarGroup.$size.overlap:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 2, md: 2, lg: 3 } }
+  - type: dimension
+    set:
+      size.timeline.dot: { fn: grid, units: 3 }
+      size.timeline.track: { fn: grid, units: 6 }
+
   # Diameter of a floating action button (FAB, ACT-08), also the height of the extended one. Independent of density.
   - type: dimension
     each: { size: [sm, md, lg] }
@@ -655,6 +668,18 @@ rules:
       color.dataViz.grid:  { light: "{color.palette.neutral.200}", dark: "{color.palette.neutral.800}", highContrast: "{color.palette.neutral.400}" }
       color.dataViz.axis:  "{color.border.strong}"
 
+  # Syntax colors of a CodeBlock (DAT-17), used by the project's highlighter. They reuse the text colors of the intents, so they
+  # follow the seed and the mode.
+  - type: color
+    set:
+      color.syntax.keyword:  "{color.intent.accent.ghost.fg}"
+      color.syntax.string:   "{color.intent.success.ghost.fg}"
+      color.syntax.number:   "{color.intent.warning.ghost.fg}"
+      color.syntax.function: "{color.intent.info.ghost.fg}"
+      color.syntax.type:     "{color.intent.primary.ghost.fg}"
+      color.syntax.comment:  "{color.fg.muted}"
+      color.syntax.invalid:  "{color.intent.danger.ghost.fg}"
+
 # Checks after derivation. Failure = build error (the seed or a recipe needs adjusting).
 checks:
   contrast:
@@ -681,6 +706,11 @@ checks:
     - level: nonText
       fg: "{focus.ring.default.color}"
       bg: ["{color.bg.default}"]
+    # Syntax colors on the background of a CodeBlock (DAT-17).
+    - level: text
+      each: { kind: [keyword, string, number, function, type, comment, invalid] }
+      fg: "{color.syntax.$kind}"
+      bg: ["{color.bg.subtle}"]
     # Data-viz series and the rest series against the page (FND-18); text over a picture on the scrim (FND-17).
     - level: nonText
       each: { n: ["1", "2", "3", "4", "5", "6", "7", "8"] }

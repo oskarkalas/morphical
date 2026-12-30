@@ -179,7 +179,7 @@ not the web vocabulary:
 
 - **roles** (`a11y.role`, `{ expect: role }`): `a11yRole` in the schema: `button`, `link`, `image`, `progressBar`, `meter` (a level in a known range, not progress: web meter, React Native progressbar),
   `checkbox`, `switch`, `radio`, `radioGroup`, `slider`, `spinButton`, `textField`, `heading`, `tab`, `tabList`, `tabPanel`, `dialog`, `alertDialog`, `menu`, `menuItem`, `menuItemCheckbox`, `menuItemRadio`, `tooltip`, `listBox`, `option`,
-  `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `toolbar`, `none` (no role);
+  `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `toolbar`, `tree`, `treeItem`, `none` (no role);
 - **states** (`a11y.attributes[].name`, `{ expect: attribute, name }`): `a11yState`: `busy`, `checked`, `current`, `disabled`,
   `expanded`, `hidden`, `invalid`, `level`, `live`, `modal`, `multiSelectable`, `orientation`, `positionInSet`, `pressed`, `readOnly`,
   `required`, `selected`, `setSize`, `valueNow`.
@@ -204,6 +204,8 @@ the position through collection item info.
 only a part of it is in the tree (VirtualList, DAT-20).
 `toolbar` is a row of actions with one tab stop and arrow keys (Toolbar, ACT-11); iOS and Android have no such role, the
 actions are read as buttons in order.
+`tree` (TreeView, DAT-12) holds `treeItem`s, rows of a hierarchy that carry `level`, `positionInSet`, `setSize` and, when they
+have children, `expanded`; iOS and Android have no tree role (the rows are read as buttons or cells that expand).
 `navigation` is a landmark around a set of navigation links (Pagination, NAV-07; Breadcrumbs, NAV-06; SideNav, NAV-02;
 BottomNav, NAV-04), `region` a landmark for a section named by its heading (Section, LAY-03). The app frame has four more
 landmarks: `banner` (the app's top bar, TopBar, NAV-01), `main` (the main content), `complementary` (an aside) and
@@ -303,7 +305,8 @@ The adapter interface is part of the component interface (a change makes depende
 types it (`<Name>Adapters`) and the app plugs implementations in once near its root (`MorphicalAdapters`,
 `provideMorphicalAdapters`, see the platform documents); every adapter is optional and the component uses the `fallback`
 without it. Core adapters: `iconArtwork` (Icon), `logoArtwork` (Logo), `imageSource` (Image), `filePicker` (FileUpload),
-`datePicker` (DatePicker, the system date picker on React Native) and `timePicker` (TimePicker, the system time picker there). An app-wide setting the
+`datePicker` (DatePicker, the system date picker on React Native), `timePicker` (TimePicker, the system time picker there) and
+`highlighter` (CodeBlock, the project's syntax highlighter). An app-wide setting the
 project supplies as code is an adapter of the component that uses it, not a provider component (SYS-07 IconProvider was
 dropped for `iconArtwork`).
 

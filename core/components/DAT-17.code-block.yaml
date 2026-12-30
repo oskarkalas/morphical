@@ -1,0 +1,340 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-17
+name: CodeBlock
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A block of code with a copy button, optional title and line numbers, and syntax highlighting plugged in by the project.
+description: >
+  For commands, configuration and source code in documentation, chats and developer tools. The code is shown exactly as
+  given, line breaks and indentation included; long lines scroll sideways and never wrap, so a line stays a line. The copy
+  button sits in its own column and copies the whole code, never the line numbers. Morphical ships no highlighter: the
+  adapter highlighter plugs in the project's one (Shiki, Prism, highlight.js), which colors the code with the tokens
+  color.syntax.*; without it the code is plain and complete. Code inside a sentence is Code (TYP-06), editing is CodeEditor
+  (FRM-21) and comparing two versions DiffViewer (DAT-18).
+rationale: >
+  People copy code from these blocks and run it, so the text must survive untouched. Highlighters are large and tied to a
+  platform, so the choice belongs to the project, not to the contract.
+
+dependsOn:
+  - TYP-01   # Text – title
+  - TYP-06   # Code – the monospaced style
+  - ACT-10   # CopyButton
+  - PRI-11   # ScrollArea – sideways scrolling
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The frame around the title and the code.
+  title:
+    role: text
+    composes: TYP-01
+    presentWhen: { title: { not: null } }
+    description: File name or caption above the code.
+  body:
+    role: container
+    description: The scrolling code and the copy button side by side.
+  scroller:
+    parent: body
+    role: container
+    composes: PRI-11
+    description: Scrolls sideways; a focus stop only while a line is longer than the block.
+  gutter:
+    parent: scroller
+    role: decoration
+    a11yHidden: true
+    presentWhen: { lineNumbers: true }
+    description: Column of line numbers, one per line of code. It is neither read, selected nor copied.
+  code:
+    parent: scroller
+    role: text
+    description: The code, plain or the output of the highlighter.
+    change: fixed
+    rationale: Its text always equals the code prop.
+  copyButton:
+    parent: body
+    role: control
+    composes: ACT-10
+    presentWhen: { copyable: true }
+    description: Copies the code. In its own column, so it never covers a line.
+
+props:
+  code:
+    type: string
+    required: true
+    description: The code as plain text. One trailing line break is not shown as an empty line.
+  language:
+    type: string
+    default: null
+    description: Language name for the highlighter (tsx, yaml, bash). Not shown; put it in the title when it matters.
+  title:
+    type: string
+    default: null
+    description: File name or caption ("morphical.yaml"). Names the block.
+  label:
+    type: string
+    default: Code
+    description: Accessible name of a block without a title (localized by the app).
+  lineNumbers:
+    type: boolean
+    default: false
+  startLine:
+    type: integer
+    default: 1
+    description: Number of the first line, for an excerpt of a file.
+  copyable:
+    type: boolean
+    default: true
+  copyLabel:
+    type: string
+    default: Copy code
+    description: Name of the copy button (localized by the app).
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+
+events:
+  onCopy:
+    description: The code was copied (CopyButton).
+    payload: { value: string }
+    suppressedWhen: { copyable: false }
+
+adapters:
+  highlighter:
+    description: >
+      Colors the code with the project's highlighter. The text of the result must equal the code, colors come from
+      color.syntax.* (keyword, string, number, comment, function, type, invalid).
+    params:
+      code: { type: string, required: true }
+      language: { type: string }
+    returns: node
+    fallback: The code in one color.
+
+variants:
+  axes: [size, lineNumbers]
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      background: "{color.bg.subtle}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.md}"
+      width: fill
+    title:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+    body:
+      direction: horizontal
+      align: start
+      width: fill
+    scroller:
+      direction: horizontal
+      align: start
+      gap: "{space.inline.md}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.inset.$size}"
+      width: fill
+    gutter:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.muted}"
+      textAlign: end
+    code:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.default}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false   # label defaults to the localized "Code"
+    sources: [title, label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves to the code when it scrolls (ScrollArea), then to the copy button.
+    - keys: [ArrowLeft, ArrowRight]
+      action: Scroll the focused code sideways.
+  notes: >
+    The block is a group named by its title, or by label without one. The code is read as text without line numbers. The scroller
+    is named like the group and is a focus stop only while it overflows. Sideways scrolling is allowed for code, whose
+    line breaks carry meaning; the page itself never scrolls sideways because of it.
+
+invariants:
+  - id: verbatim
+    rule: The text of the code part equals the code prop, with every space and line break, with or without a highlighter.
+    rationale: People run what they read here.
+  - id: copy-exact
+    rule: The copy button copies the code prop, without line numbers and title.
+  - id: no-wrap
+    rule: Lines never wrap; when one is longer than the block, the code scrolls sideways and the block keeps its width.
+    verifiedBy: review
+  - id: scroller-focus
+    rule: The scroller is a focus stop only while it overflows.
+  - id: numbers-decorative
+    rule: Line numbers start at startLine, one per line, and are hidden from assistive technologies and from text selection.
+  - id: copy-apart
+    rule: The copy button stands beside the code, never over it.
+  - id: named
+    rule: The block is a group named by title, or by label without one.
+  - id: plain-fallback
+    rule: Without a highlighter, or when it fails, the whole code is shown in one color.
+
+mustNot:
+  - Bundle a highlighter or load one from the network.
+  - Insert the highlighter's output as a string of HTML.
+  - Wrap, trim, reindent or translate the code, or substitute quotes and dashes.
+  - Announce or copy line numbers.
+  - Show the copy button only on hover; it would not exist for touch and keyboard users.
+
+fixture:
+  description: >
+    The clipboard of the harness. Code used in given is short enough to fit; the scenario overflow uses a line far longer
+    than the narrow window. The adapter highlighter of the scene wraps the unchanged code in the part highlighted.
+  parts:
+    before: Focusable element before the block.
+    after: Focusable element after the block.
+    highlighted: Output of the test highlighter.
+
+platforms:
+  react:
+    element: div
+    notes: >
+      pre with code inside the ScrollArea; translate="no", tab-size from CSS; the gutter is a separate column with user-select
+      none. Highlighters that return HTML are converted to elements in the adapter.
+  angular:
+    notes: The adapter returns a TemplateRef or a component like the other node adapters; [innerHTML] is not used.
+  react-native:
+    notes: Text in a horizontal ScrollView; numberOfLines is not set. Text is selectable. Nested Text elements carry the colors of the highlighter.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "ScrollView(.horizontal) with Text(AttributedString), .textSelection(.enabled)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Text(AnnotatedString, softWrap = false) with horizontalScroll in a SelectionContainer" }
+  figma:
+    componentSetName: CodeBlock
+    textProps: [code, title]
+    unsupportedProps: [language, label, startLine, copyable, copyLabel]
+    notes: Sample code of three lines; size and lineNumbers are variants, the title a boolean layer.
+
+conformance:
+  - id: verbatim
+    title: The code is shown exactly as given and the block is named by its title.
+    covers: [verbatim, named]
+    given: { code: "npm run check", title: Terminal }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Terminal }
+      - { expect: accessibleName, target: code, value: npm run check }
+
+  - id: default-name
+    title: Without a title the label names the block.
+    covers: [named]
+    given: { code: "npm run check" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: Code }
+      - { expect: present, target: title, value: false }
+
+  - id: copy
+    title: The copy button copies the code without line numbers.
+    covers: [copy-exact]
+    given: { code: "a: 1\n  b: 2", lineNumbers: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: copyButton, value: Copy code }
+      - { do: press, target: copyButton }
+      - { expect: event, name: onCopy, times: 1, with: { value: "a: 1\n  b: 2" } }
+
+  - id: not-copyable
+    title: The copy button can be left out.
+    given: { code: "npm run check", copyable: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: copyButton, value: false }
+
+  - id: line-numbers
+    title: Line numbers are hidden from assistive technologies and stand before the code.
+    covers: [numbers-decorative]
+    given: { code: "a: 1\nb: 2", lineNumbers: true, startLine: 9 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: gutter, name: hidden, value: true }
+      - { expect: geometry, target: gutter, relation: before, of: code }
+
+  - id: fits
+    title: Code that fits is not a focus stop and the copy button stands beside it.
+    covers: [scroller-focus, copy-apart]
+    given: { code: "npm run check" }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: copyButton, relation: after, of: scroller }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: copyButton }
+
+  - id: overflow
+    title: A long line scrolls inside the block and makes the scroller a focus stop.
+    covers: [scroller-focus, copy-apart]
+    given: { code: "npx morphical export --to ./my-application ACT-01 ACT-02 ACT-03 FRM-01 FRM-02 FRM-06 SEL-01 SEL-05 OVL-01 OVL-04 OVL-07 NAV-01 NAV-05 DAT-06" }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: geometry, target: root, relation: inside, of: viewport }
+      - { expect: geometry, target: copyButton, relation: after, of: scroller }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: scroller }
+      - { do: tab }
+      - { expect: focused, target: copyButton }
+
+  - id: highlighter
+    title: The project's highlighter draws the code and its text stays the same.
+    covers: [verbatim]
+    adapters: [highlighter]
+    given: { code: "npm run check", language: bash }
+    platforms: { exclude: [figma], reason: Runtime extension point. }
+    steps:
+      - { do: render }
+      - { expect: present, target: highlighted, value: true }
+      - { expect: accessibleName, target: code, value: npm run check }
+
+  - id: plain
+    title: Without a highlighter the code is shown in one color.
+    covers: [plain-fallback]
+    given: { code: "npm run check", language: bash }
+    platforms: { exclude: [figma], reason: Runtime extension point. }
+    steps:
+      - { do: render }
+      - { expect: present, target: highlighted, value: false }
+      - { expect: visible, target: code, value: true }
+
+  - id: tokens
+    title: The block has the subtle background and the monospaced style (also applies to Figma).
+    given: { code: "npm run check", size: sm }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.subtle}" }
+      - { expect: style, property: radius, value: "{radius.md}" }
+      - { expect: style, target: code, property: typography, value: "{typography.code.sm}" }

@@ -1,0 +1,328 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: TYP-17
+name: Markdown
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Renders a Markdown string as Morphical components, safely, also while the text is still arriving.
+description: >
+  For content that comes as Markdown: answers of an AI assistant, comments, release notes, help texts. The string is parsed
+  as CommonMark with tables and drawn with the library's components inside Prose (TYP-12): Heading, Paragraph, List,
+  Blockquote, CodeBlock, Table, Divider, Link, Code and Image. The content is treated as untrusted. HTML in it is shown as
+  text, links lead only to safe addresses and pictures are not loaded unless the app allows them. Strikethrough, task lists,
+  footnotes and custom blocks are left for later versions and show as they were written. Writing Markdown is MarkdownEditor
+  (FRM-20).
+rationale: >
+  Markdown mostly comes from users and models, so the safe behavior must be the default one. A remote picture in an AI answer
+  can carry data from the conversation away in its address, without a single press.
+
+dependsOn:
+  - TYP-12   # Prose – rhythm and reading width
+  - DAT-17   # CodeBlock – fenced and indented code
+  - TYP-02   # Heading
+  - TYP-03   # Paragraph
+  - TYP-05   # Link
+  - TYP-06   # Code – inline code
+  - TYP-08   # Blockquote
+  - TYP-09   # List
+  - DAT-15   # Table
+  - PRI-07   # Divider
+  - PRI-16   # Image
+
+anatomy:
+  root:
+    role: container
+    composes: TYP-12
+    description: Prose with one block per Markdown block.
+  heading:
+    role: text
+    composes: TYP-02
+    repeat: true
+    description: A heading, its level shifted by baseLevel.
+  paragraph:
+    role: text
+    composes: TYP-03
+    repeat: true
+    description: A paragraph with inline text, emphasis, links and code.
+  list:
+    role: container
+    composes: TYP-09
+    repeat: true
+    description: A bulleted or numbered list, nested lists inside their item.
+  quote:
+    role: container
+    composes: TYP-08
+    repeat: true
+    description: A quote without an attribution.
+  codeBlock:
+    role: container
+    composes: DAT-17
+    repeat: true
+    description: Fenced or indented code; the first word after the fence is its language.
+  table:
+    role: container
+    composes: DAT-15
+    repeat: true
+    description: A table with a hidden caption.
+  divider:
+    role: decoration
+    composes: PRI-07
+    repeat: true
+    description: A thematic break.
+  link:
+    parent: paragraph
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: A link with a safe address, anywhere in inline text.
+  inlineCode:
+    parent: paragraph
+    role: text
+    composes: TYP-06
+    repeat: true
+    description: Code inside a sentence, anywhere in inline text.
+  image:
+    parent: paragraph
+    role: slot
+    composes: PRI-16
+    repeat: true
+    presentWhen: { images: true }
+    description: A picture. Without images its text alternative is shown as text.
+
+props:
+  content:
+    type: string
+    required: true
+    description: The Markdown source. It may grow while it is being generated.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Text size, passed to Prose and to every block (CodeBlock and Table use md for lg).
+  baseLevel:
+    type: integer
+    default: 2
+    description: Level of a first-level heading in the source, 1–6. Deeper ones follow, at most level 6, so the content fits the outline of the page.
+  images:
+    type: boolean
+    default: false
+    description: Load pictures. Turn on only for content whose author the app trusts.
+    change: fixed
+    rationale: Loading a picture sends its address to a server the author of the content chose.
+  measure:
+    type: boolean
+    default: true
+    description: Limit the reading width (Prose).
+  tableLabel:
+    type: string
+    default: Table
+    description: Name of a table with no heading before it (localized by the app).
+
+events:
+  onLinkPress:
+    description: A link was activated. Navigation happens as with Link.
+    payload: { href: string }
+    change: fixed
+
+variants:
+  axes: [size]
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The structure comes from the components: headings with levels, named tables, lists. A table is named by the nearest heading
+    before it, or by tableLabel. Growing content is not announced here; a chat decides that around the component
+    (StreamingMessage, AIX-02).
+
+invariants:
+  - id: components
+    rule: Every Markdown block and inline element is drawn by the matching component, never by an element of its own with a copied look.
+  - id: html-as-text
+    rule: HTML in the source is shown as text and never becomes elements.
+    rationale: The content is untrusted.
+  - id: safe-links
+    rule: Only http, https, mailto, tel, relative and fragment addresses become links; anything else shows the link's text only.
+  - id: external-links
+    rule: A link with an http or https address opens as external (Link), a relative or fragment one inside the app.
+  - id: images-opt-in
+    rule: Without images no picture is requested and its text alternative is shown as text.
+  - id: heading-levels
+    rule: The level of a heading is its Markdown level plus baseLevel minus one, at most 6.
+  - id: unfinished
+    rule: Any prefix of a document renders without an error; an unclosed fence is a code block, other unfinished markup is text until it is complete.
+  - id: stable-blocks
+    rule: When content only grows, blocks already complete keep their elements, focus and selection.
+  - id: table-names
+    rule: A table is named by the nearest heading before it, or by tableLabel.
+
+mustNot:
+  - Insert HTML from the source or from the parser's output as HTML.
+  - Turn on raw HTML in the parser, or add a prop that does.
+  - Parse Markdown with regular expressions of its own; use a maintained CommonMark parser that returns a tree.
+  - Load pictures, embeds or link previews without images.
+  - Rebuild the whole content on every added character.
+
+fixture:
+  description: Links do not leave the test page and pictures use the test sources of PRI-16. No scene around the component is needed.
+  parts:
+    after: Focusable element after the content.
+
+platforms:
+  react:
+    implementation:
+      - { library: mdast-util-from-markdown, api: "fromMarkdown with the GFM table extension; the tree is mapped to components" }
+    notes: dangerouslySetInnerHTML is not used. Blocks are keyed by their order.
+  angular:
+    implementation:
+      - { library: mdast-util-from-markdown, api: "fromMarkdown with the GFM table extension; the tree is drawn by a recursive template" }
+    notes: "[innerHTML] and bypassSecurityTrust are not used."
+  react-native:
+    implementation:
+      - { library: mdast-util-from-markdown, api: "the same tree as on the web, drawn with the native components" }
+    notes: Inline elements are nested Text; a picture inside a sentence stands as its own block.
+  swiftui:
+    implementation:
+      - { library: swift-markdown, api: "Document(parsing:) and a MarkupVisitor" }
+    notes: AttributedString(markdown:) covers inline text only.
+  compose:
+    implementation:
+      - { library: commonmark-java, api: "Parser with the tables extension and a Visitor" }
+  figma:
+    componentSetName: Markdown
+    unsupportedProps: [content, baseLevel, images, measure, tableLabel]
+    notes: The same sample article as Prose, by size; in designs use Prose with text components.
+
+conformance:
+  - id: blocks
+    title: Headings, lists and paragraphs become components.
+    covers: [components, heading-levels]
+    given: { content: "# Release notes\n\nTwo changes:\n\n- Faster\n- Smaller" }
+    platforms: { exclude: [figma], reason: Runtime rendering. }
+    steps:
+      - { do: render }
+      - { expect: role, target: heading, value: heading }
+      - { expect: accessibleName, target: heading, value: Release notes }
+      - { expect: attribute, target: heading, name: level, value: 2 }
+      - { expect: role, target: list, value: list }
+      - { expect: geometry, target: list, relation: below, of: heading }
+
+  - id: level-cap
+    title: Shifted levels stop at 6.
+    covers: [heading-levels]
+    given: { content: "##### Detail", baseLevel: 4 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: heading, name: level, value: 6 }
+
+  - id: html-as-text
+    title: HTML in the source is shown as text.
+    covers: [html-as-text]
+    given: { content: "Hi <b>there</b>" }
+    platforms: { exclude: [figma], reason: Runtime rendering. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: paragraph, value: "Hi <b>there</b>" }
+
+  - id: link
+    title: A relative link stays in the app and reports its address.
+    covers: [safe-links, external-links]
+    given: { content: "Read [the guide](/docs)." }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: link, value: link }
+      - { expect: accessibleName, target: link, value: the guide }
+      - { do: press, target: link }
+      - { expect: event, name: onLinkPress, times: 1, with: { href: /docs } }
+
+  - id: external-link
+    title: A link to another site announces the new window.
+    covers: [external-links]
+    given: { content: "[Morphical](https://example.com)" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: link, value: Morphical (opens in a new window) }
+
+  - id: unsafe-link
+    title: An unsafe address leaves only the text.
+    covers: [safe-links]
+    given: { content: "[Win a prize](javascript:alert(1))" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: link, value: false }
+      - { expect: accessibleName, target: paragraph, value: Win a prize }
+
+  - id: images-off
+    title: Pictures are not loaded by default, their text alternative is shown.
+    covers: [images-opt-in]
+    given: { content: "![Sales chart](test-image-ok)" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: image, value: false }
+      - { expect: accessibleName, target: paragraph, value: Sales chart }
+      - { do: setProps, props: { images: true } }
+      - { expect: present, target: image, value: true }
+      - { expect: accessibleName, target: image, value: Sales chart }
+
+  - id: unclosed-fence
+    title: An unclosed fence is already a code block and grows in place.
+    covers: [unfinished, stable-blocks]
+    given: { content: "```bash\nnpm run" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: codeBlock, value: true }
+      - { do: setProps, props: { content: "```bash\nnpm run check\n```\n\nDone." } }
+      - { expect: present, target: codeBlock, value: true }
+      - { expect: accessibleName, target: paragraph, value: Done. }
+
+  - id: unfinished-inline
+    title: Unfinished emphasis is text until it is closed.
+    covers: [unfinished]
+    given: { content: "This is **impor" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: paragraph, value: "This is **impor" }
+      - { do: setProps, props: { content: "This is **important**" } }
+      - { expect: accessibleName, target: paragraph, value: This is important }
+
+  - id: focus-stays
+    title: A focused link keeps focus while content is added after it.
+    covers: [stable-blocks]
+    given: { content: "Read [the guide](/docs)." }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: link }
+      - { do: setProps, props: { content: "Read [the guide](/docs).\n\nThen build." } }
+      - { expect: focused, target: link }
+
+  - id: table-name
+    title: A table is named by the heading before it.
+    covers: [table-names, components]
+    given: { content: "## Prices\n\n| Plan | Price |\n|---|---|\n| Team | 12 |" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: table, value: table }
+      - { expect: accessibleName, target: table, value: Prices }
+
+  - id: table-default-name
+    title: Without a heading the table is named by tableLabel.
+    covers: [table-names]
+    given: { content: "| Plan | Price |\n|---|---|\n| Team | 12 |" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: table, value: Table }

@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-02
+name: AvatarGroup
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Overlapping avatars of several people in one row, with the rest behind a "+N" button that lists them.
+description: >
+  For who works on a project, who attends an event, who has seen a document. The group shows as many avatars (DAT-01) as fit,
+  or at most max, and hides the rest behind a "+N" button of the same size. The button opens a panel (Popover) with the
+  hidden people by picture and name, so nobody is reachable only by guessing. The people come as data (key, name, src),
+  because the group sets the size, the ring and the overlap of every avatar. Live presence is PresenceAvatars (COM-07).
+rationale: >
+  A "+3" that cannot be opened hides people from everyone, and most groups also hide their names from screen readers. The rest
+  is one press away here.
+
+dependsOn:
+  - DAT-01   # Avatar
+  - BHV-20   # OverflowDetection – how many fit
+  - OVL-01   # Popover – the panel with the rest
+  - DAT-07   # ItemList – the rest by name
+  - PRI-12   # Pressable – the +N button
+  - TYP-01   # Text – +N
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-04   # Sizing – size.control.*, size.avatarGroup.*
+  - FND-05   # Radius
+  - FND-06   # Border – ring
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The row, a group named by label.
+  avatar:
+    role: indicator
+    composes: DAT-01
+    repeat: true
+    description: One person, a circle with a ring in the page background. Each covers the end of the previous one.
+  overflow:
+    role: control
+    composes: PRI-12
+    presentWhen: { $state: overflowing }
+    description: The "+N" button at the end, the trigger of the panel. The same size and ring as an avatar.
+    change: fixed
+    rationale: It is a button, not a text, because the hidden people must be reachable.
+  overflowText:
+    parent: overflow
+    role: text
+    composes: TYP-01
+    a11yHidden: true
+    description: "+N, where N is the number of hidden people."
+  panel:
+    parent: none
+    role: container
+    composes: OVL-01
+    presentWhen: { $state: [open] }
+    description: Popover named like the group.
+  panelList:
+    parent: panel
+    role: container
+    composes: DAT-07
+    description: Static ItemList of the hidden people in order, a decorative Avatar and the name in each row.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The people in order; each has a key, a name and optionally src.
+  label:
+    type: string
+    required: true
+    description: Accessible name of the group ("Project members").
+  max:
+    type: integer
+    default: null
+    description: At most this many avatars, "+N" not counted. Unset = as many as fit.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  moreLabel:
+    type: string
+    default: Show {count} more
+    description: Name of the "+N" button, localized by the app. {count} is the number of hidden people.
+
+variants:
+  axes: [size]
+
+states:
+  overflowing:
+    from: BHV-20
+    priority: 10
+    description: At least one person is hidden.
+  hover:
+    from: PRI-12
+    priority: 20
+  focusVisible:
+    from: PRI-12
+    priority: 25
+  pressed:
+    from: PRI-12
+    priority: 30
+  open:
+    from: OVL-01
+    priority: 40
+    description: The panel is open.
+
+behaviors:
+  - id: BHV-20
+    description: Counts how many avatars fit; their overlap counts as space saved.
+    config: { orientation: horizontal, maxVisible: $max }
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: center
+      wrap: nowrap
+      width: fill
+    avatar:
+      borderColor: "{color.bg.default}"
+      borderWidth: "{border.width.thick}"
+      radius: "{radius.full}"
+    overflow:
+      width: "{size.control.$size.height}"
+      height: "{size.control.$size.height}"
+      radius: "{radius.full}"
+      borderColor: "{color.bg.default}"
+      borderWidth: "{border.width.thick}"
+      background: "{color.intent.neutral.soft.bg}"
+      foreground: "{color.intent.neutral.soft.fg}"
+      justify: center
+      align: center
+    overflowText:
+      typography: "{typography.label.$size}"
+  states:
+    hover:
+      overflow:
+        background: "{color.intent.neutral.soft.bgHover}"
+    pressed:
+      overflow:
+        background: "{color.intent.neutral.soft.bgPressed}"
+    focusVisible:
+      overflow:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves to the +N button, when there is one. Avatars are not focus stops.
+    - keys: [Enter, Space]
+      action: Opens or closes the panel with the hidden people.
+    - keys: [Escape]
+      action: Closes the panel and returns focus to the button.
+  attributes:
+    - name: expanded
+      value: true
+      target: overflow
+      when: { $state: open }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    Every visible avatar is an image named by the person. The button is named by moreLabel with the count, because "+3" alone
+    says little; the panel is named like the group.
+
+invariants:
+  - id: named-group
+    rule: The row is a group named by label and every visible person an image named by their name.
+  - id: nobody-lost
+    rule: Every person is either in the row or in the panel, in the given order, and N equals the number in the panel.
+  - id: fits
+    rule: Without max as many avatars are shown as fit together with the +N button; the row never wraps, scrolls or clips.
+  - id: max
+    rule: With max at most that many avatars are shown, fewer when they do not fit.
+  - id: no-stop-without-rest
+    rule: When nobody is hidden there is no button and no focus stop.
+  - id: overlap
+    rule: Each avatar covers the end of the previous one by size.avatarGroup.<size>.overlap and its ring separates them.
+    verifiedBy: review
+  - id: one-size
+    rule: All avatars and the +N button have the same diameter, size.control.<size>.height.
+
+mustNot:
+  - Show +N as plain text that cannot be opened.
+  - Make every avatar a focus stop.
+  - Reorder people so that those with a picture come first.
+  - Put the group inside a control (a Button, a Link, the action of a row); the +N button would be nested in it.
+
+fixture:
+  description: >
+    people = five people: Eva Nováková (key eva), Jan Malý (jan), Petra Dvořáková (petra), Ali Khan (ali) and Mei Lin
+    (mei), none with a picture. crowd = sixteen people named Person 1 to Person 16; at size lg they do not fit the narrow
+    window and fit the wide one. Between two focusable elements.
+  parts:
+    before: Focusable element before the group.
+    people: The five people.
+    crowd: The sixteen people.
+    avatarEva: The avatar of Eva Nováková.
+    avatarMei: The avatar of Mei Lin in the row.
+    rowAli: The row of Ali Khan in the panel.
+    rowMei: The row of Mei Lin in the panel.
+    after: Focusable element after the group.
+
+platforms:
+  react:
+    element: div
+    notes: role group; the overlap is a negative margin-inline-start on every item but the first. Hidden avatars are not rendered.
+  angular:
+    notes: The people are an input array, not projected content, because the group creates the avatars.
+  react-native:
+    notes: A row View with negative marginStart; the count comes from onLayout of the row and the known avatar size.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack(spacing: negative) in a custom Layout, .popover on the +N button" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Row(horizontalArrangement = spacedBy(negative)) in a SubcomposeLayout" }
+  figma:
+    componentSetName: AvatarGroup
+    unsupportedProps: [children, label, max, moreLabel]
+    notes: Three avatars and +N with negative item spacing; size is a variant. The panel is a Popover with ItemList rows.
+
+conformance:
+  - id: semantics
+    title: The row is a named group of named images without a focus stop.
+    covers: [named-group, no-stop-without-rest]
+    given: { children: people, label: Project members }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Project members }
+      - { expect: role, target: avatarEva, value: image }
+      - { expect: accessibleName, target: avatarEva, value: Eva Nováková }
+      - { expect: present, target: overflow, value: false }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: max
+    title: With max the rest is behind a button named by the count.
+    covers: [max, nobody-lost]
+    given: { children: people, label: Project members, max: 3 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: state, name: overflowing, active: true }
+      - { expect: present, target: avatarMei, value: false }
+      - { expect: role, target: overflow, value: button }
+      - { expect: accessibleName, target: overflow, value: Show 2 more }
+
+  - id: panel
+    title: The button opens a panel with the hidden people and Escape returns focus.
+    covers: [nobody-lost]
+    given: { children: people, label: Project members, max: 3 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: overflow }
+      - { expect: attribute, target: overflow, name: expanded, value: true }
+      - { expect: visible, target: rowAli, value: true }
+      - { expect: visible, target: rowMei, value: true }
+      - { do: keyDown, key: Escape }
+      - { expect: focused, target: overflow }
+
+  - id: fits
+    title: The number of avatars follows the available width.
+    covers: [fits]
+    given: { children: crowd, label: Attendees, size: lg }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: state, name: overflowing, active: true }
+      - { expect: geometry, target: overflow, relation: inside, of: viewport }
+      - { do: resize, width: wide }
+      - { expect: state, name: overflowing, active: false }
+
+  - id: tokens
+    title: The +N button matches the avatars in size (also applies to Figma).
+    covers: [one-size]
+    given: { children: people, label: Project members, max: 3, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, target: overflow, property: width, value: "{size.control.lg.height}" }
+      - { expect: style, target: overflow, property: radius, value: "{radius.full}" }
+      - { expect: style, target: overflow, property: background, value: "{color.intent.neutral.soft.bg}" }

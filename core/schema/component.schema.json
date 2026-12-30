@@ -641,6 +641,8 @@
         "complementary",
         "contentInfo",
         "toolbar",
+        "tree",
+        "treeItem",
         "none"
       ]
     },

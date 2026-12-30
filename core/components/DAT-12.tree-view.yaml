@@ -1,0 +1,516 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-12
+name: TreeView
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Hierarchy of items that open and close, with arrow keys, optional selection and children loaded on demand.
+description: >
+  For files and folders, categories, an organization, a table of nested settings. Every item has a key and a text, optionally
+  an icon, a disabled flag and children; an item with children is a branch, the others are leaves. The chevron opens and closes
+  a branch, the rest of the row selects (single, multiple) or, with selectionMode none, opens a branch and fires onAction
+  for a leaf. A branch whose children are not known yet is marked hasChildren; opening it fires onLoad and the app adds them,
+  meanwhile the key is in loadingKeys. Site navigation is SideNav (NAV-02), two or three levels of plain text a nested List
+  (TYP-09). Checkboxes that spread to children, dragging, renaming in place and virtualization come later.
+rationale: >
+  Trees built from nested disclosure buttons need a press of Tab for every row. The tree pattern is one tab stop with arrows for
+  both movement and opening, which people know from file managers.
+
+dependsOn:
+  - BHV-07   # RovingFocus
+  - BHV-08   # Typeahead
+  - BHV-09   # CollectionSelection
+  - BHV-01   # Interactions – press and hover of rows
+  - BHV-02   # ControllableState – expandedKeys
+  - PRI-15   # Icon – chevron, item icon, check
+  - FBK-08   # Spinner – loading children
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The tree, a column of the visible rows.
+  item:
+    role: control
+    repeat: true
+    description: One visible row. Rows of all levels are siblings, the level is exposed as a number and drawn as an indent.
+    change: fixed
+  indent:
+    parent: item
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: Empty space, one per level above the item.
+  chevron:
+    parent: item
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    description: chevronRight on a branch, turned down while open. A leaf keeps the space empty, so texts line up.
+  itemIcon:
+    parent: item
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    description: The item's icon, when it has one.
+  itemLabel:
+    parent: item
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The item's text on one line, truncated.
+  checkIndicator:
+    parent: item
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    description: Check icon at the end of a selected row.
+  spinner:
+    parent: item
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+    repeat: true
+    description: In place of the chevron while the children load.
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The items of the first level: key, text, optionally icon, disabled, hasChildren and nested items."
+  label:
+    type: string
+    required: true
+    description: Accessible name of the tree ("Project files").
+  selectionMode:
+    type: enum
+    values: [none, single, multiple]
+    default: single
+    description: none = rows are actions (onAction).
+    change: fixed
+  selectedKeys:
+    type: list
+    items: string
+    description: Controlled selection, a list of keys.
+    controllable: { defaultProp: defaultSelectedKeys, changeEvent: onSelectionChange }
+  defaultSelectedKeys:
+    type: list
+    items: string
+  expandedKeys:
+    type: list
+    items: string
+    description: Controlled list of keys of the open branches.
+    controllable: { defaultProp: defaultExpandedKeys, changeEvent: onExpandedChange }
+  defaultExpandedKeys:
+    type: list
+    items: string
+    default: []
+  loadingKeys:
+    type: list
+    items: string
+    default: []
+    description: Branches whose children are being loaded.
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+
+events:
+  onSelectionChange:
+    payload: { keys: value }
+    suppressedWhen: { selectionMode: none }
+    change: fixed
+  onExpandedChange:
+    description: A branch was opened or closed. The payload is the new list of open branches.
+    payload: { keys: value }
+    change: fixed
+  onLoad:
+    description: A branch with hasChildren and no children yet was opened.
+    payload: { key: key }
+  onAction:
+    description: With selectionMode none a leaf was activated.
+    payload: { key: key }
+    suppressedWhen: { selectionMode: { not: none } }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+  pressed:
+    from: BHV-01
+    priority: 15
+  focused:
+    from: BHV-07
+    priority: 20
+    description: The item is active in roving focus and the tree has focus.
+  expanded:
+    from: DAT-12
+    priority: 25
+    description: The branch is open.
+  loading:
+    from: DAT-12
+    priority: 27
+    description: The branch's key is in loadingKeys.
+  selected:
+    from: BHV-09
+    priority: 30
+  disabled:
+    from: BHV-09
+    priority: 40
+    suppresses: [hover, pressed, focused, selected]
+
+behaviors:
+  - id: BHV-01
+    description: Press and hover of rows.
+  - id: BHV-02
+    description: expandedKeys, controlled or not.
+  - id: BHV-07
+    description: One tab stop, up and down over the visible rows.
+    config: { orientation: vertical, loop: false }
+  - id: BHV-08
+    description: Typeahead over the visible rows.
+  - id: BHV-09
+    config: { selectionMode: $selectionMode }
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+    item:
+      direction: horizontal
+      align: center
+      gap: "{space.control.$size.gap}"
+      height: "{size.control.$size.height}"
+      paddingX: "{space.2}"
+      radius: "{radius.sm}"
+      foreground: "{color.fg.default}"
+      width: fill
+    indent:
+      width: "{size.icon.$size}"
+    chevron:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+      transition: "{motion.transition.fast}"
+    itemIcon:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+    itemLabel:
+      typography: "{typography.body.$size}"
+      width: fill
+    checkIndicator:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.intent.primary.ghost.fg}"
+  states:
+    hover:
+      item:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    pressed:
+      item:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focused:
+      item:
+        focusRing: "{focus.ring.default}"
+    selected:
+      item:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    disabled:
+      item:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: tree
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowDown, ArrowUp]
+      action: Next / previous visible enabled row (stays put at the ends).
+    - keys: [ArrowRight]
+      action: Opens a closed branch; on an open one moves to its first child.
+    - keys: [ArrowLeft]
+      action: Closes an open branch; otherwise moves to the parent.
+    - keys: [Home, End]
+      action: First / last visible row.
+    - keys: [Enter, Space]
+      action: The same as a press on the row.
+    - keys: ["letter"]
+      action: Typeahead over the visible rows.
+  attributes:
+    - name: multiSelectable
+      value: true
+      when: { selectionMode: multiple }
+    - name: expanded
+      value: true
+      target: item
+      when: { $state: expanded }
+    - name: selected
+      value: true
+      target: item
+      when: { $state: selected }
+    - name: busy
+      value: true
+      target: item
+      when: { $state: loading }
+    - name: disabled
+      value: true
+      target: item
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    Rows have the role treeItem, a name from their text, level, positionInSet and setSize among their siblings. Only a branch
+    carries expanded. In right-to-left text direction the left and right arrows swap. The chevron is a pointer target inside the
+    row, not a control of its own; screen readers open a branch through the row's expanded state.
+
+invariants:
+  - id: tree-semantics
+    rule: The tree is named by label; every visible row is a treeItem with its level and position among its siblings.
+  - id: branch-expanded
+    rule: Only a branch exposes expanded; a leaf has no such state.
+  - id: closed-hidden
+    rule: Items under a closed branch are not in the tree of elements, not even for assistive technologies.
+  - id: one-tab-stop
+    rule: The tree is one tab stop, first the selected row, otherwise the first enabled one.
+  - id: arrows
+    rule: Right opens or enters a branch, left closes it or goes to the parent, up and down move over the visible rows.
+  - id: chevron-only-toggles
+    rule: A press on the chevron opens or closes the branch and never selects.
+  - id: row-press
+    rule: A press on a row selects it; with selectionMode none it opens or closes a branch and fires onAction for a leaf.
+  - id: focus-kept
+    rule: Closing a branch that contains the focused row moves focus to the branch.
+  - id: lazy
+    rule: Opening a branch with hasChildren and no children fires onLoad once; while its key is in loadingKeys the row is busy.
+  - id: selection-independent
+    rule: Selecting a branch does not select its children, and closing a branch does not change the selection.
+  - id: disabled
+    rule: A disabled row is skipped by the arrows, does not select, open or close.
+
+mustNot:
+  - Make the chevron or anything else in a row a tab stop.
+  - Put buttons, menus or form fields inside a row; actions on the selected item belong outside the tree.
+  - Select on focus movement alone.
+  - Fetch children itself.
+  - Use a tree for site navigation (SideNav).
+
+fixture:
+  description: >
+    Items: branch src (key src, "src") with the leaves "app.ts" (app) and "main.ts" (main); branch docs (docs, "docs", hasChildren,
+    no children); the leaf "package.json" (package); the disabled leaf "secrets.env" (secrets). Between two focusable
+    elements.
+  parts:
+    before: Focusable element before the tree.
+    files: The items.
+    rowSrc: Row src.
+    chevronSrc: Chevron of row src.
+    rowApp: Row app.ts.
+    rowMain: Row main.ts.
+    rowDocs: Row docs.
+    rowPackage: Row package.json.
+    rowSecrets: Row secrets.env, disabled.
+    after: Focusable element after the tree.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-stately, api: useTreeState }
+    element: div
+    notes: >
+      Flat rows with aria-level, aria-posinset and aria-setsize instead of nested groups, so that rows can be virtualized later.
+      aria-expanded only on branches; aria-selected on every enabled row unless selectionMode is none.
+  angular:
+    notes: The items are an input array of nested objects, because closed levels are not rendered. CDK Tree is not needed.
+  react-native:
+    notes: Flat Pressables with role treeitem; the chevron is a Pressable hidden from accessibility, the row has the actions expand and collapse. The level is part of the accessibility hint.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "List(children:) or OutlineGroup with DisclosureGroup" }
+  compose:
+    implementation:
+      - { library: Compose, api: "LazyColumn of flat rows with semantics expand and collapse" }
+  figma:
+    componentSetName: TreeView Item
+    stateAxis: [hover, pressed, focused, expanded, loading, selected, disabled]
+    unsupportedProps: [children, label, selectionMode, selectedKeys, expandedKeys, loadingKeys]
+    notes: The row is a component by size and state; TreeView is a composed column with indents.
+
+conformance:
+  - id: semantics
+    title: Rows are tree items with a level, only a branch exposes expanded and closed items are absent.
+    covers: [tree-semantics, branch-expanded, closed-hidden]
+    given: { children: files, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: tree }
+      - { expect: accessibleName, value: Project files }
+      - { expect: role, target: rowSrc, value: treeItem }
+      - { expect: attribute, target: rowSrc, name: level, value: 1 }
+      - { expect: attribute, target: rowSrc, name: setSize, value: 4 }
+      - { expect: attribute, target: rowSrc, name: expanded, value: false }
+      - { expect: present, target: rowApp, value: false }
+
+  - id: nested-level
+    title: An open branch shows its children one level deeper.
+    covers: [tree-semantics, branch-expanded]
+    given: { children: files, label: Project files, defaultExpandedKeys: [src] }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: rowSrc, name: expanded, value: true }
+      - { expect: attribute, target: rowMain, name: level, value: 2 }
+      - { expect: attribute, target: rowMain, name: positionInSet, value: 2 }
+      - { expect: geometry, target: rowApp, relation: below, of: rowSrc }
+
+  - id: chevron
+    title: A press on the chevron opens the branch without selecting it.
+    covers: [chevron-only-toggles]
+    given: { children: files, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: chevronSrc }
+      - { expect: event, name: onExpandedChange, times: 1, with: { keys: [src] } }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: present, target: rowApp, value: true }
+
+  - id: select
+    title: A press on a row selects it alone.
+    covers: [row-press, selection-independent]
+    given: { children: files, label: Project files, defaultExpandedKeys: [src] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: rowSrc }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [src] } }
+      - { expect: event, name: onExpandedChange, times: 0 }
+      - { expect: attribute, target: rowSrc, name: selected, value: true }
+      - { expect: attribute, target: rowApp, name: selected, value: false }
+
+  - id: action
+    title: Without selection a branch opens and a leaf fires onAction.
+    covers: [row-press]
+    given: { children: files, label: Project files, selectionMode: none }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: rowSrc }
+      - { expect: event, name: onExpandedChange, times: 1, with: { keys: [src] } }
+      - { expect: event, name: onAction, times: 0 }
+      - { do: press, target: rowApp }
+      - { expect: event, name: onAction, times: 1, with: { key: app } }
+
+  - id: arrows
+    title: Arrows open, enter, leave and close a branch.
+    covers: [arrows, one-tab-stop]
+    given: { children: files, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: rowSrc }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: attribute, target: rowSrc, name: expanded, value: true }
+      - { expect: focused, target: rowSrc }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: rowApp }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: rowMain }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: focused, target: rowSrc }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: attribute, target: rowSrc, name: expanded, value: false }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: close-with-focus-inside
+    title: Closing a branch from outside moves focus from its child to the branch.
+    covers: [focus-kept]
+    given: { children: files, label: Project files, expandedKeys: [src] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: rowMain }
+      - { do: setProps, props: { expandedKeys: [] } }
+      - { expect: focused, target: rowSrc }
+
+  - id: lazy
+    title: Opening a branch without children asks for them and shows that they load.
+    covers: [lazy]
+    given: { children: files, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: rowDocs }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onLoad, times: 1, with: { key: docs } }
+      - { do: setProps, props: { loadingKeys: [docs] } }
+      - { expect: attribute, target: rowDocs, name: busy, value: true }
+
+  - id: typeahead-and-disabled
+    title: Typing jumps to a row and the arrows skip the disabled one.
+    covers: [disabled, arrows]
+    given: { children: files, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: rowSrc }
+      - { do: keyDown, key: p }
+      - { expect: focused, target: rowPackage }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: rowPackage }
+
+  - id: disabled
+    title: A press on a disabled row does nothing.
+    covers: [disabled]
+    given: { children: files, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: rowSecrets }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: attribute, target: rowSecrets, name: disabled, value: true }
+
+  - id: multiple
+    title: In multiple mode presses add rows and a branch does not take its children.
+    covers: [selection-independent]
+    given: { children: files, label: Project files, selectionMode: multiple, defaultExpandedKeys: [src] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, name: multiSelectable, value: true }
+      - { do: press, target: rowSrc }
+      - { do: press, target: rowPackage }
+      - { expect: event, name: onSelectionChange, times: 2, with: { keys: [src, package] } }
+      - { expect: attribute, target: rowApp, name: selected, value: false }
+
+  - id: tokens
+    title: Rows have the control height and the body style (also applies to Figma).
+    given: { children: files, label: Project files, size: sm }
+    steps:
+      - { do: render }
+      - { expect: style, target: item, property: height, value: "{size.control.sm.height}" }
+      - { expect: style, target: itemLabel, property: typography, value: "{typography.body.sm}" }
