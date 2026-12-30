@@ -1,0 +1,14 @@
+/* @morphical-generated MED-06 QRCode 0.1.0 inputs:9fff82510b8f42e5 output:bbb0493004758b80 */
+/* Black on white in every mode, also with forced colors, otherwise readers fail. The square does not shrink in a row. */
+@layer mf-base {
+  .mf-QRCode {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    vertical-align: top;
+    forced-color-adjust: none;
+  }
+  .mf-QRCode .mf-QRCode__modules {
+    display: block;
+  }
+}

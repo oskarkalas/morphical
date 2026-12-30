@@ -1,0 +1,28 @@
+/* @morphical-generated COM-04 TypingIndicator 0.1.0 inputs:13aed25e0f5a283f output:6636a444792b3dd5 */
+/* The dots breathe one after another, only without reduced motion. */
+@keyframes mf-typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@layer mf-base {
+  .mf-TypingIndicator .mf-TypingIndicator__dots {
+    flex: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mf-TypingIndicator .mf-TypingIndicator__dot {
+      animation: mf-typing-dot calc(var(--mf-motion-duration-slow) * 4) var(--mf-motion-easing-standard, ease-in-out) infinite;
+    }
+    .mf-TypingIndicator .mf-TypingIndicator__dot:nth-child(2) {
+      animation-delay: calc(var(--mf-motion-duration-slow) * 0.5);
+    }
+    .mf-TypingIndicator .mf-TypingIndicator__dot:nth-child(3) {
+      animation-delay: var(--mf-motion-duration-slow);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* @morphical-generated LAY-07 Masonry 0.1.0 inputs:8e6e9a7f65baa620 output:3a58eb873e2210bc */
+/* As many equal columns as fit, at least one; an item keeps its own height and starts at its own margin (set after measuring). */
+@layer mf-variants {
+  .mf-Masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mf-masonry-min)), 1fr));
+    align-items: start;
+  }
+  .mf-Masonry .mf-Masonry__item {
+    box-sizing: border-box;
+    min-inline-size: 0;
+  }
+}

@@ -1,0 +1,29 @@
+/* @morphical-generated LAY-07 Masonry 0.1.0 inputs:8e6e9a7f65baa620 output:d8da57441ab8d83b */
+/* A plain grid until the component has measured it; then all items lie in one row, each in its column with a margin above it. */
+@layer mf-base {
+  .mf-Masonry {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mf-masonry-min)), 1fr));
+  }
+  .mf-Masonry[data-min-column-width='sm'] {
+    --mf-masonry-min: var(--mf-size-masonry-sm);
+  }
+  .mf-Masonry[data-min-column-width='md'] {
+    --mf-masonry-min: var(--mf-size-masonry-md);
+  }
+  .mf-Masonry[data-min-column-width='lg'] {
+    --mf-masonry-min: var(--mf-size-masonry-lg);
+  }
+  .mf-Masonry[data-placed] {
+    grid-template-columns: repeat(var(--mf-masonry-columns), minmax(0, 1fr));
+  }
+  .mf-Masonry[data-placed] > .mf-Masonry__item {
+    grid-row: 1;
+  }
+  .mf-Masonry .mf-Masonry__item {
+    box-sizing: border-box;
+    display: flow-root;
+    min-inline-size: 0;
+  }
+}

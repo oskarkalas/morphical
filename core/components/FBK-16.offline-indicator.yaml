@@ -24,7 +24,7 @@ anatomy:
   root:
     role: container
     composes: FBK-02
-    description: The Banner, warning while offline and success after the return. Nothing is rendered while the connection holds.
+    description: The Banner, warning with the icon wifiOff while offline and success with its usual icon after the return. Nothing is rendered while the connection holds.
   message:
     role: text
     description: message or restoredMessage.

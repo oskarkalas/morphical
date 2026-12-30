@@ -205,7 +205,7 @@ a11y:
     - keys: ["digit"]
       action: Types into the segment; when no further digit can fit, focus moves to the next segment.
     - keys: [Backspace]
-      action: Clears the last digit, then the segment.
+      action: Clears the last digit, then the segment. What is left is reported when the segment is left.
     - keys: [Tab]
       action: Moves through the segments in order, then out of the field.
   attributes:
@@ -240,7 +240,7 @@ invariants:
   - id: seconds-value
     rule: The value is always the whole duration in seconds, whatever segments are shown.
   - id: empty-is-zero
-    rule: An empty segment counts as zero as soon as another one is filled; with all segments empty the value is null.
+    rule: An empty segment counts as zero as soon as another one is filled; with all segments empty the value is null. The empty segment keeps its placeholder.
   - id: overflow-carries
     rule: Minutes or seconds typed over 59 are valid and carry into the larger unit when the segment is full or left.
     rationale: People know that a film takes 90 minutes, not that it takes 1 hour 30.
@@ -340,6 +340,31 @@ conformance:
       - { expect: event, name: onChange, times: 2, with: { value: 0 } }
       - { do: keyDown, key: ArrowDown }
       - { expect: event, name: onChange, times: 2 }
+
+  - id: arrows-at-max
+    title: An arrow key does not go over maxValue.
+    covers: [arrows-add]
+    given: { label: Time spent, defaultValue: 3600, maxValue: 3600, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segMinutes }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: attribute, target: segHours, name: valueNow, value: 1 }
+
+  - id: backspace-draft
+    title: A shortened number is reported when the segment is left.
+    covers: [seconds-value]
+    given: { label: Time spent, defaultValue: 5400, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: segMinutes }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: focus, target: segHours }
+      - { expect: event, name: onChange, times: 1, with: { value: 3780 } }
 
   - id: minute-step
     title: An arrow key goes to the next multiple of minuteStep.

@@ -9,6 +9,7 @@ export const ICONS = {
   alertTriangle: 'triangle-exclamation-point', checkCircle: 'circle-check', minus: 'minus', plus: 'plus', search: 'search', eye: 'eye', eyeOff: 'eye-off', copy: 'copy', inbox: 'inbox', upload: 'upload', file: 'file', ellipsis: 'ellipsis', calendar: 'calendar', menu: 'menu', grip: 'grip-vertical', pencil: 'pencil',
   star: 'star', starFilled: 'star-filled', clock: 'clock', trendingUp: 'trending-up', trendingDown: 'trending-down', play: 'play', pause: 'pause',
   send: 'send', stop: 'square-filled', paperclip: 'paperclip', thumbsUp: 'thumbs-up', thumbsDown: 'thumbs-down', refresh: 'refresh-cw',
+  share: 'share-2', link: 'link', mail: 'mail', wifiOff: 'wifi-off', maximize: 'maximize-2',
 };
 
 // Icon elements: [[tag, attributes]], tags path, circle, line, rect, polyline, polygon, ellipse (viewBox 24×24, stroke 2, round caps). Read from the vendored

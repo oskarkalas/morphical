@@ -123,6 +123,7 @@ function mfVariants(spec, builder) {
   const states = ['default', ...(builder.states || spec.figma.stateAxis || [])]; // builder.states: states of a repeated part (RatingStar)
   let combos = [{}];
   for (const a of axes) combos = combos.flatMap((c) => (spec.props[a].values || [false, true]).map((v) => ({ ...c, [a]: v }))); // boolean axis: false, true
+  combos = combos.filter((c) => !((spec.variants && spec.variants.exclude) || []).some((x) => mfMatch(x, c, [])));
   const out = [];
   for (const c of combos) for (const state of states) {
     const props = { ...mfDefaults(spec), ...(builder.preview || {}), ...c };
@@ -426,7 +427,7 @@ function mfHelper(spec, builder, variant, refs) {
 /**
  * Places a triangle (tip up) on the panel edge: top = panel above the trigger, arrow at the bottom pointing down; start/end = sides.
  * Rotation in Figma goes counterclockwise and rotates around the top left corner, so the position is corrected per the
- * bounding box after rotation.
+ * bounding box after rotation. A triangle of Figma fills only three quarters of its box, the base is pushed under the panel edge.
  */
 function mfArrow(arrow, root, side) {
   if (!arrow) return;
@@ -435,11 +436,11 @@ function mfArrow(arrow, root, side) {
   arrow.rotation = { top: 180, bottom: 0, start: -90, end: 90 }[side] ?? 0;
   const r = root.absoluteBoundingBox, b = arrow.absoluteBoundingBox;
   const want = {
-    top: [r.width / 2 - b.width / 2, r.height],
-    bottom: [r.width / 2 - b.width / 2, -b.height],
-    start: [r.width, r.height / 2 - b.height / 2],
-    end: [-b.width, r.height / 2 - b.height / 2],
-  }[side] || [r.width / 2 - b.width / 2, -b.height];
+    top: [r.width / 2 - b.width / 2, r.height - b.height / 4],
+    bottom: [r.width / 2 - b.width / 2, -b.height * 3 / 4],
+    start: [r.width - b.width / 4, r.height / 2 - b.height / 2],
+    end: [-b.width * 3 / 4, r.height / 2 - b.height / 2],
+  }[side] || [r.width / 2 - b.width / 2, -b.height * 3 / 4];
   arrow.x += want[0] - (b.x - r.x);
   arrow.y += want[1] - (b.y - r.y);
 }
@@ -498,9 +499,15 @@ function mfBuild(spec, builder, sectionName) {
   for (const refs of refsByComp) for (const r of refs) if (!defs[r.prop + '|' + r.type]) defs[r.prop + '|' + r.type] = r;
   const ids = {};
   for (const [key, r] of Object.entries(defs)) ids[key] = set.addComponentProperty(r.prop, r.type, r.def);
+  // Binding a text to a property can drop its underline, so it is put back. All texts of one property share the underline.
+  const deco = refsByComp.flat().filter((r) => r.type === 'TEXT').map((r) => [r.node, r.node.textDecoration, r.node.textDecorationStyle]);
   for (const refs of refsByComp) for (const r of refs) {
     const cur = r.node.componentPropertyReferences || {};
     r.node.componentPropertyReferences = { ...cur, [r.field]: ids[r.prop + '|' + r.type] };
+  }
+  for (const [node, line, style] of deco) if (node.textDecoration !== line) {
+    node.textDecoration = line;
+    if (line === 'UNDERLINE' && style) node.textDecorationStyle = style;
   }
   // Grid: columns = state (without states the values of the last axis), rows = the other axis combinations.
   if (set.type === 'COMPONENT_SET') {
@@ -513,7 +520,7 @@ function mfBuild(spec, builder, sectionName) {
     for (let r = 0; r < rows; r++) rowH.push(Math.max(...comps.slice(r * cols, (r + 1) * cols).map((c) => c.height)) + gap);
     let y = gap;
     for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) { const n = comps[r * cols + c]; n.x = gap + c * colW; n.y = y; }
+      for (let c = 0; c < cols && r * cols + c < comps.length; c++) { const n = comps[r * cols + c]; n.x = gap + c * colW; n.y = y; }
       y += rowH[r];
     }
     set.resizeWithoutConstraints(gap + cols * colW, y);
@@ -589,7 +596,7 @@ function mfRead(node, prop) {
     case 'foreground': {
       // Text: fill. Container with text: fill of the first text (the container foreground is the text color, icons inherit it).
       // Icon: vector stroke, only when the instance overrides it (otherwise the color from the icon library = inherited).
-      if (node.type === 'TEXT') return tok(mfPaintVar(node.fills));
+      if (node.type === 'TEXT' || (node.type === 'VECTOR' && node.fills.length)) return tok(mfPaintVar(node.fills));
       if (node.type !== 'INSTANCE' || node.name === 'root') {
         const text = 'findAllWithCriteria' in node ? node.findAllWithCriteria({ types: ['TEXT'] })[0] : null;
         if (text) return tok(mfPaintVar(text.fills));

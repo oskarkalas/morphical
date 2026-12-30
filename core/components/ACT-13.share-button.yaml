@@ -183,7 +183,7 @@ invariants:
   - id: copy-confirmed
     rule: Copying closes the menu, shows a check in the button for a while and is announced politely; a failed copy is announced too and reports nothing.
   - id: reported-once
-    rule: onShare fires once for a completed way of sharing and never for a dismissed sheet.
+    rule: onShare fires once for a completed way of sharing and never for a dismissed sheet; where the system does not tell the two apart, it does not fire.
   - id: no-network
     rule: The button loads nothing from other services and contacts none.
     verifiedBy: review
@@ -206,7 +206,7 @@ platforms:
   react-native:
     implementation:
       - { library: React Native, api: "Share.share({ title, message, url }); Linking.openURL for mailto" }
-    notes: Android has no url field, the address goes at the end of message.
+    notes: Android has no url field, the address goes at the end of message. It also answers shared for a dismissed sheet, so onShare fires there only with an adapter that knows.
   swiftui:
     implementation:
       - { library: SwiftUI, api: "ShareLink(item:subject:message:)" }

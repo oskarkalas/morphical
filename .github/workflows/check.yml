@@ -24,6 +24,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check
       - run: npm run test:mcp
+      - run: npm run test:qr
       # the packed archive installed into an empty project
       - run: npm run test:package
       - run: npm run test:react

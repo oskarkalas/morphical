@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(196 components after session E11, 1396 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(209 components after session F1, 1467 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -641,6 +641,15 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   - `selection().replace(keys)` of `behaviors/collection.ts` sets the whole selection (select all, extending by a row).
 - **Checkbox (SEL-01):** `checked` is an interaction state from ControllableState, merged with the pointer states into
   `interaction` by an `effect`.
+- **Short forms, sharing, embeds and hints (F1):** Banner's markup is the internal `mf-banner-part` (with an optional `icon`), used by
+  OfflineIndicator. `tooltip()` has an optional `pinned` for Abbreviation, DateField's `SegmentModel` an optional `whole` for DurationInput
+  (its arithmetic is in `duration.ts`).
+  - Angular does not allow binding `sandbox`, `allow` or `referrerpolicy` on an iframe. Embed creates the iframe in code, sets its rights
+    first and `src` last, so `bypassSecurityTrustResourceUrl` is not needed. Its own origin gets no `allow-same-origin`, as in React.
+  - Projected children cannot be wrapped: Masonry puts its `item` class on the child's own box and looks through hosts with
+    `display: contents`.
+  - `mf-menu-part` does not remove the ARIA attributes of a trigger that becomes null, ShareButton clears them when the system sheet is used.
+  - A `linkedSignal` with a composite source (the value and the shown units) keeps the segments when the value comes back unchanged.
 
 ## Conformance tests
 

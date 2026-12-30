@@ -1,0 +1,46 @@
+/* @morphical-generated OVL-14 FullscreenView 0.1.0 inputs:cee2e26965f59599 output:4ef39376ef54584f */
+/* The window covers the viewport, also while the bars of a mobile browser move, and keeps clear of the system's insets. The bar has a
+   line only below it; the body takes the rest and scrolls. */
+@layer mf-base {
+  .mf-FullscreenView {
+    position: fixed;
+    inset: 0;
+    block-size: 100dvh;
+    padding-block-start: env(safe-area-inset-top, 0px);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    outline: none;
+    transition-property: opacity;
+  }
+  .mf-FullscreenView .mf-FullscreenView__bar {
+    flex: none;
+    border-width: 0;
+    border-block-end-width: var(--mf-border-width-thin);
+  }
+  .mf-FullscreenView .mf-FullscreenView__title {
+    flex: 1 1 0;
+  }
+  .mf-FullscreenView .mf-FullscreenView__actions,
+  .mf-FullscreenView .mf-FullscreenView__close {
+    flex: none;
+  }
+  .mf-FullscreenView .mf-FullscreenView__body {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@layer mf-variants {
+  .mf-FullscreenView[data-shown='true'] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-FullscreenView[data-shown='false'] {
+    opacity: 0;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-FullscreenView[data-reduced] {
+    transition: none;
+  }
+}

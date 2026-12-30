@@ -1,0 +1,11 @@
+/* @morphical-generated DTM-10 DurationInput 0.1.0 inputs:84d576e5d090acce output:47bd42a10b030ae0 */
+/* The gap is between a number and its unit; before the next number there is more, so the pairs read as pairs. */
+@layer mf-base {
+  .mf-DurationInput .mf-DurationInput__segment {
+    flex: none;
+    padding-inline: 1px;
+  }
+  .mf-DurationInput .mf-DurationInput__unit:not(:last-child) {
+    margin-inline-end: var(--mf-space-inline-sm);
+  }
+}

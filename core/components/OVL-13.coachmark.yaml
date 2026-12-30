@@ -191,11 +191,11 @@ mustNot:
 
 platforms:
   react:
-    notes: The panel in a portal, with the order of focus kept by the positioning behavior as in Popover; aria-describedby is not used, the announcement says it once.
+    notes: The panel in a portal in the layer of overlays (of popovers when the target is inside a layer itself), with the order of focus kept by the positioning behavior as in Popover; aria-describedby is not used, the announcement says it once.
   angular:
     notes: The Popover overlay without its focus handling.
   react-native:
-    notes: An absolutely positioned view over the screen, not a Modal, which would block the page.
+    notes: An absolutely positioned view over the screen, not a Modal, which would block the page. Its button follows the page in the order of focus, the announcement tells that the hint is there.
   swiftui:
     implementation:
       - { library: TipKit, api: "popoverTip(_:arrowEdge:) with a custom TipViewStyle" }

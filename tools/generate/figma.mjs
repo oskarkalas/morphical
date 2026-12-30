@@ -420,6 +420,10 @@ export const FIGMA_GROUPS = [
   { file: '40-sign-in', section: 'Signing in', ids: ['PAT-01', 'PAT-02', 'PAT-03'] },
   { file: '41-forms-errors', section: 'Record forms, errors and confirmation', ids: ['PAT-14', 'PAT-20', 'PAT-09', 'PAT-05'] },
   { file: '42-record-pages', section: 'Record pages', ids: ['PAT-07', 'PAT-08'] },
+  // F1 components. New icons share, wifiOff (icons.js); Animation instances Illustration/success (group 38), DurationInput the field parts of DateField.
+  { file: '43-embeds-frames', section: 'Embeds, codes and frames', ids: ['MED-05', 'MED-06', 'MED-09', 'LAY-10'] },
+  { file: '44-short-forms-sharing', section: 'Short forms, sharing and durations', ids: ['TYP-16', 'ACT-13', 'DTM-10'] },
+  { file: '45-hints-presence', section: 'Hints, presence and full window', ids: ['COM-04', 'FBK-16', 'OVL-13', 'OVL-14'] },
 ];
 
 

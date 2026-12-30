@@ -109,7 +109,7 @@ invariants:
   - id: line-stays
     rule: The line keeps its place and height when nobody types.
   - id: announced-once
-    rule: Only the change from nobody to somebody is announced, politely; joining and leaving are not.
+    rule: Only the change from nobody to somebody is announced, politely; joining and leaving are not, nor names that are there from the first render.
   - id: reduced-motion
     rule: With reduced motion the dots stand still.
     verifiedBy: review

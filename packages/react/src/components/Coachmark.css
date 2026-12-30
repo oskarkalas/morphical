@@ -1,0 +1,57 @@
+/* @morphical-generated OVL-13 Coachmark 0.1.0 inputs:748f5f0c47866787 output:d7e6a804709ea2cf */
+/* The arrow is on the edge facing the target, as in Popover. The button is drawn in the colors of the panel, turned around on hover, so
+   its text has the contrast of the pair in every mode; the focus ring has the color of the text of the panel. */
+@layer mf-base {
+  .mf-Coachmark {
+    max-inline-size: min(var(--mf-size-coachmark-max-width), var(--mf-available-width, var(--mf-size-coachmark-max-width)));
+    overflow-wrap: anywhere;
+    transition-property: opacity, scale;
+  }
+  .mf-Coachmark .mf-Coachmark__message {
+    margin: 0;
+  }
+  .mf-Coachmark .mf-Coachmark__arrow {
+    position: absolute;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .mf-Coachmark[data-side='top'] .mf-Coachmark__arrow {
+    top: 100%;
+  }
+  .mf-Coachmark[data-side='bottom'] .mf-Coachmark__arrow {
+    bottom: 100%;
+    rotate: 180deg;
+  }
+  .mf-Coachmark[data-side='left'] .mf-Coachmark__arrow {
+    left: calc(100% - (var(--mf-size-arrow-md-width) - var(--mf-size-arrow-md-height)) / 2);
+    rotate: -90deg;
+  }
+  .mf-Coachmark[data-side='right'] .mf-Coachmark__arrow {
+    right: calc(100% - (var(--mf-size-arrow-md-width) - var(--mf-size-arrow-md-height)) / 2);
+    rotate: 90deg;
+  }
+}
+@layer mf-variants {
+  .mf-Coachmark[data-shown='true'] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-Coachmark[data-shown='false'] {
+    opacity: 0;
+    scale: 0.96;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-Coachmark[data-reduced] {
+    transition: none;
+  }
+}
+@layer mf-states {
+  .mf-Coachmark .mf-Coachmark__confirm.mf-Coachmark__confirm {
+    background-color: transparent;
+    border-color: var(--mf-color-intent-primary-solid-fg);
+    color: var(--mf-color-intent-primary-solid-fg);
+    outline-color: var(--mf-color-intent-primary-solid-fg);
+  }
+  .mf-Coachmark .mf-Coachmark__confirm.mf-Coachmark__confirm:is([data-state~='hover'], [data-state~='pressed']) {
+    background-color: var(--mf-color-intent-primary-solid-fg);
+    color: var(--mf-color-intent-primary-solid-bg);
+  }
+}

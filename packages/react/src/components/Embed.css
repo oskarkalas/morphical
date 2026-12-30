@@ -1,0 +1,56 @@
+/* @morphical-generated MED-05 Embed 0.1.0 inputs:1915d7fc1fc4c290 output:22f5a3bb5d0ba60e */
+/* Everything fills the box and is cut by its corners. Over a picture the note stands on a surface of its own. A loaded page
+   without a background expects white behind it, in the dark mode too. */
+@layer mf-base {
+  .mf-Embed .mf-Embed__box {
+    overflow: clip;
+  }
+  .mf-Embed .mf-Embed__placeholder {
+    justify-content: safe center;
+    overflow: auto;
+  }
+  .mf-Embed .mf-Embed__poster {
+    position: absolute;
+    inset: 0;
+  }
+  .mf-Embed .mf-Embed__poster.mf-Embed__poster > * {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .mf-Embed .mf-Embed__note,
+  .mf-Embed .mf-Embed__load {
+    position: relative;
+    flex: none;
+  }
+  .mf-Embed .mf-Embed__note {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .mf-Embed .mf-Embed__poster + .mf-Embed__note {
+    padding-inline: var(--mf-space-inset-sm);
+    padding-block: var(--mf-space-1);
+    border-radius: var(--mf-radius-sm);
+    background-color: var(--mf-color-bg-default);
+  }
+  .mf-Embed .mf-Embed__frame {
+    display: block;
+    border: 0;
+    outline: none;
+  }
+  .mf-Embed:not([data-state~='loading']) iframe.mf-Embed__frame {
+    background-color: var(--mf-color-white);
+  }
+  .mf-Embed .mf-Embed-loading {
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+}
+@layer mf-states {
+  .mf-Embed .mf-Embed__frame:focus-visible {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

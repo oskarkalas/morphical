@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: AIX-01
 name: PromptInput
 kind: component
-version: 0.1.0
+version: 0.1.1
 phase: "2"
 status: draft
 summary: The field for writing to an AI assistant, growing with the text, with attachments, the project's own actions and one button that sends or stops.
@@ -72,7 +72,7 @@ anatomy:
     role: control
     composes: ACT-02
     presentWhen: { generating: false }
-    description: IconButton (send, primary, solid), last in the bar.
+    description: IconButton (send, primary, solid), last in the bar. In right-to-left text the icon is mirrored, it points the way the text runs.
     change: fixed
     rationale: The way to send is visible, Enter alone is not discoverable and does not exist on a touch keyboard.
   stop:

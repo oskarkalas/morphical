@@ -1,0 +1,13 @@
+/* @morphical-generated MED-06 QRCode 0.1.0 inputs:9fff82510b8f42e5 output:e7f37c18b0b26416 */
+/* Dark on light also under forced colors and in print, otherwise the code does not scan. */
+@layer mf-base {
+  .mf-QRCode {
+    flex: none;
+    overflow: hidden;
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+  .mf-QRCode .mf-QRCode__modules {
+    display: block;
+  }
+}

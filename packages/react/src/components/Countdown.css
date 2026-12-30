@@ -1,0 +1,13 @@
+/* @morphical-generated DTM-13 Countdown 0.1.0 inputs:ff39eabeb1e6b7e6 output:b6023f4a2bdcaa6f */
+/* Digits of one width, so the text does not jump; a number stays on the line with its unit. The positioned root holds the
+   hidden text for screen readers in place. */
+@layer mf-base {
+  .mf-Countdown {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-Countdown .mf-Countdown-unit,
+  .mf-Countdown .mf-Countdown-clock {
+    white-space: nowrap;
+  }
+}

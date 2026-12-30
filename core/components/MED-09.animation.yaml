@@ -92,7 +92,7 @@ visual:
 
 adapters:
   animationPlayer:
-    description: The project's player. It fills the box, plays only while playing is true and shows the first picture otherwise until it has played.
+    description: The project's player. It fills the box, plays only while playing is true and shows the first picture otherwise until it has played. Without loop it keeps the last picture after the end, also when playing goes to false and back to true.
     params:
       src: { type: string, required: true }
       playing: { type: boolean, required: true }

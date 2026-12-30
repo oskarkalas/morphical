@@ -1,0 +1,57 @@
+/* @morphical-generated OVL-14 FullscreenView 0.1.0 inputs:cee2e26965f59599 output:615094bc2d2edd33 */
+/* Over the whole window, its content clear of the system's insets. The bar stays, only the body scrolls. */
+@layer mf-reset {
+  .mf-FullscreenView .mf-FullscreenView__title {
+    margin: 0;
+  }
+}
+@layer mf-variants {
+  .mf-FullscreenView {
+    position: fixed;
+    inset: 0;
+    block-size: 100dvh;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    outline: none;
+    transition-property: opacity;
+  }
+  .mf-FullscreenView .mf-FullscreenView__bar {
+    flex: none;
+    border-inline-width: 0;
+    border-block-start-width: 0;
+  }
+  .mf-FullscreenView .mf-FullscreenView__title {
+    flex: 1 1 0;
+    min-inline-size: 30%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-FullscreenView .mf-FullscreenView__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .mf-FullscreenView .mf-FullscreenView__close {
+    flex: none;
+  }
+  .mf-FullscreenView .mf-FullscreenView__body {
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-FullscreenView .mf-FullscreenView__body:focus-visible {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+  .mf-FullscreenView[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-FullscreenView[data-shown="false"] {
+    opacity: 0;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-FullscreenView[data-reduced] {
+    transition: none;
+  }
+}

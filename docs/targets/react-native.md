@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 196 components (34 MVP, phase 1 and phase 2 up to session E11), 817 scenarios full, 87 partial, 17 N/A and 471 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 209 components (34 MVP, phases 1 and 2, phase 3 up to session F1), 861 scenarios full, 93 partial, 17 N/A and 492 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -416,6 +416,16 @@ so it returns only after a press: `keptFocus.ts` (Try again, Clear filters) and 
 keyboard (`KeyboardAvoidingView`), so its content stays visible while a field in it is edited. Internal props: PasswordInput and
 PinInput `mfInputRef` and `mfValidation` (with `revision`, which clears the shown error of a field the app has emptied), Checkbox `mfHint`,
 Page and PageHeader `mfTitleRef`, Page `mfFill`.
+
+**F1.** Abbreviation needs an `OverlayProvider`, otherwise its bubble does not show (a development warning says so); Coachmark falls
+back to a place next to its target. Coachmark's button follows the page in the order of focus. Embed, Animation and Coachmark ask for their
+place in the window by polling `measureInWindow` (`src/behaviors/windowRect.ts`); no answer counts as visible after `motion.duration.slow`,
+and clipping by a nested scroll view is not seen. Embed checks addresses with a strict pattern, because the `URL` of React Native is
+not reliable for it, and shows nothing without the `embedView` adapter. ShareButton puts the address at the end of the message on
+Android, which has no field for it, and does not call `onShare` there without an adapter, because Android answers "shared" for a dismissed
+sheet too. Countdown corrects itself from the wall clock on return, the monotonic clock may stop while the device sleeps; inside
+another `Text` its accessible label is not read. React Native has no `inert`, so a hardware keyboard may still reach controls in a
+DeviceFrame with `label`. OfflineIndicator needs `online` from the app.
 
 ## Fields
 

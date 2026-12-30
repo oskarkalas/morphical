@@ -30,10 +30,10 @@ const readYaml = (p) => YAML.parse(fs.readFileSync(p, 'utf8'));
 export const TARGETS = {
   react: {
     src: 'packages/react', pkg: '.',
-    runtime: ['src/runtime.ts', 'test/harness.tsx'],
+    runtime: ['src/runtime.ts', 'test/harness.tsx', 'test/embed-ok.html'],
     scaffold: ['package.json', 'tsconfig.json', 'vitest.config.ts'],
     llm: ['src/components', 'src/fixtures', 'src/behaviors'],
-    ignore: ['src/generated/', 'src/index.ts', 'test/conformance/', 'src/runtime.ts', 'test/harness.tsx'],
+    ignore: ['src/generated/', 'src/index.ts', 'test/conformance/', 'src/runtime.ts', 'test/harness.tsx', 'test/embed-ok.html'],
     test: 'vitest run (Chromium through Playwright)',
   },
   swiftui: {
@@ -63,10 +63,10 @@ export const TARGETS = {
   },
   angular: {
     src: 'packages/angular', pkg: '.',
-    runtime: ['src/runtime.ts', 'test/harness.ts', 'test/providers.ts'],
+    runtime: ['src/runtime.ts', 'test/harness.ts', 'test/providers.ts', 'test/embed-ok.html'],
     scaffold: ['package.json', 'angular.json', 'tsconfig.json', 'tsconfig.spec.json'],
     llm: ['src/components', 'src/fixtures', 'src/behaviors'],
-    ignore: ['src/generated/', 'src/index.ts', 'test/conformance/', 'src/runtime.ts', 'test/harness.ts', 'test/providers.ts'],
+    ignore: ['src/generated/', 'src/index.ts', 'test/conformance/', 'src/runtime.ts', 'test/harness.ts', 'test/providers.ts', 'test/embed-ok.html'],
     test: 'ng test (Angular unit-test builder, Vitest browser mode in Chromium through Playwright)',
   },
 };

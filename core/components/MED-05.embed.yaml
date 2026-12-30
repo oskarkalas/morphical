@@ -51,7 +51,7 @@ anatomy:
     role: text
     composes: TYP-01
     presentWhen: { $state: idle }
-    description: Where the content comes from ("Content from maps.example.com").
+    description: Where the content comes from ("Content from maps.example.com"), "Content from another site" when the address is not a usable one.
   load:
     parent: placeholder
     role: control
@@ -126,7 +126,7 @@ states:
   loading:
     from: MED-05
     priority: 6
-    description: The content is loading.
+    description: The content is loading. Where the platform's view or the adapter does not report it, the state is not shown.
   active:
     from: MED-05
     priority: 7
@@ -186,7 +186,8 @@ a11y:
 fixture:
   description: >
     The address test-embed-ok is a small local page of the harness with a button, never the network. The test
-    implementation of embedView draws a named box. The harness serves the page from localhost, which counts as safe.
+    implementation of embedView draws a named box where the platform has no view of its own; on the web it returns nothing and the
+    iframe is used. The harness serves the page from localhost, which counts as safe.
   parts:
     after: Button after the component.
 
@@ -218,9 +219,9 @@ mustNot:
 
 platforms:
   react:
-    notes: iframe with title, sandbox (allow-scripts allow-same-origin allow-popups allow-forms), referrerpolicy strict-origin-when-cross-origin; IntersectionObserver for visible.
+    notes: iframe with title, sandbox (allow-scripts allow-same-origin allow-popups allow-forms; without allow-same-origin when the address has the app's own origin, which could remove the sandbox), referrerpolicy strict-origin-when-cross-origin; IntersectionObserver for visible.
   angular:
-    notes: The same iframe; bypassSecurityTrustResourceUrl only after the check of the address.
+    notes: The same iframe, created in code with its rights set before src, because Angular does not allow binding sandbox.
   react-native:
     notes: The adapter with react-native-webview in the app; Linking.openURL for the link.
   swiftui:

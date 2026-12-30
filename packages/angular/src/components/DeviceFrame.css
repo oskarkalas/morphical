@@ -1,0 +1,39 @@
+/* @morphical-generated LAY-10 DeviceFrame 0.1.0 inputs:c42741f20c20217f output:2be07757cd443ca0 */
+/* The screen keeps the proportions of the device at every width and cuts what does not fit. */
+@layer mf-base {
+  .mf-DeviceFrame .mf-DeviceFrame__bar {
+    display: flex;
+    flex: none;
+  }
+  .mf-DeviceFrame .mf-DeviceFrame__dot {
+    flex: none;
+  }
+  .mf-DeviceFrame .mf-DeviceFrame__screen {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+  .mf-DeviceFrame[data-device="phone"] .mf-DeviceFrame__screen {
+    aspect-ratio: 9 / 19.5;
+  }
+  .mf-DeviceFrame[data-device="tablet"] .mf-DeviceFrame__screen {
+    aspect-ratio: 3 / 4;
+  }
+  .mf-DeviceFrame[data-device="browser"] .mf-DeviceFrame__screen {
+    aspect-ratio: 16 / 10;
+  }
+}
+@layer mf-variants {
+  .mf-DeviceFrame[data-landscape][data-device="phone"] .mf-DeviceFrame__screen {
+    aspect-ratio: 19.5 / 9;
+  }
+  .mf-DeviceFrame[data-landscape][data-device="tablet"] .mf-DeviceFrame__screen {
+    aspect-ratio: 4 / 3;
+  }
+  /* The screen of a window reaches its edge, the rounded corners of the outline cut it. */
+  .mf-DeviceFrame[data-device="browser"] {
+    overflow: hidden;
+  }
+}

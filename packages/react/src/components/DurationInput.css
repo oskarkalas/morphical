@@ -1,0 +1,29 @@
+/* @morphical-generated DTM-10 DurationInput 0.1.0 inputs:84d576e5d090acce output:cd5cbd839d32037f */
+/* Segments as in TimeField: digits of one width, no native outline (the focused segment has its own background). The gap is
+   between a number and its unit; before the next number there is more, so the pairs read as pairs. */
+@layer mf-reset {
+  .mf-DurationInput .mf-DurationInput__field {
+    box-sizing: border-box;
+    cursor: text;
+  }
+  .mf-DurationInput .mf-DurationInput__segment {
+    padding-inline: 1px;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+    outline: none;
+    caret-color: transparent;
+    user-select: none;
+  }
+  .mf-DurationInput .mf-DurationInput__segment[aria-disabled='true'] {
+    cursor: default;
+  }
+}
+@layer mf-base {
+  .mf-DurationInput .mf-DurationInput__segment {
+    flex: none;
+  }
+  .mf-DurationInput .mf-DurationInput__unit:not(:last-child) {
+    margin-inline-end: var(--mf-space-inline-sm);
+  }
+}

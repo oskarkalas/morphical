@@ -54,6 +54,9 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `40-sign-in.js` | PAT-01, PAT-02, PAT-03 |
 | `41-forms-errors.js` | PAT-14, PAT-20, PAT-09, PAT-05 |
 | `42-record-pages.js` | PAT-07, PAT-08 |
+| `43-embeds-frames.js` | MED-05, MED-06, MED-09, LAY-10 |
+| `44-short-forms-sharing.js` | TYP-16, ACT-13, DTM-10 |
+| `45-hints-presence.js` | COM-04, FBK-16, OVL-13, OVL-14 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -150,6 +153,14 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   Prose with the text components).
 - **A TEXT property flattens colored ranges:** binding a text layer to a component property drops `setRangeFills`, so
   CodeBlock's code has one color, as without a highlighter. The `color.syntax.*` variables are for designs that detach it.
+- **A TEXT property shares the underline:** all text layers bound to one component property have the same underline, setting it on
+  one changes the others, and binding can drop it (`mfBuild` puts it back). A text that must look different in one variant
+  stays unbound (the short form in Abbreviation's full variant).
+- **A code or drawing as one vector:** QRCode's modules are a flattened SVG path, so the layer `modules` is a VECTOR and its
+  `foreground` is read from the fill. The code in the library is a real one (the address of the website), kept in the builder as one
+  number per row.
+- **Combinations without a variant:** `variants.exclude` of the spec leaves them out (DeviceFrame has no landscape browser window).
+- **No set:** Countdown is a text and Masonry only a layout, so neither has a set in the library.
 - **Fixture names in a composite:** for a set of a repeated part with a composite, a scenario target that is not in
   the variant (Calendar's `day16`) is looked up in the composite, so the composite names its instances after the
   fixture (`day1` … `day31`).
@@ -269,7 +280,8 @@ diff marks it, a set without differences is only listed as "built from an older 
 - Text in a nested instance cannot be bound to a component property ("Cannot set component property references on instance
   sublayer"). The builder only overwrites the instance text.
 - Rotation goes counterclockwise around the top left corner. The overlay arrow (`h.arrow`, a triangle from a polygon)
-  is therefore positioned after rotation by `absoluteBoundingBox` (`mfArrow`).
+  is therefore positioned after rotation by `absoluteBoundingBox` (`mfArrow`). A triangle made of a polygon fills only
+  three quarters of its box, so the box is pushed under the edge of the panel by the last quarter; without it a gap shows.
 - A root with HUG and a child with FILL collapses to zero width. `mfHugFill` gives it the fixed width `previewWidth` (default 320).
 - `clientStorage` and `setPluginData` do not work in MCP.
 - Swapping a nested instance through an INSTANCE_SWAP property renames the layer to the new component (`icon` becomes

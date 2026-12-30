@@ -47,7 +47,7 @@ props:
     type: enum
     values: [units, clock]
     default: units
-    description: units = numbers with units in the locale; clock = hours, minutes and seconds with colons, hours go over 24.
+    description: units = numbers with units in the locale; clock = always hours, minutes and seconds with at least two digits and colons, hours go over 24.
   precision:
     type: enum
     values: [second, minute]

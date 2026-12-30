@@ -70,7 +70,7 @@ Projects pin a release: `npm i -D morphical@0.8.0`. Upgrading = installing a new
 
 ### Release checklist (maintainers)
 
-1. `npm run check`, `test:mcp`, `test:package` and the conformance tests of all targets pass (`test:react`, `test:angular`, `test:swift`, `test:compose`, `test:react-native`).
+1. `npm run check`, `test:mcp`, `test:qr`, `test:package` and the conformance tests of all targets pass (`test:react`, `test:angular`, `test:swift`, `test:compose`, `test:react-native`).
 2. Pick the version by the rules above; set it in `package.json` (`npm version X.Y.Z --no-git-tag-version`).
 3. In `CHANGELOG.md` rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add an empty `[Unreleased]` and update the
    compare links at the bottom.

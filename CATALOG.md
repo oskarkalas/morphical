@@ -103,7 +103,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | TYP-13 | FormattedNumber | Localized number, currency, percent, units | BHV-14 | 1 | ☑ |
 | TYP-14 | FormattedDate | Localized date/time | BHV-14 | 1 | ☑ |
 | TYP-15 | RelativeTime | "5 minutes ago", auto-updating | TYP-14 | 2 | ☑ |
-| TYP-16 | Abbreviation | Abbreviation with explanation | TYP-01, OVL-02 | 3 | ◐ |
+| TYP-16 | Abbreviation | Abbreviation with explanation | TYP-01, OVL-02 | 3 | ☑ |
 | TYP-17 | Markdown / MarkdownRenderer | Renders Markdown into library components | TYP-12, DAT-17, TYP-02, TYP-03, TYP-05, TYP-06, TYP-08, TYP-09, DAT-15, PRI-07, PRI-16 | 2 | ☑ |
 
 ## 4. Actions (ACT)
@@ -122,7 +122,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | ACT-10 | CopyButton | Copies a value with confirmation | ACT-02, BHV-22, OVL-02 | 1 | ☑ |
 | ACT-11 | Toolbar | Toolbar with roving focus and overflow | ACT-*, BHV-07, BHV-20 | 2 | ☑ |
 | ACT-12 | ActionBar | Contextual action bar (e.g. during bulk selection) | ACT-11 | 2 | ☑ |
-| ACT-13 | ShareButton | Sharing (native share sheet / fallback menu) | ACT-01, OVL-04 | 3 | ◐ |
+| ACT-13 | ShareButton | Sharing (native share sheet / fallback menu) | ACT-01, OVL-04 | 3 | ☑ |
 | ACT-14 | ConfirmButton | Action with confirmation (inline or dialog) | ACT-01, OVL-08 | 2 | ☑ |
 
 ## 5. Forms: structure and text inputs (FRM)
@@ -195,10 +195,10 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | DTM-07 | TimePicker | Time selection (list/wheels) | DTM-04, OVL-01, SEL-08 | 2 | ☑ |
 | DTM-08 | DateTimePicker | Combined date and time | DTM-05, DTM-07 | 2 | ☑ |
 | DTM-09 | MonthPicker / YearPicker | Month or year selection | DTM-01 | 2 | ☑ |
-| DTM-10 | DurationInput | Duration entry (h/m/s) | FRM-02, BHV-14 | 3 | ◐ |
+| DTM-10 | DurationInput | Duration entry (h/m/s) | FRM-02, BHV-14 | 3 | ☑ |
 | DTM-11 | TimeZoneSelect | Time zone selection | SEL-09 | 3 | ☐ |
 | DTM-12 | Scheduler / EventCalendar | Day/week/month with events, DnD | DTM-01, BHV-16, OVL-01 | 3 | ☐ |
-| DTM-13 | Countdown | Countdown to a date/time | TYP-13 | 3 | ◐ |
+| DTM-13 | Countdown | Countdown to a date/time | TYP-13 | 3 | ☑ |
 
 ## 8. Navigation (NAV)
 
@@ -241,8 +241,8 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | OVL-10 | BottomSheet | Bottom sheet with detents and gestures (mobile) | OVL-09, BHV-24 | 2 | ☑ |
 | OVL-11 | Lightbox | Fullscreen media preview with navigation | OVL-07, PRI-16 | 2 | ☑ |
 | OVL-12 | Tour / Spotlight | Product tour with step-by-step highlighting | OVL-01, OVL-06, NAV-08 | 3 | ☐ |
-| OVL-13 | Coachmark | One-time hint for an element | OVL-01 | 3 | ◐ |
-| OVL-14 | FullscreenView | Fullscreen mode for content | OVL-07 | 3 | ◐ |
+| OVL-13 | Coachmark | One-time hint for an element | OVL-01 | 3 | ☑ |
+| OVL-14 | FullscreenView | Fullscreen mode for content | OVL-07 | 3 | ☑ |
 
 ## 10. Feedback and states (FBK)
 
@@ -263,7 +263,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FBK-13 | ResultPage | Operation result (success/failure/403/404/500) | FBK-11 | 2 | ☑ |
 | FBK-14 | StatusIndicator / Dot | Colored status dot (online, error, running) | FND-01, PRI-14 | 1 | ☑ |
 | FBK-15 | NotificationCenter | Notification panel/list, unread, actions | OVL-01, DAT-10, DAT-03 | 3 | ☐ |
-| FBK-16 | OfflineIndicator | Connection loss warning | FBK-02 | 3 | ◐ |
+| FBK-16 | OfflineIndicator | Connection loss warning | FBK-02 | 3 | ☑ |
 | FBK-17 | InlineConfirmation | Short in-place action confirmation ("Saved ✓") | BHV-12, PRI-17 | 2 | ☑ |
 
 ## 11. Data display (DAT)
@@ -323,11 +323,11 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | MED-02 | AudioPlayer | Audio player with progress | SEL-13, ACT-02 | 3 | ☐ |
 | MED-03 | Carousel | Scrolling slide gallery, autoplay, indicators | ACT-02, PRI-12, TYP-01, BHV-02, BHV-12, BHV-24 | 2 | ☑ |
 | MED-04 | ImageGallery | Image grid that opens in a lightbox | PRI-04, PRI-16, PRI-12, OVL-11, TYP-01 | 2 | ☑ |
-| MED-05 | Embed | Embedded content (iframe) with aspect ratio and fallback | PRI-08 | 3 | ◐ |
-| MED-06 | QRCode | Generated QR code | – | 3 | ◐ |
+| MED-05 | Embed | Embedded content (iframe) with aspect ratio and fallback | PRI-08 | 3 | ☑ |
+| MED-06 | QRCode | Generated QR code | – | 3 | ☑ |
 | MED-07 | MapView | Interactive map with markers | OVL-01 | 3 | ☐ |
 | MED-08 | Illustration | Illustration from the set (empty states, onboarding) | FND-17 | 2 | ☑ |
-| MED-09 | Animation | Vector animation (Lottie) that respects reduced-motion | FND-09 | 3 | ◐ |
+| MED-09 | Animation | Vector animation (Lottie) that respects reduced-motion | FND-09 | 3 | ☑ |
 | MED-10 | Figure | Image with a caption | PRI-16, TYP-01 | 2 | ☑ |
 | MED-11 | ImageCropper | Image crop and zoom | SEL-13, BHV-24 | 3 | ☐ |
 | MED-12 | Logo | Brand logo in variants (full, symbol, mono) | – | 1 | ☑ |
@@ -342,10 +342,10 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | LAY-04 | SplitView / ResizablePanels | Split panels with resizable size | BHV-18 | 2 | ☑ |
 | LAY-05 | MasterDetail | List + detail (one pane with a back button in a narrow space) | LAY-04, NAV-18, BHV-02, BHV-23 | 2 | ☑ |
 | LAY-06 | Sticky | Sticky element (header, action bar) | – | 1 | ☑ |
-| LAY-07 | Masonry | Masonry grid of varying heights | PRI-04 | 3 | ◐ |
+| LAY-07 | Masonry | Masonry grid of varying heights | PRI-04 | 3 | ☑ |
 | LAY-08 | Footer | App/website footer | NAV-19, PRI-09, PRI-07, TYP-01, BHV-23 | 2 | ☑ |
 | LAY-09 | Dashboard grid | Widget grid (optionally rearrangeable) | PRI-04, BHV-17, BHV-18 | 3 | ☐ |
-| LAY-10 | DeviceFrame | Device frame for showcases | PRI-10 | 3 | ◐ |
+| LAY-10 | DeviceFrame | Device frame for showcases | PRI-10 | 3 | ☑ |
 
 ## 15. Communication and collaboration (COM)
 
@@ -354,7 +354,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | COM-01 | MessageBubble | Chat message (own/other, delivery status, attachments) | DAT-01, TYP-15 | 3 | ☐ |
 | COM-02 | MessageList | Message thread, grouping, day separators, scroll to end | COM-01, BHV-19 | 3 | ☐ |
 | COM-03 | Composer | Message input with attachments, emoji, send | FRM-08, SEL-21, FRM-22 | 3 | ☐ |
-| COM-04 | TypingIndicator | "Typing…" indicator | FND-09 | 3 | ◐ |
+| COM-04 | TypingIndicator | "Typing…" indicator | FND-09 | 3 | ☑ |
 | COM-05 | CommentThread | Comments with replies, editing, resolving | DAT-01, COM-03, FRM-17 | 3 | ☐ |
 | COM-06 | Reactions | Emoji reactions with counts | SEL-21, DAT-03 | 3 | ☐ |
 | COM-07 | PresenceAvatars | Who is currently present | DAT-02, FBK-14 | 3 | ☐ |

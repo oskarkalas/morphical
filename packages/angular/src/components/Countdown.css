@@ -1,0 +1,8 @@
+/* @morphical-generated DTM-13 Countdown 0.1.0 inputs:ff39eabeb1e6b7e6 output:66e69855495f7759 */
+/* Digits of one width, so the text does not jump; the root holds the visually hidden text. */
+@layer mf-base {
+  .mf-Countdown {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+  }
+}

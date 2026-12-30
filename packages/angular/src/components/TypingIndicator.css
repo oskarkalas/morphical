@@ -1,0 +1,43 @@
+/* @morphical-generated COM-04 TypingIndicator 0.1.0 inputs:13aed25e0f5a283f output:72a7b4a381172be1 */
+/* The line is as tall as its text also when it is empty. Long names are cut, the words after them stay. The dots move one
+   after another, still with reduced motion. */
+@layer mf-base {
+  .mf-TypingIndicator {
+    block-size: max(var(--mf-size-icon-md), calc(var(--mf-typography-body-sm-font-size) * var(--mf-typography-body-sm-line-height)));
+  }
+  .mf-TypingIndicator .mf-TypingIndicator__dots,
+  .mf-TypingIndicator .mf-TypingIndicator__dot {
+    flex: none;
+  }
+  .mf-TypingIndicator .mf-TypingIndicator__label {
+    display: flex;
+    white-space: pre;
+  }
+  .mf-TypingIndicator .mf-TypingIndicator__label bdi {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mf-TypingIndicator .mf-TypingIndicator__dot {
+      animation: mf-typing-indicator-dot calc(var(--mf-motion-duration-slow) * 4) ease-in-out infinite;
+    }
+    .mf-TypingIndicator .mf-TypingIndicator__dot:nth-child(2) {
+      animation-delay: calc(var(--mf-motion-duration-slow) * 0.5);
+    }
+    .mf-TypingIndicator .mf-TypingIndicator__dot:nth-child(3) {
+      animation-delay: var(--mf-motion-duration-slow);
+    }
+  }
+}
+@keyframes mf-typing-indicator-dot {
+  0%,
+  60%,
+  100% {
+    opacity: var(--mf-opacity-muted);
+  }
+  30% {
+    opacity: 1;
+  }
+}

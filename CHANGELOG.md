@@ -18,6 +18,20 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   TypingIndicator (COM-04), Coachmark (OVL-13) and FullscreenView (OVL-14).
 - Adapters `shareSheet`, `embedView` and `animationPlayer`; tokens `size.qrCode`, `size.masonry`, `size.deviceFrame` and
   `size.coachmark`.
+- The thirteen items of F1 on React, Angular and React Native, eleven of them in the Figma library (groups 43 to 45; Countdown and
+  Masonry have no look of their own).
+- Icons `share`, `link`, `mail`, `wifiOff` and `maximize`.
+- QR encoder without a dependency (`src/behaviors/qr.ts` in the three packages) and its tests, `npm run test:qr`, also in CI.
+
+### Changed
+
+- Exported projects get the small page the Embed tests load (`test/embed-ok.html`, React and Angular).
+- PromptInput (AIX-01) 0.1.1: the send icon is mirrored in right-to-left text.
+- Figma builders honor `variants.exclude` of a spec.
+
+### Fixed
+
+- Figma library: arrows of Tooltip and Popover touch their panel, there was a small gap.
 
 ## [0.8.0] - 2026-12-30
 

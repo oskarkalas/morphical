@@ -1,0 +1,35 @@
+/* @morphical-generated LAY-10 DeviceFrame 0.1.0 inputs:c42741f20c20217f output:75522d1c3188bd03 */
+/* The screen keeps the proportions of the device at every width and cuts its content. The outline is thicker than the one of
+   the Surface it is made of, so it is repeated here from the same tokens. */
+@layer mf-base {
+  .mf-DeviceFrame .mf-DeviceFrame__screen {
+    box-sizing: border-box;
+    flex: none;
+    overflow: hidden;
+    aspect-ratio: 9 / 19.5;
+  }
+  .mf-DeviceFrame .mf-DeviceFrame__bar {
+    flex: none;
+  }
+}
+@layer mf-variants {
+  .mf-DeviceFrame[data-device] {
+    border-color: var(--mf-color-border-strong);
+    border-width: var(--mf-border-width-thick);
+  }
+  .mf-DeviceFrame[data-device='browser'] {
+    overflow: hidden;
+  }
+  .mf-DeviceFrame[data-device='phone'][data-orientation='landscape'] .mf-DeviceFrame__screen {
+    aspect-ratio: 19.5 / 9;
+  }
+  .mf-DeviceFrame[data-device='tablet'] .mf-DeviceFrame__screen {
+    aspect-ratio: 3 / 4;
+  }
+  .mf-DeviceFrame[data-device='tablet'][data-orientation='landscape'] .mf-DeviceFrame__screen {
+    aspect-ratio: 4 / 3;
+  }
+  .mf-DeviceFrame[data-device='browser'] .mf-DeviceFrame__screen {
+    aspect-ratio: 16 / 10;
+  }
+}

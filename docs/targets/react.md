@@ -466,6 +466,18 @@ the logic. It is LLM output with a header and hash.
 - **Hotkeys (BHV-15, `src/behaviors/hotkeys.ts`):** `useHotkeys(options, host)` listens on the host (region) or the document
   (global) in the bubble phase, so the innermost instance wins. A global shortcut is blocked while the topmost
   `aria-modal` element does not contain the host. `formatHotkey` and `hotkeyCaps` give the displayed keys.
+- **Short forms, sharing, embeds and hints (F1):**
+  - OfflineIndicator is a Banner with `live="off"` and an internal `icon`; both messages go through the live announcer.
+  - Abbreviation shares Tooltip through the internal `keepOpen(reason)`, ShareButton shares Menu through `wireTrigger`, DurationInput shares
+    the segments of DateField (`segmentedField.tsx`: `typedMax`, `stepAll`, `draftOnDelete`).
+  - Embed: an iframe from the app's own origin gets no `allow-same-origin`, because with scripts it could remove its own sandbox. A
+    loaded iframe has a white background in dark mode too, pages without a background expect it. After Load the focus is in the
+    iframe, but Chromium does not match `:focus` on it, so no ring is drawn.
+  - Coachmark's button has `tabindex="-1"` and a capturing Tab handler on the window puts it right after the target. The focus returns
+    to the target in a layout effect, in its cleanup it would be too early.
+  - Masonry is one grid row with a computed column and top margin for every item, so items added at the end do not move the earlier ones.
+  - Built-in English sentences sit in `<bdi dir="ltr">`, otherwise a right-to-left page reorders them.
+  - QRCode draws one path of `src/behaviors/qr.ts`, an encoder of our own without a dependency.
 
 ## Conformance tests
 

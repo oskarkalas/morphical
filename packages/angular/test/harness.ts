@@ -97,6 +97,8 @@ const settle = () => new Promise((r) => setTimeout(r, 30));
 const TEST_SOURCES: Record<string, string> = {
   'test-image-ok': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEElEQVR4nGPwd3sKRww4OQBSshG5ipod/gAAAABJRU5ErkJggg==',
   'test-image-missing': 'data:image/png;base64,AAAA',
+  // A small page with a button (test/embed-ok.html), served by the test server from its own localhost origin.
+  'test-embed-ok': new URL('/test/embed-ok.html', location.origin).href,
 };
 const testSource = (v: unknown) => (typeof v === 'string' && v in TEST_SOURCES ? TEST_SOURCES[v] : v);
 

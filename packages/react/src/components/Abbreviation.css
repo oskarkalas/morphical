@@ -1,0 +1,29 @@
+/* @morphical-generated TYP-16 Abbreviation 0.1.0 inputs:7cef996bdc4cf6c0 output:e5ba9d077ea2fac1 */
+/* The button looks like the text around it; the dotted underline tells it from a link. */
+@layer mf-reset {
+  .mf-Abbreviation {
+    text-decoration: none;
+  }
+  .mf-Abbreviation .mf-Abbreviation__short {
+    appearance: none;
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: inherit;
+    user-select: text;
+    cursor: help;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-Abbreviation .mf-Abbreviation__short {
+    text-decoration-style: dotted;
+    text-underline-offset: 0.2em;
+  }
+}

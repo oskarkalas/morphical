@@ -1,0 +1,28 @@
+/* @morphical-generated MED-09 Animation 0.1.0 inputs:fe3d0042adcd2062 output:71fb15d20e503213 */
+/* A square box that shrinks with a narrower parent, the player or the poster fills it; the button stands in its bottom corner. */
+@layer mf-base {
+  .mf-Animation {
+    position: relative;
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+  }
+  .mf-Animation[data-size] {
+    block-size: auto;
+  }
+  .mf-Animation .mf-Animation__artwork {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .mf-Animation .mf-Animation__artwork.mf-Animation__artwork > * {
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+  .mf-Animation .mf-Animation__playPause {
+    position: absolute;
+    inset-block-end: var(--mf-space-1);
+    inset-inline-end: var(--mf-space-1);
+  }
+}

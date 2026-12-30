@@ -93,7 +93,7 @@ invariants:
     rule: A white margin of four modules is part of the square.
     verifiedBy: review
   - id: sharp-squares
-    rule: All squares are of one size without gaps between them, at any pixel density.
+    rule: All squares are of one size (to one pixel of the device) without gaps between them, at any pixel density.
     verifiedBy: review
   - id: too-long
     rule: An empty value or one that does not fit renders nothing and never throws; development builds log a warning.
