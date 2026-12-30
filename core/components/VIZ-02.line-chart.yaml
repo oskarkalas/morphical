@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-02
+name: LineChart
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Lines through values in order, for change over time and for comparing how several series move.
+description: >
+  For values in an order, usually time: visits by month, temperature by hour. Several lines show who grows and who falls. The value
+  axis fits the data and need not start at zero, because a line shows change, not size; min fixes it when zero matters. For
+  amounts compared with each other use BarChart (VIZ-04), for parts of a whole over time AreaChart (VIZ-03), for a line in a
+  row of text Sparkline (VIZ-08). Reference lines, forecasts and labels at the ends of lines are not in 0.1.
+rationale: >
+  The honest line goes straight from value to value and stops where data are missing. Curves and bridged gaps show numbers
+  nobody measured.
+
+dependsOn:
+  - VIZ-01   # ChartContainer
+  - FND-04   # Sizing – size.chart.point
+  - FND-06   # Border – strokes and gaps
+  - FND-18   # Data-viz palette
+
+anatomy:
+  root:
+    role: container
+    composes: VIZ-01
+    description: The frame with a vertical value axis, baseline data and point markers.
+  line:
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: The line of a series, a separate piece on each side of a missing value.
+  point:
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: >
+      The marker of a value in the shape of its series (circle, square, triangle, diamond), with a gap in the color of the
+      background around it. On every value where there is room, otherwise on the last one, on the one being read and on
+      a value alone between two missing ones.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What the chart shows ("Visits by month"). Also the accessible name.
+    change: fixed
+    rationale: A chart without a name is a riddle, in sight and out of it.
+  hideTitle:
+    type: boolean
+    default: false
+    description: Hides the title visually when a heading right above says the same.
+  description:
+    type: string
+    default: null
+    description: A line under the title (units, period, source).
+  summary:
+    type: string
+    default: null
+    description: >
+      What the chart says, in a sentence ("Visits have doubled since January"). Without it the summary is made from the
+      data with summaryTemplate.
+  summaryTemplate:
+    type: string
+    default: "{name} from {first} to {last}, low {min}, high {max}"
+    description: >
+      The generated summary of one shown series, localized by the app; several are joined with a semicolon. Also
+      {minCategory} and {maxCategory}.
+  categories:
+    type: list
+    items: string
+    required: true
+    description: The categories in order, as texts for people ("Jan", "Feb"). They are spaced evenly.
+  categoryLabel:
+    type: string
+    required: true
+    description: What the categories are ("Month"), the header of the first column of the table.
+  series:
+    type: node
+    required: true
+    description: >
+      The series (ChartSeries), key, name and values, a number or null for every category. null is a missing value,
+      never zero.
+  min:
+    type: number
+    default: null
+    description: Start of the value axis when the data should not decide. With baseline zero never above zero.
+  max:
+    type: number
+    default: null
+    description: End of the value axis.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Height of the plot (size.chart.<size>.height). The width is that of the parent.
+  format:
+    type: enum
+    values: [decimal, integer, percent, currency, unit]
+    default: decimal
+    description: Format of the values as in FormattedNumber (TYP-13), in the tooltip, the table and the summary. Ticks use its compact form.
+  currency:
+    type: string
+    default: null
+    description: ISO 4217 code with the format currency.
+  unit:
+    type: string
+    default: null
+    description: Unit identifier with the format unit.
+  view:
+    type: enum
+    values: [chart, table]
+    description: What is shown (controlled).
+    controllable: { defaultProp: defaultView, changeEvent: onViewChange }
+  defaultView:
+    type: enum
+    values: [chart, table]
+    default: chart
+  hiddenKeys:
+    type: list
+    items: string
+    description: Keys of the hidden series (controlled).
+    controllable: { defaultProp: defaultHiddenKeys, changeEvent: onHiddenKeysChange }
+  defaultHiddenKeys:
+    type: list
+    items: string
+    default: []
+  tableLabel:
+    type: string
+    default: View as table
+    description: Label of the switch while the chart is shown, localized by the app.
+  chartLabel:
+    type: string
+    default: View as chart
+    description: Label of the switch while the table is shown.
+  emptyLabel:
+    type: string
+    default: No data
+    description: Shown when there is no value at all.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+events:
+  onViewChange:
+    payload: { view: string }
+    change: fixed
+  onHiddenKeysChange:
+    payload: { hiddenKeys: value }
+    change: fixed
+    description: From the legend. The app can keep the choice or share it among charts.
+
+
+variants:
+  axes: [size]
+
+visual:
+  base:
+    line:
+      borderColor: "{color.dataViz.categorical.1}"
+      borderWidth: "{border.width.thick}"
+    point:
+      background: "{color.dataViz.categorical.1}"
+      borderColor: "{color.bg.default}"
+      borderWidth: "{border.width.thick}"
+      width: "{size.chart.point}"
+      height: "{size.chart.point}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  notes: >
+    The contract of ChartContainer. The lines and points are part of the one image.
+
+fixture:
+  description: >
+    Categories Jan, Feb, Mar. Series Visits (key visits, values 1200, 1100, 1900) and Orders (key orders, values 400, 300, 440).
+    A third set has Visits with null for Feb.
+  parts:
+    twoSeries: The series Visits and Orders.
+    oneSeries: The series Visits.
+    gapSeries: The series Visits without a value for Feb.
+    plot: The plot of ChartContainer.
+    lineVisits: The line Visits.
+    lineOrders: The line Orders.
+    toggleOrders: The entry Orders of the legend.
+    pointFeb: The point of Visits in Feb.
+    pointMar: The point of Visits in Mar.
+
+invariants:
+  - id: frame
+    rule: Everything around the marks (names, legend, axes, reading, table) is that of ChartContainer, unchanged.
+  - id: line-per-series
+    rule: Every shown series has a line, the first one in the data drawn on top.
+  - id: straight
+    rule: Lines are straight between values, never smoothed.
+    verifiedBy: review
+  - id: gap
+    rule: A missing value leaves a gap, it is neither bridged nor drawn as zero.
+  - id: shape-too
+    rule: Series differ in the shape of their points as well as in color, and the legend shows the same shape.
+    verifiedBy: review
+
+mustNot:
+  - Smooth the lines or bridge a missing value.
+  - Fill the area under the lines (that is AreaChart).
+  - Use dashes for telling series apart; dashes are kept for forecasts.
+
+platforms:
+  react:
+    notes: SVG paths and point shapes from the scale of useChart.
+  angular:
+    notes: The same marks as SVG in the template of the chart, the scale injected from ChartContainer.
+  react-native:
+    notes: react-native-svg inside the measured plot of ChartContainer.
+  swiftui:
+    implementation:
+      - { library: Swift Charts, api: "LineMark + PointMark with .symbol(by:) and .foregroundStyle(by:)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas drawPath with a Path per piece" }
+  figma:
+    componentSetName: LineChart
+    textProps: [title, description]
+    booleanProps: [hideTitle]
+    unsupportedProps: [summary, summaryTemplate, categories, categoryLabel, series, min, max, format, currency, unit, view, defaultView, hiddenKeys, defaultHiddenKeys, tableLabel, chartLabel, emptyLabel, locale]
+    notes: Two sample lines with their points in the frame of ChartContainer.
+
+conformance:
+  - id: frame
+    title: The chart has the frame of ChartContainer, with a legend and values read by the keyboard.
+    covers: [frame]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Visits by month }
+      - { expect: role, target: plot, value: image }
+      - { do: focus, target: plot }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: announced, text: "Jan: Visits 1,200, Orders 400", politeness: polite }
+
+  - id: lines
+    title: Every shown series has a line, a hidden one has none.
+    covers: [line-per-series]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: lineVisits, value: true }
+      - { expect: present, target: lineOrders, value: true }
+      - { do: press, target: toggleOrders }
+      - { expect: present, target: lineOrders, value: false }
+      - { expect: present, target: lineVisits, value: true }
+
+  - id: gap
+    title: A missing value has no point.
+    covers: [gap]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: gapSeries }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: pointFeb, value: false }
+      - { expect: present, target: pointMar, value: true }
+
+  - id: tokens
+    title: The first line has the first color and the token stroke (applies to Figma too).
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries }
+    steps:
+      - { do: render }
+      - { expect: style, target: lineVisits, property: borderColor, value: "{color.dataViz.categorical.1}" }
+      - { expect: style, target: lineVisits, property: borderWidth, value: "{border.width.thick}" }

@@ -1,0 +1,302 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-04
+name: BarChart
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Columns or horizontal bars that compare amounts by category, with series side by side or stacked.
+description: >
+  For comparing amounts: sales by region, answers in a survey. Several series stand side by side in each category, or on each other
+  when their sum matters. Horizontal bars leave room for long names. Bars always start at zero; negative values go the other
+  way. The order is the one the app gives, usually from the largest. Values written at the bars and a press on a bar are not
+  in 0.1; a histogram is a BarChart with ranges as categories.
+rationale: >
+  People compare the lengths of bars, so a bar that does not start at zero lies. Everything else about bars is a matter of layout,
+  and this component decides it.
+
+dependsOn:
+  - VIZ-01   # ChartContainer
+  - FND-04   # Sizing – size.chart.bar.*
+  - FND-05   # Radius
+  - FND-06   # Border – strokes and gaps
+  - FND-18   # Data-viz palette
+
+anatomy:
+  root:
+    role: container
+    composes: VIZ-01
+    description: The frame with the value axis by orientation, baseline zero and square markers.
+  bar:
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: One value. Rounded at its end only, square at zero; in a stack only the last bar is rounded.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What the chart shows ("Visits by month"). Also the accessible name.
+    change: fixed
+    rationale: A chart without a name is a riddle, in sight and out of it.
+  hideTitle:
+    type: boolean
+    default: false
+    description: Hides the title visually when a heading right above says the same.
+  description:
+    type: string
+    default: null
+    description: A line under the title (units, period, source).
+  summary:
+    type: string
+    default: null
+    description: >
+      What the chart says, in a sentence ("Visits have doubled since January"). Without it the summary is made from the
+      data with summaryTemplate.
+  summaryTemplate:
+    type: string
+    default: "{name} from {first} to {last}, low {min}, high {max}"
+    description: >
+      The generated summary of one shown series, localized by the app; several are joined with a semicolon. Also
+      {minCategory} and {maxCategory}.
+  categories:
+    type: list
+    items: string
+    required: true
+    description: The categories in order, as texts for people ("Jan", "Feb"). They are spaced evenly.
+  categoryLabel:
+    type: string
+    required: true
+    description: What the categories are ("Month"), the header of the first column of the table.
+  series:
+    type: node
+    required: true
+    description: >
+      The series (ChartSeries), key, name and values, a number or null for every category. null is a missing value,
+      never zero.
+  orientation:
+    type: enum
+    values: [vertical, horizontal]
+    default: vertical
+    description: vertical = columns; horizontal = bars from the start edge, for long names and many categories.
+  stacking:
+    type: enum
+    values: [none, stacked, percent]
+    default: none
+    description: none = the series of a category stand side by side; stacked = on each other; percent = on each other, every category 100 %.
+  min:
+    type: number
+    default: null
+    description: Start of the value axis when the data should not decide. With baseline zero never above zero.
+  max:
+    type: number
+    default: null
+    description: End of the value axis.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Height of the plot (size.chart.<size>.height). The width is that of the parent.
+  format:
+    type: enum
+    values: [decimal, integer, percent, currency, unit]
+    default: decimal
+    description: Format of the values as in FormattedNumber (TYP-13), in the tooltip, the table and the summary. Ticks use its compact form.
+  currency:
+    type: string
+    default: null
+    description: ISO 4217 code with the format currency.
+  unit:
+    type: string
+    default: null
+    description: Unit identifier with the format unit.
+  view:
+    type: enum
+    values: [chart, table]
+    description: What is shown (controlled).
+    controllable: { defaultProp: defaultView, changeEvent: onViewChange }
+  defaultView:
+    type: enum
+    values: [chart, table]
+    default: chart
+  hiddenKeys:
+    type: list
+    items: string
+    description: Keys of the hidden series (controlled).
+    controllable: { defaultProp: defaultHiddenKeys, changeEvent: onHiddenKeysChange }
+  defaultHiddenKeys:
+    type: list
+    items: string
+    default: []
+  tableLabel:
+    type: string
+    default: View as table
+    description: Label of the switch while the chart is shown, localized by the app.
+  chartLabel:
+    type: string
+    default: View as chart
+    description: Label of the switch while the table is shown.
+  emptyLabel:
+    type: string
+    default: No data
+    description: Shown when there is no value at all.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+events:
+  onViewChange:
+    payload: { view: string }
+    change: fixed
+  onHiddenKeysChange:
+    payload: { hiddenKeys: value }
+    change: fixed
+    description: From the legend. The app can keep the choice or share it among charts.
+
+
+variants:
+  axes: [orientation, stacking, size]
+
+visual:
+  base:
+    bar:
+      background: "{color.dataViz.categorical.1}"
+      radius: "{radius.sm}"
+      borderColor: "{color.bg.default}"
+      borderWidth: "{border.width.thick}"
+      maxWidth: "{size.chart.bar.maxWidth}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  notes: >
+    The contract of ChartContainer. The generated summary fits bars better with summaryTemplate "{name} highest {maxCategory}
+    {max}, lowest {minCategory} {min}". With percent each read value is followed by its share.
+
+fixture:
+  description: >
+    Categories Jan, Feb, Mar. Series Visits (key visits, values 1200, 1100, 1900) and Orders (key orders, values 400, 300, 440).
+  parts:
+    twoSeries: The series Visits and Orders.
+    oneSeries: The series Visits.
+    plot: The plot of ChartContainer.
+    barJanVisits: The bar of Visits in Jan.
+    barJanOrders: The bar of Orders in Jan.
+    barFebVisits: The bar of Visits in Feb.
+
+invariants:
+  - id: frame
+    rule: Everything around the marks (names, legend, axes, reading, table) is that of ChartContainer, unchanged.
+  - id: from-zero
+    rule: Bars start at zero, negative ones go the other way, and min above zero is ignored.
+    verifiedBy: review
+  - id: grouped
+    rule: Without stacking the bars of a category stand side by side in the order of the data, all equally thick.
+  - id: stacked
+    rule: With stacking the first series is at zero and each next one follows it; negative values stack the other way.
+  - id: orientation
+    rule: Horizontal bars grow from the start edge and the categories go from top to bottom.
+  - id: shares
+    rule: With percent every category fills the whole axis, and the tooltip, the announcement and the table give the value and its share.
+  - id: thickness
+    rule: >
+      A bar is never thicker than size.chart.bar.maxWidth and touching bars have a gap in the color of the background. Horizontal
+      charts grow over the height of size when the categories need it, so that bars stay legible.
+    verifiedBy: review
+
+mustNot:
+  - Start the value axis anywhere but at zero, or break it.
+  - Sort the categories by itself.
+  - Color the bars of one series differently; one series has one color.
+  - Rotate the names of categories; use orientation horizontal.
+
+platforms:
+  react:
+    notes: SVG paths, the end rounded in the path itself.
+  angular:
+    notes: The same marks as SVG in the template of the chart, the scale injected from ChartContainer.
+  react-native:
+    notes: react-native-svg inside the measured plot of ChartContainer.
+  swiftui:
+    implementation:
+      - { library: Swift Charts, api: "BarMark with .position(by:) for groups, x and y swapped for horizontal" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas drawPath with RoundRect corners" }
+  figma:
+    componentSetName: BarChart
+    textProps: [title, description]
+    booleanProps: [hideTitle]
+    unsupportedProps: [summary, summaryTemplate, categories, categoryLabel, series, min, max, format, currency, unit, view, defaultView, hiddenKeys, defaultHiddenKeys, tableLabel, chartLabel, emptyLabel, locale]
+    notes: Three categories with two sample series, a variant per orientation and stacking.
+
+conformance:
+  - id: frame
+    title: The chart has the frame of ChartContainer, with a legend and values read by the keyboard.
+    covers: [frame]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Visits by month }
+      - { expect: role, target: plot, value: image }
+      - { do: focus, target: plot }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: announced, text: "Jan: Visits 1,200, Orders 400", politeness: polite }
+
+  - id: grouped
+    title: Bars of a category stand side by side, equally thick.
+    covers: [grouped]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: barJanOrders, relation: after, of: barJanVisits }
+      - { expect: geometry, target: barFebVisits, relation: after, of: barJanOrders }
+      - { expect: geometry, target: barJanOrders, relation: sameWidth, of: barJanVisits }
+
+  - id: stacked
+    title: Stacked bars stand on each other.
+    covers: [stacked]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, stacking: stacked }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: barJanOrders, relation: above, of: barJanVisits }
+      - { expect: geometry, target: barJanOrders, relation: sameWidth, of: barJanVisits }
+
+  - id: horizontal
+    title: Horizontal stacked bars go along the line and categories go down.
+    covers: [orientation, stacked]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, orientation: horizontal, stacking: stacked }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: barJanOrders, relation: after, of: barJanVisits }
+      - { expect: geometry, target: barFebVisits, relation: below, of: barJanVisits }
+
+  - id: shares
+    title: With percent the announcement gives values with their shares.
+    covers: [shares]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, stacking: percent, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { do: focus, target: plot }
+      - { do: keyDown, key: Home }
+      - { expect: announced, text: "Jan: Visits 1,200 (75%), Orders 400 (25%)", politeness: polite }
+
+  - id: tokens
+    title: The bar has its color and rounding from tokens (applies to Figma too).
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries }
+    steps:
+      - { do: render }
+      - { expect: style, target: barJanVisits, property: background, value: "{color.dataViz.categorical.1}" }

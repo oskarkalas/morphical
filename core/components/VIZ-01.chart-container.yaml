@@ -1,0 +1,609 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-01
+name: ChartContainer
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The shared frame of every chart, with the title, legend, axes, grid, value tooltip, keyboard reading and a table of the data.
+description: >
+  Everything around the marks that all charts have in common. LineChart, AreaChart, BarChart and PieChart (VIZ-02 to 05) are this
+  frame with their own marks; an app uses it directly only for a kind of chart Morphical does not have. It takes the data
+  as categories (texts in order, already written the way they should read) and series (a number or null for each
+  category), computes one scale, draws the axes and the grid, and hands the scale to the marks. The same data can be
+  switched to a table. A proportional time axis, zooming, a second value axis, pressing a value and live updating are
+  not in 0.1. While data loads, show a Skeleton (FBK-09) of the same height in its place.
+rationale: >
+  Axes, tooltips and accessibility are where charts differ for no reason and lie by accident. One frame decides them once, so
+  the charts themselves only draw.
+
+dependsOn:
+  - VIZ-09   # ChartLegend
+  - VIZ-10   # ChartTooltip
+  - DAT-15   # Table – the data as a table
+  - ACT-01   # Button – chart or table
+  - TYP-01   # Text
+  - BHV-01   # Interactions – pointer, touch
+  - BHV-02   # ControllableState – hiddenKeys, view
+  - BHV-12   # LiveAnnouncer
+  - BHV-14   # I18n – numbers
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.chart.*
+  - FND-06   # Border
+  - FND-16   # Focus ring
+  - FND-18   # Data-viz palette
+
+anatomy:
+  root:
+    role: container
+    description: The whole chart with its texts.
+  header:
+    role: container
+    description: The texts at the start, the switch at the end; they wrap on a narrow chart.
+  headings:
+    parent: header
+    role: container
+    description: Title and description under each other.
+  title:
+    parent: headings
+    role: text
+    composes: TYP-01
+    description: The title. Visually hidden with hideTitle, it still names the chart.
+  description:
+    parent: headings
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null } }
+  viewSwitch:
+    parent: header
+    role: control
+    composes: ACT-01
+    description: Switches between the chart and the table (a small ghost Button). Its label says what it will show.
+    change: fixed
+    rationale: The table is the accessible form of the data and it is useful to everybody, so it is in sight.
+  legend:
+    role: container
+    composes: VIZ-09
+    presentWhen: { $state: legended }
+    description: The legend above the plot.
+  plot:
+    role: container
+    presentWhen: { $state: charted }
+    description: The drawing with its axes, one image for assistive technologies and one focus stop.
+  gridLine:
+    parent: plot
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    presentWhen: { valueAxis: { in: [vertical, horizontal] } }
+    description: A line at each tick of the value axis, under the marks. None along the categories.
+  axisLine:
+    parent: plot
+    role: decoration
+    a11yHidden: true
+    presentWhen: { valueAxis: { in: [vertical, horizontal] } }
+    description: The line of zero, or the bottom of the plot when zero is not in range.
+  tickLabel:
+    parent: plot
+    role: text
+    a11yHidden: true
+    repeat: true
+    presentWhen: { valueAxis: { in: [vertical, horizontal] } }
+    description: The value of a tick, or a category.
+  marks:
+    parent: plot
+    role: slot
+    a11yHidden: true
+    description: The marks of the chart (children).
+  cursor:
+    parent: plot
+    role: decoration
+    a11yHidden: true
+    presentWhen: { $state: reading }
+    description: Marks the category being read, a line across the plot or a band behind its bars.
+  tooltip:
+    parent: none
+    role: container
+    composes: VIZ-10
+    presentWhen: { $state: reading }
+    description: The values of the category being read.
+  empty:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: blank }
+    description: The text emptyLabel in the place of the plot, with its height.
+  table:
+    role: container
+    composes: DAT-15
+    presentWhen: { view: table }
+    description: The data with a row per category and a column per series, in place of the legend and the plot.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What the chart shows ("Visits by month"). Also the accessible name.
+    change: fixed
+    rationale: A chart without a name is a riddle, in sight and out of it.
+  hideTitle:
+    type: boolean
+    default: false
+    description: Hides the title visually when a heading right above says the same.
+  description:
+    type: string
+    default: null
+    description: A line under the title (units, period, source).
+  summary:
+    type: string
+    default: null
+    description: >
+      What the chart says, in a sentence ("Visits have doubled since January"). Without it the summary is made from the
+      data with summaryTemplate.
+  summaryTemplate:
+    type: string
+    default: "{name} from {first} to {last}, low {min}, high {max}"
+    description: >
+      The generated summary of one shown series, localized by the app; several are joined with a semicolon. Also
+      {minCategory} and {maxCategory}.
+  categories:
+    type: list
+    items: string
+    required: true
+    description: The categories in order, as texts for people ("Jan", "Feb"). They are spaced evenly.
+  categoryLabel:
+    type: string
+    required: true
+    description: What the categories are ("Month"), the header of the first column of the table.
+  series:
+    type: node
+    required: true
+    description: >
+      The series (ChartSeries), key, name and values, a number or null for every category. null is a missing value,
+      never zero.
+  children:
+    type: node
+    required: true
+    description: The marks. They get the scale, the shown series with their palette slots and the category being read.
+  valueAxis:
+    type: enum
+    values: [vertical, horizontal, none]
+    default: vertical
+    description: Direction in which values grow; none draws no axes, grid or line cursor.
+  baseline:
+    type: enum
+    values: [zero, data]
+    default: zero
+    description: zero = the value axis always contains zero; data = it fits the data, only for marks that do not show a length (lines).
+  stacking:
+    type: enum
+    values: [none, stacked, percent]
+    default: none
+    description: Whether the scale adds the series up; percent makes every category 100 %.
+  min:
+    type: number
+    default: null
+    description: Start of the value axis when the data should not decide. With baseline zero never above zero.
+  max:
+    type: number
+    default: null
+    description: End of the value axis.
+  legendBy:
+    type: enum
+    values: [series, category]
+    default: series
+    description: What the legend lists and the colors tell apart. category is for one series split into parts (PieChart).
+  marker:
+    type: enum
+    values: [square, point]
+    default: square
+    description: Passed to the legend and the tooltip.
+  share:
+    type: boolean
+    default: false
+    description: The tooltip, the legend by category and the table add the share of the whole to each value.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Height of the plot (size.chart.<size>.height). The width is that of the parent.
+  format:
+    type: enum
+    values: [decimal, integer, percent, currency, unit]
+    default: decimal
+    description: Format of the values as in FormattedNumber (TYP-13), in the tooltip, the table and the summary. Ticks use its compact form.
+  currency:
+    type: string
+    default: null
+    description: ISO 4217 code with the format currency.
+  unit:
+    type: string
+    default: null
+    description: Unit identifier with the format unit.
+  view:
+    type: enum
+    values: [chart, table]
+    description: What is shown (controlled).
+    controllable: { defaultProp: defaultView, changeEvent: onViewChange }
+  defaultView:
+    type: enum
+    values: [chart, table]
+    default: chart
+  hiddenKeys:
+    type: list
+    items: string
+    description: Keys of the hidden series (controlled).
+    controllable: { defaultProp: defaultHiddenKeys, changeEvent: onHiddenKeysChange }
+  defaultHiddenKeys:
+    type: list
+    items: string
+    default: []
+  tableLabel:
+    type: string
+    default: View as table
+    description: Label of the switch while the chart is shown, localized by the app.
+  chartLabel:
+    type: string
+    default: View as chart
+    description: Label of the switch while the table is shown.
+  emptyLabel:
+    type: string
+    default: No data
+    description: Shown when there is no value at all.
+  otherLabel:
+    type: string
+    default: Other
+    description: Name of the slices put together in a PieChart.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+events:
+  onViewChange:
+    payload: { view: string }
+    change: fixed
+  onHiddenKeysChange:
+    payload: { hiddenKeys: value }
+    change: fixed
+    description: From the legend. The app can keep the choice or share it among charts.
+
+variants:
+  axes: [size]
+
+states:
+  blank:
+    from: VIZ-01
+    priority: 5
+    description: The chart is shown and there is no finite value.
+  charted:
+    from: VIZ-01
+    priority: 6
+    description: The chart is shown and there is something to draw.
+  legended:
+    from: VIZ-01
+    priority: 7
+    description: The chart is shown with two or more series, or with legendBy category.
+  reading:
+    from: VIZ-01
+    priority: 10
+    description: A category is being read, under the pointer, under the finger or from the keyboard.
+  focusVisible:
+    from: BHV-01
+    priority: 15
+
+behaviors:
+  - id: BHV-01
+    description: The pointer and the touch over the plot, focusVisible.
+  - id: BHV-02
+    description: view and hiddenKeys.
+  - id: BHV-12
+    description: Announces the category read with the keyboard.
+  - id: BHV-14
+    config: { locale: $locale }
+    description: Formats the values, the ticks and the summary.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+    header:
+      direction: horizontal
+      align: start
+      justify: between
+      wrap: wrap
+      gap: "{space.inline.md}"
+    headings:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+    title:
+      typography: "{typography.label.lg}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    plot:
+      width: fill
+      height: "{size.chart.$size.height}"
+      radius: "{radius.sm}"
+    gridLine:
+      borderColor: "{color.dataViz.grid}"
+      borderWidth: "{border.width.thin}"
+    axisLine:
+      borderColor: "{color.dataViz.axis}"
+      borderWidth: "{border.width.thin}"
+    tickLabel:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    cursor:
+      borderColor: "{color.dataViz.axis}"
+      borderWidth: "{border.width.thin}"
+      background: "{color.bg.muted}"
+    empty:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+      height: "{size.chart.$size.height}"
+      textAlign: center
+  states:
+    focusVisible:
+      plot:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab, Shift+Tab]
+      action: Through the switch, the entries of the legend and the plot.
+    - keys: [ArrowRight, ArrowDown]
+      action: On the plot, reads the next category (ArrowRight the previous one in right-to-left text); the first press reads the first one.
+    - keys: [ArrowLeft, ArrowUp]
+      action: Reads the previous category (ArrowLeft the next one in right-to-left text).
+    - keys: [Home, End]
+      action: Reads the first or the last category.
+    - keys: [Escape]
+      action: Stops reading.
+  notes: >
+    A group named by the title. The plot is one image named by the title and the summary ("Visits by month, Visits from
+    1,200 to 1,850, low 1,100, high 1,900"); what is drawn in it is hidden. The plot is a focus stop because arrow keys
+    read its categories, each announced politely with the values ("February: Visits 1,100, Orders 38"). A screen reader
+    that keeps the arrow keys for itself has the table, a Table (DAT-15) with row headers and a hidden caption from the title. A
+    missing value is a dash, read as "No data" (emptyLabel).
+
+fixture:
+  description: >
+    Categories Jan, Feb, Mar. Series Visits (key visits, values 1200, 1100, 1900) and Orders (key orders, values 40, null, 44).
+    The marks are a plain box. Another set of series has only Visits, another one Visits with no values at all.
+  parts:
+    box: Plain box in place of the marks.
+    twoSeries: The series Visits and Orders.
+    oneSeries: The series Visits.
+    noValues: The series Visits with null for every category.
+    toggleVisits: The entry Visits of the legend.
+    toggleOrders: The entry Orders of the legend.
+    tooltipTitle: The title of the tooltip.
+    tooltipOrders: The row Orders of the tooltip.
+    rowFeb: The row Feb of the table.
+    cellFebOrders: The cell of Feb and Orders in the table.
+
+invariants:
+  - id: named-group
+    rule: The chart is a group named by the title, also when the title is hidden.
+  - id: plot-is-image
+    rule: The plot is one image named by the title and the summary; axes, grid and marks are hidden.
+  - id: summary-from-data
+    rule: Without summary the name is made from the shown series with summaryTemplate and values in the locale; summary replaces it as it is.
+  - id: table-always
+    rule: The switch shows the same data as a table, with every category and every series, hidden ones too, and back.
+    rationale: Some people cannot use the picture, and others want to copy the numbers.
+  - id: reading-pointer
+    rule: The category nearest to the pointer or the finger is read; the tooltip lists all shown series in the order of the legend, and leaving the plot or a press outside ends it.
+  - id: reading-keyboard
+    rule: On the focused plot the arrow keys, Home and End read a category and announce it, without wrapping; Escape and leaving the plot end it.
+  - id: missing-is-not-zero
+    rule: null is never drawn or read as zero; the tooltip and the announcement leave it out, the table says that there is no data.
+  - id: legend-when-needed
+    rule: The legend is there for two or more series and for legendBy category; one series has only the title.
+  - id: hidden-series
+    rule: A hidden series is missing from the marks, the scale, the tooltip and the summary; the colors of the others do not change.
+  - id: no-data
+    rule: Without any value there is the text emptyLabel in place of the plot and nothing throws.
+  - id: honest-scale
+    rule: >
+      One value axis with round ticks. With baseline zero it always contains zero; values outside min and max are cut at the
+      edge of the plot, never moved inside.
+    verifiedBy: review
+  - id: labels-fit
+    rule: Category labels that do not fit are left out evenly, never rotated, overlapped or shortened; the tooltip has all of them.
+    verifiedBy: review
+  - id: color-by-position
+    rule: Colors are the categorical palette by the position in the data; from the ninth series on the color of the rest.
+    verifiedBy: review
+  - id: fluid
+    rule: The chart is as wide as its parent and redraws when the width changes; the text keeps its size.
+  - id: controlled-respected
+    rule: Controlled view and hiddenKeys change only from outside.
+
+mustNot:
+  - Draw a second value axis.
+  - Scale the drawing with its texts as one picture.
+  - Write texts of the chart in the colors of the series, or use the intents for series.
+  - Remove the switch, or offer the table only to screen readers.
+  - Animate the marks, neither at the start nor when data change.
+  - Insert names of series or categories as markup.
+
+platforms:
+  react:
+    notes: >
+      SVG in measured pixels (ResizeObserver) without a chart library; scale and ticks in src/behaviors/chart.ts, shared in
+      substance by all JavaScript targets. The marks read the scale from a context (useChart).
+  angular:
+    notes: The same chart.ts; the marks inject the scale. The width from ResizeObserver in a behavior.
+  react-native:
+    notes: >
+      react-native-svg with the width from onLayout; the touch by the responder on the plot, vertical movement stays with the
+      scroll view. The plot carries increment and decrement as accessibility actions.
+  swiftui:
+    implementation:
+      - { library: Swift Charts, api: "Chart with chartXAxis, chartYAxis, chartOverlay; accessibilityChartDescriptor (audio graph)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas with drawText, pointerInput, semantics with contentDescription" }
+  figma:
+    componentSetName: ChartContainer
+    textProps: [title, description]
+    booleanProps: [hideTitle]
+    unsupportedProps: [summary, summaryTemplate, categories, categoryLabel, series, children, valueAxis, baseline, stacking, min, max, legendBy, marker, share, format, currency, unit, view, defaultView, hiddenKeys, defaultHiddenKeys, tableLabel, chartLabel, emptyLabel, otherLabel, locale]
+    notes: The frame with sample axes and an empty slot for the marks, which the charts fill.
+
+conformance:
+  - id: semantics
+    title: The chart is a named group and the plot an image with a summary from the data.
+    covers: [named-group, plot-is-image, summary-from-data, legend-when-needed]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: oneSeries, children: box, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Visits by month }
+      - { expect: role, target: plot, value: image }
+      - { expect: accessibleName, target: plot, value: "Visits by month, Visits from 1,200 to 1,900, low 1,100, high 1,900" }
+      - { expect: attribute, target: axisLine, name: hidden, value: true }
+      - { expect: present, target: legend, value: false }
+      - { do: setProps, props: { hideTitle: true, summary: Visits are growing } }
+      - { expect: accessibleName, value: Visits by month }
+      - { expect: accessibleName, target: plot, value: "Visits by month, Visits are growing" }
+
+  - id: table
+    title: The switch shows the data as a table and back.
+    covers: [table-always, missing-is-not-zero]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box, defaultHiddenKeys: [orders], locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: viewSwitch, value: View as table }
+      - { do: press, target: viewSwitch }
+      - { expect: event, name: onViewChange, times: 1, with: { view: table } }
+      - { expect: present, target: plot, value: false }
+      - { expect: present, target: legend, value: false }
+      - { expect: role, target: rowFeb, value: row }
+      - { expect: accessibleName, target: cellFebOrders, value: No data }
+      - { expect: accessibleName, target: viewSwitch, value: View as chart }
+      - { do: press, target: viewSwitch }
+      - { expect: present, target: plot, value: true }
+
+  - id: keyboard
+    title: Arrow keys read the categories and announce their values.
+    covers: [reading-keyboard, missing-is-not-zero]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: plot }
+      - { expect: present, target: tooltip, value: false }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: announced, text: "Jan: Visits 1,200, Orders 40", politeness: polite }
+      - { expect: accessibleName, target: tooltipTitle, value: Jan }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: announced, text: "Feb: Visits 1,100", politeness: polite }
+      - { expect: present, target: tooltipOrders, value: false }
+      - { do: keyDown, key: End }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: accessibleName, target: tooltipTitle, value: Mar }
+      - { do: keyDown, key: Escape }
+      - { expect: present, target: tooltip, value: false }
+      - { expect: focused, target: plot }
+
+  - id: pointer
+    title: The pointer reads the nearest category until it leaves.
+    covers: [reading-pointer]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: marks }
+      - { expect: state, name: reading, active: true }
+      - { expect: accessibleName, target: tooltipTitle, value: Feb }
+      - { do: unhover, target: marks }
+      - { expect: present, target: tooltip, value: false }
+
+  - id: touch
+    title: A touch reads a category and a press outside ends it.
+    covers: [reading-pointer]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: marks, pointer: touch }
+      - { expect: accessibleName, target: tooltipTitle, value: Feb }
+      - { do: pressOutside }
+      - { expect: present, target: tooltip, value: false }
+
+  - id: hide-series
+    title: Hiding a series takes it out of the summary and the tooltip.
+    covers: [hidden-series, legend-when-needed]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box, locale: en-US }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: legend, value: true }
+      - { do: press, target: toggleOrders }
+      - { expect: event, name: onHiddenKeysChange, times: 1, with: { hiddenKeys: [orders] } }
+      - { expect: accessibleName, target: plot, value: "Visits by month, Visits from 1,200 to 1,900, low 1,100, high 1,900" }
+      - { do: focus, target: plot }
+      - { do: keyDown, key: Home }
+      - { expect: announced, text: "Jan: Visits 1,200", politeness: polite }
+
+  - id: empty
+    title: Without values there is a text in place of the plot.
+    covers: [no-data]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: noValues, children: box }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: visible, target: empty, value: true }
+      - { expect: present, target: plot, value: false }
+
+  - id: fluid
+    title: The chart stays inside a narrow window.
+    covers: [fluid]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: resize, width: narrow }
+      - { expect: geometry, target: plot, relation: inside, of: root }
+      - { expect: geometry, target: plot, relation: sameWidth, of: root }
+
+  - id: controlled
+    title: Controlled view and hiddenKeys change only from outside.
+    covers: [controlled-respected]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box, view: chart, hiddenKeys: [] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: toggleOrders }
+      - { expect: attribute, target: toggleOrders, name: pressed, value: true }
+      - { do: press, target: viewSwitch }
+      - { expect: event, name: onViewChange, times: 1, with: { view: table } }
+      - { expect: present, target: plot, value: true }
+
+  - id: tokens
+    title: The height, the grid and the texts come from tokens (applies to Figma too).
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, children: box, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, target: plot, property: height, value: "{size.chart.lg.height}" }
+      - { expect: style, target: title, property: typography, value: "{typography.label.lg}" }
+      - { expect: style, target: gridLine, property: borderColor, value: "{color.dataViz.grid}" }

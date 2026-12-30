@@ -401,6 +401,41 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 16, md: 24, lg: 32 } }
 
+  # Charts (VIZ-01 to 05, 09, 10): height of the plot, the marker in the legend and the tooltip, the point on a line and the
+  # thickest bar. Independent of density.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.chart.$size.height:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 40, md: 60, lg: 90 } }
+  - type: dimension
+    set:
+      size.chart.marker: { fn: grid, units: 3 }
+      size.chart.point: { fn: grid, units: 2 }
+      size.chart.bar.maxWidth: { fn: grid, units: 6 }
+
+  # Carousel (MED-03): the dot of an indicator and the longer one of the current slide.
+  - type: dimension
+    set:
+      size.carousel.dot: { fn: grid, units: 2 }
+      size.carousel.current: { fn: grid, units: 6 }
+
+  # ImageGallery (MED-04): the smallest width of a thumbnail, the number of columns follows. Illustration (MED-08): side
+  # of the box.
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.gallery.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 24, md: 40, lg: 60 } }
+  - type: dimension
+    each: { size: [sm, md, lg, xl] }
+    set:
+      size.illustration.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 24, md: 40, lg: 60, xl: 80 } }
+
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension
     each: { r: [sm, md, lg, xl] }
@@ -444,6 +479,7 @@ rules:
     set:
       opacity.disabled: { default: 0.4, highContrast: 0.55 }
       opacity.muted: 0.7
+      opacity.chartArea: { default: 0.25, highContrast: 0.4 }   # the fill of an area under its line (VIZ-03)
 
   # ── Typography ─────────────────────────────────────────────────
   - type: fontFamily
@@ -637,16 +673,26 @@ rules:
       color.illustration.outline:   { light: "{color.palette.neutral.700}", dark: "{color.palette.neutral.200}", highContrast: "{color.black}" }
 
   # ── Data visualization (FND-18) ────────────────────────────────
-  # Categorical: series colors at one lightness and chroma, hues spread around the wheel from the primary hue, in an
-  # order that keeps neighbors far apart. Each must read against the page (nonText 3:1, checks below).
+  # Categorical: series colors at one chroma, hues spread around the wheel from the primary hue. Neighbors alternate
+  # between two lightnesses, because hue alone is lost with a color vision deficiency (checks.separation below). Each must
+  # read against the page (nonText 3:1).
   - type: color
-    each: { n: ["1", "2", "3", "4", "5", "6", "7", "8"] }
+    each: { n: ["1", "3", "5", "7"] }
     set:
       color.dataViz.categorical.$n:
         fn: oklch
         hueFrom: "{color.palette.primary.500}"
-        hueShift: { fn: choose, by: $n, values: { "1": 0, "2": 150, "3": 60, "4": 210, "5": 300, "6": 30, "7": 240, "8": 120 } }
-        lightness: { light: 0.6, dark: 0.74, highContrast: 0.48 }
+        hueShift: { fn: choose, by: $n, values: { "1": 0, "3": 60, "5": 300, "7": 240 } }
+        lightness: { light: 0.62, dark: 0.66, highContrast: 0.54 }
+        chroma: 0.15
+  - type: color
+    each: { n: ["2", "4", "6", "8"] }
+    set:
+      color.dataViz.categorical.$n:
+        fn: oklch
+        hueFrom: "{color.palette.primary.500}"
+        hueShift: { fn: choose, by: $n, values: { "2": 150, "4": 210, "6": 30, "8": 120 } }
+        lightness: { light: 0.44, dark: 0.84, highContrast: 0.34 }
         chroma: 0.15
   - type: color
     set:
@@ -686,6 +732,10 @@ rules:
 
 # Checks after derivation. Failure = build error (the seed or a recipe needs adjusting).
 checks:
+  # Neighbors in the order must stay apart (OKLab distance x 100) for typical vision and with simulated protanopia and
+  # deuteranopia. A warning, not an error: charts also differ by shape, gaps and names.
+  separation:
+    - { tokens: "{color.dataViz.categorical.$n}", each: { n: ["1", "2", "3", "4", "5", "6", "7", "8"] }, typical: 15, deficient: 8 }
   contrast:
     # text: AA 4.5 / AAA 7 per seed.contrast; in highContrast mode always 7. nonText: 3.
     - level: text

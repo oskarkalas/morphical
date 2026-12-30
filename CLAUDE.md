@@ -12,6 +12,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `brand/seed.yaml` – brand input
 - `bin/morphical.mjs` – CLI of the installable package (`npm i -D morphical`, `npx morphical <command>`): project commands, `catalog`, `tokens`, `badge`, `openui`; `files` in `package.json` decides what ships (no reference implementations)
 - `core/icons/lucide.json` – vendored icon data (`npm run icons:vendor`), so an installed Morphical needs no lucide-react
+- `core/illustrations/basic.json` – basic set of Illustration (MED-08), shapes in token colors; the generator checks it and writes `generated/illustrations.ts`
 - `core/data/calling-codes.json` – calling codes and trunk prefixes by country for PhoneInput (`tools/vendor-calling-codes.mjs`)
 - `tools/validate.mjs`, `tools/derive-tokens.mjs` – validator and token derivation
 - `tools/project.mjs` – manifests in the project (D9): `export` into `<project>/morphical/` (overwrites nothing), `check` of the local set, `generate` template parts from the local set (React, SwiftUI, Compose; through `configure` in `tools/generate/lib.mjs`), `stamp` hashes and lockfile in the project, `verify`, `upgrade` (proposals from the core into `morphical/upgrade/`)

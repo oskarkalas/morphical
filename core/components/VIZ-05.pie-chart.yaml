@@ -1,0 +1,278 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-05
+name: PieChart
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A pie or a donut that shows how a whole splits into a few parts, with the shares in the legend.
+description: >
+  For one whole and its few parts, when the point is "about half" rather than an exact comparison: visits by source, votes. The
+  shares are written in the legend, so nobody has to guess angles. From two to about five slices it reads well; for more, for
+  similar values or for several wholes use BarChart (VIZ-04). donut leaves the middle free for the total. When there are more
+  than eight categories, the smallest are put together as one slice, the table still has them all.
+rationale: >
+  Angles are hard to compare, so the numbers stand next to the names from the start. The pie only gives the first impression, the
+  legend and the table the facts.
+
+dependsOn:
+  - VIZ-01   # ChartContainer
+  - VIZ-09   # ChartLegend – shares
+  - FND-06   # Border – strokes and gaps
+  - FND-18   # Data-viz palette
+
+anatomy:
+  root:
+    role: container
+    composes: VIZ-01
+    description: The frame without axes, legendBy category, share and square markers.
+  slice:
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: One category, from the top in the reading direction, with a gap in the color of the background around it.
+  center:
+    role: slot
+    presentWhen: { donut: true, center: { not: null } }
+    description: The content of center in the ring.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What the chart shows ("Visits by source"). Also the accessible name.
+    change: fixed
+    rationale: A chart without a name is a riddle, in sight and out of it.
+  hideTitle:
+    type: boolean
+    default: false
+    description: Hides the title visually when a heading right above says the same.
+  description:
+    type: string
+    default: null
+    description: A line under the title (units, period, source).
+  summary:
+    type: string
+    default: null
+    description: >
+      What the chart says, in a sentence ("Most visits are direct"). Without it the summary lists the slices with
+      their shares.
+  categories:
+    type: list
+    items: string
+    required: true
+    description: The categories in order, as texts for people ("Direct", "Search"). Each is a slice.
+  categoryLabel:
+    type: string
+    required: true
+    description: What the categories are ("Source"), the header of the first column of the table.
+  seriesName:
+    type: string
+    required: true
+    description: What the values are ("Visits"), the header of their column in the table.
+  values:
+    type: list
+    items: number
+    required: true
+    description: One value of zero or more for every category. Values below zero and values that are not numbers are left out.
+  donut:
+    type: boolean
+    default: false
+    description: A ring with room for center.
+  center:
+    type: node
+    default: null
+    description: A short text in the middle of the ring (the total). Only with donut.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Height of the plot (size.chart.<size>.height). The width is that of the parent.
+  format:
+    type: enum
+    values: [decimal, integer, percent, currency, unit]
+    default: decimal
+    description: Format of the values as in FormattedNumber (TYP-13), in the tooltip, the table and the summary.
+  currency:
+    type: string
+    default: null
+    description: ISO 4217 code with the format currency.
+  unit:
+    type: string
+    default: null
+    description: Unit identifier with the format unit.
+  view:
+    type: enum
+    values: [chart, table]
+    description: What is shown (controlled).
+    controllable: { defaultProp: defaultView, changeEvent: onViewChange }
+  defaultView:
+    type: enum
+    values: [chart, table]
+    default: chart
+  tableLabel:
+    type: string
+    default: View as table
+    description: Label of the switch while the chart is shown, localized by the app.
+  chartLabel:
+    type: string
+    default: View as chart
+    description: Label of the switch while the table is shown.
+  emptyLabel:
+    type: string
+    default: No data
+    description: Shown when there is no value at all.
+  otherLabel:
+    type: string
+    default: Other
+    description: Name of the slices put together in a PieChart.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+events:
+  onViewChange:
+    payload: { view: string }
+    change: fixed
+
+variants:
+  axes: [donut, size]
+
+visual:
+  base:
+    slice:
+      background: "{color.dataViz.categorical.1}"
+      borderColor: "{color.bg.default}"
+      borderWidth: "{border.width.thick}"
+    center:
+      typography: "{typography.heading.md}"
+      foreground: "{color.fg.default}"
+      textAlign: center
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  notes: >
+    The contract of ChartContainer with slices as categories. The generated summary lists them ("Direct 60%, Search 30%, Ads 10%").
+    The legend is a plain list, slices cannot be hidden. The content of center is read after the image.
+
+fixture:
+  description: >
+    Categories Direct, Search and Ads with the values 600, 300 and 100, and nine categories A to I, of which G (5) and I (10) are
+    the smallest. The text "1,000" for the center.
+  parts:
+    plot: The plot of ChartContainer.
+    totalText: The text "1,000".
+    sliceDirect: The slice Direct.
+    sliceA: The slice A.
+    sliceG: The slice G.
+    sliceOther: The slice of the categories put together.
+    legendDirect: The entry Direct of the legend.
+    rowG: The row G of the table.
+
+invariants:
+  - id: frame
+    rule: Everything around the marks (names, legend, axes, reading, table) is that of ChartContainer, unchanged.
+  - id: shares-in-sight
+    rule: The legend gives every slice with its share, in the order of the data, and is not interactive.
+    rationale: Hiding a slice would silently change all the shares.
+  - id: summary-shares
+    rule: Without summary the image is named by the title and the slices with their shares.
+  - id: few-slices
+    rule: >
+      Up to eight categories have a slice each. With more, the seven largest keep theirs and the rest is one slice named by
+      otherLabel in the color of the rest, the last one; the table has every category.
+  - id: proportional
+    rule: The angle of a slice is its share of the sum; shares are rounded for display only.
+    verifiedBy: review
+  - id: center-in-donut
+    rule: center is shown only in a donut.
+
+mustNot:
+  - Draw it in perspective, pull slices out or put labels on the slices.
+  - Sort the slices by itself.
+  - Show negative values or several series.
+  - Compute the shares from rounded values.
+
+platforms:
+  react:
+    notes: SVG arc paths; center is HTML over the plot, outside the image.
+  angular:
+    notes: The same marks as SVG in the template of the chart, the scale injected from ChartContainer.
+  react-native:
+    notes: react-native-svg inside the measured plot of ChartContainer.
+  swiftui:
+    implementation:
+      - { library: Swift Charts, api: "SectorMark(angle:innerRadius:angularInset:)" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas drawArc, a stroke for the donut" }
+  figma:
+    componentSetName: PieChart
+    textProps: [title, description]
+    booleanProps: [hideTitle]
+    unsupportedProps: [summary, categories, categoryLabel, seriesName, values, center, format, currency, unit, view, defaultView, tableLabel, chartLabel, emptyLabel, otherLabel, locale]
+    notes: Three sample slices; the donut as a variant with a text layer in the middle.
+
+conformance:
+  - id: frame
+    title: The chart has the frame of ChartContainer and a summary with shares.
+    covers: [frame, summary-shares]
+    given: { title: Visits by source, categories: [Direct, Search, Ads], categoryLabel: Source, seriesName: Visits, values: [600, 300, 100], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: role, target: plot, value: image }
+      - { expect: accessibleName, target: plot, value: "Visits by source, Direct 60%, Search 30%, Ads 10%" }
+      - { do: focus, target: plot }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: announced, text: "Direct: Visits 600 (60%)", politeness: polite }
+
+  - id: legend
+    title: The legend lists the slices with their shares and has no buttons.
+    covers: [shares-in-sight]
+    given: { title: Visits by source, categories: [Direct, Search, Ads], categoryLabel: Source, seriesName: Visits, values: [600, 300, 100], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: sliceDirect, value: true }
+      - { expect: role, target: legendDirect, value: listItem }
+      - { expect: accessibleName, target: legendDirect, value: Direct 60% }
+
+  - id: many
+    title: With nine categories the two smallest are one slice, the table has them all.
+    covers: [few-slices]
+    given: { title: Visits by source, categoryLabel: Source, seriesName: Visits, categories: [A, B, C, D, E, F, G, H, I], values: [90, 80, 70, 60, 50, 40, 5, 30, 10] }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: sliceA, value: true }
+      - { expect: present, target: sliceG, value: false }
+      - { expect: present, target: sliceOther, value: true }
+      - { do: setProps, props: { view: table } }
+      - { expect: present, target: rowG, value: true }
+
+  - id: center
+    title: The center is shown only in a donut.
+    covers: [center-in-donut]
+    given: { title: Visits by source, categories: [Direct, Search, Ads], categoryLabel: Source, seriesName: Visits, values: [600, 300, 100], locale: en-US, donut: true, center: totalText }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: center, relation: inside, of: plot }
+      - { do: setProps, props: { donut: false } }
+      - { expect: present, target: center, value: false }
+
+  - id: tokens
+    title: The slice has its color from the palette (applies to Figma too).
+    given: { title: Visits by source, categories: [Direct, Search, Ads], categoryLabel: Source, seriesName: Visits, values: [600, 300, 100], locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: sliceDirect, property: background, value: "{color.dataViz.categorical.1}" }

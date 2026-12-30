@@ -1,0 +1,255 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-10
+name: ChartTooltip
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A small panel over a chart with the values of all series at one category.
+description: >
+  Shows what a chart says at one place: the category and a row for every shown series with its marker, name and value.
+  ChartContainer (VIZ-01) opens it for the category under the pointer, under the finger or chosen with the arrow keys.
+  Unlike a Tooltip (OVL-02) it belongs to a place in the plot, not to an element, appears without a delay and also on
+  touch. It only repeats values the table of the chart has too.
+rationale: >
+  People aim at a month, not at a thin line, so one panel answers for all series at once. It stays a tooltip: nothing in
+  it can be pressed and nothing is only there.
+
+dependsOn:
+  - OVL-02   # Tooltip – a panel that only informs
+  - TYP-01   # Text
+  - BHV-03   # Portal
+  - BHV-04   # Positioning – at a point
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-07   # Elevation
+  - FND-18   # Data-viz palette
+
+anatomy:
+  anchor:
+    parent: none
+    role: slot
+    description: The place in the plot the panel belongs to (children).
+  root:
+    role: container
+    description: The floating panel.
+  title:
+    role: text
+    composes: TYP-01
+    description: The category ("March").
+  row:
+    role: container
+    repeat: true
+    description: One series.
+  marker:
+    parent: row
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: The color and shape of the series, as in the legend.
+  value:
+    parent: row
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The formatted value, the most prominent text of the row.
+  name:
+    parent: row
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: Name of the series.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The place the panel is anchored to, usually an empty box over the category in the plot.
+  title:
+    type: string
+    required: true
+    description: The category.
+  rows:
+    type: node
+    required: true
+    description: The rows (ChartTooltipRow) in the order of the legend, name, value as formatted text and slot in the palette.
+  open:
+    type: boolean
+    default: false
+    description: The panel is shown. The chart decides, the panel never opens or closes itself.
+  marker:
+    type: enum
+    values: [square, point]
+    default: square
+    description: As in ChartLegend (VIZ-09).
+
+variants:
+  axes: [marker]
+
+behaviors:
+  - id: BHV-03
+    description: Rendered above the page, so the chart's edges do not cut it.
+  - id: BHV-04
+    config: { side: top, offset: sm, arrow: false }
+    description: At the anchor, flipped and shifted to stay in the viewport.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.md}"
+      shadow: "{shadow.md}"
+      paddingX: "{space.3}"
+      paddingY: "{space.2}"
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: hug
+      maxWidth: "{size.tooltip.maxWidth}"
+    title:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+    row:
+      direction: horizontal
+      align: center
+      gap: "{space.2}"
+    marker:
+      background: "{color.dataViz.categorical.1}"
+      width: "{size.chart.marker}"
+      height: "{size.chart.marker}"
+    value:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    name:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: tooltip
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    The panel is for eyes; the chart announces the same values when the category is chosen with the keyboard, and the
+    table of the chart holds all of them. Texts come from data and are always inserted as text, never as markup.
+
+fixture:
+  description: >
+    An anchor box and the title "March" with two rows, Visits 1,200 and Orders 40. A second set of rows has one row with a
+    name written as markup, "<b>Bold</b>".
+  parts:
+    place: The box the panel is anchored to.
+    rows: The rows Visits and Orders.
+    markupRows: The row with a name written as markup.
+    rowVisits: The row Visits.
+    rowOrders: The row Orders.
+    nameMarkup: The name of the row written as markup.
+
+invariants:
+  - id: tooltip
+    rule: The open panel is a tooltip with the title above one row per series in the given order; closed it is not in the tree.
+  - id: never-interactive
+    rule: Nothing in it is focusable or pressable, and the pointer passes through it to the chart.
+    rationale: A panel that catches the pointer would flicker between two categories.
+  - id: chart-decides
+    rule: The panel follows open only; it has no delay and no events.
+  - id: text-only
+    rule: Titles, names and values are inserted as plain text.
+    rationale: Names of series often come from imported data.
+  - id: beside-the-point
+    rule: The panel does not cover its anchor and never leaves the viewport.
+
+mustNot:
+  - Put links, buttons or other controls in it.
+  - Write values or names in the colors of the series.
+  - Show a value that is missing from the table of the chart.
+  - Animate the panel from one category to the next.
+
+platforms:
+  react:
+    notes: The panel has pointer-events none; the anchor is an empty absolutely positioned box over the category.
+  angular:
+    notes: The positioning behavior with the same anchor box.
+  react-native:
+    notes: A View inside the chart with pointerEvents none, placed from the measured plot; no Modal, which would take the touch.
+  swiftui:
+    implementation:
+      - { library: Swift Charts, api: ".chartOverlay with a proxy, the panel as an annotation" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Popup(focusable = false) with an offset" }
+  figma:
+    componentSetName: ChartTooltip
+    textProps: [title]
+    unsupportedProps: [children, rows, open]
+    notes: The panel alone with two sample rows.
+
+conformance:
+  - id: open
+    title: The open panel shows the title above the rows.
+    covers: [tooltip]
+    given: { children: place, title: March, rows: rows, open: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: root, value: true }
+      - { expect: role, value: tooltip }
+      - { expect: geometry, target: rowVisits, relation: below, of: title }
+      - { expect: geometry, target: rowOrders, relation: below, of: rowVisits }
+
+  - id: chart-decides
+    title: The panel follows open and hovering the anchor does nothing.
+    covers: [chart-decides, tooltip]
+    given: { children: place, title: March, rows: rows, open: false }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: place }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+      - { do: setProps, props: { open: true } }
+      - { expect: present, target: root, value: true }
+
+  - id: no-focus
+    title: The panel has no focus stop.
+    covers: [never-interactive]
+    given: { children: place, title: March, rows: rows, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: root, value: false }
+
+  - id: plain-text
+    title: A name written as markup is shown as it is.
+    covers: [text-only]
+    given: { children: place, title: March, rows: markupRows, open: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: nameMarkup, value: "<b>Bold</b>" }
+
+  - id: placement
+    title: The panel sits above its anchor and flips below it at the top of the window.
+    covers: [beside-the-point]
+    given: { children: place, title: March, rows: rows, open: true }
+    platforms: { exclude: [figma, react-native], reason: Figma has no runtime; on React Native the panel stays inside the chart. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: root, relation: above, of: place }
+      - { do: scroll, target: place, to: nearTop }
+      - { expect: geometry, target: root, relation: below, of: place }
+
+  - id: tokens
+    title: The panel has its surface and typography from tokens (applies to Figma too).
+    given: { children: place, title: March, rows: rows, open: true }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.default}" }
+      - { expect: style, target: title, property: typography, value: "{typography.label.sm}" }

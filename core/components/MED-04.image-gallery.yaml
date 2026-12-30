@@ -1,0 +1,297 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-04
+name: ImageGallery
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A grid of equal thumbnails that open the pictures in a fullscreen preview.
+description: >
+  For a set of pictures of one thing (a product, a listing, an album). The thumbnails are equal, cropped to one ratio, in as
+  many columns as fit; pressing one opens the Lightbox (OVL-11) at that picture. With maxVisible only the first
+  pictures are shown and the last tile says how many more there are. Selecting, deleting and sorting pictures are not
+  part of it; a single picture with a caption is Figure (MED-10), pictures one by one are a Carousel (MED-03).
+rationale: >
+  Cropped thumbnails are for finding, the preview for looking. Keeping the two apart lets the grid stay calm while no
+  picture is ever shown only cropped.
+
+dependsOn:
+  - PRI-04   # Grid
+  - PRI-16   # Image
+  - PRI-12   # Pressable
+  - OVL-11   # Lightbox
+  - TYP-01   # Text – the number of further pictures
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.gallery.*
+  - FND-05   # Radius
+  - FND-17   # Imagery – ratio, scrim
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-04
+    description: The list of thumbnails, a Grid with as many columns as fit.
+  item:
+    role: container
+    repeat: true
+    description: One place in the grid.
+  thumbnail:
+    parent: item
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: The button that opens the preview at its picture.
+  picture:
+    parent: thumbnail
+    role: container
+    composes: PRI-16
+    a11yHidden: true
+    repeat: true
+    description: The picture cropped to ratio. The button carries its name.
+  more:
+    parent: thumbnail
+    role: text
+    composes: TYP-01
+    a11yHidden: true
+    presentWhen: { $state: truncated }
+    description: The number of pictures not shown ("+4") on a scrim over the last thumbnail.
+  preview:
+    parent: none
+    role: container
+    composes: OVL-11
+    description: The Lightbox with all the pictures.
+
+props:
+  items:
+    type: node
+    required: true
+    description: >
+      The pictures (GalleryItem), src, alt (required, not empty), optionally caption and thumbnailSrc, a smaller
+      file for the grid.
+  label:
+    type: string
+    required: true
+    description: Accessible name of the gallery and of the preview ("Photos of the apartment").
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Smallest width of a thumbnail (size.gallery.<size>). The number of columns follows from it and the width of the gallery.
+  ratio:
+    type: enum
+    values: [square, landscape, portrait]
+    default: square
+    description: Shape of all thumbnails (ratio.*).
+  gap:
+    type: enum
+    values: [sm, md, lg]
+    default: sm
+    description: Passed to Grid.
+  maxVisible:
+    type: integer
+    default: null
+    description: At most this many thumbnails (at least 1). Without it all are shown.
+  openLabel:
+    type: string
+    default: "{alt}, and {count} more"
+    description: Name of the last button when pictures are left out, localized by the app.
+
+events:
+  onOpenChange:
+    payload: { open: boolean, index: integer }
+    change: fixed
+    description: The preview opened or closed, with the picture it shows.
+
+variants:
+  axes: [size, ratio]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  truncated:
+    from: MED-04
+    priority: 20
+    description: There are more pictures than maxVisible.
+
+visual:
+  base:
+    root:
+      gap: "{space.inline.$gap}"
+      width: fill
+    thumbnail:
+      width: fill
+      radius: "{radius.md}"
+    picture:
+      width: fill
+      radius: "{radius.md}"
+    more:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.media.onScrim}"
+      background: "{color.media.scrim}"
+      radius: "{radius.md}"
+      width: fill
+      height: fill
+      align: center
+      justify: center
+  states:
+    hover:
+      picture:
+        opacity: "{opacity.muted}"
+    focusVisible:
+      thumbnail:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: list
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab, Shift+Tab]
+      action: Moves between the thumbnails.
+    - keys: [Enter, Space]
+      action: Opens the preview at the picture.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A list named by label with a button per picture, named by its alt. The last button of a shortened gallery is named by
+    openLabel. The rest is the contract of Lightbox, also returning focus to the thumbnail that opened it.
+
+fixture:
+  description: >
+    Four pictures, "Harbor" (test-image-ok, with the caption "Hamburg"), "Lighthouse" (test-image-ok), "Old map"
+    (test-image-missing) and "Bridge" (test-image-ok). Closing and loading wait 1000 ms.
+  parts:
+    pictures: The four pictures described above.
+    thumbHarbor: Thumbnail Harbor, the first.
+    thumbLighthouse: Thumbnail Lighthouse.
+    thumbMap: Thumbnail Old map.
+    thumbBridge: Thumbnail Bridge.
+    previewPicture: The picture shown in the preview.
+
+invariants:
+  - id: named-list
+    rule: The gallery is a list named by label; every thumbnail is a button named by the alt of its picture.
+  - id: opens-at-picture
+    rule: Pressing a thumbnail opens the preview at that picture, reported once.
+  - id: focus-back
+    rule: After closing focus returns to the thumbnail that opened the preview, also when another picture was shown last.
+  - id: shortened
+    rule: With maxVisible only that many thumbnails are shown, the last one says how many more there are, and the preview still has all pictures.
+  - id: failed-picture
+    rule: A picture that does not load keeps its place, its name and its button.
+  - id: columns-from-width
+    rule: The number of columns comes from the width of the gallery, not of the window; the order is the order of the items.
+    verifiedBy: review
+  - id: uncropped-preview
+    rule: The grid crops, the preview shows the whole picture.
+    verifiedBy: review
+
+mustNot:
+  - Leave out the alternative text of a picture.
+  - Use masonry or another order than the given one.
+  - Load the full pictures for the grid when thumbnailSrc is given.
+  - Put other actions over the thumbnails.
+
+platforms:
+  react:
+    element: ul
+    notes: Grid computes its columns from the measured width with a ResizeObserver; the pictures in the grid load lazily.
+  angular:
+    notes: The same measuring in a behavior; the preview is the Lightbox component.
+  react-native:
+    notes: The width from onLayout. For hundreds of pictures use VirtualList (DAT-20) with Image.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "LazyVGrid with GridItem(.adaptive(minimum:)) of Button" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "LazyVerticalGrid(GridCells.Adaptive(minSize))" }
+  figma:
+    componentSetName: ImageGallery
+    unsupportedProps: [items, label, gap, maxVisible, openLabel]
+    notes: Six placeholder thumbnails, the last one with "+4".
+
+conformance:
+  - id: semantics
+    title: The gallery is a named list of named buttons.
+    covers: [named-list]
+    given: { items: pictures, label: Photos }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: list }
+      - { expect: accessibleName, value: Photos }
+      - { expect: role, target: thumbHarbor, value: button }
+      - { expect: accessibleName, target: thumbHarbor, value: Harbor }
+      - { expect: present, target: more, value: false }
+      - { expect: present, target: preview, value: false }
+
+  - id: open
+    title: A thumbnail opens the preview at its picture.
+    covers: [opens-at-picture]
+    given: { items: pictures, label: Photos }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: thumbLighthouse }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true, index: 1 } }
+      - { expect: role, target: preview, value: dialog }
+      - { expect: accessibleName, target: previewPicture, value: Lighthouse }
+
+  - id: focus-back
+    title: Closing returns focus to the thumbnail that opened the preview.
+    covers: [focus-back]
+    given: { items: pictures, label: Photos }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: thumbHarbor }
+      - { do: keyDown, key: Enter }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: accessibleName, target: previewPicture, value: Lighthouse }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false, index: 1 } }
+      - { expect: focused, target: thumbHarbor }
+
+  - id: shortened
+    title: A shortened gallery says how many more there are and opens at the last shown picture.
+    covers: [shortened, opens-at-picture]
+    given: { items: pictures, label: Photos, maxVisible: 2 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: thumbMap, value: false }
+      - { expect: accessibleName, target: thumbLighthouse, value: "Lighthouse, and 2 more" }
+      - { expect: visible, target: more, value: true }
+      - { do: press, target: thumbLighthouse }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true, index: 1 } }
+      - { do: keyDown, key: End }
+      - { expect: accessibleName, target: previewPicture, value: Bridge }
+
+  - id: failed
+    title: A picture that does not load can still be opened.
+    covers: [failed-picture]
+    given: { items: pictures, label: Photos }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: thumbMap, value: true }
+      - { expect: accessibleName, target: thumbMap, value: Old map }
+      - { do: press, target: thumbMap }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true, index: 2 } }
+
+  - id: tokens
+    title: The gap comes from the token (applies to Figma too).
+    given: { items: pictures, label: Photos }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.inline.sm}" }

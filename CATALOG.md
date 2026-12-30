@@ -301,16 +301,16 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| VIZ-01 | ChartContainer | Shared wrapper: axes, grid, legend, tooltip, responsiveness, a11y table | FND-18, VIZ-09, VIZ-10 | 2 | ☐ |
-| VIZ-02 | LineChart | Line chart | VIZ-01 | 2 | ☐ |
-| VIZ-03 | AreaChart | Area chart (stacked) | VIZ-01 | 2 | ☐ |
-| VIZ-04 | BarChart | Column/bar (grouped/stacked) | VIZ-01 | 2 | ☐ |
-| VIZ-05 | PieChart / DonutChart | Pie/donut | VIZ-01 | 2 | ☐ |
+| VIZ-01 | ChartContainer | Shared wrapper: axes, grid, legend, tooltip, responsiveness, a11y table | FND-18, VIZ-09, VIZ-10, DAT-15, ACT-01, TYP-01, BHV-01, BHV-02, BHV-12, BHV-14 | 2 | ◐ |
+| VIZ-02 | LineChart | Line chart | VIZ-01 | 2 | ◐ |
+| VIZ-03 | AreaChart | Area chart (stacked) | VIZ-01 | 2 | ◐ |
+| VIZ-04 | BarChart | Column/bar (grouped/stacked) | VIZ-01 | 2 | ◐ |
+| VIZ-05 | PieChart / DonutChart | Pie/donut | VIZ-01, VIZ-09 | 2 | ◐ |
 | VIZ-06 | ScatterChart | Scatter chart | VIZ-01 | 3 | ☐ |
 | VIZ-07 | Heatmap | Heat map (incl. calendar) | VIZ-01 | 3 | ☐ |
 | VIZ-08 | Sparkline | Inline mini chart | FND-18, BHV-14 | 2 | ☑ |
-| VIZ-09 | ChartLegend | Legend with series toggling | TYP-01, PRI-12 | 2 | ☐ |
-| VIZ-10 | ChartTooltip | Value tooltip in a chart | OVL-02 | 2 | ☐ |
+| VIZ-09 | ChartLegend | Legend with series toggling | TYP-01, PRI-12, BHV-02 | 2 | ◐ |
+| VIZ-10 | ChartTooltip | Value tooltip in a chart | OVL-02, TYP-01, BHV-03, BHV-04 | 2 | ◐ |
 | VIZ-11 | Gauge | Needle/arc gauge | FBK-07 | 3 | ☐ |
 | VIZ-12 | Funnel / Sankey | Funnel / flow diagram | VIZ-01 | 3 | ☐ |
 | VIZ-13 | Map (choropleth) | Geographic visualization | VIZ-01, MED-07 | 3 | ☐ |
@@ -321,12 +321,12 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 |---|---|---|---|---|---|
 | MED-01 | VideoPlayer | Player with controls, captions, fullscreen | SEL-13, ACT-02, OVL-04 | 3 | ☐ |
 | MED-02 | AudioPlayer | Audio player with progress | SEL-13, ACT-02 | 3 | ☐ |
-| MED-03 | Carousel | Scrolling slide gallery, autoplay, indicators | ACT-02, BHV-24 | 2 | ☐ |
-| MED-04 | ImageGallery | Image grid that opens in a lightbox | PRI-04, PRI-16, OVL-11 | 2 | ☐ |
+| MED-03 | Carousel | Scrolling slide gallery, autoplay, indicators | ACT-02, PRI-12, TYP-01, BHV-02, BHV-12, BHV-24 | 2 | ◐ |
+| MED-04 | ImageGallery | Image grid that opens in a lightbox | PRI-04, PRI-16, PRI-12, OVL-11, TYP-01 | 2 | ◐ |
 | MED-05 | Embed | Embedded content (iframe) with aspect ratio and fallback | PRI-08 | 3 | ☐ |
 | MED-06 | QRCode | Generated QR code | – | 3 | ☐ |
 | MED-07 | MapView | Interactive map with markers | OVL-01 | 3 | ☐ |
-| MED-08 | Illustration | Illustration from the set (empty states, onboarding) | FND-17 | 2 | ☐ |
+| MED-08 | Illustration | Illustration from the set (empty states, onboarding) | FND-17 | 2 | ◐ |
 | MED-09 | Animation (Lottie) | Vector animation that respects reduced-motion | FND-09 | 3 | ☐ |
 | MED-10 | Figure | Image with a caption | PRI-16, TYP-01 | 2 | ☑ |
 | MED-11 | ImageCropper | Image crop and zoom | SEL-13, BHV-24 | 3 | ☐ |

@@ -307,8 +307,8 @@ The adapter interface is part of the component interface (a change makes depende
 types it (`<Name>Adapters`) and the app plugs implementations in once near its root (`MorphicalAdapters`,
 `provideMorphicalAdapters`, see the platform documents); every adapter is optional and the component uses the `fallback`
 without it. Core adapters: `iconArtwork` (Icon), `logoArtwork` (Logo), `imageSource` (Image), `filePicker` (FileUpload),
-`datePicker` (DatePicker, the system date picker on React Native), `timePicker` (TimePicker, the system time picker there) and
-`highlighter` (CodeBlock, the project's syntax highlighter). An app-wide setting the
+`datePicker` (DatePicker, the system date picker on React Native), `timePicker` (TimePicker, the system time picker there),
+`highlighter` (CodeBlock, the project's syntax highlighter), `illustrationArtwork` (Illustration, the project's drawings). An app-wide setting the
 project supplies as code is an adapter of the component that uses it, not a provider component (SYS-07 IconProvider was
 dropped for `iconArtwork`).
 

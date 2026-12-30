@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-03
+name: AreaChart
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Stacked areas over an order, for a total and what it consists of, or for the volume of one series.
+description: >
+  For a whole that changes and its parts: traffic by source, storage by type. More series always stand on each other, because
+  areas behind each other hide one another; for comparing series use LineChart (VIZ-02). With percent only the shares
+  matter. The value axis starts at zero. Only values of zero and more belong here; for negative ones use BarChart
+  (VIZ-04).
+rationale: >
+  A filled area reads as an amount, so it must start at zero and must not cover another amount. That leaves stacking as the only
+  way to show more of them.
+
+dependsOn:
+  - VIZ-01   # ChartContainer
+  - FND-08   # Opacity
+  - FND-06   # Border – strokes and gaps
+  - FND-18   # Data-viz palette
+
+anatomy:
+  root:
+    role: container
+    composes: VIZ-01
+    description: The frame with a vertical value axis, baseline zero and square markers.
+  area:
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: The filled region of a series on top of the previous one.
+  line:
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: The upper edge of an area in the full color of the series.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What the chart shows ("Visits by month"). Also the accessible name.
+    change: fixed
+    rationale: A chart without a name is a riddle, in sight and out of it.
+  hideTitle:
+    type: boolean
+    default: false
+    description: Hides the title visually when a heading right above says the same.
+  description:
+    type: string
+    default: null
+    description: A line under the title (units, period, source).
+  summary:
+    type: string
+    default: null
+    description: >
+      What the chart says, in a sentence ("Visits have doubled since January"). Without it the summary is made from the
+      data with summaryTemplate.
+  summaryTemplate:
+    type: string
+    default: "{name} from {first} to {last}, low {min}, high {max}"
+    description: >
+      The generated summary of one shown series, localized by the app; several are joined with a semicolon. Also
+      {minCategory} and {maxCategory}.
+  categories:
+    type: list
+    items: string
+    required: true
+    description: The categories in order, as texts for people ("Jan", "Feb"). They are spaced evenly.
+  categoryLabel:
+    type: string
+    required: true
+    description: What the categories are ("Month"), the header of the first column of the table.
+  series:
+    type: node
+    required: true
+    description: >
+      The series (ChartSeries), key, name and values, a number or null for every category. null is a missing value,
+      never zero.
+  stacking:
+    type: enum
+    values: [stacked, percent]
+    default: stacked
+    description: stacked = the series add up; percent = every category is 100 % and the areas are shares. One series is the same in stacked as alone.
+  max:
+    type: number
+    default: null
+    description: End of the value axis.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Height of the plot (size.chart.<size>.height). The width is that of the parent.
+  format:
+    type: enum
+    values: [decimal, integer, percent, currency, unit]
+    default: decimal
+    description: Format of the values as in FormattedNumber (TYP-13), in the tooltip, the table and the summary. Ticks use its compact form.
+  currency:
+    type: string
+    default: null
+    description: ISO 4217 code with the format currency.
+  unit:
+    type: string
+    default: null
+    description: Unit identifier with the format unit.
+  view:
+    type: enum
+    values: [chart, table]
+    description: What is shown (controlled).
+    controllable: { defaultProp: defaultView, changeEvent: onViewChange }
+  defaultView:
+    type: enum
+    values: [chart, table]
+    default: chart
+  hiddenKeys:
+    type: list
+    items: string
+    description: Keys of the hidden series (controlled).
+    controllable: { defaultProp: defaultHiddenKeys, changeEvent: onHiddenKeysChange }
+  defaultHiddenKeys:
+    type: list
+    items: string
+    default: []
+  tableLabel:
+    type: string
+    default: View as table
+    description: Label of the switch while the chart is shown, localized by the app.
+  chartLabel:
+    type: string
+    default: View as chart
+    description: Label of the switch while the table is shown.
+  emptyLabel:
+    type: string
+    default: No data
+    description: Shown when there is no value at all.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+events:
+  onViewChange:
+    payload: { view: string }
+    change: fixed
+  onHiddenKeysChange:
+    payload: { hiddenKeys: value }
+    change: fixed
+    description: From the legend. The app can keep the choice or share it among charts.
+
+
+variants:
+  axes: [stacking, size]
+
+visual:
+  base:
+    area:
+      background: "{color.dataViz.categorical.1}"
+      opacity: "{opacity.chartArea}"
+    line:
+      borderColor: "{color.dataViz.categorical.1}"
+      borderWidth: "{border.width.thick}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  notes: >
+    The contract of ChartContainer. With percent each read value is followed by its share.
+
+fixture:
+  description: >
+    Categories Jan, Feb, Mar. Series Visits (key visits, values 1200, 1100, 1900) and Orders (key orders, values 400, 300, 440).
+  parts:
+    twoSeries: The series Visits and Orders.
+    oneSeries: The series Visits.
+    plot: The plot of ChartContainer.
+    areaVisits: The area Visits.
+    areaOrders: The area Orders.
+
+invariants:
+  - id: frame
+    rule: Everything around the marks (names, legend, axes, reading, table) is that of ChartContainer, unchanged.
+  - id: stacked
+    rule: The first series of the data lies at the bottom and each next one on top of it; hiding one lets the others down.
+  - id: from-zero
+    rule: The value axis starts at zero and edges are straight between values.
+    verifiedBy: review
+  - id: shares
+    rule: With percent every category fills the whole height, and the tooltip, the announcement and the table give the value and its share.
+  - id: negative-ignored
+    rule: A negative value counts as missing, with a warning in development; a missing value adds nothing to the stack.
+    verifiedBy: review
+
+mustNot:
+  - Lay areas over each other without stacking.
+  - Start the value axis anywhere but at zero.
+  - Smooth the edges or use a gradient.
+
+platforms:
+  react:
+    notes: SVG paths from the stacked scale of useChart.
+  angular:
+    notes: The same marks as SVG in the template of the chart, the scale injected from ChartContainer.
+  react-native:
+    notes: react-native-svg inside the measured plot of ChartContainer.
+  swiftui:
+    implementation:
+      - { library: Swift Charts, api: "AreaMark(stacking: .standard or .normalized) + LineMark" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "Canvas drawPath, closed paths" }
+  figma:
+    componentSetName: AreaChart
+    textProps: [title, description]
+    booleanProps: [hideTitle]
+    unsupportedProps: [summary, summaryTemplate, categories, categoryLabel, series, max, format, currency, unit, view, defaultView, hiddenKeys, defaultHiddenKeys, tableLabel, chartLabel, emptyLabel, locale]
+    notes: Two sample areas in the frame of ChartContainer, one variant per stacking.
+
+conformance:
+  - id: frame
+    title: The chart has the frame of ChartContainer, with a legend and values read by the keyboard.
+    covers: [frame]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Visits by month }
+      - { expect: role, target: plot, value: image }
+      - { do: focus, target: plot }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: announced, text: "Jan: Visits 1,200, Orders 400", politeness: polite }
+
+  - id: stacked
+    title: The second area lies on the first one.
+    covers: [stacked]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: areaVisits, value: true }
+      - { expect: present, target: areaOrders, value: true }
+      - { expect: geometry, target: areaOrders, relation: sameWidth, of: areaVisits }
+
+  - id: shares
+    title: With percent the announcement gives values with their shares.
+    covers: [shares]
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries, stacking: percent, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { do: focus, target: plot }
+      - { do: keyDown, key: Home }
+      - { expect: announced, text: "Jan: Visits 1,200 (75%), Orders 400 (25%)", politeness: polite }
+
+  - id: tokens
+    title: The area has its color and opacity from tokens (applies to Figma too).
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: twoSeries }
+    steps:
+      - { do: render }
+      - { expect: style, target: areaVisits, property: background, value: "{color.dataViz.categorical.1}" }
+      - { expect: style, target: areaVisits, property: opacity, value: "{opacity.chartArea}" }

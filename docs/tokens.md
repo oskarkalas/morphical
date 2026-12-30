@@ -135,6 +135,11 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 | `size.progressCircle.sm / md / lg .diameter / .stroke` | progress ring diameter and stroke width (sm 16 / 2, md 32 / 3, lg 48 / 4 px), ProgressCircle; sm equals `size.icon.sm`; independent of density |
 | `size.imagePreview.sm / md / lg` | side of the preview (64, 96, 160 px), ImageUpload; independent of density |
 | `size.sparkline.sm / md / lg .width / .height` | sparkline default width and height (sm 64 × 16, md 96 × 32, lg 128 × 48 px), Sparkline; `fullWidth` replaces the width; independent of density |
+| `size.chart.sm / md / lg .height` | height of the plot of a chart (160 / 240 / 360 px), ChartContainer; independent of density |
+| `size.chart.marker / point / bar.maxWidth` | marker in the legend and the tooltip (12 px), point on a line (8 px), thickest bar (24 px) |
+| `size.carousel.dot / current` | indicator of a slide (8 px) and of the current one (24 px wide), Carousel |
+| `size.gallery.sm / md / lg` | smallest width of a thumbnail (96 / 160 / 240 px), ImageGallery; the number of columns follows |
+| `size.illustration.sm / md / lg / xl` | side of an Illustration (96 / 160 / 240 / 320 px) |
 | `motion.distance.sm` | slide distance in a transition (8 px) |
 | `gesture.slop`, `gesture.swipe.distance / velocity` | gesture thresholds (BHV-24) where the platform has no recognizer of its own: movement before a pan starts (8 px), minimum swipe travel (32 px) and speed (0.3 px/ms); native targets use the system values; independent of the seed and of density |
 | `motion.hold.short / normal / long` | how long a transient confirmation holds before it resets (1000, 2000, 4000 ms), the copied state of Clipboard (BHV-22); independent of the seed `motion` and of reduced motion |
@@ -143,7 +148,7 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 | `color.media.placeholder / placeholderFg` | a media box while it loads or after it fails, and its icon (FND-17) |
 | `color.media.scrim / onScrim` | a dark layer behind text laid over a picture and the text on it, the same in light and dark mode (the picture does not change), denser in highContrast; checked as text over the scrim on white |
 | `color.illustration.primary / secondary / accent / neutral / surface / outline` | the only colors an illustration uses (FND-17), so it follows the brand and the mode |
-| `color.dataViz.categorical.1–8` | series colors (FND-18): the primary hue rotated around the wheel (order 0°, 150°, 60°, 210°, 300°, 30°, 240°, 120°, neighbors far apart) at one OKLCH lightness per mode and one chroma; each checked nonText 3:1 against the page and the subtle background |
+| `color.dataViz.categorical.1–8` | series colors (FND-18): the primary hue rotated around the wheel (order 0°, 150°, 60°, 210°, 300°, 30°, 240°, 120°, neighbors far apart) at one chroma, neighbors alternating between a lighter and a darker step, so that they stay apart with a color vision deficiency too (checked, see `checks.separation`); each checked nonText 3:1 against the page and the subtle background |
 | `color.dataViz.sequential.1–7` | one hue (primary) from low (close to the page) to high, mirrored in dark mode |
 | `color.dataViz.diverging.1–7` | warning (orange) below, a neutral midpoint (4), primary above; orange and blue stay apart for the common color vision deficiencies. Not good and bad: status uses the intents |
 | `color.dataViz.other / grid / axis` | the rest series ("other", checked 3:1), grid lines, axis lines |
@@ -152,6 +157,7 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 | `typography.family.sans / mono / display` | typefaces from the seed; `display` for headings (without it the same as `sans`) |
 | `typography.label / body / code / prose.<size>`, `typography.heading.<level>` | text styles sm–lg, headings xs–xxl (typeface `family.display`, scale steps md–4xl, semibold, tight line height); `prose` = body with the relaxed line height for paragraphs |
 | `opacity.*`, `typography.*`, `motion.*`, `shadow.*`, `icon.*` | other foundations |
+| `opacity.chartArea` | fill of an area under its line (0.25, high contrast 0.4), AreaChart |
 
 **The output format** has the W3C DTCG structure (`$type`, `$value`). Dimensions are in the form `{ value, unit: "px" }`, durations `{ value, unit: "ms" }` and colors as hex. When a token comes from an alias, it carries it in `$extensions["dev.morphical"].alias`. The Figma generator uses it for aliased variables (semantic token → palette). Opacity (`opacity.*`) is written to Figma in percent (0.4 → 40), because that is how Figma reads a variable bound to layer opacity.
 
@@ -178,10 +184,6 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 - Status in a chart (over the limit, an error) uses the intents (`color.intent.danger.*` …), not the data palette.
 
 ## Open questions
-
-- **Distinguishing the categorical series.** The engine checks each series against the page, not the distance between
-  series (ΔE, or a simulation of color vision deficiencies). Eight hues at one lightness are distinct for typical vision;
-  a check between neighbors is open.
 
 - ~~Exact anchor color in the palette~~ → `anchorStep` (see above).
 - **Very light brand colors** (yellow, light green): the recipe currently assumes that steps 600/400 carry white or dark text. Light anchors may need a recipe variant (e.g. solid on a different step).

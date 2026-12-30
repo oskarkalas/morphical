@@ -5,7 +5,7 @@
 //                                [--specs core/components] [--out build/tokens]
 //
 // Output: <out>/<brand>/<mode>.json (W3C DTCG structure: $type/$value, aliases in $extensions)
-// Checks: contrast (recipes.checks), token references from component specs.
+// Checks: contrast and the separation of neighboring series colors (recipes.checks), token references from component specs.
 // Exit code 1 on a seed error, unresolved alias, contrast failure or missing token.
 
 import fs from 'node:fs';
@@ -284,6 +284,35 @@ function checkContrast(mode, r) {
   }
   return results;
 }
+// Machado, Oliveira and Fernandes (2009), severity 1.0, applied to linear sRGB.
+const DEFICIENCY = {
+  protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+};
+function oklabOf(hex, kind) {
+  const c = parseHex(hex);
+  let v = [toLin(c.r), toLin(c.g), toLin(c.b)];
+  if (kind) v = DEFICIENCY[kind].map((row) => Math.min(1, Math.max(0, row[0] * v[0] + row[1] * v[1] + row[2] * v[2])));
+  const [r, g, b] = v;
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+/** Neighboring colors of a sequence that are too close, for typical vision or with a simulated color vision deficiency. */
+function checkSeparation(mode, r) {
+  for (const c of recipes.checks?.separation ?? []) {
+    const items = expandEach(c.each).map((b) => ({ ref: bind(c.tokens, b), hex: r.evalNode(bind(c.tokens, b)) }));
+    for (let i = 1; i < items.length; i++) {
+      for (const kind of [null, ...Object.keys(DEFICIENCY)]) {
+        const [a, b] = [oklabOf(items[i - 1].hex, kind), oklabOf(items[i].hex, kind)];
+        const distance = 100 * Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        const min = kind ? c.deficient : c.typical;
+        if (distance < min) warnings.push(`[${mode}] ${items[i - 1].ref} and ${items[i].ref} are close${kind ? ` with ${kind}` : ''}: ${distance.toFixed(1)} < ${min}`);
+      }
+    }
+  }
+}
 function collectSpecRefs() {
   // References {…} from component specs; $prop expands over all values of the enum prop.
   if (!fs.existsSync(SPECS)) return [];
@@ -337,6 +366,8 @@ for (const mode of seed.modes) {
   const contrastResults = (() => { try { return checkContrast(mode, r); } catch (e) { errors.push(`[${mode}] contrast: ${e.message}`); return []; } })();
   const failed = contrastResults.filter((x) => !x.ok);
   failed.forEach((x) => errors.push(`[${mode}] contrast ${x.ratio.toFixed(2)} < ${x.min}: ${x.fg} on ${x.bg}`));
+
+  try { checkSeparation(mode, r); } catch (e) { errors.push(`[${mode}] separation: ${e.message}`); }
 
   const missing = specRefs.filter((x) => { try { r.evalNode(`{${x.path}}`); return false; } catch { return true; } });
   missing.forEach((x) => errors.push(`[${mode}] ${x.file}: token ${x.path} (from ${x.ref}) does not exist`));

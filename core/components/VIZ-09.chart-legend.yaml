@@ -1,0 +1,319 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: VIZ-09
+name: ChartLegend
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: The list of the series of a chart with their markers, where a press hides or shows a series.
+description: >
+  Says which color and shape belongs to which series. ChartContainer (VIZ-01) places it above the plot when a chart has
+  two or more series; it can also stand alone next to several charts that share their series. With interactive each
+  entry is a toggle button that hides or shows its series. A pie shows its slices in a legend that is not interactive,
+  because hiding a slice would change the share of all the others.
+rationale: >
+  The legend is what keeps a chart readable without telling colors apart, so its markers repeat the shape in the plot
+  and its order the order of the data.
+
+dependsOn:
+  - TYP-01   # Text
+  - PRI-12   # Pressable
+  - BHV-02   # ControllableState – hiddenKeys
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-18   # Data-viz palette
+
+anatomy:
+  root:
+    role: container
+    description: The list of entries, wrapping to more lines.
+  item:
+    role: container
+    repeat: true
+    description: One series.
+  toggle:
+    parent: item
+    role: control
+    composes: PRI-12
+    repeat: true
+    presentWhen: { interactive: true }
+    description: The button around the marker and the name. Without interactive the marker and the name sit in the item.
+  marker:
+    parent: item
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: The color and shape of the series, inside the toggle when there is one. An outline only while the series is hidden.
+  name:
+    parent: item
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: Name of the series, inside the toggle when there is one.
+
+  value:
+    parent: item
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The value of the entry after its name, when it has one (the share of a slice).
+
+props:
+  items:
+    type: node
+    required: true
+    description: >
+      The entries (ChartLegendItem) in the order of the data, key, name, optionally value (a formatted text)
+      and slot, the position in the palette when it differs from the position in the list.
+  label:
+    type: string
+    default: null
+    description: Accessible name of the list. Without it the localized "Legend".
+  marker:
+    type: enum
+    values: [square, point]
+    default: square
+    description: square for filled marks (bars, areas, slices), point for lines, the shape of the points of the series.
+  interactive:
+    type: boolean
+    default: false
+    description: Entries hide and show their series.
+  hiddenKeys:
+    type: list
+    items: string
+    description: Keys of the hidden series (controlled).
+    controllable: { defaultProp: defaultHiddenKeys, changeEvent: onHiddenKeysChange }
+  defaultHiddenKeys:
+    type: list
+    items: string
+    default: []
+
+events:
+  onHiddenKeysChange:
+    payload: { hiddenKeys: value }
+    change: fixed
+    description: The new list of hidden series, in the order of the items.
+
+variants:
+  axes: [marker, interactive]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  hidden:
+    from: BHV-02
+    priority: 20
+    change: fixed
+    description: The series is in hiddenKeys.
+
+behaviors:
+  - id: BHV-02
+    description: hiddenKeys / defaultHiddenKeys / onHiddenKeysChange.
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: center
+      wrap: wrap
+      gap: "{space.inline.md}"
+    item:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+    toggle:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      paddingX: "{space.1}"
+      radius: "{radius.sm}"
+      minHeight: "{size.target.min}"
+    marker:
+      background: "{color.dataViz.categorical.1}"
+      borderColor: "{color.dataViz.categorical.1}"
+      borderWidth: "{border.width.thick}"
+      width: "{size.chart.marker}"
+      height: "{size.chart.marker}"
+    name:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.default}"
+    value:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+  states:
+    hover:
+      toggle:
+        background: "{color.bg.muted}"
+    focusVisible:
+      toggle:
+        focusRing: "{focus.ring.default}"
+    hidden:
+      marker:
+        background: none
+      name:
+        foreground: "{color.fg.muted}"
+
+a11y:
+  role: list
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab, Shift+Tab]
+      action: Moves between the entries when they are interactive.
+    - keys: [Enter, Space]
+      action: Hides or shows the series.
+  attributes:
+    - name: pressed
+      value: true
+      when: { interactive: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A list of listItems. An interactive entry is a button named by the series, pressed while the series is shown. The
+    last shown series stays pressed on a press. The name stays readable (muted, never struck through or faded) while
+    hidden.
+
+fixture:
+  description: Three entries, Visits (key visits), Orders (key orders) and Returns (key returns).
+  parts:
+    items: The three entries described above.
+    entryVisits: The list item Visits.
+    toggleVisits: The button of Visits.
+    toggleOrders: The button of Orders.
+    markerVisits: The marker of Visits.
+    markerOrders: The marker of Orders.
+
+invariants:
+  - id: list
+    rule: The legend is a named list with one item per series in the order of the data; the markers are hidden from assistive technologies.
+  - id: static-by-default
+    rule: Without interactive there are no buttons and no focus stops.
+  - id: toggle
+    rule: A press hides a shown series and shows a hidden one, reported once with the whole new list; a shown series is pressed.
+  - id: one-stays
+    rule: The last shown series cannot be hidden.
+    rationale: An empty chart looks like missing data.
+  - id: color-by-position
+    rule: The color comes from the position in the data (slot), so hiding a series never recolors the others; from the ninth on it is the color of the rest.
+    verifiedBy: review
+  - id: shape-too
+    rule: Point markers differ in shape as well as color (circle, square, triangle, diamond, then again), the same as in the plot.
+    verifiedBy: review
+  - id: controlled-respected
+    rule: Controlled hiddenKeys change only from outside.
+
+mustNot:
+  - Write the names in the colors of the series.
+  - Recolor or reorder the series when one is hidden.
+  - Remove a hidden series from the legend.
+  - Say the difference between shown and hidden by color alone.
+
+platforms:
+  react:
+    element: ul
+    notes: Buttons with aria-pressed; the color as an inline custom property that points to the token of the slot.
+  angular:
+    notes: The same markup with items as projected definitions.
+  react-native:
+    notes: The buttons carry the pressed state as checked; markers are small react-native-svg shapes.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Wrapping layout of Toggle(.button) with a Shape marker" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "FlowRow with toggleable rows" }
+  figma:
+    componentSetName: ChartLegend
+    stateAxis: [hidden]
+    unsupportedProps: [items, label, hiddenKeys, defaultHiddenKeys]
+    notes: Three sample entries; the state hidden applies to the second one.
+
+conformance:
+  - id: static
+    title: The legend is a named list without buttons.
+    covers: [list, static-by-default]
+    given: { items: items }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: list }
+      - { expect: accessibleName, value: Legend }
+      - { expect: role, target: entryVisits, value: listItem }
+      - { expect: attribute, target: markerVisits, name: hidden, value: true }
+      - { expect: present, target: toggleVisits, value: false }
+
+  - id: toggle
+    title: A press hides the series, another one shows it again.
+    covers: [toggle, list]
+    given: { items: items, interactive: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, target: toggleOrders, value: button }
+      - { expect: accessibleName, target: toggleOrders, value: Orders }
+      - { expect: attribute, target: toggleOrders, name: pressed, value: true }
+      - { do: press, target: toggleOrders }
+      - { expect: event, name: onHiddenKeysChange, times: 1, with: { hiddenKeys: [orders] } }
+      - { expect: attribute, target: toggleOrders, name: pressed, value: false }
+      - { do: press, target: toggleOrders }
+      - { expect: event, name: onHiddenKeysChange, times: 2, with: { hiddenKeys: [] } }
+
+  - id: order-of-items
+    title: The reported list keeps the order of the items.
+    covers: [toggle]
+    given: { items: items, interactive: true, defaultHiddenKeys: [orders] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: toggleVisits }
+      - { expect: event, name: onHiddenKeysChange, times: 1, with: { hiddenKeys: [visits, orders] } }
+
+  - id: last-one
+    title: The last shown series cannot be hidden.
+    covers: [one-stays]
+    given: { items: items, interactive: true, defaultHiddenKeys: [orders, returns] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: toggleVisits }
+      - { expect: event, name: onHiddenKeysChange, times: 0 }
+      - { expect: attribute, target: toggleVisits, name: pressed, value: true }
+
+  - id: keyboard
+    title: The keyboard reaches an entry and toggles it.
+    covers: [toggle]
+    given: { items: items, interactive: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: toggleVisits }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onHiddenKeysChange, times: 1, with: { hiddenKeys: [visits] } }
+
+  - id: controlled
+    title: Controlled hiddenKeys change only from outside.
+    covers: [controlled-respected]
+    given: { items: items, interactive: true, hiddenKeys: [] }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: toggleOrders }
+      - { expect: attribute, target: toggleOrders, name: pressed, value: true }
+      - { do: setProps, props: { hiddenKeys: [orders] } }
+      - { expect: attribute, target: toggleOrders, name: pressed, value: false }
+
+  - id: tokens
+    title: The marker and the name come from tokens (applies to Figma too).
+    given: { items: items }
+    steps:
+      - { do: render }
+      - { expect: style, target: markerVisits, property: background, value: "{color.dataViz.categorical.1}" }
+      - { expect: style, property: gap, value: "{space.inline.md}" }

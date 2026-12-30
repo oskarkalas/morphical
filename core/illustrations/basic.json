@@ -1,0 +1,63 @@
+{
+  "comment": "Basic illustration set (MED-08), drawn for Morphical. Elements are [tag, attributes]; fill and stroke are names of color.illustration.* tokens, never colors. The drawing is square with the side of viewBox.",
+  "viewBox": 160,
+  "strokeWidth": 3,
+  "illustrations": {
+    "empty": [
+      ["circle", { "cx": 80, "cy": 76, "r": 60, "fill": "secondary" }],
+      ["ellipse", { "cx": 80, "cy": 136, "rx": 50, "ry": 5, "fill": "neutral" }],
+      ["path", { "d": "M38 74 L56 48 H104 L122 74 V124 A8 8 0 0 1 114 132 H46 A8 8 0 0 1 38 124 Z", "fill": "surface", "stroke": "outline" }],
+      ["path", { "d": "M38 74 H62 A6 6 0 0 1 68 80 A12 12 0 0 0 92 80 A6 6 0 0 1 98 74 H122 V124 A8 8 0 0 1 114 132 H46 A8 8 0 0 1 38 124 Z", "fill": "primary", "stroke": "outline" }],
+      ["circle", { "cx": 80, "cy": 26, "r": 5, "fill": "accent" }],
+      ["path", { "d": "M58 34 V24 M102 34 V24", "stroke": "outline" }]
+    ],
+    "noResults": [
+      ["circle", { "cx": 80, "cy": 76, "r": 60, "fill": "secondary" }],
+      ["ellipse", { "cx": 80, "cy": 140, "rx": 50, "ry": 5, "fill": "neutral" }],
+      ["rect", { "x": 38, "y": 32, "width": 62, "height": 84, "rx": 8, "fill": "surface", "stroke": "outline" }],
+      ["path", { "d": "M52 52 H86 M52 66 H74 M52 80 H66", "stroke": "neutral" }],
+      ["path", { "d": "M112 108 L130 126", "stroke": "outline", "strokeWidth": 11 }],
+      ["path", { "d": "M113 109 L129 125", "stroke": "accent", "strokeWidth": 5 }],
+      ["circle", { "cx": 96, "cy": 90, "r": 24, "fill": "surface", "stroke": "outline" }],
+      ["circle", { "cx": 96, "cy": 90, "r": 17, "fill": "primary" }],
+      ["path", { "d": "M90 84 L102 96 M102 84 L90 96", "stroke": "surface" }]
+    ],
+    "error": [
+      ["circle", { "cx": 80, "cy": 76, "r": 60, "fill": "secondary" }],
+      ["ellipse", { "cx": 80, "cy": 136, "rx": 54, "ry": 5, "fill": "neutral" }],
+      ["path", { "d": "M72 40 a9 9 0 0 1 16 0 L128 116 a9 9 0 0 1 -8 14 H40 a9 9 0 0 1 -8 -14 Z", "fill": "accent", "stroke": "outline" }],
+      ["path", { "d": "M80 66 V92", "stroke": "outline", "strokeWidth": 7 }],
+      ["circle", { "cx": 80, "cy": 108, "r": 4.5, "fill": "outline" }],
+      ["path", { "d": "M26 44 L36 52 M134 44 L124 52 M80 12 V22", "stroke": "primary" }]
+    ],
+    "offline": [
+      ["circle", { "cx": 80, "cy": 76, "r": 60, "fill": "secondary" }],
+      ["path", { "d": "M52 104 a22 22 0 0 1 -2 -44 a32 32 0 0 1 61 -6 a25 25 0 0 1 -1 50 Z", "fill": "surface", "stroke": "outline" }],
+      ["path", { "d": "M58 134 H72", "stroke": "outline" }],
+      ["path", { "d": "M88 134 H102", "stroke": "outline" }],
+      ["path", { "d": "M36 134 H46 M114 134 H124", "stroke": "neutral" }],
+      ["path", { "d": "M80 104 V118", "stroke": "outline" }],
+      ["circle", { "cx": 80, "cy": 126, "r": 7, "fill": "primary", "stroke": "outline" }],
+      ["path", { "d": "M70 70 L90 90 M90 70 L70 90", "stroke": "accent", "strokeWidth": 7 }]
+    ],
+    "success": [
+      ["circle", { "cx": 80, "cy": 76, "r": 60, "fill": "secondary" }],
+      ["ellipse", { "cx": 80, "cy": 140, "rx": 44, "ry": 5, "fill": "neutral" }],
+      ["path", { "d": "M62 100 L52 134 L66 128 L76 138 L82 106 Z", "fill": "accent", "stroke": "outline" }],
+      ["path", { "d": "M98 100 L108 134 L94 128 L84 138 L78 106 Z", "fill": "accent", "stroke": "outline" }],
+      ["circle", { "cx": 80, "cy": 72, "r": 38, "fill": "primary", "stroke": "outline" }],
+      ["circle", { "cx": 80, "cy": 72, "r": 28, "fill": "surface" }],
+      ["path", { "d": "M67 73 L76 82 L94 63", "stroke": "outline", "strokeWidth": 6 }]
+    ],
+    "welcome": [
+      ["circle", { "cx": 80, "cy": 76, "r": 60, "fill": "secondary" }],
+      ["ellipse", { "cx": 80, "cy": 136, "rx": 56, "ry": 5, "fill": "neutral" }],
+      ["circle", { "cx": 112, "cy": 40, "r": 11, "fill": "accent" }],
+      ["rect", { "x": 46, "y": 40, "width": 56, "height": 94, "rx": 5, "fill": "outline" }],
+      ["path", { "d": "M50 45 L86 54 V133 L50 133 Z", "fill": "primary", "stroke": "outline" }],
+      ["circle", { "cx": 78, "cy": 94, "r": 3.5, "fill": "surface" }],
+      ["path", { "d": "M116 134 V112 M116 120 C104 120 102 110 102 104 C112 104 116 110 116 120 M116 114 C116 104 122 98 131 98 C131 108 126 114 116 114", "fill": "surface", "stroke": "outline" }],
+      ["path", { "d": "M108 122 H124 L121 134 H111 Z", "fill": "accent", "stroke": "outline" }]
+    ]
+  }
+}

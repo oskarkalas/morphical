@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-08
+name: Illustration
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A picture from the illustration set by name, in the brand's colors and one of four sizes, decorative by default.
+description: >
+  For empty states, errors, onboarding and results, usually in the media slot of an EmptyState (FBK-11), an ErrorState
+  (FBK-12) or a ResultPage (FBK-17). Morphical has a small basic set (empty, noResults, error, offline, success,
+  welcome) drawn only with the illustration colors, so it follows the brand and the mode. A project puts its own drawings,
+  also under new names, in their place through an adapter. Photos and pictures by address are Image (PRI-16), a symbol in
+  a control is Icon (PRI-15).
+rationale: >
+  Illustrations are where products borrow pictures in foreign colors. A name instead of a file keeps them one family and
+  lets the whole set be exchanged at once.
+
+dependsOn:
+  - FND-01   # Color
+  - FND-04   # Sizing – size.illustration.*
+  - FND-17   # Illustration & imagery
+
+anatomy:
+  root:
+    role: container
+    description: The square box of the picture. Carries the role and the name when there is one.
+  artwork:
+    role: slot
+    a11yHidden: true
+    description: The drawing from the illustrationArtwork adapter, or the one from the basic set.
+
+props:
+  name:
+    type: string
+    required: true
+    description: Name in the set, one of the basic names or one the project adds.
+  alt:
+    type: string
+    default: ""
+    description: >
+      What the picture says that the text next to it does not. Empty (the default) hides the picture from assistive
+      technologies.
+  size:
+    type: enum
+    values: [sm, md, lg, xl]
+    default: md
+    description: Side of the box (size.illustration.<size>). On a narrower space the box shrinks with it.
+
+variants:
+  axes: [size]
+
+visual:
+  base:
+    root:
+      width: "{size.illustration.$size}"
+      height: "{size.illustration.$size}"
+      maxWidth: fill
+    artwork:
+      width: fill
+      height: fill
+
+adapters:
+  illustrationArtwork:
+    description: The project's own drawing for a name. Returning nothing leaves the name to the basic set.
+    params:
+      name: { type: string, required: true }
+      size: { type: enum, values: [sm, md, lg, xl] }
+    returns: node
+    fallback: The drawing of that name in the basic set; for an unknown name nothing is rendered, not even the empty box.
+
+a11y:
+  role: image
+  accessibleName:
+    required: false
+    sources: [alt]
+  focus:
+    focusable: false
+  attributes:
+    - name: hidden
+      value: true
+      when: { alt: "" }
+  notes: The title and the text next to it carry the message, the picture is usually decoration.
+
+fixture:
+  description: >
+    The test implementation of illustrationArtwork draws a plain shape marked ownArtwork for the name "rocket" and returns
+    nothing for other names.
+  parts:
+    ownArtwork: The drawing the adapter returns.
+
+invariants:
+  - id: decorative-by-default
+    rule: Without alt the picture is hidden from assistive technologies; with alt it is one image named by it.
+  - id: own-artwork-first
+    rule: The project's drawing wins; without one the basic set is used.
+  - id: unknown-name
+    rule: A name nobody knows renders nothing and never throws; development builds log a warning.
+  - id: brand-colors
+    rule: The basic set uses only color.illustration.* and follows the brand and the mode.
+    verifiedBy: review
+  - id: square-size
+    rule: The box is a square with the side from size.illustration.<size>, never wider than its parent.
+  - id: static
+    rule: The picture is not a focus stop, cannot be pressed and does not move.
+
+mustNot:
+  - Put text into a drawing; it cannot be translated or read out.
+  - Use colors outside color.illustration.*, or an outside picture by address.
+  - Give a decorative picture an alternative text that repeats the title.
+  - Animate the drawing (that is Animation, MED-09).
+
+platforms:
+  react:
+    element: svg
+    notes: Inline SVG from core/illustrations/basic.json with the token variables as fills, as Icon does with its set.
+  angular:
+    notes: The same data rendered as SVG elements, no innerHTML.
+  react-native:
+    notes: react-native-svg with the resolved token values.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Canvas or Shapes from the set data with token colors" }
+  compose:
+    implementation:
+      - { library: Compose, api: "ImageVector built from the set data with token colors" }
+  figma:
+    componentSetName: Illustration
+    unsupportedProps: [name, alt]
+    notes: The drawing "empty" in every size; the whole basic set on a sheet next to it.
+
+conformance:
+  - id: decorative
+    title: Without alt the picture is hidden.
+    covers: [decorative-by-default]
+    given: { name: empty }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: present, target: artwork, value: true }
+      - { expect: attribute, name: hidden, value: true }
+
+  - id: named
+    title: With alt it is a named image.
+    covers: [decorative-by-default]
+    given: { name: offline, alt: The device is offline }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: role, value: image }
+      - { expect: accessibleName, value: The device is offline }
+
+  - id: own-artwork
+    title: The project's drawing is used for the name it knows.
+    covers: [own-artwork-first]
+    given: { name: rocket, alt: A rocket }
+    adapters: [illustrationArtwork]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: ownArtwork, value: true }
+
+  - id: basic-behind-own
+    title: For other names the basic set stays.
+    covers: [own-artwork-first]
+    given: { name: success, alt: Done }
+    adapters: [illustrationArtwork]
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: ownArtwork, value: false }
+      - { expect: present, target: artwork, value: true }
+
+  - id: unknown
+    title: An unknown name renders nothing.
+    covers: [unknown-name]
+    given: { name: nobodyKnowsThis }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: false }
+
+  - id: static
+    title: The picture is not a focus stop.
+    covers: [static]
+    given: { name: welcome, alt: Welcome }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, value: false }
+
+  - id: size
+    title: The side of the box comes from the token (applies to Figma too).
+    covers: [square-size]
+    given: { name: empty, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: width, value: "{size.illustration.lg}" }
+      - { expect: style, property: height, value: "{size.illustration.lg}" }

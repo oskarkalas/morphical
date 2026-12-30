@@ -1,0 +1,435 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-03
+name: Carousel
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: Slides shown one at a time with previous and next, indicators, a swipe and an optional autoplay that plays through once.
+description: >
+  For a few equal pieces of content where seeing the first is enough (pictures of a product, tips). Everything important belongs
+  on the page itself, because most people never go past the first slide. Slides are any content; pictures in full size
+  are Lightbox (OVL-11), a set to look through ImageGallery (MED-04). Autoplay is off by default; when on, it always has a
+  pause button, stops for good at the first action of the person and at the last slide. Several slides side by side,
+  vertical movement and endless looping are not in 0.1.
+rationale: >
+  A carousel takes control of what is on screen, so it owes people visible controls, a position and a way to stop it. Playing
+  through once shows that there is more without moving for ever.
+
+dependsOn:
+  - ACT-02   # IconButton – previous, next, pause
+  - PRI-12   # Pressable – indicators
+  - TYP-01   # Text – counter
+  - BHV-02   # ControllableState – index
+  - BHV-12   # LiveAnnouncer
+  - BHV-24   # Gestures – swipe
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.carousel.*
+  - FND-05   # Radius
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    description: The carousel with the slides above the controls.
+  viewport:
+    role: container
+    description: The window onto the slides, as wide as the carousel.
+  slide:
+    parent: viewport
+    role: container
+    repeat: true
+    description: One slide. Only the current one can be seen, reached and read.
+  controls:
+    role: container
+    presentWhen: { $state: several }
+    description: The row under the slides, never over them.
+  playPause:
+    parent: controls
+    role: control
+    composes: ACT-02
+    presentWhen: { autoplay: true }
+    description: Pauses and resumes the autoplay. The first control.
+    change: fixed
+    rationale: WCAG 2.2.2, moving content needs a way to stop it.
+  previous:
+    parent: controls
+    role: control
+    composes: ACT-02
+    description: IconButton with chevronLeft, disabled at the first slide.
+  indicators:
+    parent: controls
+    role: container
+    presentWhen: { $state: few }
+    description: One indicator per slide.
+  indicator:
+    parent: indicators
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: Shows its slide. The dot is small, the target around it is not.
+  counter:
+    parent: controls
+    role: text
+    composes: TYP-01
+    a11yHidden: true
+    presentWhen: { $state: many }
+    description: The position ("3 / 12") in place of the indicators.
+  next:
+    parent: controls
+    role: control
+    composes: ACT-02
+    description: IconButton with chevronRight, disabled at the last slide.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The slides (CarouselSlide) with any content and optionally a label, the name of the slide.
+  label:
+    type: string
+    required: true
+    description: Accessible name of the carousel ("Featured products").
+  index:
+    type: integer
+    description: Current slide (controlled), from 0.
+    controllable: { defaultProp: defaultIndex, changeEvent: onIndexChange }
+  defaultIndex:
+    type: integer
+    default: 0
+  autoplay:
+    type: boolean
+    default: false
+    description: Moves on by itself until the last slide.
+  dwell:
+    type: enum
+    values: [short, normal, long]
+    default: normal
+    description: How long a slide stays with autoplay (motion.dwell.<dwell>).
+
+events:
+  onIndexChange:
+    payload: { index: integer }
+    change: fixed
+    description: Another slide is shown, by the person or by autoplay.
+
+states:
+  several:
+    from: MED-03
+    priority: 1
+    description: There is more than one slide.
+  few:
+    from: MED-03
+    priority: 2
+    description: There are two to eight slides.
+  many:
+    from: MED-03
+    priority: 3
+    description: There are more than eight slides.
+  playing:
+    from: MED-03
+    priority: 4
+    description: The autoplay is running (also while it waits for the pointer or the focus to leave).
+  current:
+    from: MED-03
+    priority: 10
+    description: The indicator of the current slide.
+  focusVisible:
+    from: PRI-12
+    priority: 15
+
+behaviors:
+  - id: BHV-02
+    description: index / defaultIndex / onIndexChange.
+  - id: BHV-12
+    description: Announces the slide the person moved to.
+  - id: BHV-24
+    config: { swipe: true, axis: horizontal }
+    description: A swipe shows the neighbouring slide, by the text direction.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+    viewport:
+      width: fill
+      radius: "{radius.lg}"
+    slide:
+      width: fill
+      transition: "{motion.transition.slow}"
+    controls:
+      direction: horizontal
+      align: center
+      justify: center
+      gap: "{space.inline.sm}"
+    indicators:
+      direction: horizontal
+      align: center
+    indicator:
+      width: "{size.carousel.dot}"
+      height: "{size.carousel.dot}"
+      radius: "{radius.full}"
+      background: "{color.border.strong}"
+    counter:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.muted}"
+  states:
+    current:
+      indicator:
+        background: "{color.intent.primary.solid.bg}"
+        width: "{size.carousel.current}"
+    focusVisible:
+      indicator:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: region
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab, Shift+Tab]
+      action: Through the controls in and the content of the current slide.
+    - keys: [Enter, Space]
+      action: Activates the focused control.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A region named by label. A slide is a group named by its label, or else by its position ("2 of 4"). The other
+    slides are out of the tree for assistive technologies and focus. The controls are named "Previous slide", "Next
+    slide", "Slide 2 of 4" (with current on the shown one), "Pause" and "Play" (localized). A slide the person moves to
+    is announced politely with its position and its label; slides changed by autoplay are not announced. Arrow keys are
+    left to the content and the page.
+
+fixture:
+  description: >
+    Three slides, "Tents" (with a button), "Boats" and "Bikes" with these labels, one slide alone, and nine slides. Moving
+    takes less than 1000 ms.
+  parts:
+    slides: The three slides described above.
+    oneSlide: The slide "Tents" alone.
+    nineSlides: Nine slides without labels.
+    slideTents: The first slide.
+    slideBoats: The second slide.
+    slideBikes: The third slide.
+    buttonTents: The button in the slide "Tents".
+    dotTents: The indicator of the first slide.
+    dotBikes: The indicator of the third slide.
+
+invariants:
+  - id: named-region
+    rule: The carousel is a region named by label, a slide is a group named by its label or its position.
+  - id: current-only
+    rule: Only the current slide is visible, focusable and in the tree of assistive technologies.
+  - id: controls
+    rule: Previous, next and the indicators change the slide and report the index once; the indicator of the shown slide is current.
+  - id: ends
+    rule: At the ends the button in that direction is disabled and nothing wraps around; when a focused button becomes disabled, focus moves to the other one.
+  - id: swipe
+    rule: A horizontal swipe shows the neighbouring slide; vertical scrolling of the page works over the carousel.
+  - id: announced-by-person
+    rule: A change made by the person is announced politely, one made by autoplay is not.
+  - id: autoplay-off
+    rule: Nothing moves by itself unless autoplay is set.
+  - id: autoplay-waits
+    rule: Autoplay waits while the pointer is over the carousel, focus is in it or the page is hidden.
+  - id: autoplay-ends
+    rule: Autoplay stops for good at the last slide, at the pause button and at any change made by the person; only the play button starts it again, from the last slide at the first one.
+  - id: reduced-motion
+    rule: With reduced motion autoplay does not start by itself and slides change without moving.
+    verifiedBy: review
+  - id: one-slide
+    rule: One slide has no controls and no autoplay.
+  - id: many-slides
+    rule: More than eight slides show a counter in place of the indicators.
+  - id: controlled-respected
+    rule: A controlled index changes only from outside, autoplay too only reports.
+
+mustNot:
+  - Start autoplay without a visible pause button, or resume it after the person took over.
+  - Put controls over the content of the slides.
+  - Make the swipe the only way to another slide.
+  - Put the only copy of important information or the main action on a later slide.
+  - Change the height of the page while slides change; the tallest slide decides.
+
+platforms:
+  react:
+    notes: >
+      The slides in one row moved with transform; the others carry inert. A timer from motion.dwell, stopped with
+      visibilitychange. All slides stay mounted, so the height does not jump.
+  angular:
+    notes: The same; slides as templates in the order of content children.
+  react-native:
+    notes: >
+      A paging horizontal ScrollView gives the swipe; the other slides are hidden from accessibility. The root carries increment
+      and decrement as accessibility actions.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TabView(selection:).tabViewStyle(.page(indexDisplayMode: .never)) with own controls" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "HorizontalPager with rememberPagerState" }
+  figma:
+    componentSetName: Carousel
+    booleanProps: [autoplay]
+    unsupportedProps: [children, label, index, defaultIndex, dwell]
+    notes: One placeholder slide with the controls, the second indicator is current.
+
+conformance:
+  - id: semantics
+    title: The carousel is a named region and only the current slide is available.
+    covers: [named-region, current-only]
+    given: { children: slides, label: Featured }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Featured }
+      - { expect: role, target: slideTents, value: group }
+      - { expect: accessibleName, target: slideTents, value: Tents }
+      - { expect: visible, target: slideTents, value: true }
+      - { expect: visible, target: slideBoats, value: false }
+      - { expect: attribute, target: slideBoats, name: hidden, value: true }
+
+  - id: buttons
+    title: Next shows and announces the next slide, at the end it is disabled.
+    covers: [controls, ends, announced-by-person]
+    given: { children: slides, label: Featured, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: next, value: Next slide }
+      - { do: press, target: next }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 2 } }
+      - { expect: announced, text: "3 of 3, Bikes", politeness: polite }
+      - { expect: attribute, target: next, name: disabled, value: true }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: slideBikes, value: true }
+
+  - id: focus-at-end
+    title: When the focused button becomes disabled, focus moves to the other one.
+    covers: [ends]
+    given: { children: slides, label: Featured, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: focus, target: next }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: previous }
+
+  - id: indicators
+    title: An indicator shows its slide and is current.
+    covers: [controls]
+    given: { children: slides, label: Featured }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: dotBikes, value: Slide 3 of 3 }
+      - { expect: attribute, target: dotTents, name: current, value: true }
+      - { do: press, target: dotBikes }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 2 } }
+      - { expect: attribute, target: dotBikes, name: current, value: true }
+
+  - id: swipe
+    title: A swipe toward the start shows the next slide.
+    covers: [swipe]
+    given: { children: slides, label: Featured }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: drag, target: slideTents, toward: start, pointer: touch }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 1 } }
+
+  - id: still
+    title: Without autoplay nothing moves and there is no pause button.
+    covers: [autoplay-off]
+    given: { children: slides, label: Featured, dwell: short }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: playPause, value: false }
+      - { do: wait, ms: 5000 }
+      - { expect: event, name: onIndexChange, times: 0 }
+
+  - id: autoplay
+    title: Autoplay moves on, plays through once and ends.
+    covers: [autoplay-ends]
+    given: { children: slides, label: Featured, autoplay: true, dwell: short, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: playPause, value: Pause }
+      - { do: wait, ms: 5000 }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 2 } }
+      - { expect: accessibleName, target: playPause, value: Play }
+      - { do: wait, ms: 5000 }
+      - { expect: event, name: onIndexChange, times: 1 }
+
+  - id: autoplay-hover
+    title: Autoplay waits under the pointer.
+    covers: [autoplay-waits]
+    given: { children: slides, label: Featured, autoplay: true, dwell: short }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: hover, target: slideTents }
+      - { do: wait, ms: 5000 }
+      - { expect: event, name: onIndexChange, times: 0 }
+      - { expect: accessibleName, target: playPause, value: Pause }
+
+  - id: person-takes-over
+    title: A change by the person ends the autoplay.
+    covers: [autoplay-ends]
+    given: { children: slides, label: Featured, autoplay: true, dwell: short }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 1 } }
+      - { expect: accessibleName, target: playPause, value: Play }
+
+  - id: one
+    title: One slide has no controls.
+    covers: [one-slide]
+    given: { children: oneSlide, label: Featured, autoplay: true }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: visible, target: slideTents, value: true }
+      - { expect: present, target: controls, value: false }
+
+  - id: many
+    title: Nine slides have a counter in place of the indicators.
+    covers: [many-slides]
+    given: { children: nineSlides, label: Featured }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { expect: present, target: counter, value: true }
+      - { expect: present, target: indicators, value: false }
+
+  - id: controlled
+    title: A controlled index changes only from outside.
+    covers: [controlled-respected]
+    given: { children: slides, label: Featured, index: 0 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 1 } }
+      - { expect: visible, target: slideTents, value: true }
+      - { expect: visible, target: slideBoats, value: false }
+
+  - id: tokens
+    title: The indicators and the gap come from tokens (applies to Figma too).
+    given: { children: slides, label: Featured }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.stack.sm}" }
+      - { expect: style, target: dotBikes, property: background, value: "{color.border.strong}" }

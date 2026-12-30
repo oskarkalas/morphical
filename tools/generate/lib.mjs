@@ -311,8 +311,52 @@ export function adaptersTs(spec, nodeType, filesType = 'readonly File[]') {
   return s + `}\n`;
 }
 
-/** Shared data as a module next to a component's contract: the calling codes of PhoneInput (FRM-14). */
+const ILLUSTRATION_COLORS = ['primary', 'secondary', 'accent', 'neutral', 'surface', 'outline'];
+const ILLUSTRATION_TAGS = { path: ['d'], circle: ['cx', 'cy', 'r'], ellipse: ['cx', 'cy', 'rx', 'ry'], rect: ['x', 'y', 'width', 'height'] };
+/** The basic illustration set, checked: only known shapes and only names of color.illustration.*, never a color. */
+export function illustrations() {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/illustrations/basic.json'), 'utf8'));
+  for (const [name, elements] of Object.entries(data.illustrations)) {
+    for (const [tag, a] of elements) {
+      const need = ILLUSTRATION_TAGS[tag];
+      if (!need || need.some((k) => a[k] == null)) throw new Error(`core/illustrations/basic.json ${name}: ${tag} is not a complete known shape`);
+      for (const k of ['fill', 'stroke']) if (a[k] != null && !ILLUSTRATION_COLORS.includes(a[k])) throw new Error(`core/illustrations/basic.json ${name}: ${k} "${a[k]}" is not in color.illustration.*`);
+    }
+  }
+  return data;
+}
+function writeIllustrations(pkg) {
+  const { viewBox, strokeWidth, illustrations: set } = illustrations();
+  return writeFile(`${pkg}/src/generated/illustrations.ts`, `// ${GENERATED_HEADER('core/illustrations/basic.json')}
+
+/** Name of a token under color.illustration. */
+export type IllustrationColor = ${ILLUSTRATION_COLORS.map((c) => `'${c}'`).join(' | ')};
+export interface IllustrationPaint {
+  fill?: IllustrationColor;
+  stroke?: IllustrationColor;
+  /** Width of the stroke, ILLUSTRATION_STROKE without it. Caps and joins are round. */
+  strokeWidth?: number;
+}
+export type IllustrationElement =
+  | readonly ['path', IllustrationPaint & { d: string }]
+  | readonly ['circle', IllustrationPaint & { cx: number; cy: number; r: number }]
+  | readonly ['ellipse', IllustrationPaint & { cx: number; cy: number; rx: number; ry: number }]
+  | readonly ['rect', IllustrationPaint & { x: number; y: number; width: number; height: number; rx?: number }];
+
+/** Side of the square the drawings are in. */
+export const ILLUSTRATION_VIEW_BOX = ${viewBox};
+export const ILLUSTRATION_STROKE = ${strokeWidth};
+
+/** The basic set by name, elements from back to front. */
+export const ILLUSTRATIONS: Readonly<Record<string, readonly IllustrationElement[]>> = {
+${Object.entries(set).map(([k, els]) => `  ${k}: [\n${els.map((e) => `    ${JSON.stringify(e)},`).join('\n')}\n  ],`).join('\n')}
+};
+`);
+}
+
+/** Shared data as a module next to a component's contract: the calling codes of PhoneInput (FRM-14), the basic set of Illustration (MED-08). */
 export function writeDataModules(pkg, specName) {
+  if (specName === 'Illustration') return [writeIllustrations(pkg)];
   if (specName !== 'PhoneInput') return [];
   const { source, countries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/data/calling-codes.json'), 'utf8'));
   const rows = Object.entries(countries).map(([c, v]) => `  ${c}: { ${Object.entries(v).map(([k, x]) => `${k}: ${typeof x === 'string' ? `'${x}'` : x}`).join(', ')} },`);
