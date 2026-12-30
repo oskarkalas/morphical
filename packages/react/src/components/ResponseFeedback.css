@@ -1,16 +1,7 @@
-/* @morphical-generated AIX-07 ResponseFeedback 0.1.0 inputs:df6c34ecda019708 output:6af09fe4b675949b */
-/* A rating is a square of the control size with an icon of the icon size inside (the generated rule gives both sizes to the
-   button itself). Hover and press follow IconButton (ghost), and the chosen rating keeps its color under the pointer. All actions
-   have the muted color of the ratings, so the row reads as one. */
+/* @morphical-generated AIX-07 ResponseFeedback 0.1.0 inputs:e62d0f66d5accd1a output:708d1b92f99bb4b7 */
+/* Hover and press follow IconButton (ghost), and the chosen rating keeps its color under the pointer. All actions have the muted
+   color of the ratings, so the row reads as one. */
 @layer mf-variants {
-  .mf-ResponseFeedback[data-size="sm"] :is(.mf-ResponseFeedback__good, .mf-ResponseFeedback__bad) {
-    inline-size: var(--mf-size-control-sm-height);
-    block-size: var(--mf-size-control-sm-height);
-  }
-  .mf-ResponseFeedback[data-size="md"] :is(.mf-ResponseFeedback__good, .mf-ResponseFeedback__bad) {
-    inline-size: var(--mf-size-control-md-height);
-    block-size: var(--mf-size-control-md-height);
-  }
   .mf-ResponseFeedback :is(.mf-ResponseFeedback__copy, .mf-ResponseFeedback__regenerate) {
     color: var(--mf-color-fg-muted);
   }

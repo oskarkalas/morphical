@@ -11,6 +11,19 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-30
+
+Forty-three new components, 196 in total on React, Angular and React Native: navigation (NavigationRail, Wizard, NavigationMenu,
+TableOfContents, ScrollSpy, CommandPalette, LinkList, Footer), text and data (Prose, Markdown, CodeBlock, AvatarGroup, Stat, Feed,
+Timeline, TreeView, UserCard, DataGrid, FilterBar, MasterDetail), charts and media (LineChart, AreaChart, BarChart, PieChart with their
+frame, legend and tooltip, Carousel, ImageGallery, Illustration), AI interfaces (PromptInput, StreamingMessage, SuggestionChips,
+ResponseFeedback) and the first screen patterns (Login, SignUp, ResetPassword, SettingsPage, DataTablePage, DetailPage, RecordForm,
+ErrorPage, DestructiveConfirmation).
+
+**What projects need to do:** the series colors `color.dataViz.categorical.*` look different once the tokens are derived again. ItemList
+0.2 has the new prop `currentKey`; its code only needs to change when you use it. Markdown needs three small parser packages
+(see Added). Nothing changes until you run `npx morphical upgrade` and accept its proposals.
+
 ### Added
 
 - Thirteen items for AI interfaces and screen patterns (E11) on React, Angular, React Native and Figma (library groups 39 to 42),
@@ -1359,7 +1372,8 @@ private history before it.
 - `TODO.md`: BHV-04, BHV-10 and PRI-12 in state ◐. The BHV-04 item renamed to "Positioning / Floating" to match the name in the spec (`78dd653`).
 - `docs/component-spec.md`: fixed a sentence about schemas (behaviors now have their own schema). The hardcoded MVP layer order replaced with a reference to `npm run validate` (`78dd653`).
 
-[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/oskarkalas/morphical/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/oskarkalas/morphical/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/oskarkalas/morphical/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/oskarkalas/morphical/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/oskarkalas/morphical/compare/v0.4.1...v0.5.0

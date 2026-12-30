@@ -2,6 +2,7 @@
   "README.md": [
     "273718196dce347f",
     "3c130068bc97f858",
+    "5b2c97ea03da5316",
     "5e4686b60f1ec28c",
     "6dea3119d2c1bb96",
     "86b0648920fb4258",
@@ -11,6 +12,7 @@
     "c4b1563e16508063"
   ],
   "platforms/_capabilities.yaml": [
+    "1d33ed5d55ef09ea",
     "2f296740bcd0821a",
     "3d28419bafa8b615",
     "68e71dec3a8013f0",
@@ -25,6 +27,7 @@
   ],
   "platforms/compose.yaml": [
     "04b09bf5015ae2ab",
+    "077c40e746fe19d2",
     "0873f1ed26742263",
     "251903cc48923138",
     "3e106f034a76af5a",
@@ -34,6 +37,7 @@
     "b1aa89d4450ee2a4"
   ],
   "platforms/react-native.yaml": [
+    "0e9e3754c07d0be8",
     "20053868b9007610",
     "a881b25d4e251cb8",
     "c68449d812796c3c",
@@ -49,6 +53,7 @@
   ],
   "platforms/swiftui.yaml": [
     "20b01e9564c9c4ed",
+    "387debe320172034",
     "47a99472f403d4f3",
     "67b02a1a2959942f",
     "aec3c4af9f0ddd06",
@@ -63,7 +68,8 @@
     "1880e77280fb974f",
     "283c453bb570e440",
     "2efb532971b72fb3",
-    "9e2c48c6603a7ca8"
+    "9e2c48c6603a7ca8",
+    "b340eb16cdd8ef61"
   ],
   "schema/platform.schema.json": [
     "a8545c22f99b1b6b",
@@ -75,6 +81,7 @@
     "8e61a46ee6aa6616"
   ],
   "tokens/recipes.yaml": [
+    "0eac870a37279c48",
     "14f336eec01c0d81",
     "79c75389cf23f5aa",
     "8a1439d95c11c5a6",

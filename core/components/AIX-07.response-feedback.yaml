@@ -43,11 +43,11 @@ anatomy:
   good:
     role: control
     composes: PRI-12
-    description: Rating button with thumbsUp and a tooltip with its name.
+    description: Rating button with thumbsUp and a tooltip with its name, the icon as large as in an IconButton of the same size.
   bad:
     role: control
     composes: PRI-12
-    description: Rating button with thumbsDown and a tooltip with its name.
+    description: Rating button with thumbsDown and a tooltip with its name, the icon as large as in an IconButton of the same size.
   regenerate:
     role: control
     composes: ACT-02
@@ -158,14 +158,12 @@ visual:
       height: "{size.control.$size.height}"
       radius: "{radius.control.$size}"
       foreground: "{color.fg.muted}"
-      iconSize: "{size.icon.$size}"
       background: "{color.intent.neutral.ghost.bg}"
     bad:
       width: "{size.control.$size.height}"
       height: "{size.control.$size.height}"
       radius: "{radius.control.$size}"
       foreground: "{color.fg.muted}"
-      iconSize: "{size.icon.$size}"
       background: "{color.intent.neutral.ghost.bg}"
   states:
     good:

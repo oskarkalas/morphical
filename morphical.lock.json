@@ -2371,8 +2371,8 @@
     "packages/angular/src/components/ResponseFeedback.css": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "6af09fe4b675949b",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "708d1b92f99bb4b7",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -2380,8 +2380,8 @@
     "packages/angular/src/components/ResponseFeedback.ts": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "78e07a56f504020e",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "08914bea1174a7ad",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -4441,8 +4441,8 @@
     "packages/angular/src/fixtures/ResponseFeedback.fixture.ts": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "302d281d15d3f8b8",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "1678ddbda4c8936d",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -6610,8 +6610,8 @@
     "packages/figma/components/ResponseFeedback.js": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "c433c4dd3c1a01c1",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "b321efb30160d7cc",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -8455,8 +8455,8 @@
     "packages/react-native/src/components/ResponseFeedback.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "616689f8afc27580",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "fe08f42041e513d6",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -10093,8 +10093,8 @@
     "packages/react-native/src/fixtures/ResponseFeedback.fixture.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "8ecf2eef97a829cd",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "a6f223d3bcdf9c6f",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -13072,8 +13072,8 @@
     "packages/react/src/components/ResponseFeedback.css": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "6af09fe4b675949b",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "708d1b92f99bb4b7",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -13081,8 +13081,8 @@
     "packages/react/src/components/ResponseFeedback.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "58dda767de7d6949",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "986a5d3c8912ea1f",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -15151,8 +15151,8 @@
     "packages/react/src/fixtures/ResponseFeedback.fixture.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "df6c34ecda019708",
-      "output": "a037211d5f645595",
+      "inputs": "e62d0f66d5accd1a",
+      "output": "487a1ee36fab6822",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -16258,6 +16258,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "da3fcb9"
+    "morphical": "5dc5d2d"
   }
 }
