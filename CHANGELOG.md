@@ -35,6 +35,7 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 ### Fixed
 
 - Angular: the rule of Blockquote had zero height.
+- Angular: the lockfile has the `@emnapi/*` entries again that npm on macOS drops, so `npm ci` passes on Linux.
 - Angular: a FocusScope (BHV-06) that has just closed no longer pulls focus back until the next render.
 - Figma scenario check and reverse import: the text color of an instance without an icon and the width of a line on one side
   of a part are read.
