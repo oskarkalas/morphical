@@ -63,7 +63,7 @@ anatomy:
     role: indicator
     composes: FBK-14
     presentWhen: { status: { not: null } }
-    description: Dot and words.
+    description: Dot and words, size sm.
   description:
     parent: body
     role: text
@@ -260,6 +260,7 @@ conformance:
     steps:
       - { do: render }
       - { expect: role, target: nameLink, value: link }
+      - { expect: accessibleName, target: nameLink, value: Eva Nováková }
       - { do: focus, target: before }
       - { do: tab }
       - { expect: focused, target: nameLink }

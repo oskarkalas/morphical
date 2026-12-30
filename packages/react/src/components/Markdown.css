@@ -1,0 +1,33 @@
+/* @morphical-generated TYP-17 Markdown 0.1.0 inputs:c3d650127a38e125 output:5f66e7a8ea43672b */
+/* What the composed components need when they stand in running text of unknown length. */
+@layer mf-base {
+  /* A long address or word breaks instead of widening the page (code blocks and tables scroll on their own). */
+  .mf-Markdown {
+    overflow-wrap: anywhere;
+  }
+  .mf-Markdown .mf-Table {
+    overflow-wrap: normal;
+  }
+  /* A list item holds blocks: they stack and fill the item. */
+  .mf-Markdown .mf-Markdown__list .mf-List__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-stack-sm);
+    flex: 1 1 auto;
+  }
+  /* A link wraps with the sentence around it. */
+  .mf-Markdown .mf-Markdown__link {
+    display: inline;
+  }
+  .mf-Markdown .mf-Markdown__link .mf-Link__externalIcon {
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline-start: var(--mf-space-1);
+  }
+  /* Code in a heading has the size of the heading. */
+  .mf-Markdown .mf-Markdown__heading .mf-Markdown__inlineCode {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+}

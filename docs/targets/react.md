@@ -387,6 +387,29 @@ the logic. It is LLM output with a header and hash.
   - CommandPalette is built like Dialog (`useInertOutside`), with its own list, because Listbox has no groups. The highlight is
     stored with the text it was made for, so another text starts at the first enabled command again. Kbd caps come from
     `hotkeyCaps`; a command is named by its label and described by its shortcut.
+- **Text and data (E8):** items are data elements again: `AvatarGroupItem`, `FeedItem`, `TimelineItem` and nested `TreeItem`.
+  For composition Avatar takes `rootProps`, Surface `as` (`article` for UserCard), Table `tableClassName`.
+  - Prose: plain elements are styled by `:where` selectors of zero specificity in `Prose.css`. They skip every element with an
+    `mf-` class and everything below one that is not Prose, so a Prose inside a component inside another Prose does not style its
+    plain elements. The extra space above a heading is a margin on the direct child.
+  - Markdown: `src/behaviors/markdown.ts` turns the source into a small tree without DOM or React: HTML nodes become text,
+    `safeAddress` decides about every address, nesting is drawn to 24 levels and the rest is text. The parser is quadratic in
+    runs of emphasis, open brackets and containers on one line, so what is over a limit is replaced by private-use characters
+    before parsing and put back into the tree. The worst 40 kB input measured takes about a second, so an app still limits
+    the length of foreign content. Blocks are keyed by order and memoized by their object, which `reuseBlocks` keeps when nothing changed. The
+    browser build of the parser decodes named character references through `innerHTML` of a detached element (letters and
+    digits only), which a page with enforced Trusted Types would refuse.
+  - CodeBlock: the row with the gutter is the content of the ScrollArea, always `dir="ltr"`. The highlighter runs inside an error
+    boundary, and its text is compared with the code after the render; a difference shows the plain code. One trailing line break
+    is cut before the highlighter gets the code, the copy button copies the prop.
+  - AvatarGroup: hidden avatars are not in the tree, so `useOverflowDetection` gets `itemSize` (all have the size of the one that
+    is there) and `overlap` instead of measuring elements.
+  - Timeline: the connector ends with a negative margin as large as the space above the next marker, so it touches it.
+  - TreeView: a row removed with its closed branch sends no blur, so the last focused key is still known and a layout effect
+    moves focus to the branch. The chevron has its own `usePress`, which keeps the press from the row; the spinner is drawn in the same
+    element, so it stays pressable. `levelLabel`, `expandLabel` and `collapseLabel` are accepted and not used, the web has
+    attributes for both.
+  - Feed keeps one clock: an item added later gets the feed's current time as its `now`, not the original one.
 - **Hotkeys (BHV-15, `src/behaviors/hotkeys.ts`):** `useHotkeys(options, host)` listens on the host (region) or the document
   (global) in the bubble phase, so the innermost instance wins. A global shortcut is blocked while the topmost
   `aria-modal` element does not contain the host. `formatHotkey` and `hotkeyCaps` give the displayed keys.
@@ -486,6 +509,7 @@ from the project's local manifests. The package folder has the same layout as `p
 | `test/conformance/` | template | no |
 | `src/components/`, `src/behaviors/`, `src/fixtures/` | the project's LLM, header with hash (`stamp`) | yes |
 
-The project needs dependencies like `packages/react/package.json`: `react`, `react-dom`, `react-aria`, `lucide-react`
+The project needs dependencies like `packages/react/package.json`: `react`, `react-dom`, `react-aria`, `lucide-react`,
+for Markdown `mdast-util-from-markdown`, `mdast-util-gfm-table` and `micromark-extension-gfm-table`,
 and for tests `vitest`, `@vitest/browser-playwright`, `playwright`, `vitest-browser-react`, `dom-accessibility-api`,
 `@vitejs/plugin-react`. Tests: `vitest run` in the package folder.

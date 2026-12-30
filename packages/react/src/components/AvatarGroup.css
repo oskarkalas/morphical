@@ -1,0 +1,32 @@
+/* @morphical-generated DAT-02 AvatarGroup 0.1.0 inputs:d5b9c10beba57457 output:143c49dc1853ee24 */
+/* The button is a part, so its native look is reset here. Every item but the first covers the end of the previous one;
+   overflowDetection counts the same overlap. */
+@layer mf-reset {
+  .mf-AvatarGroup .mf-AvatarGroup__overflow {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-AvatarGroup {
+    min-inline-size: 0;
+  }
+  .mf-AvatarGroup .mf-AvatarGroup__avatar,
+  .mf-AvatarGroup .mf-AvatarGroup__overflow {
+    flex: none;
+    position: relative;
+  }
+  .mf-AvatarGroup[data-size="sm"] > :not(:first-child) {
+    margin-inline-start: calc(-1 * var(--mf-size-avatar-group-sm-overlap));
+  }
+  .mf-AvatarGroup[data-size="md"] > :not(:first-child) {
+    margin-inline-start: calc(-1 * var(--mf-size-avatar-group-md-overlap));
+  }
+  .mf-AvatarGroup[data-size="lg"] > :not(:first-child) {
+    margin-inline-start: calc(-1 * var(--mf-size-avatar-group-lg-overlap));
+  }
+}

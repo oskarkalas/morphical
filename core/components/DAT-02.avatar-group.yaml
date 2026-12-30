@@ -294,5 +294,6 @@ conformance:
     steps:
       - { do: render }
       - { expect: style, target: overflow, property: width, value: "{size.control.lg.height}" }
+      - { expect: geometry, target: avatarEva, relation: sameWidth, of: overflow }
       - { expect: style, target: overflow, property: radius, value: "{radius.full}" }
       - { expect: style, target: overflow, property: background, value: "{color.intent.neutral.soft.bg}" }

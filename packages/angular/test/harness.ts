@@ -39,9 +39,10 @@ interface ComponentUnderTest {
   parents?: Record<string, string>;
   /**
    * Fixture component (src/fixtures): <ng-template mfPart> parts and the scene around <ng-content />. Test implementations
-   * of the component's adapters are its static adapters property.
+   * of the component's adapters are its static adapters property. A component whose children are data (its template has no
+   * wildcard ng-content) takes them through its input items; the fixture has the named data in its static values property.
    */
-  fixture?: Type<unknown> & { adapters?: AdapterImplementations };
+  fixture?: Type<unknown> & { adapters?: AdapterImplementations; values?: Record<string, readonly unknown[]> };
 }
 
 // Test clipboard (BHV-22): the headless test page has no clipboard permission, so writeText goes to a page-local buffer.
@@ -184,7 +185,8 @@ export async function mount(
   // content-projection) into its marker slot, every other given value through setInput (a node prop with an input gets
   // the fixture template or the text).
   const selectors = reflectComponentType(c.Component)?.ngContentSelectors ?? [];
-  const projected = (k: string) => k === 'children' || (!c.inputs.includes(k) && k in (c.slots ?? {}));
+  const itemsInput = !selectors.includes('*') && reflectComponentType(c.Component)?.inputs.some((i) => i.propName === 'items');
+  const projected = (k: string) => (k === 'children' && !itemsInput) || (!c.inputs.includes(k) && k in (c.slots ?? {}));
   for (const k of Object.keys(given)) {
     if (k !== 'children' && projected(k) && !selectors.includes(c.slots![k])) throw new Error(`${k}: the component template has no <ng-content select="${c.slots![k]}" />.`);
   }
@@ -194,6 +196,12 @@ export async function mount(
   const setInputs = (values: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(values)) {
       if (projected(k)) continue;
+      if (k === 'children') {
+        const items = c.fixture?.values?.[v as string];
+        if (!items) throw new Error(`The component takes children as data, but the fixture has no values.${String(v)}.`);
+        ref.setInput('items', items);
+        continue;
+      }
       if (!c.inputs.includes(k)) throw new Error(`${k} is not an input of the component.`);
       ref.setInput(k, fromFixture(v));
     }

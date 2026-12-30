@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(161 components after session E7, 1115 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(170 components after session E8, 1184 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -560,6 +560,33 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
 - **Figure (MED-10):** a `figure` with role group and `aria-labelledby` to its `figcaption`; the image part is Image's
   markup and load logic drawn by Figure (`mf-Image mf-Figure__image`, Image's generated and own CSS in `styleUrls`, the
   `imageSource` adapter of Image), because a template cannot use Image by its selector.
+- **Parts with fixed selectors for composing text (E8):** `mf-heading-part`, `mf-link-part`, `mf-list-part`, `mf-blockquote-part`,
+  `mf-table-part` and `mf-scroll-area-part` hold the whole markup and behavior of their component (`props`, `partClass`,
+  `partAttributes`; Heading also `partId`, List `start`, Table `tableClass`), and the component itself only draws its part. Use
+  them for content that is projected (Markdown, UserCard, CodeBlock).
+- **`mfCompose` (`src/runtime.ts`):** a component without projected content is created by its class:
+  `<ng-container [mfCompose]="avatar" [mfComposeInputs]="{…}" mfComposeClass="mf-Feed__avatar" [mfComposeOutputs]="handlers" />`. The
+  part class goes on its root element whatever the hostAttributes idiom. Always pass the same input keys: one that drops out
+  keeps its last value. Text of a named content goes through `mfComposeText` by its slot (`{ "[mfFallback]": alt }`), never as an
+  input: with some stack idioms that input does not exist.
+- **Prose (TYP-12):** plain elements get the look of the components with zero specificity (`:where`); anything with an `mf-` class,
+  and everything inside it, is left alone. The space above a heading is a margin on `> mf-heading-part > .mf-Heading`, two
+  layout-transparent hosts below the root.
+- **CodeBlock (DAT-17):** the highlighter adapter returns a component with the inputs `code` and `language`. Its text is compared with
+  the drawn code after the first render; when it throws or differs, the plain code is shown. The native `copy` event stops at
+  the root, otherwise it would reach a listener of the output `copy`.
+- **Markdown (TYP-17):** `behaviors/markdown.ts` is a pure function from the source to a tree and the only place that decides which
+  addresses are safe. Recursive internal components draw the tree, tracked by order; unchanged blocks keep their objects
+  (`reuseBlocks`). The parser is quadratic in runs of emphasis, open brackets and containers on one line, so what is over a limit is
+  replaced by private-use characters before parsing and put back into the tree. Inline templates have no whitespace.
+- **AvatarGroup (DAT-02), TreeView (DAT-12):** the items are data (`items`), because what is hidden or closed is not rendered.
+  AvatarGroup renders one avatar until the first measurement; `overflowDetection` takes `extent` for items that are all alike
+  and not rendered (`el: null`) and reports `measured`. TreeView remembers the last focused row, so focus goes to the
+  branch when the row disappears with it.
+- **Feed (DAT-10), Timeline (DAT-11):** `li[mfFeedItem]` (the sentence is the content, `[mfContent]` goes below the time) and
+  `li[mfTimelineItem]` (the content is the description). Feed hands its items an offset of its clock, so an item added later
+  starts at the right time. The line of Timeline reaches over the space above the next marker (`data-next`).
+- **Stat (DAT-09), UserCard (COM-08):** the value is projected; the chart (`mfChart`) and the actions (`mfActions`) are named content.
 - **Checkbox (SEL-01):** `checked` is an interaction state from ControllableState, merged with the pointer states into
   `interaction` by an `effect`.
 
@@ -587,6 +614,8 @@ only mounting differs:
   named content without an input (`content-projection` idiom) into its marker slot (`<name>Slots`), every other value is
   set with `setInput`. A spec event is subscribed on its output (`<name>Outputs`); a `model()` output emits the bare
   value, which the harness wraps into the spec payload (`<name>Models`).
+- A component without the wildcard `ng-content` but with an input `items` (AvatarGroup, TreeView) gets `children` as data from the
+  static `values` of the fixture class.
 - `setProps` = `setInput` + change detection. Projected content cannot be replaced after creation: a scenario that changes
   `children` (or projected named content) with `setProps` fails with an error (none does today).
 - `unmountComponent` (the `unmount` step of a scenario) destroys the component under test and its projected content
@@ -723,6 +752,8 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
   `props()` goes through a `computed` string first, otherwise any other prop turns the calendar back to its first month.
 - The harness reads a missing `aria-disabled` as an error when a scenario expects `disabled: false`: day and month cells always
   state it.
+- A percentage `block-size` is zero in a flex row of automatic height: a rule or line beside a text needs `block-size: auto` and
+  stretching. No scenario notices a line of height zero.
 - The harness resolves test image names only in given props. A fixture with projected pictures embeds the data URLs itself.
 
 ## In the project (D9)

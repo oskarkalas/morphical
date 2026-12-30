@@ -1,0 +1,115 @@
+/* @morphical-generated TYP-12 Prose 0.1.0 inputs:03c7516cc7a5222e output:94cd59dd6acd7c9c */
+/* Plain elements (content of a CMS) look like the matching components. Their selectors have zero specificity (:where), and
+   they skip components and everything inside a component nested in Prose (any mf- class that is not Prose itself). */
+@layer mf-base {
+  /* The gap is the only space between blocks. */
+  :where(.mf-Prose) > :where(:not([class*="mf-"])),
+  :where(.mf-Prose) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, hr, pre):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    margin: 0;
+  }
+  /* Blocks inside a plain list item or quote: the same rhythm, without a flex container that would break up inline text. */
+  :where(.mf-Prose) :where(blockquote, li) > :where(p, ul, ol, blockquote, pre):where(:not(:first-child)):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    margin-block-start: var(--mf-space-stack-sm);
+  }
+
+  :where(.mf-Prose) :where(h1, h2, h3, h4, h5, h6):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-family: var(--mf-typography-heading-xs-font-family);
+    font-size: var(--mf-typography-heading-xs-font-size);
+    font-weight: var(--mf-typography-heading-xs-font-weight);
+    line-height: var(--mf-typography-heading-xs-line-height);
+    letter-spacing: var(--mf-typography-heading-xs-letter-spacing);
+  }
+  :where(.mf-Prose) :where(h1):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-size: var(--mf-typography-heading-xl-font-size);
+    line-height: var(--mf-typography-heading-xl-line-height);
+    letter-spacing: var(--mf-typography-heading-xl-letter-spacing);
+  }
+  :where(.mf-Prose) :where(h2):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-size: var(--mf-typography-heading-lg-font-size);
+    line-height: var(--mf-typography-heading-lg-line-height);
+    letter-spacing: var(--mf-typography-heading-lg-letter-spacing);
+  }
+  :where(.mf-Prose) :where(h3):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-size: var(--mf-typography-heading-md-font-size);
+    line-height: var(--mf-typography-heading-md-line-height);
+    letter-spacing: var(--mf-typography-heading-md-letter-spacing);
+  }
+  :where(.mf-Prose) :where(h4):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-size: var(--mf-typography-heading-sm-font-size);
+    line-height: var(--mf-typography-heading-sm-line-height);
+    letter-spacing: var(--mf-typography-heading-sm-letter-spacing);
+  }
+
+  :where(.mf-Prose) :where(ul, ol):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    padding: 0;
+    padding-inline-start: var(--mf-space-6);
+    list-style: disc outside;
+  }
+  :where(.mf-Prose) :where(ol):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    list-style-type: decimal;
+  }
+  :where(.mf-Prose) :where(li + li):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    margin-block-start: var(--mf-space-stack-sm);
+  }
+  :where(.mf-Prose) :where(li):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *))::marker {
+    color: var(--mf-color-fg-muted);
+  }
+
+  :where(.mf-Prose) :where(blockquote):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    padding-inline-start: var(--mf-space-4);
+    border-inline-start: var(--mf-border-width-thick) solid var(--mf-color-border-strong);
+  }
+
+  :where(.mf-Prose) :where(a[href]):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    color: var(--mf-color-intent-primary-ghost-fg);
+    text-decoration-line: underline;
+    border-radius: var(--mf-radius-sm);
+  }
+  :where(.mf-Prose) :where(a[href]:focus-visible):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: var(--mf-focus-ring-default-offset);
+  }
+
+  :where(.mf-Prose) :where(code, pre):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-family: var(--mf-typography-code-md-font-family);
+    font-size: var(--mf-typography-code-md-font-size);
+    line-height: var(--mf-typography-code-md-line-height);
+    letter-spacing: var(--mf-typography-code-md-letter-spacing);
+  }
+  :where(.mf-Prose[data-size="sm"]) :where(code, pre):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-size: var(--mf-typography-code-sm-font-size);
+  }
+  :where(.mf-Prose[data-size="lg"]) :where(code, pre):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    font-size: var(--mf-typography-code-lg-font-size);
+  }
+  :where(.mf-Prose) :where(:not(pre) > code):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    color: var(--mf-color-fg-default);
+    background-color: var(--mf-color-bg-muted);
+    border-radius: var(--mf-radius-sm);
+    padding-inline: var(--mf-space-1);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* Plain preformatted text scrolls instead of widening the page; a framed block with a copy button is CodeBlock. */
+  :where(.mf-Prose) :where(pre):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    overflow-x: auto;
+  }
+
+  :where(.mf-Prose) :where(hr):where(:not([class*="mf-"], .mf-Prose [class*="mf-"]:not(.mf-Prose) *)) {
+    block-size: var(--mf-border-width-thin);
+    border: 0;
+    background-color: var(--mf-color-border-default);
+  }
+}
+@layer mf-variants {
+  /* A heading belongs to the text below it: with the gap, twice the space above. Set by Prose on its direct child. */
+  .mf-Prose[data-size="sm"] > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+    margin-block-start: var(--mf-space-stack-sm);
+  }
+  .mf-Prose[data-size="md"] > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+    margin-block-start: var(--mf-space-stack-md);
+  }
+  .mf-Prose[data-size="lg"] > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+    margin-block-start: var(--mf-space-stack-lg);
+  }
+}

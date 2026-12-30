@@ -1,6 +1,7 @@
-/* @morphical-generated TYP-08 Blockquote 0.1.0 inputs:3de1251d91873c17 output:75ea45462330ca6a */
+/* @morphical-generated TYP-08 Blockquote 0.1.0 inputs:3de1251d91873c17 output:c6c54ed5fd69c29d */
 /* The native figure, blockquote and figcaption margins are removed and cite is not italic (the source keeps its
-   typography token); the rule stays on the start side because the row follows the text direction. */
+   typography token); the rule stays on the start side because the row follows the text direction.
+   It is stretched by the row: a percentage height is zero in a row of automatic height. */
 @layer mf-variants {
   .mf-Blockquote,
   .mf-Blockquote .mf-Blockquote__quote {
@@ -8,6 +9,7 @@
   }
   .mf-Blockquote .mf-Blockquote__rule {
     flex: none;
+    block-size: auto;
   }
   .mf-Blockquote .mf-Blockquote__body {
     min-inline-size: 0;

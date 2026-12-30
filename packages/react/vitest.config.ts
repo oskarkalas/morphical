@@ -5,7 +5,7 @@ import { playwright } from '@vitest/browser-playwright';
 export default defineConfig({
   plugins: [react()],
   // Pre-bundle dependencies, otherwise Vite optimizes them during the run and the first test file fails.
-  optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react-aria', 'lucide-react', 'dom-accessibility-api', 'vitest-browser-react'] },
+  optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react-aria', 'lucide-react', 'dom-accessibility-api', 'vitest-browser-react', 'mdast-util-from-markdown', 'mdast-util-gfm-table', 'micromark-extension-gfm-table'] },
   test: {
     include: ['test/**/*.test.tsx'],
     browser: {

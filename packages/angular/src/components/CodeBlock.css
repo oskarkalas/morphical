@@ -1,0 +1,44 @@
+/* @morphical-generated DAT-17 CodeBlock 0.1.0 inputs:ebbf7b267a97e461 output:251b2e895289cebc */
+/* The scroller takes the row and the copy button its own column, so it never covers a line; the code keeps every space and
+   line break and never wraps. The line numbers cannot be selected. */
+@layer mf-reset {
+  .mf-CodeBlock pre.mf-CodeBlock__code {
+    margin: 0;
+  }
+  .mf-CodeBlock .mf-CodeBlock__code > code {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+@layer mf-variants {
+  .mf-CodeBlock {
+    min-inline-size: 0;
+  }
+  .mf-CodeBlock .mf-CodeBlock__title {
+    overflow-wrap: anywhere;
+  }
+  .mf-CodeBlock .mf-CodeBlock__scroller {
+    display: block;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    border-radius: var(--mf-radius-md);
+  }
+  .mf-CodeBlock .mf-CodeBlock__scroller > .mf-ScrollArea__content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mf-space-inline-md);
+  }
+  .mf-CodeBlock :is(.mf-CodeBlock__gutter, .mf-CodeBlock__code) {
+    flex: none;
+    white-space: pre;
+    tab-size: 4;
+  }
+  .mf-CodeBlock .mf-CodeBlock__gutter {
+    -webkit-user-select: none;
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-CodeBlock .mf-CodeBlock__copyCell {
+    flex: none;
+  }
+}

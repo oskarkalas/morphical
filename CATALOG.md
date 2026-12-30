@@ -99,12 +99,12 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | TYP-09 | List | Bulleted/numbered list | TYP-01 | 1 | ☑ |
 | TYP-10 | Mark / Highlight | Highlighting part of a text (e.g. a search match) | TYP-01, BHV-14 | 2 | ☑ |
 | TYP-11 | Truncate / LineClamp | Clamping to N lines with "more" | TYP-01 | 1 | ☑ |
-| TYP-12 | Prose / RichText | Styling arbitrary HTML/Markdown content | TYP-01, TYP-02, TYP-03, TYP-05, TYP-06, TYP-08, TYP-09, PRI-07 | 2 | ◐ |
+| TYP-12 | Prose / RichText | Styling arbitrary HTML/Markdown content | TYP-01, TYP-02, TYP-03, TYP-05, TYP-06, TYP-08, TYP-09, PRI-07 | 2 | ☑ |
 | TYP-13 | FormattedNumber | Localized number, currency, percent, units | BHV-14 | 1 | ☑ |
 | TYP-14 | FormattedDate | Localized date/time | BHV-14 | 1 | ☑ |
 | TYP-15 | RelativeTime | "5 minutes ago", auto-updating | TYP-14 | 2 | ☑ |
 | TYP-16 | Abbreviation | Abbreviation with explanation | TYP-01, OVL-02 | 3 | ☐ |
-| TYP-17 | Markdown / MarkdownRenderer | Renders Markdown into library components | TYP-12, DAT-17, TYP-02, TYP-03, TYP-05, TYP-06, TYP-08, TYP-09, DAT-15, PRI-07, PRI-16 | 2 | ◐ |
+| TYP-17 | Markdown / MarkdownRenderer | Renders Markdown into library components | TYP-12, DAT-17, TYP-02, TYP-03, TYP-05, TYP-06, TYP-08, TYP-09, DAT-15, PRI-07, PRI-16 | 2 | ☑ |
 
 ## 4. Actions (ACT)
 
@@ -271,22 +271,22 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
 | DAT-01 | Avatar | User image/initials/icon, status | PRI-16, FBK-14 | 1 | ☑ |
-| DAT-02 | AvatarGroup | Avatar group with "+N" | DAT-01, BHV-20, OVL-01, DAT-07, PRI-12, TYP-01 | 2 | ◐ |
+| DAT-02 | AvatarGroup | Avatar group with "+N" | DAT-01, BHV-20, OVL-01, DAT-07, PRI-12, TYP-01 | 2 | ☑ |
 | DAT-03 | Badge | Counter / small indicator on an element | TYP-01 | 1 | ☑ |
 | DAT-04 | Tag / Label | Category/status label (colors, icon) | TYP-01, PRI-15 | 1 | ☑ |
 | DAT-05 | RemovableChip / Chip (removable) | Removable label (tags, filters) | DAT-04, ACT-09 | 1 | ☑ |
 | DAT-06 | Card | Card: media, header, body, footer, interactive variant | PRI-10, PRI-12, TYP-01, TYP-02, FND-01, FND-03, FND-05, FND-07, FND-16 | MVP | ☑ |
 | DAT-07 | ItemList | List of rows (ListItem) with leading/trailing slots, interactive items | PRI-02, PRI-07, PRI-12, TYP-01 | 1 | ☑ |
 | DAT-08 | DescriptionList / KeyValue | Key–value pairs | TYP-01 | 1 | ☑ |
-| DAT-09 | Stat / KPI | Metric with trend and comparison | TYP-13, PRI-15, VIZ-08, TYP-01, PRI-14 | 2 | ◐ |
-| DAT-10 | Feed / ActivityItem | Activity item (who, what, when) | DAT-01, TYP-15, TYP-01 | 2 | ◐ |
-| DAT-11 | Timeline | Event timeline | PRI-02, PRI-15, TYP-14, TYP-01 | 2 | ◐ |
-| DAT-12 | TreeView | Hierarchical tree, expansion, selection, lazy load | BHV-07, BHV-08, BHV-09, BHV-01, BHV-02, PRI-15, FBK-08, TYP-01 | 2 | ◐ |
+| DAT-09 | Stat / KPI | Metric with trend and comparison | TYP-13, PRI-15, VIZ-08, TYP-01, PRI-14 | 2 | ☑ |
+| DAT-10 | Feed / ActivityItem | Activity item (who, what, when) | DAT-01, TYP-15, TYP-01 | 2 | ☑ |
+| DAT-11 | Timeline | Event timeline | PRI-02, PRI-15, TYP-14, TYP-01 | 2 | ☑ |
+| DAT-12 | TreeView | Hierarchical tree, expansion, selection, lazy load | BHV-07, BHV-08, BHV-09, BHV-01, BHV-02, PRI-15, FBK-08, TYP-01 | 2 | ☑ |
 | DAT-13 | Accordion | Set of collapsible sections (single/multi) | DAT-14, BHV-07 | 1 | ☑ |
 | DAT-14 | Collapsible / Disclosure | Single collapsible area | PRI-12, PRI-15, PRI-17, BHV-02, FND-01, FND-02, FND-03, FND-04, FND-08, FND-16 | MVP | ☑ |
 | DAT-15 | Table | Static table: header, rows, zebra, sticky header | TYP-01 | 1 | ☑ |
 | DAT-16 | DataGrid | Sorting, filtering, row selection, pagination, column resize/pin, inline edit, virtualization | DAT-15, SEL-01, NAV-07, OVL-04, BHV-19, BHV-18 | 2 | ☐ |
-| DAT-17 | CodeBlock | Code block with highlighting, line numbers, copying | TYP-01, TYP-06, ACT-10, PRI-11 | 2 | ◐ |
+| DAT-17 | CodeBlock | Code block with highlighting, line numbers, copying | TYP-01, TYP-06, ACT-10, PRI-11 | 2 | ☑ |
 | DAT-18 | DiffViewer | Text/code comparison (split/unified) | DAT-17 | 3 | ☐ |
 | DAT-19 | JSONViewer | JSON data tree | DAT-12 | 3 | ☐ |
 | DAT-20 | VirtualList | Virtualized list | DAT-07, BHV-19 | 2 | ☑ |
@@ -358,7 +358,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | COM-05 | CommentThread | Comments with replies, editing, resolving | DAT-01, COM-03, FRM-17 | 3 | ☐ |
 | COM-06 | Reactions | Emoji reactions with counts | SEL-21, DAT-03 | 3 | ☐ |
 | COM-07 | PresenceAvatars | Who is currently present | DAT-02, FBK-14 | 3 | ☐ |
-| COM-08 | UserCard / ProfileCard | User card (name, role, actions) | PRI-10, DAT-01, TYP-02, TYP-05, TYP-01, FBK-14 | 2 | ◐ |
+| COM-08 | UserCard / ProfileCard | User card (name, role, actions) | PRI-10, DAT-01, TYP-02, TYP-05, TYP-01, FBK-14 | 2 | ☑ |
 | COM-09 | Inbox / ConversationList | Conversation list with previews and unread | DAT-07, DAT-01, DAT-03 | 3 | ☐ |
 
 ## 16. AI interfaces (AIX)

@@ -58,12 +58,17 @@ anatomy:
     description: The code, plain or the output of the highlighter.
     change: fixed
     rationale: Its text always equals the code prop.
-  copyButton:
+  copyCell:
     parent: body
+    role: container
+    presentWhen: { copyable: true }
+    description: Column of the copy button at the end of the first line, in from the frame by a small padding.
+  copyButton:
+    parent: copyCell
     role: control
     composes: ACT-10
     presentWhen: { copyable: true }
-    description: Copies the code. In its own column, so it never covers a line.
+    description: Copies the code, emphasis ghost, size sm. In its own column, so it never covers a line.
 
 props:
   code:
@@ -147,6 +152,11 @@ visual:
       paddingX: "{space.inset.$size}"
       paddingY: "{space.inset.$size}"
       width: fill
+    copyCell:
+      direction: horizontal
+      align: start
+      paddingX: "{space.1}"
+      paddingY: "{space.1}"
     gutter:
       typography: "{typography.code.$size}"
       foreground: "{color.fg.muted}"
@@ -174,7 +184,7 @@ a11y:
 
 invariants:
   - id: verbatim
-    rule: The text of the code part equals the code prop, with every space and line break, with or without a highlighter.
+    rule: The text of the code part equals the code prop, with every space and line break, with or without a highlighter. Only one trailing line break is not drawn; it is still copied.
     rationale: People run what they read here.
   - id: copy-exact
     rule: The copy button copies the code prop, without line numbers and title.

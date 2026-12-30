@@ -123,6 +123,18 @@ props:
     items: string
     default: []
     description: Branches whose children are being loaded.
+  levelLabel:
+    type: string
+    default: "Level {level}, {position} of {count}"
+    description: Position of a row in words, where the platform has no attributes for it (localized by the app).
+  expandLabel:
+    type: string
+    default: Expand
+    description: Name of the action that opens a branch, where screen readers offer actions by name (localized by the app).
+  collapseLabel:
+    type: string
+    default: Collapse
+    description: Name of the action that closes it (localized by the app).
   size:
     type: enum
     values: [sm, md]
@@ -328,6 +340,7 @@ fixture:
     rowApp: Row app.ts.
     rowMain: Row main.ts.
     rowDocs: Row docs.
+    chevronDocs: Chevron of row docs (the spinner's place while it loads).
     rowPackage: Row package.json.
     rowSecrets: Row secrets.env, disabled.
     after: Focusable element after the tree.
@@ -343,7 +356,7 @@ platforms:
   angular:
     notes: The items are an input array of nested objects, because closed levels are not rendered. CDK Tree is not needed.
   react-native:
-    notes: Flat Pressables with role treeitem; the chevron is a Pressable hidden from accessibility, the row has the actions expand and collapse. The level is part of the accessibility hint.
+    notes: Flat Pressables with role treeitem; the chevron is a Pressable hidden from accessibility, the row has the actions expand and collapse. The level is part of the accessibility hint (levelLabel), the actions are named by expandLabel and collapseLabel. The web exposes both as attributes and does not use the three props.
   swiftui:
     implementation:
       - { library: SwiftUI, api: "List(children:) or OutlineGroup with DisclosureGroup" }
@@ -353,7 +366,7 @@ platforms:
   figma:
     componentSetName: TreeView Item
     stateAxis: [hover, pressed, focused, expanded, loading, selected, disabled]
-    unsupportedProps: [children, label, selectionMode, selectedKeys, expandedKeys, loadingKeys]
+    unsupportedProps: [children, label, selectionMode, selectedKeys, expandedKeys, loadingKeys, levelLabel, expandLabel, collapseLabel]
     notes: The row is a component by size and state; TreeView is a composed column with indents.
 
 conformance:
@@ -370,6 +383,7 @@ conformance:
       - { expect: attribute, target: rowSrc, name: level, value: 1 }
       - { expect: attribute, target: rowSrc, name: setSize, value: 4 }
       - { expect: attribute, target: rowSrc, name: expanded, value: false }
+      - { expect: attribute, target: rowPackage, name: expanded, value: null }
       - { expect: present, target: rowApp, value: false }
 
   - id: nested-level
@@ -469,6 +483,20 @@ conformance:
       - { expect: event, name: onLoad, times: 1, with: { key: docs } }
       - { do: setProps, props: { loadingKeys: [docs] } }
       - { expect: attribute, target: rowDocs, name: busy, value: true }
+
+  - id: lazy-press
+    title: A press on the chevron asks for the children once, not again while they load.
+    covers: [lazy]
+    given: { children: files, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: chevronDocs }
+      - { expect: event, name: onLoad, times: 1, with: { key: docs } }
+      - { do: setProps, props: { loadingKeys: [docs] } }
+      - { do: press, target: chevronDocs }
+      - { do: press, target: chevronDocs }
+      - { expect: event, name: onLoad, times: 1 }
 
   - id: typeahead-and-disabled
     title: Typing jumps to a row and the arrows skip the disabled one.

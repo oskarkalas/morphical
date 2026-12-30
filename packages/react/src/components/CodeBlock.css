@@ -1,0 +1,42 @@
+/* @morphical-generated DAT-17 CodeBlock 0.1.0 inputs:ebbf7b267a97e461 output:6e4bf17d04703ab6 */
+/* Native pre and code styles off, whitespace exactly as given, the numbers and the code in one scrolling row. */
+@layer mf-reset {
+  .mf-CodeBlock .mf-CodeBlock__code {
+    margin: 0;
+  }
+  .mf-CodeBlock .mf-CodeBlock__code > code {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+@layer mf-base {
+  /* A long line never widens the block or its parent. */
+  .mf-CodeBlock,
+  .mf-CodeBlock .mf-CodeBlock__scroller {
+    min-inline-size: 0;
+  }
+  .mf-CodeBlock .mf-CodeBlock__title {
+    overflow-wrap: anywhere;
+  }
+  /* The row of the spec's scroller is the content of the ScrollArea. */
+  .mf-CodeBlock .mf-CodeBlock__scroller > .mf-ScrollArea__content {
+    display: flex;
+    align-items: flex-start;
+    gap: inherit;
+    flex-shrink: 0;
+  }
+  .mf-CodeBlock .mf-CodeBlock__copyCell {
+    flex: none;
+  }
+  .mf-CodeBlock .mf-CodeBlock__gutter,
+  .mf-CodeBlock .mf-CodeBlock__code {
+    flex: none;
+    white-space: pre;
+    tab-size: 4;
+  }
+  .mf-CodeBlock .mf-CodeBlock__gutter {
+    user-select: none;
+    -webkit-user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+}

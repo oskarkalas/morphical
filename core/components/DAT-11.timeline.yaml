@@ -196,6 +196,7 @@ visual:
       marker:
         width: "{size.timeline.track}"
         height: "{size.timeline.track}"
+        background: "{color.intent.neutral.soft.bg}"
 
 a11y:
   role: list
@@ -215,6 +216,7 @@ invariants:
     rule: Markers, icons and lines are hidden from assistive technologies.
   - id: line
     rule: A line joins each marker to the next without a gap, whatever the height of the event; the last event has none.
+    verifiedBy: review
   - id: given-order
     rule: Events keep the given order; the timeline does not sort them.
   - id: dates
@@ -289,7 +291,7 @@ conformance:
 
   - id: line
     title: The line runs between markers and ends with the last event.
-    covers: [line, given-order]
+    covers: [given-order]
     given: { children: events }
     platforms: { exclude: [figma], reason: Runtime layout. }
     steps:

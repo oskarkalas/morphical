@@ -1,0 +1,13 @@
+/* @morphical-generated COM-08 UserCard 0.1.0 inputs:6849e984f274a4bd output:fc3d429bd1c70df7 */
+/* Native paragraph margin off; the text takes the rest of the row and long names break. */
+@layer mf-reset {
+  .mf-UserCard .mf-UserCard__description {
+    margin: 0;
+  }
+}
+@layer mf-base {
+  .mf-UserCard .mf-UserCard__body {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

@@ -404,6 +404,9 @@ export const FIGMA_GROUPS = [
   // E7 components. Footer instances LinkList and Logo (group 9), NavigationMenu NavItem, Wizard Stepper (group 7), CommandPalette Kbd (group 9).
   { file: '31-site-navigation', section: 'Site navigation', ids: ['NAV-14', 'NAV-19', 'LAY-08', 'NAV-11'] },
   { file: '32-rail-wizard-commands', section: 'Rail, wizard and commands', ids: ['NAV-03', 'NAV-09', 'NAV-17'] },
+  // E8 components. Prose instances List (group 9), Stat Sparkline (group 21), the others Avatar (group 10), Button and CopyButton.
+  { file: '33-prose-code-stats', section: 'Prose, code and metrics', ids: ['TYP-12', 'DAT-17', 'DAT-09'] },
+  { file: '34-people-activity', section: 'People, activity and trees', ids: ['DAT-02', 'COM-08', 'DAT-10', 'DAT-11', 'DAT-12'] },
 ];
 
 

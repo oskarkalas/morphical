@@ -1,0 +1,39 @@
+/* @morphical-generated DAT-11 Timeline 0.1.0 inputs:7b14cb75b25ae1fa output:cbf328f198a47d4b */
+/* List reset and the geometry of the track. The marker is centered on the first line of the title; the line takes the rest
+   of the item and reaches over the space above the next marker, so it has no gap whatever the height of the event. */
+@layer mf-reset {
+  .mf-Timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+@layer mf-base {
+  .mf-Timeline {
+    --mf-timeline-line-center: calc(var(--mf-space-2) + var(--mf-typography-label-md-font-size) * var(--mf-typography-label-md-line-height) / 2);
+    --mf-timeline-above-dot: calc(var(--mf-timeline-line-center) - var(--mf-size-timeline-dot) / 2);
+    --mf-timeline-above-icon: calc(var(--mf-timeline-line-center) - var(--mf-size-timeline-track) / 2);
+  }
+  .mf-Timeline .mf-Timeline__track {
+    flex: none;
+  }
+  .mf-Timeline .mf-Timeline__marker {
+    flex: none;
+    margin-block-start: var(--mf-timeline-above-dot);
+  }
+  .mf-Timeline .mf-Timeline__marker[data-state~="withIcon"] {
+    margin-block-start: var(--mf-timeline-above-icon);
+  }
+  .mf-Timeline .mf-Timeline__connector {
+    flex: 1 1 auto;
+    block-size: auto;
+    margin-block-end: calc(-1 * var(--mf-timeline-above-dot));
+  }
+  .mf-Timeline .mf-Timeline__connector[data-next="icon"] {
+    margin-block-end: calc(-1 * var(--mf-timeline-above-icon));
+  }
+  .mf-Timeline .mf-Timeline__itemBody {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

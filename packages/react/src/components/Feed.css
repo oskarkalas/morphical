@@ -1,0 +1,15 @@
+/* @morphical-generated DAT-10 Feed 0.1.0 inputs:d011e1ccdc82b70e output:eedfd3cade886eb6 */
+/* List reset; long words in a sentence or a comment break instead of widening the row. */
+@layer mf-reset {
+  .mf-Feed {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+@layer mf-base {
+  .mf-Feed .mf-Feed__itemBody {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

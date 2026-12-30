@@ -1,0 +1,51 @@
+/* @morphical-generated DAT-12 TreeView 0.1.0 inputs:df49bdea98ec9a85 output:35740fdccbe11849 */
+/* A row is one line with a truncated text. The chevron points along the text direction and turns down while the branch is
+   open; its pressable area is at least the target size. */
+@layer mf-base {
+  .mf-TreeView {
+    min-inline-size: 0;
+  }
+  .mf-TreeView .mf-TreeView__item {
+    flex-shrink: 0;
+    cursor: default;
+    outline: none;
+    user-select: none;
+  }
+  .mf-TreeView .mf-TreeView__indent {
+    flex: none;
+  }
+  .mf-TreeView .mf-TreeView__itemLabel {
+    flex: 1 1 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-TreeView .mf-TreeView__chevron {
+    display: inline-flex;
+    position: relative;
+    transition-property: rotate, color;
+  }
+  .mf-TreeView .mf-TreeView__chevron[data-branch]::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--mf-size-target-min);
+    block-size: var(--mf-size-target-min);
+    margin-block-start: calc(var(--mf-size-target-min) / -2);
+    margin-inline-start: calc(var(--mf-size-target-min) / -2);
+  }
+  .mf-TreeView .mf-TreeView__chevron:dir(rtl) {
+    rotate: 180deg;
+  }
+}
+@layer mf-states {
+  .mf-TreeView .mf-TreeView__item[data-state~="expanded"] .mf-TreeView__chevron {
+    rotate: 90deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-TreeView .mf-TreeView__chevron {
+    transition: none;
+  }
+}

@@ -13,10 +13,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
-- Specs of nine components for text and data (E8), not implemented yet: Prose (TYP-12), Markdown (TYP-17), AvatarGroup
-  (DAT-02), Stat (DAT-09), Feed (DAT-10), Timeline (DAT-11), TreeView (DAT-12), CodeBlock (DAT-17) and UserCard (COM-08).
-  Roles `tree` and `treeItem`, adapter `highlighter`, tokens `color.syntax.*` (with a contrast check),
+- Nine components for text and data (E8) on React, Angular, React Native and Figma (library groups 33 and 34), 170 in total:
+  Prose (TYP-12), Markdown (TYP-17, no look, so not in Figma), AvatarGroup (DAT-02), Stat (DAT-09), Feed (DAT-10), Timeline
+  (DAT-11), TreeView (DAT-12), CodeBlock (DAT-17) and UserCard (COM-08). Roles `tree` and `treeItem`, adapter
+  `highlighter`, icons `trendingUp` and `trendingDown`, tokens `color.syntax.*` (with a contrast check),
   `size.avatarGroup.*.overlap`, `size.timeline.dot` and `size.timeline.track`.
+- Markdown treats content as untrusted: HTML is text, only safe addresses become links, pictures load only with `images`,
+  and input made to slow the parser down is limited without losing text. The reference packages depend on
+  `mdast-util-from-markdown`, `mdast-util-gfm-table` and `micromark-extension-gfm-table`.
 - Eight navigation components (E7) on React, Angular, React Native and Figma (library groups 31 and 32), 161 in total:
   NavigationRail (NAV-03), Wizard (NAV-09), NavigationMenu (NAV-11), TableOfContents (NAV-14), ScrollSpy (NAV-15, no look, so not
   in Figma), CommandPalette (NAV-17), LinkList (NAV-19) and Footer (LAY-08). Tokens `size.navigationRail.width`,
@@ -30,6 +34,7 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Fixed
 
+- Angular: the rule of Blockquote had zero height.
 - Angular: a FocusScope (BHV-06) that has just closed no longer pulls focus back until the next render.
 - Figma scenario check and reverse import: the text color of an instance without an icon and the width of a line on one side
   of a part are read.

@@ -5,14 +5,16 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 161 components (34 MVP, phase 1 and phase 2 up to session E7), 665 scenarios full, 57 partial, 14 N/A and 375 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 170 components (34 MVP, phase 1 and phase 2 up to session E8), 704 scenarios full, 67 partial, 15 N/A and 394 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
 ## Package
 
 `packages/react-native` (`@morphical/react-native`, private, not a workspace of the root package: it has its own
-`package-lock.json`). Peer dependencies `react`, `react-native` and `react-native-svg` (icons, the spinner, the progress ring and the sparkline). Tests run
+`package-lock.json`). Peer dependencies `react`, `react-native` and `react-native-svg` (icons, the spinner, the progress ring and the sparkline);
+dependencies `mdast-util-from-markdown`, `mdast-util-gfm-table` and `micromark-extension-gfm-table` (Markdown), ESM packages that Jest has to
+transform (`transformIgnorePatterns`). Tests run
 in Node through Jest and the `@react-native/jest-preset`, with React Native Testing Library 14 (`test-renderer`):
 no device, simulator or emulator. Setup: `npm ci --prefix packages/react-native`, then `npm run test:react-native`
 (generates with `--strict` first).
@@ -350,6 +352,24 @@ keyboard. CommandPalette (NAV-17) focuses its TextInput in the Modal's `onShow`,
 gets it back; the submit key runs the highlighted (first enabled) command. Below the size class medium the panel is as wide
 as the window but not as high, because the scrim under it is the only way to close it on iOS. `behaviors/hotkeys.ts`
 (BHV-15) only formats a shortcut for display (⌘J on iOS, Ctrl J on Android); no shortcut fires.
+
+**E8.** Text and data. Prose (TYP-12) doubles the gap above a heading with an empty View before it, so no block gets a margin or a
+wrapper; it recognizes a Heading element, not a project component that renders one. Markdown (TYP-17) parses in
+`behaviors/markdown.ts`, a pure function to a small tree with the address checks (`safeLink`, `safeImage`): a `//host` address
+becomes external https, and lists and quotes deeper than 12 levels are drawn at the last one. An unchanged block keeps its
+object and is not drawn again. Blocks cannot stand inside a Text, so ListItem takes them in `mfBlocks` and Blockquote with
+`mfBlocks` (internal); `mfStart` is the first number of a list. With `images` a paragraph with a picture is a column of texts and
+pictures; in headings and table cells a picture stays its text alternative. As with Link, a handler (`onLinkPress`) replaces the
+opening of the address. Relative picture addresses need Image's `imageSource` adapter. The parser is
+quadratic in runs of emphasis, open brackets and containers on one line; what is over a limit is hidden from it and put back
+into the tree. An app still limits the length of foreign content. CodeBlock (DAT-17) does not draw a trailing line break and gives
+the highlighter the drawn code; output that throws, is empty, is a Promise or has another text falls back to the plain code. AvatarGroup
+(DAT-02) knows the avatar's size, so it uses only the rule of OverflowDetection (`hiddenItems`) with the overlap as a negative
+gap and measures the row before the first paint. Timeline's (DAT-11) line reaches the next marker by a negative margin. TreeView
+(DAT-12) rows are each a focus stop (no arrows or typeahead); the level is in the
+hint (`levelLabel`) and the actions are named by `expandLabel` and `collapseLabel`. Feed (DAT-10) starts the clock of an item added later at the shared now
+plus the time passed. Markers: `AvatarGroupItem`, `FeedItem`, `TimelineItem`, `TreeItem`. Internal props for composition:
+Text and Heading `mfStyle`, RelativeTime `mfStyle`, Avatar `mfRing`, Surface `mfSemantics` and `mfStyle`, Table `mfTable`.
 
 ## Fields
 

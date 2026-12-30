@@ -1,5 +1,5 @@
-// @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:a0a885aef3b0b30c
-import { useState, type Ref } from 'react';
+// @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:9fb2ef4320d03690
+import { useState, type HTMLAttributes, type Ref } from 'react';
 import '../generated/Avatar.css';
 import './Avatar.css';
 import { avatarClasses, useAvatarContract, type AvatarProps } from '../generated/Avatar.contract';
@@ -18,9 +18,10 @@ export function initialsOf(name: string): string {
 
 /**
  * Picture with initials as long as it is missing or loading (DAT-01). One image named by name (and the status label);
- * the Image, the initials and the status dot are hidden inside it.
+ * the Image, the initials and the status dot are hidden inside it. A composing component (AvatarGroup, Feed) adds
+ * attributes to the root through rootProps.
  */
-export function Avatar(props: AvatarProps & { ref?: Ref<HTMLSpanElement> }) {
+export function Avatar(props: AvatarProps & { ref?: Ref<HTMLSpanElement>; rootProps?: HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, unknown> }) {
   const [phase, setPhase] = useState<Phase>(props.src ? 'loading' : 'failed');
   const imageState = props.src ? phase : 'failed';
   const c = useAvatarContract(props, {
@@ -33,6 +34,7 @@ export function Avatar(props: AvatarProps & { ref?: Ref<HTMLSpanElement> }) {
   const decorative = c.props.decorative;
   return (
     <span
+      {...props.rootProps}
       ref={props.ref}
       className={cx(avatarClasses.root, props.className)}
       {...c.dataAttributes}

@@ -3,6 +3,7 @@
 // The state logic is the same as packages/react/src/runtime.ts (same DOM contract); keep the two in step.
 import {
   DestroyRef,
+  DOCUMENT,
   Directive,
   ElementRef,
   HostAttributeToken,
@@ -11,19 +12,24 @@ import {
   TemplateRef,
   ViewContainerRef,
   afterNextRender,
+  afterRenderEffect,
   effect,
   inject,
   makeEnvironmentProviders,
   input,
+  reflectComponentType,
   signal,
   untracked,
+  type ComponentRef,
   type EmbeddedViewRef,
   type EnvironmentProviders,
   type InputSignal,
   type InputSignalWithTransform,
   type ModelSignal,
   type OutputEmitterRef,
+  type OutputRef,
   type Signal,
+  type Type,
 } from '@angular/core';
 import { SIGNAL } from '@angular/core/primitives/signals';
 
@@ -263,6 +269,71 @@ export class MfOutlet {
       } else this.view = this.vcr.createEmbeddedView(c);
     });
     inject(DestroyRef).onDestroy(() => this.text?.remove());
+  }
+}
+
+/**
+ * A part that is another Morphical component without projected content, created by its class, because its selector depends
+ * on the selector idiom: `<ng-container [mfCompose]="Avatar" [mfComposeInputs]="{ name: name() }" mfComposeClass="mf-Feed__avatar" />`.
+ * The inputs follow the record (an input that dropped out keeps its last value, so pass the same keys), the part class is
+ * added to the component's root element whatever the hostAttributes idiom. The root must stay the same element for the life
+ * of the component. Outputs are subscribed once. Text for a named content goes through mfComposeText, by the selector of its
+ * slot: `{ '[mfFallback]': alt }`; an input of a named content exists only with some namedContent idioms.
+ */
+@Directive({ selector: '[mfCompose]' })
+export class MfCompose {
+  readonly mfCompose = input.required<Type<unknown>>();
+  readonly mfComposeInputs = input<Record<string, unknown>>({});
+  readonly mfComposeClass = input('');
+  readonly mfComposeText = input<Record<string, string>>({});
+  readonly mfComposeOutputs = input<Record<string, (payload: any) => void>>({});
+  private readonly vcr = inject(ViewContainerRef);
+  private readonly ref = signal<ComponentRef<unknown> | null>(null);
+  private readonly texts = new Map<string, Text>();
+  private readonly document = inject(DOCUMENT);
+
+  constructor() {
+    effect((onCleanup) => {
+      const type = this.mfCompose();
+      untracked(() => {
+        this.texts.clear();
+        const texts = this.mfComposeText();
+        const projectableNodes = reflectComponentType(type)?.ngContentSelectors.map((slot) => {
+          if (!(slot in texts)) return [];
+          const node = this.document.createTextNode(texts[slot]);
+          this.texts.set(slot, node);
+          return [node];
+        });
+        const ref = this.vcr.createComponent(type, { projectableNodes });
+        const outputs = Object.entries(this.mfComposeOutputs()).map(([name, handler]) =>
+          (ref.instance as Record<string, OutputRef<unknown>>)[name].subscribe(handler),
+        );
+        this.ref.set(ref);
+        onCleanup(() => {
+          outputs.forEach((o) => o.unsubscribe());
+          ref.destroy();
+        });
+      });
+    });
+    effect(() => {
+      const ref = this.ref();
+      const inputs = this.mfComposeInputs();
+      if (ref) untracked(() => Object.entries(inputs).forEach(([k, v]) => ref.setInput(k, v)));
+    });
+    effect(() => {
+      for (const [slot, text] of Object.entries(this.mfComposeText())) {
+        const node = this.texts.get(slot);
+        if (node && node.data !== text) node.data = text;
+      }
+    });
+    // Before the paint of the render that created the root.
+    afterRenderEffect(() => {
+      // The root is under the component's host, and under the host of its part where it is drawn by one.
+      let root = this.ref()?.location.nativeElement as HTMLElement | null | undefined;
+      while (root?.style?.display === 'contents') root = root.firstElementChild as HTMLElement | null;
+      const names = this.mfComposeClass().split(/\s+/).filter(Boolean);
+      if (root && names.length) root.classList.add(...names);
+    });
   }
 }
 

@@ -65,7 +65,7 @@ anatomy:
     role: container
     composes: DAT-15
     repeat: true
-    description: A table with a hidden caption.
+    description: A table with a hidden caption. A centered column is aligned to the start, Table has only start and end.
   divider:
     role: decoration
     composes: PRI-07
@@ -89,7 +89,7 @@ anatomy:
     composes: PRI-16
     repeat: true
     presentWhen: { images: true }
-    description: A picture. Without images its text alternative is shown as text.
+    description: A picture. Without images its text alternative is shown as text, and so it is always in headings and table cells. Inside a link the link's name stays its text.
 
 props:
   content:
@@ -100,7 +100,7 @@ props:
     type: enum
     values: [sm, md, lg]
     default: md
-    description: Text size, passed to Prose and to every block (CodeBlock and Table use md for lg).
+    description: Text size, passed to Prose and to every block (CodeBlock and Table use md for lg). Headings follow their level.
   baseLevel:
     type: integer
     default: 2
@@ -119,6 +119,14 @@ props:
     type: string
     default: Table
     description: Name of a table with no heading before it (localized by the app).
+  codeLabel:
+    type: string
+    default: Code
+    description: Name of the code blocks (label of CodeBlock, localized by the app).
+  copyLabel:
+    type: string
+    default: Copy code
+    description: Name of their copy buttons (copyLabel of CodeBlock, localized by the app).
 
 events:
   onLinkPress:
@@ -137,7 +145,8 @@ a11y:
     focusable: false
   notes: >
     The structure comes from the components: headings with levels, named tables, lists. A table is named by the nearest heading
-    before it, or by tableLabel. Growing content is not announced here; a chat decides that around the component
+    before it, or by tableLabel. Parsing time grows faster than the length of hostile content (long runs of asterisks or
+    brackets), so an app limits the length of content from others before it passes it here. Growing content is not announced here; a chat decides that around the component
     (StreamingMessage, AIX-02).
 
 invariants:
@@ -194,9 +203,7 @@ platforms:
     implementation:
       - { library: commonmark-java, api: "Parser with the tables extension and a Visitor" }
   figma:
-    componentSetName: Markdown
-    unsupportedProps: [content, baseLevel, images, measure, tableLabel]
-    notes: The same sample article as Prose, by size; in designs use Prose with text components.
+    notes: No component in the library, it has no look of its own; in designs use Prose with the text components.
 
 conformance:
   - id: blocks
@@ -277,11 +284,12 @@ conformance:
   - id: unclosed-fence
     title: An unclosed fence is already a code block and grows in place.
     covers: [unfinished, stable-blocks]
-    given: { content: "```bash\nnpm run" }
+    given: { content: "```bash\nnpm run", codeLabel: Command }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
       - { do: render }
       - { expect: present, target: codeBlock, value: true }
+      - { expect: accessibleName, target: codeBlock, value: Command }
       - { do: setProps, props: { content: "```bash\nnpm run check\n```\n\nDone." } }
       - { expect: present, target: codeBlock, value: true }
       - { expect: accessibleName, target: paragraph, value: Done. }

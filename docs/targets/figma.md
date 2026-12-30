@@ -44,6 +44,8 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `30-range-time-pickers.js` | DTM-07, DTM-06, DTM-08 |
 | `31-site-navigation.js` | NAV-14, NAV-19, LAY-08, NAV-11 |
 | `32-rail-wizard-commands.js` | NAV-03, NAV-09, NAV-17 |
+| `33-prose-code-stats.js` | TYP-12, DAT-17, DAT-09 |
+| `34-people-activity.js` | DAT-02, COM-08, DAT-10, DAT-11, DAT-12 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -60,7 +62,7 @@ every component set are on the component pages of morphical.io (exported after e
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
 (Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
 Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox, Ranges, times and months, Range and time pickers, Site navigation, Rail, wizard and commands) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox, Ranges, times and months, Range and time pickers, Site navigation, Rail, wizard and commands, Prose, code and metrics, People, activity and trees) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -136,7 +138,10 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   prototype scrolling), TYP-11 Truncate (a text layer with Truncate text). By their specs also FRM-01 Form (composed
   from fields), TYP-13 FormattedNumber, TYP-14 FormattedDate and TYP-15 RelativeTime (text layers), SYS-02 LocaleProvider, SYS-03
   ErrorBoundary (its fallback is ErrorState), SYS-05 ToastProvider (a frame of stacked Toast instances), SYS-06
-  OverlayProvider and NAV-15 ScrollSpy (behavior only, TableOfContents shows its result).
+  OverlayProvider, NAV-15 ScrollSpy (behavior only, TableOfContents shows its result) and TYP-17 Markdown (its output is
+  Prose with the text components).
+- **A TEXT property flattens colored ranges:** binding a text layer to a component property drops `setRangeFills`, so
+  CodeBlock's code has one color, as without a highlighter. The `color.syntax.*` variables are for designs that detach it.
 - **Fixture names in a composite:** for a set of a repeated part with a composite, a scenario target that is not in
   the variant (Calendar's `day16`) is looked up in the composite, so the composite names its instances after the
   fixture (`day1` … `day31`).
