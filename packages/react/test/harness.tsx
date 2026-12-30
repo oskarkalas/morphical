@@ -100,6 +100,9 @@ export async function mount(
     </div>
   );
   // Test isolation: the pointer from the previous test must not stay over the new scene.
+  // The page is found by its test ID: without one the locator is made from its text, and a message that a live region of the
+  // previous test clears meanwhile would leave the hover waiting for a page that is gone.
+  document.body.dataset.testid = 'page';
   await userEvent.hover(document.body, { position: { x: 1, y: 1 }, force: true });
   const screen = await render(ui());
   const scene = screen.container.querySelector('[data-testid="mf-scene"]') as HTMLElement;

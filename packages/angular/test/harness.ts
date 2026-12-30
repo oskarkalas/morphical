@@ -133,6 +133,9 @@ export async function mount(
   options: { deferred?: boolean } = {},
 ) {
   // Test isolation: the pointer from the previous test must not stay over the new scene.
+  // The page is found by its test ID: without one the locator is made from its text, and a message that a live region of the
+  // previous test clears meanwhile would leave the hover waiting for a page that is gone.
+  document.body.dataset.testid = 'page';
   await userEvent.hover(document.body, { position: { x: 1, y: 1 }, force: true });
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ providers: [provideMorphicalAdapters(testAdapters(c.fixture?.adapters, adapters))] });

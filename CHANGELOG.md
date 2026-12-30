@@ -41,6 +41,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 - Angular: the rule of Blockquote had zero height.
 - Generated tests (React, Angular, Compose) press Shift+Tab for `{ do: tab, modifiers: [shift] }`; the modifier was ignored.
+- React and Angular test harness: resetting the pointer before a test no longer waits for a page whose live region has just
+  been cleared (an occasional 15 s timeout).
 - Angular: the lockfile has the `@emnapi/*` entries again that npm on macOS drops, so `npm ci` passes on Linux.
 - Angular: a FocusScope (BHV-06) that has just closed no longer pulls focus back until the next render.
 - Figma scenario check and reverse import: the text color of an instance without an icon and the width of a line on one side
