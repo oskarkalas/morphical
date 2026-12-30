@@ -89,3 +89,6 @@ semantics:
     orientation: { na: "React Native has no list orientation state." }
     positionInSet: { na: "React Native has no position in a set; FlatList reports it to TalkBack itself." }
     setSize: { na: "React Native has no set size; FlatList reports it to TalkBack itself." }
+    rowIndex: { na: "React Native has no row position in a grid." }
+    rowCount: { na: "React Native has no row count of a grid." }
+    sort: { na: "React Native has no sort state; the direction is part of the header's name." }

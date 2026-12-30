@@ -71,6 +71,9 @@ semantics:
     orientation: aria-orientation
     positionInSet: aria-posinset
     setSize: aria-setsize
+    rowIndex: aria-rowindex
+    rowCount: aria-rowcount
+    sort: aria-sort
     pressed: aria-pressed
     readOnly: aria-readonly
     required: aria-required

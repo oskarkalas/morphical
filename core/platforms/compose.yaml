@@ -83,3 +83,6 @@ semantics:
     orientation: { na: "Android has no list orientation state." }
     positionInSet: { untestable: "Android carries it in CollectionItemInfo, the harness does not read it yet." }
     setSize: { untestable: "Android carries it in CollectionInfo of the list, the harness does not read it yet." }
+    rowIndex: { untestable: "Android carries it in CollectionItemInfo, the harness does not read it yet." }
+    rowCount: { untestable: "Android carries it in CollectionInfo of the grid, the harness does not read it yet." }
+    sort: { na: "Android has no sort state; the direction is part of the header's state description." }

@@ -665,8 +665,11 @@
         "pressed",
         "readOnly",
         "required",
+        "rowCount",
+        "rowIndex",
         "selected",
         "setSize",
+        "sort",
         "valueNow"
       ]
     },

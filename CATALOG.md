@@ -285,7 +285,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | DAT-13 | Accordion | Set of collapsible sections (single/multi) | DAT-14, BHV-07 | 1 | ☑ |
 | DAT-14 | Collapsible / Disclosure | Single collapsible area | PRI-12, PRI-15, PRI-17, BHV-02, FND-01, FND-02, FND-03, FND-04, FND-08, FND-16 | MVP | ☑ |
 | DAT-15 | Table | Static table: header, rows, zebra, sticky header | TYP-01 | 1 | ☑ |
-| DAT-16 | DataGrid | Sorting, filtering, row selection, pagination, column resize/pin, inline edit, virtualization | DAT-15, SEL-01, NAV-07, OVL-04, BHV-19, BHV-18 | 2 | ☐ |
+| DAT-16 | DataGrid | Sorting (reported to the app), row selection, column resize, pinned first column, virtual rows, footer for pagination; inline edit and column menu later | BHV-01, BHV-02, BHV-09, BHV-18, BHV-19, SEL-01, PRI-15, FBK-05, TYP-01 | 2 | ◐ |
 | DAT-17 | CodeBlock | Code block with highlighting, line numbers, copying | TYP-01, TYP-06, ACT-10, PRI-11 | 2 | ☑ |
 | DAT-18 | DiffViewer | Text/code comparison (split/unified) | DAT-17 | 3 | ☐ |
 | DAT-19 | JSONViewer | JSON data tree | DAT-12 | 3 | ☐ |
@@ -293,7 +293,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | DAT-21 | SortableList | Reorderable list | DAT-07, BHV-17 | 2 | ☑ |
 | DAT-22 | KanbanBoard | Columns with cards, DnD between columns | DAT-06, BHV-17 | 3 | ☐ |
 | DAT-23 | PropertyPanel / Inspector | Object property panel with editing | DAT-08, FRM-18, DAT-13 | 3 | ☐ |
-| DAT-24 | FilterBar | Filter bar (chips, select, reset, saved filters) | SEL-11, SEL-05, FRM-11, ACT-01 | 2 | ☐ |
+| DAT-24 | FilterBar | Filter bar (search, toggles, filters with options, clear, number of results); saved filters later | SEL-11, ACT-07, FRM-11, ACT-01, TYP-01, BHV-02, BHV-12 | 2 | ◐ |
 | DAT-25 | OrgChart / Hierarchy | Org chart / hierarchical graph | DAT-06, DAT-01 | 3 | ☐ |
 | DAT-26 | Comparison table | Comparison of items in columns | DAT-15, PRI-15 | 3 | ☐ |
 
@@ -340,7 +340,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | LAY-02 | Page | Page content with PageHeader and sections | NAV-20, PRI-02 | 1 | ☑ |
 | LAY-03 | Section | Section with title, description and actions | TYP-02, PRI-02 | 1 | ☑ |
 | LAY-04 | SplitView / ResizablePanels | Split panels with resizable size | BHV-18 | 2 | ☑ |
-| LAY-05 | MasterDetail | List + detail (responsive stack on mobile) | LAY-04, DAT-07 | 2 | ☐ |
+| LAY-05 | MasterDetail | List + detail (one pane with a back button in a narrow space) | LAY-04, NAV-18, BHV-02, BHV-23 | 2 | ◐ |
 | LAY-06 | Sticky | Sticky element (header, action bar) | – | 1 | ☑ |
 | LAY-07 | Masonry | Masonry grid of varying heights | PRI-04 | 3 | ☐ |
 | LAY-08 | Footer | App/website footer | NAV-19, PRI-09, PRI-07, TYP-01, BHV-23 | 2 | ☑ |

@@ -13,6 +13,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
+- Specs of three components for working with records (E9), not implemented yet: DataGrid (DAT-16), FilterBar (DAT-24) and
+  MasterDetail (LAY-05). Accessibility states `sort`, `rowIndex` and `rowCount` in the vocabulary and the platform
+  profiles, token `size.dataGrid.column.minWidth`.
 - Nine components for text and data (E8) on React, Angular, React Native and Figma (library groups 33 and 34), 170 in total:
   Prose (TYP-12), Markdown (TYP-17, no look, so not in Figma), AvatarGroup (DAT-02), Stat (DAT-09), Feed (DAT-10), Timeline
   (DAT-11), TreeView (DAT-12), CodeBlock (DAT-17) and UserCard (COM-08). Roles `tree` and `treeItem`, adapter

@@ -85,3 +85,6 @@ semantics:
     orientation: { na: "iOS has no list orientation state." }
     positionInSet: { na: "iOS has no position in a set; VoiceOver derives it from the list." }
     setSize: { na: "iOS has no set size; VoiceOver derives it from the list." }
+    rowIndex: { na: "iOS has no row position in a grid." }
+    rowCount: { na: "iOS has no row count of a grid." }
+    sort: { na: "iOS has no sort state; the direction is part of the header's accessibility value." }

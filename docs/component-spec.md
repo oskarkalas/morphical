@@ -182,7 +182,7 @@ not the web vocabulary:
   `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `toolbar`, `tree`, `treeItem`, `none` (no role);
 - **states** (`a11y.attributes[].name`, `{ expect: attribute, name }`): `a11yState`: `busy`, `checked`, `current`, `disabled`,
   `expanded`, `hidden`, `invalid`, `level`, `live`, `modal`, `multiSelectable`, `orientation`, `positionInSet`, `pressed`, `readOnly`,
-  `required`, `selected`, `setSize`, `valueNow`.
+  `required`, `rowCount`, `rowIndex`, `selected`, `setSize`, `sort`, `valueNow`.
 
 `switch` is an on/off control with an immediate effect (Switch, SEL-04); it carries `checked` like a checkbox but is announced
 as a switch. `radio` is one option of a `radioGroup` (RadioGroup, SEL-03) and carries `checked`; the group is one tab stop with arrow
@@ -201,7 +201,9 @@ the position through collection item info.
 `gridCell`s that carry `selected`; React Native and iOS carry a cell as a button.
 `separator` is a passive divider, or the movable handle between two panes (SplitView, LAY-04), which is focusable and carries
 `valueNow` (React Native and iOS adjustable). `positionInSet` and `setSize` give an item its place in the whole collection when
-only a part of it is in the tree (VirtualList, DAT-20).
+only a part of it is in the tree (VirtualList, DAT-20). In a grid (DataGrid, DAT-16) `rowIndex` and `rowCount` do the same for rows, both
+counting the header row; `sort` on a column header is `ascending`, `descending` or `none` (it can be sorted, but is not). Native platforms have
+no sort state, the direction is part of the header's name there.
 `toolbar` is a row of actions with one tab stop and arrow keys (Toolbar, ACT-11); iOS and Android have no such role, the
 actions are read as buttons in order.
 `tree` (TreeView, DAT-12) holds `treeItem`s, rows of a hierarchy that carry `level`, `positionInSet`, `setSize` and, when they

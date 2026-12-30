@@ -295,6 +295,10 @@ rules:
     set:
       size.timeline.dot: { fn: grid, units: 3 }
       size.timeline.track: { fn: grid, units: 6 }
+  # Narrowest column of a DataGrid (DAT-16): below it the grid scrolls sideways. Independent of density.
+  - type: dimension
+    set:
+      size.dataGrid.column.minWidth: { fn: grid, units: 24 }
 
   # Diameter of a floating action button (FAB, ACT-08), also the height of the extended one. Independent of density.
   - type: dimension

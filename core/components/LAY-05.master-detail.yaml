@@ -1,0 +1,337 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: LAY-05
+name: MasterDetail
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A list next to the detail of its open item, which turn into two steps with a back button where there is no room for both.
+description: >
+  For mail, contacts, orders, settings with sections. With enough room the list and the detail stand side by side in a SplitView (LAY-04) and
+  a placeholder fills the detail while nothing is open. In a narrow space only one of them is shown: the list, or the detail with a
+  BackButton (NAV-18) above it. The room is that of the container, not of the window, so it also works beside a side navigation.
+  The app owns the list (an ItemList, DAT-07, a DataGrid, DAT-16), opens an item by setting detailOpen with its content and marks the
+  open one in the list; on the web it usually keeps the item in the address. Two panes that never collapse are a SplitView; details over
+  the page a Drawer (OVL-09).
+rationale: >
+  Two screens on a phone and one on a desktop are the same task, but hand-made versions lose the scroll position of the list, the focus and
+  the way back. The switch, the focus and the back button are fixed here, the content is not.
+
+dependsOn:
+  - LAY-04   # SplitView – the two panes
+  - NAV-18   # BackButton
+  - BHV-02   # ControllableState – detailOpen
+  - BHV-23   # MediaQuery – room of the container
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-11   # Breakpoints
+
+anatomy:
+  root:
+    role: container
+    composes: LAY-04
+    description: The view, filling its container. In a narrow space it shows one pane over its whole width, without the handle.
+  listPane:
+    role: container
+    description: The first pane with the list. Scrolls its content.
+  detailPane:
+    role: container
+    description: The second pane, a region named by detailLabel. Scrolls its content.
+    change: fixed
+    rationale: The name is what a screen reader says after an item opens on a phone.
+  detailHeader:
+    parent: detailPane
+    role: container
+    presentWhen: { $state: detailOnly }
+    description: The bar with the back button, in view while the detail scrolls.
+  back:
+    parent: detailHeader
+    role: control
+    composes: NAV-18
+    presentWhen: { $state: detailOnly }
+    description: Named by backLabel.
+  detailContent:
+    parent: detailPane
+    role: slot
+    presentWhen: { detailOpen: true }
+  placeholder:
+    parent: detailPane
+    role: slot
+    presentWhen: { detailOpen: false }
+    description: In place of the detail while nothing is open; never seen in a narrow space.
+
+props:
+  list:
+    type: node
+    required: true
+  detail:
+    type: node
+    default: null
+    description: Content of the open item.
+  detailOpen:
+    type: boolean
+    description: An item is open.
+    controllable: { defaultProp: defaultDetailOpen, changeEvent: onDetailOpenChange }
+  defaultDetailOpen:
+    type: boolean
+    default: false
+  detailLabel:
+    type: string
+    required: true
+    description: Accessible name of the detail ("Message").
+    change: fixed
+  placeholder:
+    type: node
+    default: null
+    description: Usually an EmptyState ("Select a message").
+  backLabel:
+    type: string
+    default: null
+    description: Where back leads ("Inbox"). Without it the localized Back.
+  breakpoint:
+    type: enum
+    values: [medium, expanded, large]
+    default: expanded
+    description: The size class of the container from which both panes are shown.
+  listSize:
+    type: number
+    default: 35
+    description: Initial width of the list in percent.
+  resizable:
+    type: boolean
+    default: true
+    description: The width of the list can be changed.
+  resizeLabel:
+    type: string
+    default: List width
+    description: Name of the handle.
+
+events:
+  onDetailOpenChange:
+    description: The user went back to the list.
+    payload: { open: boolean }
+    change: fixed
+  onListSizeCommit:
+    description: The new width of the list in percent after resizing; the place to store it.
+    payload: { value: number }
+    suppressedWhen: { resizable: false }
+
+states:
+  narrow:
+    from: LAY-05
+    priority: 10
+    description: The container is below breakpoint, only one pane is shown.
+  detailOnly:
+    when: { $state: narrow, detailOpen: true }
+    priority: 20
+    description: Only the detail is shown, with the back button.
+
+behaviors:
+  - id: BHV-02
+    description: detailOpen, controlled or not.
+  - id: BHV-23
+    config: { scope: container }
+
+visual:
+  base:
+    root:
+      width: fill
+      height: fill
+    listPane:
+      background: "{color.bg.default}"
+    detailPane:
+      direction: vertical
+      align: stretch
+      background: "{color.bg.default}"
+    detailHeader:
+      direction: horizontal
+      align: center
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+      background: "{color.bg.default}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Side by side goes through the list, the handle and the detail; in a narrow space only through the shown pane.
+  notes: >
+    The detail pane has the region role named by detailLabel and can take focus from the program, not with Tab. A pane that is not shown is hidden from
+    everyone, screen readers included. The list keeps the semantics of its own component and marks the open item itself (current or
+    selected).
+
+invariants:
+  - id: side-by-side
+    rule: From breakpoint up the list and the detail, or the placeholder, stand side by side without a back button.
+  - id: one-pane
+    rule: Below breakpoint only the list is shown, or with detailOpen only the detail; the other pane cannot be seen or reached.
+  - id: detail-named
+    rule: The detail is a region named by detailLabel.
+  - id: open-moves-focus
+    rule: Below breakpoint opening the detail moves focus to its region (not when it is open on the first render); side by side focus stays in the list.
+    rationale: On a phone the list with the focus has just disappeared; on a desktop people go on through the list with the arrows.
+  - id: back
+    rule: The back button reports onDetailOpenChange with false and, once the list is shown, focus returns to the element that had it before the detail opened.
+  - id: panes-stay-mounted
+    rule: Hiding the list or crossing the breakpoint never removes the list from the tree, so its scroll position and state stay.
+  - id: focus-after-resize
+    rule: When the pane with focus gets hidden by a change of size, focus moves to the shown pane.
+  - id: controlled
+    rule: With detailOpen set the panes switch only from outside.
+  - id: container-room
+    rule: The room is measured on the container, not the window or the kind of device.
+    verifiedBy: review
+
+mustNot:
+  - Render the list twice, once for each layout.
+  - Change the address or the navigation history itself.
+  - Move focus to the detail when both panes are shown.
+  - Show the back button side by side.
+  - Decide by the type of the device.
+
+fixture:
+  description: >
+    The view fills the width of the window and is 400 px high. The list holds the buttons Invoice and Offer, the detail the text "Dear customer" and
+    the button Reply, the placeholder the text "Select a message". Narrow is below every breakpoint, wide above all.
+  parts:
+    messages: The list with the two buttons.
+    message: The detail content.
+    selectMessage: The placeholder content.
+    itemInvoice: Button Invoice in the list.
+    itemOffer: Button Offer in the list.
+    reply: Button Reply in the detail.
+
+platforms:
+  react:
+    notes: >
+      The panes are those of SplitView, which shows a single one through an internal prop; the hidden pane has display none and its scroll position is restored when it returns. The size class comes from a ResizeObserver on the root.
+  angular:
+    notes: list, detail and placeholder follow the namedContent idiom.
+  react-native:
+    notes: >
+      The hidden pane has display none and is out of the accessibility tree. The Android back button closes the detail while only it is shown.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "NavigationSplitView with preferredCompactColumn" }
+  compose:
+    implementation:
+      - { library: Compose Material 3 Adaptive, api: "ListDetailPaneScaffold with BackHandler" }
+  figma:
+    componentSetName: MasterDetail
+    unsupportedProps: [list, detail, detailLabel, placeholder, backLabel, breakpoint, listSize, resizable, resizeLabel]
+    notes: Three composed frames, side by side, the list alone and the detail alone.
+
+conformance:
+  - id: side-by-side
+    title: On a wide container both panes are shown and the placeholder gives way to the detail.
+    covers: [side-by-side, detail-named]
+    given: { list: messages, detail: message, detailLabel: Message, placeholder: selectMessage }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: visible, target: itemInvoice, value: true }
+      - { expect: visible, target: selectMessage, value: true }
+      - { expect: geometry, target: listPane, relation: before, of: detailPane }
+      - { expect: role, target: detailPane, value: region }
+      - { expect: accessibleName, target: detailPane, value: Message }
+      - { do: setProps, props: { detailOpen: true } }
+      - { expect: visible, target: reply, value: true }
+      - { expect: present, target: selectMessage, value: false }
+      - { expect: present, target: back, value: false }
+
+  - id: narrow-list
+    title: On a narrow container only the list is shown.
+    covers: [one-pane]
+    given: { list: messages, detail: message, detailLabel: Message, placeholder: selectMessage }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: state, name: narrow, active: true }
+      - { expect: visible, target: itemInvoice, value: true }
+      - { expect: visible, target: detailPane, value: false }
+
+  - id: narrow-open-and-back
+    title: Opening moves focus to the detail, back returns it to the item in the list.
+    covers: [one-pane, open-moves-focus, back, panes-stay-mounted]
+    given: { list: messages, detail: message, detailLabel: Message, detailOpen: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: focus, target: itemOffer }
+      - { do: setProps, props: { detailOpen: true } }
+      - { expect: focused, target: detailPane }
+      - { expect: visible, target: itemOffer, value: false }
+      - { expect: present, target: itemOffer, value: true }
+      - { do: press, target: back }
+      - { expect: event, name: onDetailOpenChange, times: 1, with: { open: false } }
+      - { do: setProps, props: { detailOpen: false } }
+      - { expect: visible, target: itemOffer, value: true }
+      - { expect: focused, target: itemOffer }
+
+  - id: back-name
+    title: The back button carries the name of the list.
+    covers: [back]
+    given: { list: messages, detail: message, detailLabel: Message, defaultDetailOpen: true, backLabel: Inbox }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: accessibleName, target: back, value: Inbox }
+      - { do: press, target: back }
+      - { expect: event, name: onDetailOpenChange, times: 1, with: { open: false } }
+      - { expect: visible, target: itemInvoice, value: true }
+
+  - id: wide-keeps-focus
+    title: Side by side opening leaves focus in the list.
+    covers: [open-moves-focus]
+    given: { list: messages, detail: message, detailLabel: Message, detailOpen: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: focus, target: itemInvoice }
+      - { do: setProps, props: { detailOpen: true } }
+      - { expect: focused, target: itemInvoice }
+
+  - id: shrink
+    title: When the container shrinks with an open detail, focus goes from the hidden list to the detail.
+    covers: [focus-after-resize, panes-stay-mounted]
+    given: { list: messages, detail: message, detailLabel: Message, defaultDetailOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: focus, target: itemInvoice }
+      - { do: resize, width: narrow }
+      - { expect: visible, target: reply, value: true }
+      - { expect: visible, target: itemInvoice, value: false }
+      - { expect: present, target: itemInvoice, value: true }
+      - { expect: focused, target: detailPane }
+
+  - id: controlled
+    title: A controlled detail closes only from outside.
+    covers: [controlled]
+    given: { list: messages, detail: message, detailLabel: Message, detailOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: press, target: back }
+      - { expect: event, name: onDetailOpenChange, times: 1 }
+      - { expect: visible, target: reply, value: true }
+
+  - id: tokens
+    title: The panes have the default background (applies to Figma too).
+    given: { list: messages, detail: message, detailLabel: Message }
+    steps:
+      - { do: render }
+      - { expect: style, target: listPane, property: background, value: "{color.bg.default}" }
+      - { expect: style, target: detailPane, property: background, value: "{color.bg.default}" }

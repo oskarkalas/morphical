@@ -1,0 +1,869 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-16
+name: DataGrid
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: An interactive table for working with records, with sorting, row selection, resizable columns, a pinned first column and virtual rows.
+description: >
+  For records people work with: invoices, orders, users. Columns have a key, a header, an alignment (start, or end for
+  numbers), an initial width in percent and the flags sortable and resizable; rows have a key, a cell per column and an
+  optional disabled flag. The first column names its row. The grid shows data, it does not own it: a press on a sortable header only reports
+  the wanted order and the app sorts, filters and pages the rows, on the server or in memory. Filters are a FilterBar (DAT-24) above,
+  a Pagination (NAV-07) goes to the footer slot, actions on the selected rows are an ActionBar (ACT-12). Cells may hold controls (a menu
+  button, a link). A table that is only read is a Table (DAT-15); on a phone, records of a few fields read better as an
+  ItemList (DAT-07). Editing in cells, a column menu, hiding and reordering columns come later.
+rationale: >
+  Grids fail in the same places everywhere: fifty tab stops, a sort order nobody announces, a selection lost on the next
+  page, columns only a mouse can resize. The contract fixes these and leaves the data to the app, which alone knows its size and order.
+
+dependsOn:
+  - BHV-01   # Interactions – press and hover of rows and headers
+  - BHV-02   # ControllableState – selectedKeys
+  - BHV-09   # CollectionSelection – selected rows
+  - BHV-18   # Resizable – column widths
+  - BHV-19   # Virtualization – rows in the tree
+  - SEL-01   # Checkbox – row selection
+  - PRI-15   # Icon – sort direction, mark of the selected row
+  - FBK-05   # ProgressBar – loading
+  - TYP-01   # Text – cells
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The frame around the scrolling region and the footer.
+  loadingBar:
+    role: indicator
+    composes: FBK-05
+    presentWhen: { loading: true }
+    description: Indeterminate ProgressBar in size sm over the top edge of the scroller; it does not move the rows.
+  scroller:
+    role: container
+    description: Scrolls the grid in both directions when it does not fit. Not a tab stop, the cells are.
+  grid:
+    parent: scroller
+    role: container
+    description: The grid, named by label.
+    change: fixed
+  headerRow:
+    parent: grid
+    role: container
+    description: The row of column headers, always at the top of the scroller.
+  selectAllCell:
+    parent: headerRow
+    role: container
+    presentWhen: { selectionMode: { not: none } }
+    description: Header of the selection column; empty with selectionMode single.
+  selectAll:
+    parent: selectAllCell
+    role: control
+    composes: SEL-01
+    presentWhen: { selectionMode: multiple }
+    description: Checkbox with a hidden label (selectAllLabel) for all the rows shown; indeterminate when only some are selected.
+  columnHeader:
+    parent: headerRow
+    role: control
+    repeat: true
+    description: Header of a column. With sortable a press anywhere on it except the handle sorts.
+  headerLabel:
+    parent: columnHeader
+    role: text
+    composes: TYP-01
+    repeat: true
+  sortIcon:
+    parent: columnHeader
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    description: chevronUp (ascending) or chevronDown (descending) on the sorted column. Other columns have none.
+  resizeHandle:
+    parent: columnHeader
+    role: control
+    repeat: true
+    description: The end edge of the header of a resizable column.
+  row:
+    parent: grid
+    role: container
+    repeat: true
+    description: A row of data.
+  selectCell:
+    parent: row
+    role: container
+    repeat: true
+    presentWhen: { selectionMode: { not: none } }
+    description: The first cell of a row, with the checkbox or the mark.
+  rowCheckbox:
+    parent: selectCell
+    role: control
+    composes: SEL-01
+    repeat: true
+    presentWhen: { selectionMode: multiple }
+    description: Checkbox with a hidden label (selectRowLabel).
+  selectedMark:
+    parent: selectCell
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    presentWhen: { selectionMode: single }
+    description: Check icon in the selected row, so the selection does not depend on color.
+  cell:
+    parent: row
+    role: container
+    repeat: true
+    description: A cell, text or content of the app. The first one of each row is its header.
+  emptyArea:
+    parent: scroller
+    role: slot
+    presentWhen: { $state: empty, loading: false }
+    description: Under the header in place of the rows, the empty content or emptyLabel.
+  footer:
+    role: slot
+    presentWhen: { footer: { not: null } }
+    description: Below the scroller, usually a Pagination.
+
+props:
+  label:
+    type: string
+    required: true
+    description: Accessible name of the grid ("Invoices").
+    change: fixed
+  children:
+    type: node
+    required: true
+    description: "Columns (key, header, align start or end, width in percent, sortable, resizable) and rows (key, a cell per column, disabled)."
+  selectionMode:
+    type: enum
+    values: [none, single, multiple]
+    default: none
+    change: fixed
+  selectedKeys:
+    type: list
+    items: string
+    description: Controlled selection, a list of row keys. It may contain rows that are not shown now.
+    controllable: { defaultProp: defaultSelectedKeys, changeEvent: onSelectionChange }
+  defaultSelectedKeys:
+    type: list
+    items: string
+    default: []
+  rowAction:
+    type: boolean
+    default: false
+    description: A press on a row opens it (onAction) instead of selecting it; rows are then selected with the checkbox or Space.
+    change: fixed
+    rationale: One press cannot both open and select.
+  sortKey:
+    type: string
+    default: null
+    description: Key of the column the rows are sorted by, set by the app.
+  sortDirection:
+    type: enum
+    values: [ascending, descending]
+    default: ascending
+    change: fixed
+  pinFirstColumn:
+    type: boolean
+    default: false
+    description: The selection column and the first column stay in view while the others scroll sideways.
+  virtualized:
+    type: boolean
+    default: false
+    description: For hundreds of rows and more. The grid fills the height of its container and only the rows near the visible part are in the tree.
+  loading:
+    type: boolean
+    default: false
+    description: New rows are on their way. The current ones stay readable and usable.
+  empty:
+    type: node
+    default: null
+    description: Content without rows (an EmptyState). Without it, emptyLabel.
+  footer:
+    type: node
+    default: null
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+    description: Cell padding and text size, as in Table.
+  selectAllLabel:
+    type: string
+    default: Select all rows
+  selectRowLabel:
+    type: string
+    default: "Select {row}"
+    description: The text of the row's first cell replaces {row}.
+  resizeLabel:
+    type: string
+    default: "{column} width"
+    description: Name of a resize handle.
+  ascendingLabel:
+    type: string
+    default: sorted ascending
+    description: Added to the name of the sorted header where the platform has no sort state.
+  descendingLabel:
+    type: string
+    default: sorted descending
+  loadingLabel:
+    type: string
+    default: Loading
+  emptyLabel:
+    type: string
+    default: No rows
+
+events:
+  onSortChange:
+    description: The user asked for another order. The app sorts the rows and sets sortKey and sortDirection.
+    payload: { key: key, direction: string }
+    change: fixed
+  onSelectionChange:
+    description: The payload is the whole new selection, with the selected rows that are not shown.
+    payload: { keys: value }
+    suppressedWhen: { selectionMode: none }
+    change: fixed
+  onAction:
+    description: A row was opened (a press on it, or Enter).
+    payload: { key: key }
+    suppressedWhen: { rowAction: false }
+    change: fixed
+  onColumnResize:
+    description: A column has a new width in percent of the grid. Fires once, when the resizing ends; the place to store it.
+    payload: { key: key, width: number }
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: BHV-01
+    priority: 10
+    description: The pointer is over a row that can be pressed, or over a sortable header.
+  pressed:
+    from: BHV-01
+    priority: 15
+  sorted:
+    from: DAT-16
+    priority: 18
+    description: The header's column is sortKey.
+  resizing:
+    from: BHV-18
+    priority: 20
+    description: The column's handle is being dragged.
+  selected:
+    from: BHV-09
+    priority: 30
+  focusVisible:
+    from: BHV-01
+    priority: 35
+    description: The cell or header has keyboard focus.
+  disabled:
+    from: DAT-16
+    priority: 40
+    description: The row is disabled.
+    suppresses: [hover, pressed, selected]
+  empty:
+    from: DAT-16
+    priority: 5
+    description: There are no rows.
+
+behaviors:
+  - id: BHV-01
+    description: Press and hover of rows and headers.
+  - id: BHV-02
+    description: selectedKeys, controlled or not.
+  - id: BHV-09
+    description: Disabled rows cannot be selected, but unlike in a Listbox the arrows do not skip them.
+    config: { selectionMode: $selectionMode }
+  - id: BHV-18
+    description: One per resizable column; the default is the column's initial width.
+    config: { orientation: horizontal, min: 10, max: 60, step: 5 }
+  - id: BHV-19
+    description: With virtualized, over the rows.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.md}"
+    grid:
+      width: fill
+    columnHeader:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+      minWidth: "{size.dataGrid.column.minWidth}"
+      background: "{color.bg.subtle}"
+      foreground: "{color.fg.muted}"
+    headerLabel:
+      typography: "{typography.label.$size}"
+    sortIcon:
+      iconSize: "{size.icon.sm}"
+    resizeHandle:
+      width: "{size.track.sm}"
+      height: fill
+      background: "{color.border.default}"
+    selectAllCell:
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+      background: "{color.bg.subtle}"
+    row:
+      background: "{color.bg.default}"
+    selectCell:
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+    selectedMark:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.intent.primary.ghost.fg}"
+    cell:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+    emptyArea:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.inset.lg}"
+      paddingY: "{space.inset.lg}"
+      align: center
+      justify: center
+    footer:
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+  states:
+    hover:
+      row:
+        background: "{color.bg.subtle}"
+      columnHeader:
+        foreground: "{color.fg.default}"
+    pressed:
+      row:
+        background: "{color.bg.muted}"
+    sorted:
+      columnHeader:
+        foreground: "{color.fg.default}"
+    resizing:
+      resizeHandle:
+        background: "{color.intent.primary.solid.bg}"
+    selected:
+      row:
+        background: "{color.intent.primary.soft.bg}"
+    focusVisible:
+      cell:
+        focusRing: "{focus.ring.default}"
+      columnHeader:
+        focusRing: "{focus.ring.default}"
+      selectCell:
+        focusRing: "{focus.ring.default}"
+      selectAllCell:
+        focusRing: "{focus.ring.default}"
+    disabled:
+      row:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: grid
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowRight, ArrowLeft, ArrowDown, ArrowUp]
+      action: Moves by one cell, headers and the selection column included (stays put at the edges).
+    - keys: [Home, End]
+      action: First / last cell of the row.
+    - keys: [Mod+Home, Mod+End]
+      action: First cell of the header row / last cell of the last row.
+    - keys: [PageDown, PageUp]
+      action: Moves by the rows that fit in view.
+    - keys: [Enter]
+      action: On a sortable header sorts. On a cell with controls moves focus to the first of them. Elsewhere, with rowAction, opens the row.
+    - keys: [Space]
+      action: On a sortable header sorts, on the select all cell selects all, in a row toggles its selection.
+    - keys: [Escape]
+      action: From a control inside a cell back to the cell; during a drag of a handle cancels it.
+    - keys: [Shift+ArrowRight, Shift+ArrowLeft]
+      action: On a resizable header makes the column wider / narrower by one step.
+    - keys: [Shift+ArrowDown, Shift+ArrowUp]
+      action: Extends the selection by the adjacent row.
+      when: { selectionMode: multiple }
+    - keys: [Mod+A]
+      action: Selects all enabled rows shown.
+      when: { selectionMode: multiple }
+  attributes:
+    - name: multiSelectable
+      value: true
+      target: grid
+      when: { selectionMode: multiple }
+    - name: busy
+      value: true
+      target: grid
+      when: { loading: true }
+    - name: sort
+      value: $sortDirection
+      target: columnHeader
+      when: { $state: sorted }
+    - name: selected
+      value: true
+      target: row
+      when: { $state: selected }
+    - name: disabled
+      value: true
+      target: row
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The grid role and the name belong to the grid part; rows have the role row, headers columnHeader, the first data cell of a row rowHeader and
+    the other cells gridCell. A sortable column that is not sorted exposes sort none, a column that cannot be sorted no sort state at
+    all. The grid exposes rowCount and each row its rowIndex, both counting the header row as the first, so a virtual grid
+    reads the same as a whole one. A checkbox is pressed through its cell with the keyboard and is not a tab stop. A handle is a separator with
+    the column's width as its value; it is reached by touch and by screen readers, the keyboard resizes from the header. In right-to-left text direction the left and
+    right arrows follow the visual direction.
+
+invariants:
+  - id: grid-semantics
+    rule: The grid is named by label; headers, rows, row headers and cells have their roles.
+  - id: one-tab-stop
+    rule: The grid is one tab stop. Tab enters the last focused cell, the first time the first cell of the header row, and the next Tab leaves.
+  - id: arrows
+    rule: The arrows move focus by one cell in both directions between the headers and the rows and stop at the edges.
+  - id: controls-in-cells
+    rule: Enter moves focus from a cell to its first control and Escape back; a press on the control never selects or opens the row.
+  - id: sort-reported
+    rule: Pressing a sortable header reports its column, ascending first and the opposite direction when it is already sorted; the grid never reorders the rows itself.
+    rationale: Only the app knows all the rows (other pages, the server) and how its values compare.
+  - id: sort-exposed
+    rule: Only the sorted column exposes the direction, other sortable ones none, and it has the direction icon.
+  - id: selection
+    rule: A checkbox, Space, or without rowAction a press on the row changes the row's selection; the row exposes it.
+  - id: select-all-shown
+    rule: Select all adds the enabled rows shown, or removes them when all are selected, and is mixed when only some are.
+  - id: selection-survives
+    rule: Selected rows that are not shown (another page, a filter) stay in the selection.
+  - id: row-action
+    rule: With rowAction a press on a row or Enter fires onAction and never changes the selection.
+  - id: disabled-row
+    rule: A disabled row can be read and focused, but not selected or opened.
+    rationale: A row skipped by the arrows would hide its data from keyboard users.
+  - id: resize
+    rule: Dragging or pressing the handle and Shift with an arrow on the header change only that column's width within the limits and report it once.
+  - id: header-stays
+    rule: The header stays in view while the rows scroll.
+  - id: pinned-first
+    rule: With pinFirstColumn the first column stays in view while the others scroll sideways.
+  - id: virtual-rows
+    rule: With virtualized only the rows near the visible part are in the tree, each with its place in the whole grid, and every row is reachable.
+  - id: focus-survives
+    rule: When the focused row disappears (another page, a filter), focus moves to the same place in the grid, to the nearest row, not to the start of the page.
+  - id: loading-usable
+    rule: While loading the grid is busy and shows the bar; the rows and focus stay.
+  - id: empty-message
+    rule: Without rows the header stays and the empty content or emptyLabel is shown; while the first rows load, only the bar.
+  - id: opaque-pinned
+    rule: Pinned cells and the header are never transparent, in any state of the row.
+    verifiedBy: review
+
+mustNot:
+  - Sort, filter or page the rows inside the component.
+  - Make every cell or checkbox a tab stop.
+  - Drop selected keys that are not among the rows.
+  - Open a row through its checkbox or a control in it.
+  - Show the sort order or the selection by color alone.
+  - Cover the rows with a scrim while loading.
+  - Use a DataGrid for a table that is only read (Table, DAT-15) or for layout.
+
+fixture:
+  description: >
+    A grid named "Invoices" in an area 900 px wide (at most the window) and 400 px high, between two focusable elements. Columns: Invoice (key
+    invoice, width 30, sortable, resizable), Customer (customer, sortable), Status (status), Amount (amount, end, sortable) and Actions
+    (actions). Rows: 1001 (key inv1001, Acme, Paid, 1200), 1002 (inv1002, Birch, Open, 340), 1003 (inv1003, Cedar, Open, 90, disabled) and 1004
+    (inv1004, Dune, Paid, 75). Each cell in Actions holds a button "More". The header Invoice is the first cell without a selection column.
+    A wait of 1000 ms covers scrolling.
+  parts:
+    before: Focusable element before the grid.
+    after: Focusable element after the grid.
+    invoices: The columns and the four rows.
+    nextInvoices: The columns and two other rows, 1005 (inv1005) and 1006 (inv1006).
+    noInvoices: The columns without rows.
+    manyInvoices: The columns and a thousand rows, 1001 to 2000.
+    pager: Footer content, the text "Page 1".
+    headerInvoice: Header Invoice.
+    headerCustomer: Header Customer.
+    headerStatus: Header Status (not sortable).
+    headerActions: Header Actions, the last one.
+    handleInvoice: Resize handle of the column Invoice.
+    rowFirst: Row 1001.
+    rowSecond: Row 1002.
+    rowDisabled: Row 1003.
+    checkboxFirst: Checkbox of row 1001.
+    checkboxDisabled: Checkbox of row 1003.
+    cellFirst: Cell Invoice of row 1001.
+    cellFirstCustomer: Cell Customer of row 1001.
+    cellFirstActions: Cell Actions of row 1001.
+    moreFirst: The button More of row 1001.
+    cellNext: Cell Invoice of row 1005.
+    rowLast: Row 2000 of the thousand.
+    cellLast: Cell Actions of row 2000.
+
+platforms:
+  react:
+    implementation:
+      - { library: react-stately, api: "useMultipleSelectionState as a reference for the selection model" }
+    element: div
+    notes: >
+      A native table with role grid and explicit roles keeps the column layout; widths go to col elements in percent. aria-sort, aria-rowcount, aria-rowindex. Position sticky for the
+      header and the pinned column. Roving tabindex over cells; controls inside have tabindex -1 until the cell is entered.
+  angular:
+    notes: >
+      Columns and rows are directives with fixed selectors as in Table; with virtualized the cells are templates, as in VirtualList.
+  react-native:
+    notes: >
+      A View with role grid (no table on iOS), a vertical list inside a horizontal ScrollView; the pinned column is a second synchronized
+      column outside it. The direction is part of the header's name (ascendingLabel, descendingLabel). A row is a Pressable, the handle
+      adjustable with increment and decrement.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Table on iPad (sortOrder, selection); LazyVStack of rows in a ScrollView on iPhone" }
+  compose:
+    implementation:
+      - { library: Compose, api: "LazyColumn of rows in horizontalScroll with collectionInfo and collectionItemInfo" }
+  figma:
+    componentSetName: DataGrid Row
+    stateAxis: [hover, pressed, selected, disabled]
+    unsupportedProps: [label, children, selectedKeys, rowAction, sortKey, sortDirection, pinFirstColumn, virtualized, loading, empty, footer, selectAllLabel, selectRowLabel, resizeLabel, ascendingLabel, descendingLabel, loadingLabel, emptyLabel]
+    notes: A header cell (default, sorted, focused) and a row by size and state; DataGrid is a composed frame with a footer.
+
+conformance:
+  - id: semantics
+    title: The grid, its headers, rows and cells have their roles and names.
+    covers: [grid-semantics]
+    given: { label: Invoices, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: grid, value: grid }
+      - { expect: accessibleName, target: grid, value: Invoices }
+      - { expect: role, target: headerInvoice, value: columnHeader }
+      - { expect: role, target: rowFirst, value: row }
+      - { expect: role, target: cellFirst, value: rowHeader }
+      - { expect: role, target: cellFirstCustomer, value: gridCell }
+
+  - id: one-tab-stop
+    title: Tab enters the grid once, returns to the last cell and leaves.
+    covers: [one-tab-stop, arrows]
+    given: { label: Invoices, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: headerInvoice }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: cellFirst }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: cellFirstCustomer }
+      - { do: tab }
+      - { expect: focused, target: after }
+      - { do: tab, modifiers: [shift] }
+      - { expect: focused, target: cellFirstCustomer }
+
+  - id: arrows-edges
+    title: The arrows stop at the edges, Home and End go to the ends of the row.
+    covers: [arrows]
+    given: { label: Invoices, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: headerInvoice }
+      - { do: keyDown, key: ArrowUp }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: focused, target: headerInvoice }
+      - { do: keyDown, key: End }
+      - { expect: focused, target: headerActions }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: headerActions }
+      - { do: keyDown, key: Home }
+      - { expect: focused, target: headerInvoice }
+
+  - id: cell-controls
+    title: Enter goes into a cell with a control, Escape back.
+    covers: [controls-in-cells]
+    given: { label: Invoices, children: invoices, rowAction: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: cellFirstActions }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: moreFirst }
+      - { expect: event, name: onAction, times: 0 }
+      - { do: keyDown, key: Escape }
+      - { expect: focused, target: cellFirstActions }
+
+  - id: control-press
+    title: A press on a control in a cell neither opens nor selects the row.
+    covers: [controls-in-cells]
+    given: { label: Invoices, children: invoices, selectionMode: multiple }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: moreFirst }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { do: setProps, props: { rowAction: true } }
+      - { do: press, target: moreFirst }
+      - { expect: event, name: onAction, times: 0 }
+
+  - id: sort
+    title: Pressing headers asks for an order and the rows stay until the app changes them.
+    covers: [sort-reported, sort-exposed]
+    given: { label: Invoices, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: headerInvoice, name: sort, value: none }
+      - { expect: attribute, target: headerStatus, name: sort, value: null }
+      - { do: press, target: headerInvoice }
+      - { expect: event, name: onSortChange, times: 1, with: { key: invoice, direction: ascending } }
+      - { expect: attribute, target: headerInvoice, name: sort, value: none }
+      - { do: setProps, props: { sortKey: invoice } }
+      - { expect: attribute, target: headerInvoice, name: sort, value: ascending }
+      - { do: press, target: headerInvoice }
+      - { expect: event, name: onSortChange, times: 2, with: { key: invoice, direction: descending } }
+      - { do: press, target: headerCustomer }
+      - { expect: event, name: onSortChange, times: 3, with: { key: customer, direction: ascending } }
+      - { expect: geometry, target: rowSecond, relation: below, of: rowFirst }
+
+  - id: sort-keyboard
+    title: Enter sorts, a header that cannot be sorted does nothing.
+    covers: [sort-reported]
+    given: { label: Invoices, children: invoices, sortKey: customer, sortDirection: descending }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: headerCustomer }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSortChange, times: 1, with: { key: customer, direction: ascending } }
+      - { do: press, target: headerStatus }
+      - { expect: event, name: onSortChange, times: 1 }
+
+  - id: select-rows
+    title: A press on a row and on a checkbox select it.
+    covers: [selection]
+    given: { label: Invoices, children: invoices, selectionMode: multiple }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: grid, name: multiSelectable, value: true }
+      - { expect: accessibleName, target: checkboxFirst, value: Select 1001 }
+      - { do: press, target: checkboxFirst }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001] } }
+      - { do: press, target: rowSecond }
+      - { expect: event, name: onSelectionChange, times: 2, with: { keys: [inv1001, inv1002] } }
+      - { expect: attribute, target: rowSecond, name: selected, value: true }
+      - { expect: attribute, target: checkboxFirst, name: checked, value: true }
+
+  - id: select-space
+    title: Space selects the row of the focused cell; in single mode it replaces the selection.
+    covers: [selection]
+    given: { label: Invoices, children: invoices, selectionMode: single, defaultSelectedKeys: [inv1002] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: cellFirstCustomer }
+      - { do: keyDown, key: Space }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001] } }
+      - { expect: attribute, target: rowSecond, name: selected, value: false }
+
+  - id: select-all
+    title: Select all takes the enabled rows and is mixed when only some are selected.
+    covers: [select-all-shown, disabled-row]
+    given: { label: Invoices, children: invoices, selectionMode: multiple, defaultSelectedKeys: [inv1001] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: selectAll, value: Select all rows }
+      - { expect: attribute, target: selectAll, name: checked, value: mixed }
+      - { do: press, target: selectAll }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001, inv1002, inv1004] } }
+      - { expect: attribute, target: selectAll, name: checked, value: true }
+      - { do: press, target: selectAll }
+      - { expect: event, name: onSelectionChange, times: 2, with: { keys: [] } }
+
+  - id: selection-survives
+    title: The selection keeps rows of another page.
+    covers: [selection-survives]
+    given: { label: Invoices, children: invoices, selectionMode: multiple, defaultSelectedKeys: [inv1001] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { children: nextInvoices } }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: attribute, target: selectAll, name: checked, value: false }
+      - { do: press, target: selectAll }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001, inv1005, inv1006] } }
+
+  - id: row-action
+    title: With rowAction a press opens the row and the checkbox selects it.
+    covers: [row-action]
+    given: { label: Invoices, children: invoices, selectionMode: multiple, rowAction: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: rowFirst }
+      - { expect: event, name: onAction, times: 1, with: { key: inv1001 } }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { do: press, target: checkboxFirst }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [inv1001] } }
+      - { expect: event, name: onAction, times: 1 }
+
+  - id: row-action-enter
+    title: Enter opens the row of the focused cell.
+    covers: [row-action]
+    given: { label: Invoices, children: invoices, rowAction: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: cellFirstCustomer }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onAction, times: 1, with: { key: inv1001 } }
+
+  - id: disabled-row
+    title: A disabled row is neither selected nor opened.
+    covers: [disabled-row]
+    given: { label: Invoices, children: invoices, selectionMode: multiple }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: rowDisabled, name: disabled, value: true }
+      - { do: press, target: rowDisabled }
+      - { do: press, target: checkboxDisabled }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { do: setProps, props: { rowAction: true } }
+      - { do: press, target: rowDisabled }
+      - { expect: event, name: onAction, times: 0 }
+
+  - id: resize-drag
+    title: Dragging a handle stops at the limits, reports once and does not sort.
+    covers: [resize]
+    given: { label: Invoices, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: role, target: handleInvoice, value: separator }
+      - { expect: accessibleName, target: handleInvoice, value: Invoice width }
+      - { expect: attribute, target: handleInvoice, name: valueNow, value: 30 }
+      - { do: drag, target: handleInvoice, toward: end }
+      - { expect: attribute, target: handleInvoice, name: valueNow, value: 60 }
+      - { expect: event, name: onColumnResize, times: 1, with: { key: invoice, width: 60 } }
+      - { expect: event, name: onSortChange, times: 0 }
+
+  - id: resize-without-drag
+    title: A press on the handle and Shift with an arrow resize too.
+    covers: [resize]
+    given: { label: Invoices, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: handleInvoice }
+      - { expect: event, name: onColumnResize, times: 1, with: { key: invoice, width: 60 } }
+      - { do: focus, target: headerInvoice }
+      - { do: keyDown, key: ArrowLeft, modifiers: [shift] }
+      - { expect: event, name: onColumnResize, times: 2, with: { key: invoice, width: 55 } }
+      - { expect: focused, target: headerInvoice }
+
+  - id: pinned
+    title: On a narrow window the first column stays in view while the last one scrolls in.
+    covers: [pinned-first]
+    given: { label: Invoices, children: invoices, pinFirstColumn: true }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: scroll, target: cellFirstActions, to: intoView }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: cellFirstActions, value: true }
+      - { expect: geometry, target: cellFirst, relation: inside, of: viewport }
+
+  - id: virtual
+    title: A thousand rows are not all in the tree, the last one is reachable and the header stays.
+    covers: [virtual-rows, header-stays]
+    given: { label: Invoices, children: manyInvoices, virtualized: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: grid, name: rowCount, value: 1001 }
+      - { expect: attribute, target: rowFirst, name: rowIndex, value: 2 }
+      - { expect: present, target: rowLast, value: false }
+      - { do: focus, target: cellFirst }
+      - { do: keyDown, key: End, modifiers: [ctrl] }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: cellLast }
+      - { expect: attribute, target: rowLast, name: rowIndex, value: 1001 }
+      - { expect: present, target: rowSecond, value: false }
+      - { expect: visible, target: headerActions, value: true }
+
+  - id: focus-survives
+    title: When the rows change under the focus, it stays at the same place.
+    covers: [focus-survives]
+    given: { label: Invoices, children: invoices }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: cellFirst }
+      - { do: setProps, props: { children: nextInvoices } }
+      - { expect: focused, target: cellNext }
+
+  - id: loading
+    title: While loading the grid is busy and its rows still work.
+    covers: [loading-usable]
+    given: { label: Invoices, children: invoices, selectionMode: multiple }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: headerInvoice }
+      - { do: setProps, props: { loading: true } }
+      - { expect: attribute, target: grid, name: busy, value: true }
+      - { expect: present, target: loadingBar, value: true }
+      - { expect: focused, target: headerInvoice }
+      - { do: press, target: rowFirst }
+      - { expect: event, name: onSelectionChange, times: 1 }
+
+  - id: empty
+    title: Without rows the header and the message are shown, while loading only the bar.
+    covers: [empty-message]
+    given: { label: Invoices, children: noInvoices, loading: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: headerInvoice, value: true }
+      - { expect: present, target: emptyArea, value: false }
+      - { do: setProps, props: { loading: false } }
+      - { expect: visible, target: emptyArea, value: true }
+
+  - id: tokens
+    title: Headers and cells use the styles of Table, a selected row the soft primary background (applies to Figma too).
+    given: { label: Invoices, children: invoices, selectionMode: single, defaultSelectedKeys: [inv1001] }
+    steps:
+      - { do: render }
+      - { expect: style, target: columnHeader, property: background, value: "{color.bg.subtle}" }
+      - { expect: style, target: headerLabel, property: typography, value: "{typography.label.md}" }
+      - { expect: style, target: cell, property: typography, value: "{typography.body.md}" }
+      - { expect: style, target: rowFirst, property: background, value: "{color.intent.primary.soft.bg}" }
