@@ -1,0 +1,65 @@
+/* @morphical-generated MED-03 Carousel 0.1.0 inputs:917462f8e3ea867b output:0fd55f8721a45d6c */
+/* The slides stand in one row as wide as the viewport each, the row moves by the index. A horizontal stroke is the swipe, the
+   browser keeps vertical movement and the pinch. The pressable area of an indicator reaches over its dot (size.target.min). The
+   chevrons point to the start and the end of the line. */
+@layer mf-reset {
+  .mf-Carousel .mf-Carousel__indicator {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-Carousel {
+    min-inline-size: 0;
+  }
+  .mf-Carousel .mf-Carousel__viewport {
+    /* clip, where the browser has it, cannot be scrolled by the focus or by find in page. */
+    overflow: hidden;
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+  }
+  .mf-Carousel-row {
+    display: flex;
+    align-items: stretch;
+    transform: translateX(calc(var(--mf-carousel-index) * -100%));
+    transition: transform var(--mf-motion-transition-slow-duration) var(--mf-motion-transition-slow-timing-function);
+  }
+  .mf-Carousel-row:dir(rtl) {
+    transform: translateX(calc(var(--mf-carousel-index) * 100%));
+  }
+  .mf-Carousel .mf-Carousel__slide {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    min-inline-size: 0;
+  }
+  .mf-Carousel .mf-Carousel__previous:dir(rtl) svg,
+  .mf-Carousel .mf-Carousel__next:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+  .mf-Carousel .mf-Carousel__indicator {
+    position: relative;
+    flex: none;
+    margin-inline: calc((var(--mf-size-target-min) - var(--mf-size-carousel-dot)) / 2);
+  }
+  .mf-Carousel .mf-Carousel__indicator::before {
+    content: '';
+    position: absolute;
+    inset: calc((var(--mf-size-carousel-dot) - var(--mf-size-target-min)) / 2);
+  }
+  .mf-Carousel .mf-Carousel__counter {
+    min-inline-size: 5ch;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-Carousel .mf-Carousel-row {
+    transition: none;
+  }
+}

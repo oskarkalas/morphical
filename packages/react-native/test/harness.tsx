@@ -181,6 +181,18 @@ export async function mount(
       await user.press(e);
       await settle();
     },
+    // A press on the page beside the component. The touch starts on the element around the component and bubbles up the
+    // host tree to whoever watches touches there (OverlayProvider); an open Modal gets it on its backdrop instead.
+    async pressOutside(pointer: Pointer = 'touch') {
+      const outside = el(undefined).parent;
+      if (!outside) throw new Error('There is nothing around the component to press.');
+      const e = touchTarget(outside);
+      if (!e) return settle();
+      await announcePointer(e, pointer);
+      await fireEvent(e, 'touchStart', { nativeEvent: touch(0, 0) });
+      await user.press(e);
+      await settle();
+    },
     // Replaces the whole text (the user event of the testing library), which is a paste into an empty or fully selected field.
     async paste(t: Target, text: string) {
       await user.paste(el(t), text);

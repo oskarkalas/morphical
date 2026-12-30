@@ -1,0 +1,20 @@
+/* @morphical-generated VIZ-02 LineChart 0.1.0 inputs:3dbcbc2a876b8f7e output:dc92f7740f769a9d */
+/* The marks are painted from the color of their slot (--mf-chart-color, inline). The gap around a point is its outline, drawn
+   under the fill, so the shape keeps its size. */
+@layer mf-base {
+  .mf-LineChart .mf-LineChart__line {
+    border-color: var(--mf-chart-color);
+    fill: none;
+    stroke: var(--mf-chart-color);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .mf-LineChart .mf-LineChart__point {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+    stroke: var(--mf-color-bg-default);
+    stroke-width: calc(2 * var(--mf-border-width-thick));
+    paint-order: stroke;
+  }
+}

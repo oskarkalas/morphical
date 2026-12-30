@@ -1,0 +1,87 @@
+/* @morphical-generated VIZ-01 ChartContainer 0.1.0 inputs:1bd8695b510bf1ae output:7ebc656a78185336 */
+/* The drawing is SVG in measured pixels, laid over the plot, so it never holds the plot wide. Its parts are painted (stroke,
+   fill) from the tokens the generated CSS writes as border and background. A horizontal stroke over the plot reads the chart, the
+   browser keeps vertical scrolling and the pinch. */
+@layer mf-base {
+  .mf-ChartContainer {
+    min-inline-size: 0;
+  }
+  .mf-ChartContainer .mf-ChartContainer__headings {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
+  }
+  .mf-ChartContainer .mf-ChartContainer__title,
+  .mf-ChartContainer .mf-ChartContainer__description {
+    overflow-wrap: anywhere;
+  }
+  /* hideTitle: the visually hidden technique (PRI-14) on the title itself, so it stays the name of the chart. */
+  .mf-ChartContainer .mf-ChartContainer__title[data-hidden] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mf-ChartContainer .mf-ChartContainer__viewSwitch {
+    flex: none;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+  }
+  .mf-ChartContainer-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mf-ChartContainer-stage > * {
+    grid-area: 1 / 1;
+  }
+  .mf-ChartContainer .mf-ChartContainer__plot {
+    position: relative;
+    box-sizing: border-box;
+    outline: none;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mf-ChartContainer .mf-ChartContainer__plot > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    font-family: var(--mf-typography-body-sm-font-family);
+    font-size: var(--mf-typography-body-sm-font-size);
+    font-weight: var(--mf-typography-body-sm-font-weight);
+    line-height: var(--mf-typography-body-sm-line-height);
+    letter-spacing: var(--mf-typography-body-sm-letter-spacing);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-ChartContainer .mf-ChartContainer__tickLabel {
+    fill: currentColor;
+    dominant-baseline: central;
+  }
+  .mf-ChartContainer .mf-ChartContainer__gridLine {
+    stroke: var(--mf-color-data-viz-grid);
+    stroke-width: var(--mf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+  .mf-ChartContainer .mf-ChartContainer__axisLine {
+    stroke: var(--mf-color-data-viz-axis);
+    stroke-width: var(--mf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+  .mf-ChartContainer .mf-ChartContainer__cursor[data-kind="line"] {
+    stroke: var(--mf-color-data-viz-axis);
+    stroke-width: var(--mf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+  .mf-ChartContainer .mf-ChartContainer__cursor[data-kind="band"] {
+    fill: var(--mf-color-bg-muted);
+  }
+  .mf-ChartContainer .mf-ChartContainer__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

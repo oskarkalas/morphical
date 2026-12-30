@@ -1,0 +1,73 @@
+/* @morphical-generated MED-03 Carousel 0.1.0 inputs:917462f8e3ea867b output:c454dd785e3cab1e */
+/* The slides stand in one row that moves by whole slides; the window onto them is clipped, never scrolled. The target of an
+   indicator is larger than its dot, targets do not overlap. Chevrons follow the text direction. */
+@layer mf-reset {
+  .mf-Carousel .mf-Carousel__indicator {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-Carousel {
+    min-inline-size: 0;
+  }
+  .mf-Carousel .mf-Carousel__viewport {
+    overflow: hidden;
+    overflow: clip;
+  }
+  .mf-Carousel .mf-Carousel__track {
+    --mf-Carousel-direction: -1;
+    display: flex;
+    align-items: stretch;
+    transform: translateX(calc(var(--mf-Carousel-index) * var(--mf-Carousel-direction) * 100%));
+    transition: transform var(--mf-motion-transition-slow-duration) var(--mf-motion-transition-slow-timing-function);
+  }
+  .mf-Carousel .mf-Carousel__track:dir(rtl) {
+    --mf-Carousel-direction: 1;
+  }
+  .mf-Carousel .mf-Carousel__slide {
+    flex: 0 0 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+  }
+  .mf-Carousel .mf-Carousel__indicators {
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-Carousel .mf-Carousel__indicator {
+    position: relative;
+    flex-shrink: 0;
+    margin-inline: calc((var(--mf-size-target-min) - var(--mf-size-carousel-dot)) / 2);
+  }
+  .mf-Carousel .mf-Carousel__indicator::before {
+    content: "";
+    position: absolute;
+    inset: calc((var(--mf-size-carousel-dot) - var(--mf-size-target-min)) / 2);
+  }
+  .mf-Carousel .mf-Carousel__counter {
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-Carousel :is(.mf-Carousel__previous, .mf-Carousel__next) .mf-Icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+@layer mf-states {
+  /* In forced colors backgrounds are gone: the dots are drawn with a border, the current one is filled. */
+  @media (forced-colors: active) {
+    .mf-Carousel .mf-Carousel__indicator {
+      border: var(--mf-border-width-thin) solid ButtonText;
+    }
+    .mf-Carousel .mf-Carousel__indicator[data-state~="current"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mf-Carousel .mf-Carousel__track {
+      transition: none;
+    }
+  }
+}

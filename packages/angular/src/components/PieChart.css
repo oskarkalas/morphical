@@ -1,0 +1,25 @@
+/* @morphical-generated VIZ-05 PieChart 0.1.0 inputs:55c76d070c09ab85 output:b267112494e5397c */
+/* The color of the slot arrives as --mf-chart-color. The outline in the color of the background parts the slices. */
+@layer mf-base {
+  .mf-PieChart .mf-PieChart__over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .mf-PieChart .mf-PieChart__center {
+    overflow-wrap: anywhere;
+  }
+}
+@layer mf-variants {
+  .mf-PieChart .mf-PieChart__slice {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+    stroke: var(--mf-color-bg-default);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+    forced-color-adjust: none;
+  }
+}

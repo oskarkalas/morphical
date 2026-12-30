@@ -396,6 +396,19 @@ export async function mount(
       }
       await stable();
     },
+    // A press on the page beside everything the scene and its layers draw (the corner of the window).
+    async pressOutside(pointer: Pointer = 'mouse') {
+      if (pointer === 'mouse') await userEvent.click(document.body, { force: true, position: { x: 1, y: 1 } });
+      else {
+        const at = { bubbles: true, cancelable: true, composed: true, clientX: 1, clientY: 1, detail: 1 };
+        const init = { ...at, pointerId: pointer === 'touch' ? 2 : 1, pointerType: pointer, isPrimary: true, button: 0 };
+        document.body.dispatchEvent(new PointerEvent('pointerdown', { ...init, buttons: 1, pressure: 0.5 }));
+        document.body.dispatchEvent(new PointerEvent('pointerup', { ...init, buttons: 0 }));
+        document.body.dispatchEvent(new MouseEvent('click', at));
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      await stable();
+    },
     // Held longer than the long press threshold (500 ms) without moving. A click after the release is what some browsers send;
     // a component that took the long press must not take it for a press.
     async longPress(t: Target, pointer: Pointer = 'touch') {

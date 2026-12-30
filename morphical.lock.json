@@ -85,8 +85,8 @@
     "packages/angular/src/behaviors/chart.ts": {
       "id": "VIZ-01",
       "version": "0.1.0",
-      "inputs": "3edb6abf93811fa3",
-      "output": "ae8a2e793196d1d8",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "a32055b45b5ffea5",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -316,6 +316,24 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/angular/src/components/AreaChart.css": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "9658b4cb571af7ba",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/AreaChart.ts": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "ffd09554360d04f2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/AspectRatio.css": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -405,6 +423,24 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/angular/src/components/BarChart.css": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "05c1905aaaf241c1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/BarChart.ts": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "ce934923f6d335c0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Blockquote.css": {
       "id": "TYP-08",
@@ -540,6 +576,24 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/Carousel.css": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "c454dd785e3cab1e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/Carousel.ts": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "80899a6c2a2f6da8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Center.ts": {
       "id": "PRI-05",
@@ -1180,6 +1234,60 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/components/ChartContainer.css": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "d982ac02b0d432fa",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ChartContainer.ts": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "8f27554e30b247dc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ChartLegend.css": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "328c83ab99402de3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ChartLegend.ts": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "eceefc50d5a1486b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ChartTooltip.css": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "9f7cb7cf344c0a09",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ChartTooltip.ts": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "05d94d24d59f02a3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/components/Checkbox.css": {
       "id": "SEL-01",
       "version": "0.3.0",
@@ -1238,7 +1346,7 @@
       "id": "PRI-15",
       "version": "0.3.0",
       "inputs": "47ba15022b3da8fe",
-      "output": "c53f205a5b045b8a",
+      "output": "574e8b98fe8706d1",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -1251,6 +1359,24 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/Illustration.css": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "8429950755bcf6cc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/Illustration.ts": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "5cfb468da824c23c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Image.css": {
       "id": "PRI-16",
@@ -1269,6 +1395,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/components/ImageGallery.css": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "6e042e20abf2a819",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/ImageGallery.ts": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "48b9d32456ad76c5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/ImageUpload.css": {
       "id": "FRM-23",
@@ -1394,16 +1538,34 @@
       "output": "f6765129a9f405db",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Lightbox.ts": {
       "id": "OVL-11",
       "version": "0.1.0",
       "inputs": "27aa7ca793b61a0f",
-      "output": "fcb35bc5fdfacd16",
+      "output": "4cdf273e9eae3366",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/LineChart.css": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "b1b44fb4836bc749",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/LineChart.ts": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "2edca098563c4c72",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/Link.ts": {
       "id": "TYP-05",
@@ -1854,6 +2016,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/components/PieChart.css": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "b267112494e5397c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/PieChart.ts": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "dc6a4f0bd9b886c9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/components/PinInput.css": {
       "id": "FRM-12",
@@ -2971,6 +3151,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/angular/src/fixtures/AreaChart.fixture.ts": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "d6d30215023ea1d0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/AspectRatio.fixture.ts": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -3015,6 +3204,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/angular/src/fixtures/BarChart.fixture.ts": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "45ceea7a5ffa0c13",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Blockquote.fixture.ts": {
       "id": "TYP-08",
@@ -3078,6 +3276,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/Carousel.fixture.ts": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "808a6618377cd155",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Center.fixture.ts": {
       "id": "PRI-05",
@@ -3430,6 +3637,33 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/fixtures/ChartContainer.fixture.ts": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "a34e902faa2b73a7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/ChartLegend.fixture.ts": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "5f3d67f9d488ec11",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/ChartTooltip.fixture.ts": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "54af7a6fc1e8e59d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/CheckboxGroup.fixture.ts": {
       "id": "SEL-02",
       "version": "0.2.0",
@@ -3466,6 +3700,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/Illustration.fixture.ts": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "3004df223c35a573",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/angular/src/fixtures/Image.fixture.ts": {
       "id": "PRI-16",
       "version": "0.1.0",
@@ -3474,6 +3717,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/fixtures/ImageGallery.fixture.ts": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "08fdf5cc814d5f74",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/ImageUpload.fixture.ts": {
       "id": "FRM-23",
@@ -3545,7 +3797,16 @@
       "output": "5fc75e66d7477726",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/LineChart.fixture.ts": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "e67c712eef361bb2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/Link.fixture.ts": {
       "id": "TYP-05",
@@ -3789,6 +4050,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/fixtures/PieChart.fixture.ts": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "0f413c7a7118b7d1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/angular/src/fixtures/PinInput.fixture.ts": {
       "id": "FRM-12",
@@ -4969,6 +5239,15 @@
       "via": null,
       "stamped": "2026-12-20"
     },
+    "packages/figma/components/AreaChart.js": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "5f62403a8022a7b4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/Avatar.js": {
       "id": "DAT-01",
       "version": "0.1.0",
@@ -5013,6 +5292,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/figma/components/BarChart.js": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "950b4bc265322383",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/Blockquote.js": {
       "id": "TYP-08",
@@ -5085,6 +5373,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/Carousel.js": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "bb407ac480352802",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/CloseButton.js": {
       "id": "ACT-09",
@@ -5392,6 +5689,33 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/figma/components/ChartContainer.js": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "abd4eafb57012b8e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/figma/components/ChartLegend.js": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "f8901086664e03bb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/figma/components/ChartTooltip.js": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "7d0f7e847433fb3c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/Checkbox.js": {
       "id": "SEL-01",
       "version": "0.3.0",
@@ -5437,6 +5761,15 @@
       "via": "docs/targets/react.md",
       "stamped": "2026-12-14"
     },
+    "packages/figma/components/Illustration.js": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "224c5cae98c5143f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/figma/components/Image.js": {
       "id": "PRI-16",
       "version": "0.1.0",
@@ -5445,6 +5778,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/figma/components/ImageGallery.js": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "c9e4e6635110b4d7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/ImageUpload.js": {
       "id": "FRM-23",
@@ -5517,6 +5859,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/figma/components/LineChart.js": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "e311ea417750d99f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/Link.js": {
       "id": "TYP-05",
@@ -5742,6 +6093,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/figma/components/PieChart.js": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "b2b746f44b5e7754",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/figma/components/PinInput.js": {
       "id": "FRM-12",
@@ -6233,10 +6593,10 @@
       "id": "BHV-05",
       "version": "0.2.0",
       "inputs": "5326b61074a5f2c3",
-      "output": "6106313564ac427f",
+      "output": "4d46a59498e8a2aa",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/behaviors/dragDrop.ts": {
       "id": "BHV-16",
@@ -6277,8 +6637,8 @@
     "packages/react-native/src/behaviors/chart.ts": {
       "id": "VIZ-01",
       "version": "0.1.0",
-      "inputs": "3edb6abf93811fa3",
-      "output": "ae8a2e793196d1d8",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "a32055b45b5ffea5",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -6287,10 +6647,10 @@
       "id": "BHV-14",
       "version": "0.1.0",
       "inputs": "5e7bae67ed773180",
-      "output": "656d77f21125336b",
+      "output": "e9e28ab9dcea4e62",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/behaviors/infiniteLoading.ts": {
       "id": "BHV-21",
@@ -6436,6 +6796,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react-native/src/components/AreaChart.tsx": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "4433a8c2ee98b48a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/AspectRatio.tsx": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -6489,6 +6858,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react-native/src/components/BarChart.tsx": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "4e72924c9485de3b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Blockquote.tsx": {
       "id": "TYP-08",
@@ -6570,6 +6948,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/Carousel.tsx": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "f044525ada9bb6ab",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Center.tsx": {
       "id": "PRI-05",
@@ -6958,6 +7345,33 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/components/ChartContainer.tsx": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "cc50fcd4a627771b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/components/ChartLegend.tsx": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "de0459913d4d66a3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/components/ChartTooltip.tsx": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "0579ff8f98aa8d8c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/Checkbox.tsx": {
       "id": "SEL-01",
       "version": "0.3.0",
@@ -7003,6 +7417,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/components/Illustration.tsx": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "cc17dfe1db0b668a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/components/Image.tsx": {
       "id": "PRI-16",
       "version": "0.1.0",
@@ -7011,6 +7434,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/ImageGallery.tsx": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "5adc05085cc717bb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/ImageUpload.tsx": {
       "id": "FRM-23",
@@ -7092,6 +7524,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/LineChart.tsx": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "c64fdbd95301f784",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Link.tsx": {
       "id": "TYP-05",
@@ -7295,10 +7736,10 @@
       "id": "SYS-06",
       "version": "0.1.0",
       "inputs": "e8d454f222b178dc",
-      "output": "99fc57b834b85a67",
-      "model": "claude-opus-5-5",
+      "output": "98c9804672b53bf5",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/Page.tsx": {
       "id": "LAY-02",
@@ -7353,6 +7794,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/PieChart.tsx": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "884e05b9a56307e9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/components/PinInput.tsx": {
       "id": "FRM-12",
@@ -7718,8 +8168,8 @@
       "id": "DAT-15",
       "version": "0.1.0",
       "inputs": "587bdf480ec62366",
-      "output": "d0e439ed61901caa",
-      "model": "claude-opus-5-6",
+      "output": "47c19fb4d7a6a9e2",
+      "model": null,
       "via": null,
       "stamped": "2026-12-30"
     },
@@ -7993,6 +8443,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react-native/src/fixtures/AreaChart.fixture.tsx": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "d4c8f684bce51bb5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/AspectRatio.fixture.tsx": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -8037,6 +8496,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react-native/src/fixtures/BarChart.fixture.tsx": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "eb1ca96abfd6face",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Blockquote.fixture.tsx": {
       "id": "TYP-08",
@@ -8100,6 +8568,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/fixtures/Carousel.fixture.tsx": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "0956351d926005ee",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Center.fixture.tsx": {
       "id": "PRI-05",
@@ -8452,6 +8929,33 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/fixtures/ChartContainer.fixture.tsx": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "8ff6a0253f737d82",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/ChartLegend.fixture.tsx": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "dbc7f21b7053ec63",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/ChartTooltip.fixture.tsx": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "fc8971e27b18ac76",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/CheckboxGroup.fixture.tsx": {
       "id": "SEL-02",
       "version": "0.2.0",
@@ -8488,6 +8992,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/fixtures/Illustration.fixture.tsx": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "7272b291dbd52caa",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react-native/src/fixtures/Image.fixture.tsx": {
       "id": "PRI-16",
       "version": "0.1.0",
@@ -8496,6 +9009,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/ImageGallery.fixture.tsx": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "ef39533f3392337b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/ImageUpload.fixture.tsx": {
       "id": "FRM-23",
@@ -8568,6 +9090,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/LineChart.fixture.tsx": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "269ee40d6e7d3cc1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Link.fixture.tsx": {
       "id": "TYP-05",
@@ -8754,9 +9285,9 @@
       "version": "0.1.0",
       "inputs": "e8d454f222b178dc",
       "output": "80123c6cdc865232",
-      "model": "claude-opus-5-5",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/Page.fixture.tsx": {
       "id": "LAY-02",
@@ -8811,6 +9342,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/PieChart.fixture.tsx": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "10e20b8f6394ef44",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react-native/src/fixtures/PinInput.fixture.tsx": {
       "id": "FRM-12",
@@ -9087,7 +9627,7 @@
       "version": "0.1.0",
       "inputs": "587bdf480ec62366",
       "output": "5539ea8026ef4ff5",
-      "model": "claude-opus-5-6",
+      "model": null,
       "via": null,
       "stamped": "2026-12-30"
     },
@@ -9409,8 +9949,8 @@
     "packages/react/src/behaviors/chart.ts": {
       "id": "VIZ-01",
       "version": "0.1.0",
-      "inputs": "3edb6abf93811fa3",
-      "output": "ae8a2e793196d1d8",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "a32055b45b5ffea5",
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
@@ -9640,6 +10180,24 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react/src/components/AreaChart.css": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "6b8cc0a3de506481",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/AreaChart.tsx": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "d6306699005d6602",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/AspectRatio.css": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -9738,6 +10296,24 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/components/BarChart.css": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "26d933ea13acd7e1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/BarChart.tsx": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "286d1de7fda28517",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Blockquote.css": {
       "id": "TYP-08",
@@ -9882,6 +10458,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/Carousel.css": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "0fd55f8721a45d6c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/Carousel.tsx": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "c1e4158eee36dd70",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Center.tsx": {
       "id": "PRI-05",
@@ -10500,18 +11094,18 @@
       "version": "0.1.0",
       "inputs": "3c3c88a9aec38459",
       "output": "8235c373d3b21cad",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D2 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Grid.tsx": {
       "id": "PRI-04",
       "version": "0.1.0",
       "inputs": "3c3c88a9aec38459",
-      "output": "7fedd60db494d232",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D2 platform agents)",
-      "stamped": "2026-12-14"
+      "output": "5ea04b1b620482ec",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/gridCells.ts": {
       "id": "DAT-16",
@@ -10566,6 +11160,87 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/components/ChartContainer.css": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "7ebc656a78185336",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ChartContainer.tsx": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "7eae4e2cb13a5db9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/chartLayout.ts": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "375ad6e307818f28",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ChartLegend.css": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "5e5d7ae2ffcd9b10",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ChartLegend.tsx": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "2af7a182eb781553",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/chartMarker.tsx": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "11295c9c0e5da807",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/chartMarks.tsx": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "feb1ec8a3cbd6288",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ChartTooltip.css": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "c1d0e9d04a5d2fd4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ChartTooltip.tsx": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "dc64df1b0afaf2a8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Checkbox.css": {
       "id": "SEL-01",
@@ -10639,6 +11314,24 @@
       "via": "morphical-react (D5 platform agent)",
       "stamped": "2026-12-15"
     },
+    "packages/react/src/components/Illustration.css": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "cef5990a0eaeb5c9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/Illustration.tsx": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "7c79485e45acae51",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/components/Image.css": {
       "id": "PRI-16",
       "version": "0.1.0",
@@ -10656,6 +11349,24 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/ImageGallery.css": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "0728bffcdf6dffe0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/ImageGallery.tsx": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "7e0d605a1efa8a27",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/ImageUpload.css": {
       "id": "FRM-23",
@@ -10782,6 +11493,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/components/LineChart.css": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "dc92f7740f769a9d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/LineChart.tsx": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "7d1d63e8c0c649e3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/Link.tsx": {
       "id": "TYP-05",
@@ -11268,6 +11997,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-29"
+    },
+    "packages/react/src/components/PieChart.css": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "3db634a2f072662d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/PieChart.tsx": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "03fc4445d19a4f39",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/components/PinInput.css": {
       "id": "FRM-12",
@@ -12394,6 +13141,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react/src/fixtures/AreaChart.fixture.tsx": {
+      "id": "VIZ-03",
+      "version": "0.1.0",
+      "inputs": "803016ea40e845b2",
+      "output": "60ff9cdf81260767",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/AspectRatio.fixture.tsx": {
       "id": "PRI-08",
       "version": "0.1.0",
@@ -12438,6 +13194,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/fixtures/BarChart.fixture.tsx": {
+      "id": "VIZ-04",
+      "version": "0.1.0",
+      "inputs": "e47377692bf52880",
+      "output": "39e9e0f8aba500d9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/Blockquote.fixture.tsx": {
       "id": "TYP-08",
@@ -12501,6 +13266,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/Carousel.fixture.tsx": {
+      "id": "MED-03",
+      "version": "0.1.0",
+      "inputs": "917462f8e3ea867b",
+      "output": "6f4e4db6371161ed",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/Center.fixture.tsx": {
       "id": "PRI-05",
@@ -12822,9 +13596,9 @@
       "version": "0.1.0",
       "inputs": "3c3c88a9aec38459",
       "output": "2a13e41f47988dbc",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D2 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/Heading.fixture.tsx": {
       "id": "TYP-02",
@@ -12852,6 +13626,33 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/fixtures/ChartContainer.fixture.tsx": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "15d11c59d192684e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/fixtures/ChartLegend.fixture.tsx": {
+      "id": "VIZ-09",
+      "version": "0.1.0",
+      "inputs": "06b2e4c3773b6dbb",
+      "output": "8f903975141ff372",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
+    "packages/react/src/fixtures/ChartTooltip.fixture.tsx": {
+      "id": "VIZ-10",
+      "version": "0.1.0",
+      "inputs": "a49e884b8cdad6b0",
+      "output": "f88d3343028fe12e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/CheckboxGroup.fixture.tsx": {
       "id": "SEL-02",
@@ -12889,6 +13690,15 @@
       "via": "morphical-react (D5 platform agent)",
       "stamped": "2026-12-15"
     },
+    "packages/react/src/fixtures/Illustration.fixture.tsx": {
+      "id": "MED-08",
+      "version": "0.1.0",
+      "inputs": "b9d0d3ac1069c10a",
+      "output": "99309cc8bb234c45",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
+    },
     "packages/react/src/fixtures/Image.fixture.tsx": {
       "id": "PRI-16",
       "version": "0.1.0",
@@ -12897,6 +13707,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/ImageGallery.fixture.tsx": {
+      "id": "MED-04",
+      "version": "0.1.0",
+      "inputs": "3000801eb98757b1",
+      "output": "b4cb1a5fffa59694",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/ImageUpload.fixture.tsx": {
       "id": "FRM-23",
@@ -12969,6 +13788,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/fixtures/LineChart.fixture.tsx": {
+      "id": "VIZ-02",
+      "version": "0.1.0",
+      "inputs": "3dbcbc2a876b8f7e",
+      "output": "cead866fbca5da8c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/Link.fixture.tsx": {
       "id": "TYP-05",
@@ -13212,6 +14040,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/fixtures/PieChart.fixture.tsx": {
+      "id": "VIZ-05",
+      "version": "0.1.0",
+      "inputs": "55c76d070c09ab85",
+      "output": "d6559a0857594117",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/PinInput.fixture.tsx": {
       "id": "FRM-12",
@@ -13518,6 +14355,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/fixtures/taggedScene.tsx": {
+      "id": "VIZ-01",
+      "version": "0.1.0",
+      "inputs": "1bd8695b510bf1ae",
+      "output": "20f82d78d5dd63ed",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-30"
     },
     "packages/react/src/fixtures/TagsInput.fixture.tsx": {
       "id": "FRM-16",
@@ -14350,6 +15196,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "df2d653"
+    "morphical": "a235a54"
   }
 }

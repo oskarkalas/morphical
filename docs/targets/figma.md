@@ -46,6 +46,10 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `32-rail-wizard-commands.js` | NAV-03, NAV-09, NAV-17 |
 | `33-prose-code-stats.js` | TYP-12, DAT-17, DAT-09 |
 | `34-people-activity.js` | DAT-02, COM-08, DAT-10, DAT-11, DAT-12 |
+| `35-records.js` | DAT-16, DAT-24, LAY-05 |
+| `36-chart-parts.js` | VIZ-09, VIZ-10, VIZ-01 |
+| `37-charts.js` | VIZ-02, VIZ-03, VIZ-04, VIZ-05 (with the frame of VIZ-01) |
+| `38-media.js` | MED-08 (with the drawings of the basic set), MED-03, MED-04 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -156,7 +160,9 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   (the one with an `icon` property), not by name. `isExposedInstance` cannot be set from a builder (the node is not
   inside a component yet when `build()` runs), so a composed control's labels are text overrides on the instance.
 - **Children of a hidden instance cannot be found:** `findOne` and `findAll` return nothing inside an instance that is
-  hidden (behind a BOOLEAN toggle). Show it while working on it, then restore its visibility (TopBar's menu button).
+  hidden (behind a BOOLEAN toggle). Show it while working on it, then restore its visibility (TopBar's menu button,
+  Carousel's play button). The same goes for a hidden layer inside a visible instance (ChartLegend's `value`): set
+  `figma.skipInvisibleInstanceChildren = false` for the search and restore it afterwards.
 - **Boolean axes only from the spec, no builder state axes:** a boolean prop listed in `variants.axes` is an axis with the
   values false and true (FAB `extended`, LoadingOverlay `loading`); one that only shows a part stays a BOOLEAN property.
   A builder cannot add a state axis,
@@ -176,6 +182,15 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   normalized to the layer's origin, then positioned) with `SCALE` constraints in a root frame without auto layout, so
   it follows the size tokens. An open path only takes a center stroke: the builder resets `strokeAlign` after `mfApply`
   and insets the points by half the stroke so the line stays inside the plot area.
+- **A builder used by another group:** the option `with` of a group in `tools/generate/figma.mjs` puts another component's builder
+  and the part of its contract a style needs into the script without building the component again. The four charts draw
+  their frame with `chart()` of ChartContainer's builder this way.
+- **Chart marks:** lines, areas and slices are named after their series or category (`lineVisits`, `sliceDirect`), as in the
+  fixtures. They have `SCALE` constraints, so the plot can be stretched. A grid line is a frame with one stroked side, a bar
+  has square corners at the baseline and its thickness is read from `size.chart.bar.maxWidth`.
+- **Illustrations:** the option `illustrations` puts `core/illustrations/basic.json` into the script. The builder imports each
+  drawing as SVG with marker colors and replaces them by paints bound to `color.illustration.*`; it also makes one component per
+  drawing (`Illustration/<name>`) above the set.
 - **A boolean that changes the look without a layer:** a boolean prop in `booleanProps` that only changes a style
   (Sparkline's `fullWidth` → `width: fill`) has no layer to toggle, so no BOOLEAN property is created and its look is
   not in the library. `mfVerify` treats such a prop as free when the set has no property of that name, so a scenario

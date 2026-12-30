@@ -1,0 +1,15 @@
+/* @morphical-generated MED-08 Illustration 0.1.0 inputs:b9d0d3ac1069c10a output:8429950755bcf6cc */
+/* The box stays a square when a narrow parent makes it smaller. */
+@layer mf-variants {
+  .mf-Illustration {
+    display: inline-block;
+    box-sizing: border-box;
+    vertical-align: top;
+    max-inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+  .mf-Illustration .mf-Illustration__artwork {
+    display: block;
+  }
+}

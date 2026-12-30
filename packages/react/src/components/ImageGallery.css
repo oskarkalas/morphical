@@ -1,0 +1,62 @@
+/* @morphical-generated MED-04 ImageGallery 0.1.0 inputs:3000801eb98757b1 output:0728bffcdf6dffe0 */
+/* List and button resets, one ratio for all thumbnails and the number of further pictures laid over the last one. */
+@layer mf-reset {
+  .mf-ImageGallery {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mf-ImageGallery .mf-ImageGallery__thumbnail {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-ImageGallery .mf-ImageGallery__item {
+    min-inline-size: 0;
+  }
+  .mf-ImageGallery .mf-ImageGallery__thumbnail {
+    display: block;
+    position: relative;
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-ImageGallery .mf-ImageGallery__picture {
+    display: block;
+    aspect-ratio: var(--mf-ratio-square);
+  }
+  .mf-ImageGallery .mf-ImageGallery__picture .mf-Image__picture,
+  .mf-ImageGallery .mf-ImageGallery__picture .mf-Image__fallback {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+  }
+  .mf-ImageGallery .mf-ImageGallery__more {
+    position: absolute;
+    inset: 0;
+    /* "+4" keeps its sign in front in right-to-left text too. */
+    direction: ltr;
+  }
+}
+@layer mf-variants {
+  .mf-ImageGallery[data-ratio="landscape"] .mf-ImageGallery__picture {
+    aspect-ratio: var(--mf-ratio-landscape);
+  }
+  .mf-ImageGallery[data-ratio="portrait"] .mf-ImageGallery__picture {
+    aspect-ratio: var(--mf-ratio-portrait);
+  }
+}
+@layer mf-states {
+  /* The states of the picture itself are those of Image, the pointer is over the button. */
+  .mf-ImageGallery .mf-ImageGallery__thumbnail[data-state~="hover"] .mf-ImageGallery__picture {
+    opacity: var(--mf-opacity-muted);
+  }
+}

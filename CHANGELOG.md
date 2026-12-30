@@ -13,12 +13,14 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Added
 
-- Specs of ten components for charts and media (E10): ChartContainer (VIZ-01), LineChart (VIZ-02), AreaChart (VIZ-03), BarChart
+- Ten components for charts and media (E10) on React, Angular, React Native and Figma (library groups 36 to 38), 183 in total: ChartContainer (VIZ-01), LineChart (VIZ-02), AreaChart (VIZ-03), BarChart
   (VIZ-04), PieChart (VIZ-05), ChartLegend (VIZ-09), ChartTooltip (VIZ-10), Carousel (MED-03), ImageGallery (MED-04) and
   Illustration (MED-08), with the adapter `illustrationArtwork` and the tokens `size.chart.*`, `size.carousel.*`, `size.gallery.*`,
   `size.illustration.*` and `opacity.chartArea`.
 - Icons `play` and `pause`, the basic illustration set `core/illustrations/basic.json` (empty, noResults, error, offline, success,
   welcome) and the shared arithmetic of charts `src/behaviors/chart.ts` in the React, Angular and React Native packages.
+- Scenario action `pressOutside` on React, Angular and React Native: a press beside the component with a mouse or a finger.
+- Figma groups can carry the builder of another component (`with`) and the drawings of Illustration (`illustrations`).
 - Three components for working with records (E9) on React, Angular, React Native and Figma (library group 35), 173 in total:
   DataGrid (DAT-16), FilterBar (DAT-24) and MasterDetail (LAY-05). The grid reports sorting and never sorts, filters or
   pages. Accessibility states `sort`, `rowIndex` and `rowCount` in the vocabulary and the platform profiles, token

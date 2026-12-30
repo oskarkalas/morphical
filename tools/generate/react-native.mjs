@@ -247,6 +247,7 @@ function stepCode(spec, st) {
       case 'pointerUp': return code(`await h.pointer('up', ${T}, ${J(st.pointer ?? 'mouse')});`);
       case 'pointerLeave': return code(`await h.pointer('leave', ${T}, ${J(st.pointer ?? 'mouse')});`);
       case 'pointerCancel': return code(`await h.pointer('cancel', ${T}, ${J(st.pointer ?? 'mouse')});`);
+      case 'pressOutside': return code(`await h.pressOutside(${J(st.pointer ?? 'touch')});`);
       case 'setProps': return code(`await h.setProps(${J(st.props)});`);
       case 'wait': return code(`await h.wait(${st.ms});`);
       case 'unmount': return code(`await h.unmountComponent();`);

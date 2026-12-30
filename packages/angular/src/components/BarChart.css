@@ -1,0 +1,11 @@
+/* @morphical-generated VIZ-04 BarChart 0.1.0 inputs:e47377692bf52880 output:05c1905aaaf241c1 */
+/* The color of the slot arrives as --mf-chart-color. The generated border is the gap between touching bars; it is a part of
+   the geometry here, a stroke would cover the end of a bar. */
+@layer mf-variants {
+  .mf-BarChart .mf-BarChart__bar {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+    stroke: none;
+    forced-color-adjust: none;
+  }
+}

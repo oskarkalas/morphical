@@ -5,14 +5,14 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 173 components (34 MVP, phase 1 and phase 2 up to session E9), 723 scenarios full, 69 partial, 15 N/A and 418 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 183 components (34 MVP, phase 1 and phase 2 up to session E10), 768 scenarios full, 72 partial, 16 N/A and 439 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
 ## Package
 
 `packages/react-native` (`@morphical/react-native`, private, not a workspace of the root package: it has its own
-`package-lock.json`). Peer dependencies `react`, `react-native` and `react-native-svg` (icons, the spinner, the progress ring and the sparkline);
+`package-lock.json`). Peer dependencies `react`, `react-native` and `react-native-svg` (icons, the spinner, the progress ring, charts and illustrations);
 dependencies `mdast-util-from-markdown`, `mdast-util-gfm-table` and `micromark-extension-gfm-table` (Markdown), ESM packages that Jest has to
 transform (`transformIgnorePatterns`). Tests run
 in Node through Jest and the `@react-native/jest-preset`, with React Native Testing Library 14 (`test-renderer`):
@@ -392,6 +392,19 @@ not ported; every enabled control is a focus stop. Rows are memoized: keep the `
 props: Checkbox, InputGroup and SearchInput `mfHideLabel`; Checkbox, FilterChip and MenuButton `mfRef`; `useResizable` takes a known
 `extent` and returns `handleProps`; `useSelection` has `toggleAll` and `coverage`. The resize, focus, claim and right-to-left flows
 were checked once by a throwaway test that called the layout, focus and responder handlers, and still need a device check.
+
+**E10.** Charts and media. Markers: `ChartSeries`, `ChartLegendItem`, `ChartTooltipRow`, `CarouselSlide`, `GalleryItem`. The marks of a chart
+are `ChartLayer`s, each a View with its own `Svg`: react-native-svg drops the props it does not know, so the report of a part is on
+the View. Axes and grid are Views; the widths of the labels are measured in a clipped row out of sight, from an estimate in the first
+render. A tap or a finger moving sideways reads a category, a vertical movement stays with the scroll view, and the screen reader reads with
+the increment and decrement actions. Touches bubble to `OverlayProvider`, which reports them to the dismissable layers
+(`subscribeTouchStart`): a press on an empty place of the page ends the reading only inside an `OverlayProvider`. Plots and the
+carousel use the window's width until they are measured. In a right-to-left layout Views are placed by `start`, SVG paths have
+physical coordinates and the first page of the carousel is at the largest offset. Carousel (MED-03) is a paging ScrollView; the end of a
+programmatic scroll is not reported everywhere, so a timer closes it. With a running screen reader the autoplay does not start by itself,
+because its focus cannot be seen; the play button starts it. React Native has no `inert`: a control in a slide that is not shown may
+still be reached with a hardware keyboard. Jest's window has `fontScale` 2, so layouts that use it look twice as tall in tests.
+Internal props: ChartContainer `mfCursor`, `mfMinBand`, `mfPie` and `mfOver`; TableCell `mfLabel`; the number option `compact` in `i18n.ts`.
 
 ## Fields
 

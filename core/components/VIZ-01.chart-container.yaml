@@ -103,7 +103,7 @@ anatomy:
     role: decoration
     a11yHidden: true
     presentWhen: { $state: reading }
-    description: Marks the category being read, a line across the plot or a band behind its bars.
+    description: Marks the category being read, a line across the plot or, in BarChart, a band behind its bars. With valueAxis none there is none.
   tooltip:
     parent: none
     role: container
@@ -203,7 +203,7 @@ props:
   share:
     type: boolean
     default: false
-    description: The tooltip, the legend by category and the table add the share of the whole to each value.
+    description: The tooltip, the legend by category and the table add the share of the whole to each value. The whole is the sum of the shown series in the tooltip, of all series in the table.
   size:
     type: enum
     values: [sm, md, lg]
@@ -411,7 +411,7 @@ invariants:
   - id: reading-keyboard
     rule: On the focused plot the arrow keys, Home and End read a category and announce it, without wrapping; Escape and leaving the plot end it.
   - id: missing-is-not-zero
-    rule: null is never drawn or read as zero; the tooltip and the announcement leave it out, the table says that there is no data.
+    rule: null is never drawn or read as zero; the tooltip and the announcement leave it out, the table says that there is no data. A category without any value is announced with emptyLabel.
   - id: legend-when-needed
     rule: The legend is there for two or more series and for legendBy category; one series has only the title.
   - id: hidden-series

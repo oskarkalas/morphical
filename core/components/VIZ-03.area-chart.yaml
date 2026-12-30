@@ -195,7 +195,7 @@ invariants:
   - id: shares
     rule: With percent every category fills the whole height, and the tooltip, the announcement and the table give the value and its share.
   - id: negative-ignored
-    rule: A negative value counts as missing, with a warning in development; a missing value adds nothing to the stack.
+    rule: A negative value counts as missing, with a warning in development; a missing value adds nothing to the stack. A value alone between two missing ones is a vertical line.
     verifiedBy: review
 
 mustNot:

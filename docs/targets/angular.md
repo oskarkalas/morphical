@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(173 components after session E9, 1229 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(183 components after session E10, 1299 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -599,6 +599,20 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   `<ng-template mfFilterToggle="overdue" label="Overdue" />` and
   `<ng-template mfFilterSelect="status" label="Status" selectionMode="multiple" [options]="states" />`. An array input `filters` is not
   possible, the contract already has that name as content.
+- **Charts (E10):** `mf-chart-part` is the frame. Marks read its scale, spans and the category being read; series are data-only
+  directives (`<span mfChartSeries="visits" name="Visits" [values]="…"></span>`). Whether the cursor is a line or a band is an
+  internal input, BarChart sets it.
+  - SVG is painted by `stroke` and `fill` in the component's own CSS with the same tokens. The generated `border-*` and
+    `background-color` on SVG parts only serve the style checks. A bar has no stroke, because `getBoundingClientRect` would include
+    it; the gap between bars is in the geometry.
+  - Numbers are in `<bdi>` or `dir="auto"`, otherwise a sign moves to the other side in a right-to-left page with a left-to-right locale.
+- **Carousel (MED-03):** slides are `<ng-template mfCarouselSlide label="…">`. Only the keyboard focus (`:focus-visible`) holds the
+  autoplay, and not on the play button: a button keeps the focus after a press with the mouse.
+- **ImageGallery (MED-04):** pictures are data-only directives (`mfGalleryItem`). It opens Lightbox through `createComponent` with
+  `projectableNodes`. The controlled inputs are set right after creation, before the first read, otherwise the component stays
+  uncontrolled. A `model()` of an instance is subscribed to by the name of the property (`open`), not of its output (`openChange`).
+- **Props of a composed component:** never write a literal of `<Name>Props` with node props, they are missing with the
+  content-projection idiom; pass `contract().props`.
 - **DataGrid (DAT-16):**
   - Columns are `ng-template[mfDataGridColumn]` (data only), rows `ng-template[mfDataGridRow]` with `td[mfDataGridCell]` cells, the
     same with and without `virtualized`. The cells find their row through the injector of the template outlet.

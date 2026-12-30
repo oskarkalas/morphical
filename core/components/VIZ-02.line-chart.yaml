@@ -203,7 +203,7 @@ invariants:
     rule: Lines are straight between values, never smoothed.
     verifiedBy: review
   - id: gap
-    rule: A missing value leaves a gap, it is neither bridged nor drawn as zero.
+    rule: A missing value leaves a gap, it is neither bridged nor drawn as zero; a value alone between two missing ones shows its point.
   - id: shape-too
     rule: Series differ in the shape of their points as well as in color, and the legend shows the same shape.
     verifiedBy: review
@@ -264,7 +264,8 @@ conformance:
   - id: gap
     title: A missing value has no point.
     covers: [gap]
-    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: gapSeries }
+    # The axis from zero, so a gap drawn as zero would be in sight.
+    given: { title: Visits by month, categories: [Jan, Feb, Mar], categoryLabel: Month, series: gapSeries, min: 0 }
     platforms: { exclude: [figma], reason: Runtime structure. }
     steps:
       - { do: render }

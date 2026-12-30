@@ -113,8 +113,8 @@ mustNot:
 
 platforms:
   react:
-    element: svg
-    notes: Inline SVG from core/illustrations/basic.json with the token variables as fills, as Icon does with its set.
+    element: span
+    notes: The box with the role and the name; in it inline SVG from core/illustrations/basic.json with the token variables as fills, as Icon does with its set.
   angular:
     notes: The same data rendered as SVG elements, no innerHTML.
   react-native:

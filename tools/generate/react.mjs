@@ -419,6 +419,7 @@ export function stepCode(spec, st, platform = PLATFORM()) {
       case 'pointerDown': return `await h.pointer('down', ${T}, ${JSON.stringify(st.pointer ?? 'mouse')});`;
       case 'pointerUp': return `await h.pointer('up', ${T}, ${JSON.stringify(st.pointer ?? 'mouse')});`;
       case 'pointerLeave': return `await h.pointer('leave', ${T}, ${JSON.stringify(st.pointer ?? 'mouse')});`;
+      case 'pressOutside': return `await h.pressOutside(${JSON.stringify(st.pointer ?? 'mouse')});`;
       case 'setProps': return `await h.setProps(${JSON.stringify(st.props)});`;
       case 'wait': return `await h.wait(${st.ms});`;
       case 'resize': return `await h.resize(${JSON.stringify(st.width)});`;

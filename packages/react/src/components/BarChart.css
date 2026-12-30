@@ -1,0 +1,8 @@
+/* @morphical-generated VIZ-04 BarChart 0.1.0 inputs:e47377692bf52880 output:26d933ea13acd7e1 */
+/* The bars are painted from the color of their slot (--mf-chart-color, inline). The rounded end and the gaps are in the path. */
+@layer mf-base {
+  .mf-BarChart .mf-BarChart__bar {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+  }
+}

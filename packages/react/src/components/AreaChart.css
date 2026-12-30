@@ -1,0 +1,15 @@
+/* @morphical-generated VIZ-03 AreaChart 0.1.0 inputs:803016ea40e845b2 output:6b8cc0a3de506481 */
+/* The marks are painted from the color of their slot (--mf-chart-color, inline). */
+@layer mf-base {
+  .mf-AreaChart .mf-AreaChart__area {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+  }
+  .mf-AreaChart .mf-AreaChart__line {
+    border-color: var(--mf-chart-color);
+    fill: none;
+    stroke: var(--mf-chart-color);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+  }
+}

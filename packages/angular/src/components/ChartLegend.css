@@ -1,0 +1,56 @@
+/* @morphical-generated VIZ-09 ChartLegend 0.1.0 inputs:06b2e4c3773b6dbb output:328c83ab99402de3 */
+/* The color of a slot arrives as --mf-chart-color. A square marker is the box itself, a point marker the shape of its
+   series; both keep their color in forced colors. Hidden: only the outline. */
+@layer mf-reset {
+  .mf-ChartLegend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-ChartLegend .mf-ChartLegend__toggle {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-ChartLegend .mf-ChartLegend__item {
+    min-inline-size: 0;
+  }
+  .mf-ChartLegend .mf-ChartLegend__name {
+    overflow-wrap: anywhere;
+  }
+}
+@layer mf-variants {
+  .mf-ChartMarker.mf-ChartMarker {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background-color: var(--mf-chart-color);
+    border-color: var(--mf-chart-color);
+    forced-color-adjust: none;
+  }
+  .mf-ChartMarker.mf-ChartMarker[data-marker="point"] {
+    background-color: transparent;
+    border: 0;
+  }
+  .mf-ChartMarker svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: var(--mf-chart-color);
+    stroke: var(--mf-chart-color);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+  }
+}
+@layer mf-states {
+  .mf-ChartMarker[data-state~="hidden"] svg {
+    fill: none;
+  }
+}

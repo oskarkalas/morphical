@@ -1,0 +1,23 @@
+/* @morphical-generated VIZ-02 LineChart 0.1.0 inputs:3dbcbc2a876b8f7e output:b1b44fb4836bc749 */
+/* The color of the slot arrives as --mf-chart-color; the SVG paint names the same tokens as the generated borders. The
+   outline of a point lies outside it, painted under its fill. */
+@layer mf-variants {
+  .mf-LineChart .mf-LineChart__line {
+    border-color: var(--mf-chart-color);
+    fill: none;
+    stroke: var(--mf-chart-color);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    forced-color-adjust: none;
+  }
+  .mf-LineChart .mf-LineChart__point {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+    stroke: var(--mf-color-bg-default);
+    stroke-width: calc(2 * var(--mf-border-width-thick));
+    stroke-linejoin: round;
+    paint-order: stroke;
+    forced-color-adjust: none;
+  }
+}

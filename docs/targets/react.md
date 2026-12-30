@@ -433,6 +433,22 @@ the logic. It is LLM output with a header and hash.
     recorded in the capture phase and put back when it is shown. `useMediaQuery` measures its container in a layout effect and returns `measured`;
     before that no focus moves. When the list never had focus (an address that opens the detail), back goes to its current item, otherwise to its first tab stop.
   - FilterBar: selected keys that belong to no filter in the bar are ignored and left out of the next change.
+- **Charts and media (E10):** items are data elements: `ChartSeries`, `ChartLegendItem`, `ChartTooltipRow`, `CarouselSlide`,
+  `GalleryItem`. A series takes `id`, because React keeps `key` for itself.
+  - ChartContainer hands the scale to its marks through `useChart()`. Marks are SVG elements in the coordinates of the plot box
+    and carry `data-key` and `data-index`; their color is the inline property `--mf-chart-color`. `chartLayout.ts` places the axes,
+    the widths of the labels come from canvas `measureText` with the computed font. The arithmetic (`behaviors/chart.ts`) is the same
+    file in all three packages: change it in all of them.
+  - Points outside `min` and `max` are not drawn and lines are clipped there. A horizontal chart grows through `min-block-size`
+    when its categories need more room.
+  - The tooltip stands above the highest mark of the category. Touch reading leaves vertical scrolling to the page
+    (`touch-action: pan-y pinch-zoom`).
+  - Tick numbers are isolated (U+2068), values are in `<bdi>`, so a sign keeps its side in a right-to-left page.
+  - `mf-ChartContainer-stage` and `mf-Carousel-row` are wrappers outside the anatomy.
+  - Carousel: the viewport has `overflow: clip`, so focus and find in page cannot scroll it. Only `:focus-visible` holds the autoplay, and
+    not on the play button.
+  - ImageGallery: a ResizeObserver counts the columns from `size.gallery.<size>` and the real gap. Grid has the internal props `as`, `ref` and
+    `rootProps`.
 - **Hotkeys (BHV-15, `src/behaviors/hotkeys.ts`):** `useHotkeys(options, host)` listens on the host (region) or the document
   (global) in the bubble phase, so the innermost instance wins. A global shortcut is blocked while the topmost
   `aria-modal` element does not contain the host. `formatHotkey` and `hotkeyCaps` give the displayed keys.

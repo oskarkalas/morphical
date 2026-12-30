@@ -1,0 +1,26 @@
+/* @morphical-generated VIZ-10 ChartTooltip 0.1.0 inputs:a49e884b8cdad6b0 output:c1d0e9d04a5d2fd4 */
+/* The pointer passes through the panel to the chart. The color of the slot (--mf-chart-color, inline) and the point markers. */
+@layer mf-base {
+  .mf-ChartTooltip {
+    max-inline-size: min(var(--mf-size-tooltip-max-width), var(--mf-available-width, var(--mf-size-tooltip-max-width)));
+    pointer-events: none;
+  }
+  .mf-ChartTooltip .mf-ChartTooltip__title,
+  .mf-ChartTooltip .mf-ChartTooltip__name {
+    overflow-wrap: anywhere;
+  }
+  .mf-ChartTooltip .mf-ChartTooltip__value {
+    flex: none;
+    white-space: nowrap;
+  }
+  .mf-ChartTooltip .mf-ChartTooltip__marker {
+    flex: none;
+    background-color: var(--mf-chart-color);
+    forced-color-adjust: none;
+  }
+  .mf-ChartTooltip .mf-ChartTooltip__marker[data-marker="point"] {
+    background-color: transparent;
+    fill: var(--mf-chart-color);
+    stroke: var(--mf-chart-color);
+  }
+}

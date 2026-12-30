@@ -1,0 +1,73 @@
+/* @morphical-generated VIZ-01 ChartContainer 0.1.0 inputs:1bd8695b510bf1ae output:d982ac02b0d432fa */
+/* The plot is a positioned box: the axes and the marks lie in it in measured pixels, the SVG paint names the same tokens as
+   the generated borders of its parts. The probe is a digit in the type of the labels, for measuring. */
+@layer mf-base {
+  .mf-ChartContainer {
+    min-inline-size: 0;
+  }
+  .mf-ChartContainer .mf-ChartContainer__headings {
+    flex: 1 1 0;
+    min-inline-size: 50%;
+    overflow-wrap: anywhere;
+  }
+  .mf-ChartContainer .mf-ChartContainer__area {
+    position: relative;
+  }
+  .mf-ChartContainer .mf-ChartContainer__plot {
+    position: relative;
+    box-sizing: border-box;
+    outline: none;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-ChartContainer .mf-ChartContainer__probe {
+    position: absolute;
+    visibility: hidden;
+    font-family: var(--mf-typography-body-sm-font-family);
+    font-size: var(--mf-typography-body-sm-font-size);
+    font-weight: var(--mf-typography-body-sm-font-weight);
+    line-height: var(--mf-typography-body-sm-line-height);
+    letter-spacing: var(--mf-typography-body-sm-letter-spacing);
+  }
+  .mf-ChartContainer :is(.mf-ChartContainer__marks, .mf-ChartContainer__under, .mf-ChartContainer__over, .mf-ChartContainer__anchor, .mf-ChartContainer__tickLabel) {
+    position: absolute;
+  }
+  .mf-ChartContainer :is(.mf-ChartContainer__over, .mf-ChartContainer__anchor, .mf-ChartContainer__tickLabel) {
+    pointer-events: none;
+  }
+  .mf-ChartContainer .mf-ChartContainer__plot svg {
+    display: block;
+    overflow: visible;
+  }
+  .mf-ChartContainer .mf-ChartContainer__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@layer mf-variants {
+  .mf-ChartContainer .mf-ChartContainer__tickLabel {
+    white-space: nowrap;
+  }
+  .mf-ChartContainer .mf-ChartContainer__tickLabel[data-wrap] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: end;
+  }
+  .mf-ChartContainer :is(.mf-ChartContainer__gridLine, .mf-ChartContainer__axisLine, .mf-ChartContainer__cursor) {
+    stroke-width: var(--mf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+  .mf-ChartContainer .mf-ChartContainer__gridLine {
+    stroke: var(--mf-color-data-viz-grid);
+  }
+  .mf-ChartContainer .mf-ChartContainer__axisLine,
+  .mf-ChartContainer .mf-ChartContainer__cursor[data-kind="line"] {
+    stroke: var(--mf-color-data-viz-axis);
+  }
+  .mf-ChartContainer .mf-ChartContainer__cursor[data-kind="band"] {
+    fill: var(--mf-color-bg-muted);
+    stroke: none;
+  }
+}

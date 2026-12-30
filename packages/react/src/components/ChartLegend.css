@@ -1,0 +1,49 @@
+/* @morphical-generated VIZ-09 ChartLegend 0.1.0 inputs:06b2e4c3773b6dbb output:5e5d7ae2ffcd9b10 */
+/* List and button resets, the color of the slot (--mf-chart-color, inline) and the shapes of the point markers. */
+@layer mf-reset {
+  .mf-ChartLegend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mf-ChartLegend .mf-ChartLegend__toggle {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-ChartLegend .mf-ChartLegend__item,
+  .mf-ChartLegend .mf-ChartLegend__toggle {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .mf-ChartLegend .mf-ChartLegend__name {
+    overflow-wrap: anywhere;
+  }
+  .mf-ChartLegend .mf-ChartLegend__marker {
+    flex: none;
+    box-sizing: border-box;
+    background-color: var(--mf-chart-color);
+    border-color: var(--mf-chart-color);
+    forced-color-adjust: none;
+  }
+  .mf-ChartLegend .mf-ChartLegend__marker[data-marker="point"] {
+    background-color: transparent;
+    border-width: 0;
+    fill: var(--mf-chart-color);
+    stroke: var(--mf-chart-color);
+  }
+}
+@layer mf-states {
+  .mf-ChartLegend .mf-ChartLegend__marker[data-marker="point"][data-state~="hidden"] {
+    fill: none;
+  }
+}

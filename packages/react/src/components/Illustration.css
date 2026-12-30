@@ -1,0 +1,22 @@
+/* @morphical-generated MED-08 Illustration 0.1.0 inputs:b9d0d3ac1069c10a output:cef5990a0eaeb5c9 */
+/* A square box that shrinks with a narrower parent; the project's drawing fills it. */
+@layer mf-base {
+  .mf-Illustration {
+    display: inline-block;
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+    vertical-align: top;
+  }
+  .mf-Illustration[data-size] {
+    block-size: auto;
+  }
+  .mf-Illustration .mf-Illustration__artwork {
+    display: block;
+  }
+  .mf-Illustration span.mf-Illustration__artwork > :where(svg, img, picture, canvas) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}

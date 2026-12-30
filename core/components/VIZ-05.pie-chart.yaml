@@ -189,7 +189,7 @@ invariants:
       Up to eight categories have a slice each. With more, the seven largest keep theirs and the rest is one slice named by
       otherLabel in the color of the rest, the last one; the table has every category.
   - id: proportional
-    rule: The angle of a slice is its share of the sum; shares are rounded for display only.
+    rule: The angle of a slice is its share of the sum; shares are rounded for display only. A whole of zero has no slices and shows emptyLabel.
     verifiedBy: review
   - id: center-in-donut
     rule: center is shown only in a donut.
@@ -249,7 +249,7 @@ conformance:
   - id: many
     title: With nine categories the two smallest are one slice, the table has them all.
     covers: [few-slices]
-    given: { title: Visits by source, categoryLabel: Source, seriesName: Visits, categories: [A, B, C, D, E, F, G, H, I], values: [90, 80, 70, 60, 50, 40, 5, 30, 10] }
+    given: { title: Visits by source, categoryLabel: Source, seriesName: Visits, view: chart, categories: [A, B, C, D, E, F, G, H, I], values: [90, 80, 70, 60, 50, 40, 5, 30, 10] }
     platforms: { exclude: [figma], reason: Runtime structure. }
     steps:
       - { do: render }

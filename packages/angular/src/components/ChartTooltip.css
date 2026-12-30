@@ -1,0 +1,19 @@
+/* @morphical-generated VIZ-10 ChartTooltip 0.1.0 inputs:a49e884b8cdad6b0 output:9f7cb7cf344c0a09 */
+/* The width comes from the content, not from the room beside the last position; the pointer passes through. */
+@layer mf-base {
+  .mf-ChartTooltip .mf-ChartTooltip__title,
+  .mf-ChartTooltip .mf-ChartTooltip__name {
+    overflow-wrap: anywhere;
+  }
+  .mf-ChartTooltip .mf-ChartTooltip__value {
+    flex-shrink: 0;
+  }
+}
+@layer mf-variants {
+  .mf-ChartTooltip {
+    inline-size: max-content;
+    max-inline-size: min(var(--mf-size-tooltip-max-width), var(--mf-available-width, var(--mf-size-tooltip-max-width)));
+    pointer-events: none;
+    user-select: none;
+  }
+}

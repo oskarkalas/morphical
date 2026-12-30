@@ -238,11 +238,11 @@ invariants:
   - id: autoplay-off
     rule: Nothing moves by itself unless autoplay is set.
   - id: autoplay-waits
-    rule: Autoplay waits while the pointer is over the carousel, focus is in it or the page is hidden.
+    rule: Autoplay waits while the pointer is over the carousel, the keyboard focus is in it elsewhere than on the play button, or the page is hidden.
   - id: autoplay-ends
     rule: Autoplay stops for good at the last slide, at the pause button and at any change made by the person; only the play button starts it again, from the last slide at the first one.
   - id: reduced-motion
-    rule: With reduced motion autoplay does not start by itself and slides change without moving.
+    rule: With reduced motion autoplay does not start by itself and slides change without moving. Where a running screen reader is known but its focus is not (native platforms), autoplay does not start by itself either; the play button always works.
     verifiedBy: review
   - id: one-slide
     rule: One slide has no controls and no autoplay.
@@ -264,7 +264,7 @@ platforms:
       The slides in one row moved with transform; the others carry inert. A timer from motion.dwell, stopped with
       visibilitychange. All slides stay mounted, so the height does not jump.
   angular:
-    notes: The same; slides as templates in the order of content children.
+    notes: The same; slides are templates (ng-template with mfCarouselSlide and its label).
   react-native:
     notes: >
       A paging horizontal ScrollView gives the swipe; the other slides are hidden from accessibility. The root carries increment
@@ -296,6 +296,17 @@ conformance:
       - { expect: visible, target: slideTents, value: true }
       - { expect: visible, target: slideBoats, value: false }
       - { expect: attribute, target: slideBoats, name: hidden, value: true }
+
+  - id: hidden-slides
+    title: The focus skips the content of the slides that are not shown.
+    covers: [current-only]
+    given: { children: slides, label: Featured, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: buttonTents, value: false }
+      - { expect: focused, target: previous }
 
   - id: buttons
     title: Next shows and announces the next slide, at the end it is disabled.
@@ -382,6 +393,22 @@ conformance:
       - { do: wait, ms: 5000 }
       - { expect: event, name: onIndexChange, times: 0 }
       - { expect: accessibleName, target: playPause, value: Pause }
+
+  - id: play-again
+    title: The play button starts the autoplay again, also while it keeps the focus.
+    covers: [autoplay-waits, autoplay-ends]
+    given: { children: slides, label: Featured, autoplay: true, dwell: short, defaultIndex: 1 }
+    platforms: { exclude: [figma] }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: playPause }
+      - { do: keyDown, key: Enter }
+      - { expect: accessibleName, target: playPause, value: Play }
+      - { do: keyDown, key: Enter }
+      - { expect: accessibleName, target: playPause, value: Pause }
+      - { do: wait, ms: 5000 }
+      - { expect: event, name: onIndexChange, times: 1, with: { index: 2 } }
 
   - id: person-takes-over
     title: A change by the person ends the autoplay.

@@ -1,0 +1,18 @@
+/* @morphical-generated VIZ-05 PieChart 0.1.0 inputs:55c76d070c09ab85 output:3db634a2f072662d */
+/* The slices are painted from the color of their slot (--mf-chart-color, inline), the gap between them is their outline. The
+   center stays in the square inside the hole (0.62 of the diameter, times 0.7) and lets the pointer through to the plot. */
+@layer mf-base {
+  .mf-PieChart .mf-PieChart__slice {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+    stroke: var(--mf-color-bg-default);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+  }
+  .mf-PieChart .mf-PieChart__center {
+    place-self: center;
+    max-inline-size: calc(var(--mf-pie-chart-height) * 0.43);
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+}

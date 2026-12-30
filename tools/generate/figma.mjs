@@ -3,7 +3,7 @@
 // by name and updates them, it duplicates nothing. Nothing is edited by hand in Figma (D3).
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, CTX, MODES, loadTokens, loadSpecs, inputHash, cssVar, writeFile, GENERATED_HEADER } from './lib.mjs';
+import { ROOT, CTX, MODES, loadTokens, loadSpecs, inputHash, cssVar, writeFile, GENERATED_HEADER, illustrations } from './lib.mjs';
 import { ICONS, lucideSvg } from './icons.mjs';
 import YAML from 'yaml';
 import { MARK } from '../badge/mark.mjs';
@@ -409,6 +409,11 @@ export const FIGMA_GROUPS = [
   { file: '34-people-activity', section: 'People, activity and trees', ids: ['DAT-02', 'COM-08', 'DAT-10', 'DAT-11', 'DAT-12'] },
   // E9 components. DataGrid instances Checkbox, IconButton and Pagination, FilterBar SearchInput, FilterChip and MenuButton, MasterDetail ListItem and BackButton.
   { file: '35-records', section: 'Records', ids: ['DAT-16', 'DAT-24', 'LAY-05'] },
+  // E10 components. The charts draw the frame of ChartContainer themselves (with: its contract and builder travel along, nothing of it is
+  // built again) and instance ChartLegend. Carousel uses Icon/pause (icons.js), ImageGallery Image (group 10).
+  { file: '36-chart-parts', section: 'Chart parts', ids: ['VIZ-09', 'VIZ-10', 'VIZ-01'] },
+  { file: '37-charts', section: 'Charts', ids: ['VIZ-02', 'VIZ-03', 'VIZ-04', 'VIZ-05'], with: ['VIZ-01'] },
+  { file: '38-media', section: 'Illustrations, galleries and carousels', ids: ['MED-08', 'MED-03', 'MED-04'], illustrations: true },
 ];
 
 
@@ -494,11 +499,18 @@ export async function generateFigmaComponents() {
       builders += f.src.replace(/^\/\/.*$/gm, '') + '\n';
     }
     const ids = Object.keys(contracts);
+    for (const id of g.with ?? []) {
+      if (!files.has(id)) continue;
+      // Only what a style needs (mfStyle with the default props): the component itself is not built here.
+      const { props, visual } = figmaContract(specs.get(id).spec);
+      contracts[id] = { props: Object.fromEntries(Object.entries(props).filter(([, d]) => d.type === 'enum')), states: {}, visual: { base: visual.base, variants: visual.variants } };
+      builders += files.get(id).src.replace(/^\/\/.*$/gm, '') + '\n';
+    }
     const icons = g.foundation ? allIcons : null;
     const main = `await mfInit(${JSON.stringify(PAGE)});\nconst out = [];\n` +
       (icons ? `out.push(mfIcons(ICONS, ${JSON.stringify(g.section)}));\n` : '') +
       `for (const id of ${JSON.stringify(ids)}) out.push(mfBuild(SPECS[id], BUILDERS[id], ${JSON.stringify(g.section)}));\nmfTidy(${JSON.stringify(g.section)});\nreturn out;\n`;
-    const body = await minify(`const SPECS = ${JSON.stringify(contracts)};\nconst BUILDERS = {};\n${icons ? `const ICONS = ${JSON.stringify(icons)};\n` : ''}${builders}`);
+    const body = await minify(`const SPECS = ${JSON.stringify(contracts)};\nconst BUILDERS = {};\n${icons ? `const ICONS = ${JSON.stringify(icons)};\n` : ''}${g.illustrations ? `const ILLUSTRATIONS = ${JSON.stringify(illustrations())};\n` : ''}${builders}`);
     const script = `// ${GENERATED_HEADER(`Figma: section ${g.section} (${ids.join(', ')})`)}\n${runtime}\n${icons ? `${iconsRuntime}\n` : ''}${body}\n${main}`;
     if (script.length > 50000) throw new Error(`Figma: script ${g.file} has ${script.length} characters, the use_figma limit is 50,000 (split the group).`);
     written.push(writeFile(`build/figma/${g.file}.js`, script));

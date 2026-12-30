@@ -1,0 +1,19 @@
+/* @morphical-generated VIZ-03 AreaChart 0.1.0 inputs:803016ea40e845b2 output:9658b4cb571af7ba */
+/* The color of the slot arrives as --mf-chart-color; the SVG paint names the same tokens as the generated colors. */
+@layer mf-variants {
+  .mf-AreaChart .mf-AreaChart__area {
+    background-color: var(--mf-chart-color);
+    fill: var(--mf-chart-color);
+    stroke: none;
+    forced-color-adjust: none;
+  }
+  .mf-AreaChart .mf-AreaChart__line {
+    border-color: var(--mf-chart-color);
+    fill: none;
+    stroke: var(--mf-chart-color);
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    forced-color-adjust: none;
+  }
+}
