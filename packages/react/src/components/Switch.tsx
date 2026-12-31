@@ -1,4 +1,4 @@
-// @morphical-generated SEL-04 Switch 0.1.0 inputs:23d63710f995a803 output:d1eed683c13a11af
+// @morphical-generated SEL-04 Switch 0.1.0 inputs:23d63710f995a803 output:50860408de59d6c5
 import { useRef, type KeyboardEvent } from 'react';
 import { mergeProps, useFocusRing, useHover, usePress } from 'react-aria';
 import '../generated/Switch.css';
@@ -10,9 +10,9 @@ import { cx } from '../runtime';
 /**
  * Switch (SEL-04): an on/off setting that applies at once. The root carries the switch role and focus, the label is its
  * content and the whole area toggles. Space toggles, Enter does not. aria-checked is true or false at all times.
- * For forms, a hidden field name=value is submitted when on.
+ * A composing component (CookieConsent) links its description through describedBy. For forms, a hidden field name=value is submitted when on.
  */
-export function Switch(props: SwitchProps) {
+export function Switch(props: SwitchProps & { describedBy?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const disabled = props.disabled ?? false;
   const [checked, setChecked] = useControllableState(props.checked, props.defaultChecked ?? false, (v) => {
@@ -40,6 +40,7 @@ export function Switch(props: SwitchProps) {
       role="switch"
       tabIndex={disabled ? undefined : 0}
       aria-checked={checked}
+      aria-describedby={props.describedBy}
       aria-disabled={disabled || undefined}
       className={cx(switchClasses.root, props.className)}
       {...c.dataAttributes}

@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 220 components (34 MVP, phases 1 and 2, phase 3 up to session F2), 896 scenarios full, 101 partial, 17 N/A and 509 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 229 components (34 MVP, phases 1 and 2, phase 3 up to session F3), 938 scenarios full, 106 partial, 17 N/A and 532 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -436,6 +436,10 @@ its label above the row, so the button stays beside the input whatever the error
 keyboard. AnnouncementBar fills the top safe area itself: the app gives the tree below it a top inset of 0 while the bar shows, otherwise
 AppShell adds it again. Texts and Links in a slot flow through `src/components/textSlot.tsx`.
 
+**F3.** TreeSelect and Cascader draw their field with `SelectTrigger`, exported from Select. The list of Combobox has a maximum height, scrolls and
+opens above the field when there is more room there; TimeZoneSelect depends on it (about 420 rows, all rendered). CookieConsent is the first
+child of the screen beside the scrolling content, and the app leaves room for it at the end of that content.
+
 ## Fields
 
 React Native has no `<label for>`. A label names a field through `aria-labelledby` (read by Android) pointing at the
@@ -524,4 +528,12 @@ so these scenarios count as passed for ☑ but are not verified. They are the ga
   `flexGrow: 0` (Divider, Blockquote, SideNav and NavigationRail had this fault).
 - Yoga adds growth on top of `minWidth`: equal columns need the same `flexBasis`, not a basis of 0 with a minimum. Round computed widths
   down to 0.01, otherwise the last cell of a row can wrap.
+- `alignSelf: 'stretch'` with a `maxWidth` puts the element at the start, not in the middle: use `alignSelf: 'center'` with
+  `width: '100%'` (Dialog had this fault on wide windows).
+- `fullWidth` of a button works only in a column; in a row (the footer of a Card) wrap it in a View with `flex: 1`.
+- There is no subgrid: PricingTable measures the blocks of its plans and gives each row the highest value.
+- A horizontal ScrollView in RTL: on iOS the offsets are mirrored, so `scrollToEnd` reaches the logical end; on Android `x: 0` is the left
+  edge, which is the logical end (Cascader; read from the React Native sources, not checked on a device).
+- The focused element cannot be read: MiniCart goes by the item pressed last, and moves only accessibility focus, not that of a hardware
+  keyboard.
 - Jest does not see layout faults: bundle the component with react-native-web and look at it in Chromium.

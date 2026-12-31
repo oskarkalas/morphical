@@ -1,0 +1,47 @@
+/* @morphical-generated MKT-09 ProductCard 0.1.0 inputs:957763d366691bd2 output:34dd161ff8a8cd29 */
+/* The picture stands inside the padding of the card with its own corners, not over the edges as other media of a Card. The surface of
+   the title is above the picture, which follows it in the document, and below the action. In a row of equally high cards the
+   actions stand at the bottom. */
+@layer mf-base {
+  .mf-ProductCard {
+    align-items: stretch;
+  }
+  .mf-ProductCard .mf-Card__media {
+    margin: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .mf-ProductCard .mf-ProductCard__media {
+    position: relative;
+    overflow: hidden;
+  }
+  .mf-ProductCard .mf-ProductCard__image {
+    display: block;
+    inline-size: 100%;
+  }
+  .mf-ProductCard .mf-ProductCard__badge {
+    position: absolute;
+    inset-block-start: var(--mf-space-2);
+    inset-inline-start: var(--mf-space-2);
+    max-inline-size: calc(100% - 2 * var(--mf-space-2));
+  }
+  .mf-ProductCard .mf-ProductCard__title,
+  .mf-ProductCard .mf-ProductCard__description {
+    overflow-wrap: anywhere;
+  }
+  .mf-ProductCard :is(button, a).mf-Card__title::after {
+    z-index: 1;
+  }
+  .mf-ProductCard .mf-Card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--mf-space-stack-sm);
+  }
+  .mf-ProductCard .mf-ProductCard__ratingRow {
+    flex-wrap: wrap;
+  }
+  .mf-ProductCard .mf-ProductCard__action {
+    margin-block-start: auto;
+  }
+}

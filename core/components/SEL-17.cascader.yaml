@@ -101,7 +101,7 @@ anatomy:
     composes: FBK-08
     a11yHidden: true
     repeat: true
-    description: In place of the chevron while the next level loads.
+    description: In place of the chevron while the next level loads; the option is busy and the level appears with its items.
 
 props:
   label:
@@ -130,7 +130,7 @@ props:
   backLabel:
     type: string
     default: Back to {parent}
-    description: Accessible name of the back row, localized by the app. {parent} is the text of the level above, on the second level the label.
+    description: "Where the back row leads, localized by the app; {parent} is the text of the level above, on the second level the label. The accessible name of the row is its visible text and this one (\"Electronics, Back to Category\")."
   placeholder:
     type: string
   description:
@@ -205,7 +205,7 @@ states:
     when: { invalid: true }
     priority: 30
   disabled:
-    from: BHV-01
+    when: { disabled: true }
     priority: 40
     description: The field, or this item, is disabled.
     suppresses: [hover, pressed, focusVisible]
@@ -288,13 +288,19 @@ visual:
     hover:
       trigger:
         borderColor: "{color.border.strong}"
+      back:
+        background: "{color.intent.neutral.ghost.bgHover}"
       option:
         background: "{color.intent.neutral.ghost.bgHover}"
     pressed:
+      back:
+        background: "{color.intent.neutral.ghost.bgPressed}"
       option:
         background: "{color.intent.neutral.ghost.bgPressed}"
     focusVisible:
       trigger:
+        focusRing: "{focus.ring.default}"
+      back:
         focusRing: "{focus.ring.default}"
       option:
         focusRing: "{focus.ring.default}"
@@ -378,6 +384,8 @@ invariants:
     rule: A press on an item with children shows its level after its own and replaces any deeper ones; it never chooses and never closes the panel.
   - id: last-level-chosen
     rule: Only an item without children can be chosen; choosing reports its key once, closes the panel and returns focus to the trigger.
+  - id: load-asked-once
+    rule: Opening an item with hasChildren and no children reports onLoad once with its key; while its key is in loadingKeys the option is busy and shows the spinner.
   - id: path-shown
     rule: The field shows the texts from the first level to the chosen item joined by pathSeparator.
   - id: opens-at-choice
@@ -405,7 +413,7 @@ mustNot:
 fixture:
   description: >
     Items: Electronics (electronics) with Phones (phones) and Laptops (laptops), Phones with Android (android) and iOS (ios); Books (books) without
-    children; Garden (garden, disabled) with Tools (tools). A focusable element after the field. Closing waits 1000 ms.
+    children; Garden (garden, disabled) with Tools (tools); Toys (toys) with hasChildren and no items yet. A focusable element after the field. Closing waits 1000 ms.
   parts:
     categories: The items.
     optElectronics: Item Electronics.
@@ -415,6 +423,7 @@ fixture:
     optIos: Item iOS.
     optBooks: Item Books.
     optGarden: Item Garden, disabled.
+    optToys: Item Toys, its next level is not loaded.
     levelTwo: The list opened by Electronics.
     after: Focusable element after the field.
 
@@ -527,7 +536,7 @@ conformance:
       - { do: press, target: optElectronics }
       - { expect: present, target: optElectronics, value: false }
       - { expect: focused, target: optPhones }
-      - { expect: accessibleName, target: back, value: Back to Category }
+      - { expect: accessibleName, target: back, value: "Electronics, Back to Category" }
       - { do: press, target: back }
       - { expect: present, target: optPhones, value: false }
       - { expect: focused, target: optElectronics }
@@ -577,6 +586,8 @@ conformance:
       - { do: wait, ms: 1000 }
       - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
       - { do: setProps, props: { disabled: true } }
+      - { do: wait, ms: 1000 }
+      - { expect: style, target: trigger, property: background, value: "{color.bg.muted}" }
       - { do: press, target: trigger }
       - { expect: event, name: onOpenChange, times: 2 }
 
@@ -589,3 +600,18 @@ conformance:
       - { expect: style, target: trigger, property: height, value: "{size.control.md.height}" }
       - { expect: style, target: trigger, property: borderColor, value: "{color.border.default}" }
       - { expect: style, target: chevron, property: iconSize, value: "{size.icon.md}" }
+
+  - id: load
+    title: A level that is not there yet is asked for once, its item says that it loads.
+    covers: [load-asked-once]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: optToys }
+      - { expect: event, name: onLoad, times: 1, with: { key: toys } }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { do: setProps, props: { loadingKeys: [toys] } }
+      - { expect: attribute, target: optToys, name: busy, value: true }
+      - { expect: present, target: spinner, value: true }

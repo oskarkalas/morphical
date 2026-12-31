@@ -14,6 +14,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `core/icons/` – `catalog.yaml` (icon names, meaning, mirroring, `usedBy`) and `default.json`, the default drawings vendored from lucide (`npm run icons:vendor`); `tools/icon-set.mjs` puts a project's `morphical/icons/*.svg` over them (`docs/icons.md`)
 - `core/illustrations/basic.json` – basic set of Illustration (MED-08), shapes in token colors; the generator checks it and writes `generated/illustrations.ts`
 - `core/data/calling-codes.json` – calling codes and trunk prefixes by country for PhoneInput (`tools/vendor-calling-codes.mjs`)
+- `core/data/time-zones.json` – names of the IANA time zones and their older names for TimeZoneSelect, without offsets (`tools/vendor-time-zones.mjs`); the generator writes them into `src/generated/timeZones.ts`
 - `tools/validate.mjs`, `tools/derive-tokens.mjs` – validator and token derivation
 - `tools/project.mjs` – manifests in the project (D9): `export` into `<project>/morphical/` (overwrites nothing), `check` of the local set, `generate` template parts from the local set (React, SwiftUI, Compose; through `configure` in `tools/generate/lib.mjs`), `stamp` hashes and lockfile in the project, `verify`, `upgrade` (proposals from the core into `morphical/upgrade/`)
 - `tools/project-lib.mjs` – the project tools as functions that return data (catalog, check, guardrails, verify, component context), shared by `tools/project.mjs` and the MCP server

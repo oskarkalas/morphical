@@ -60,6 +60,9 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `46-prices-calls.js` | ACT-15, MKT-10, MKT-11, MKT-14 |
 | `47-marketing-bands.js` | MKT-01, MKT-02, MKT-06, MKT-08 |
 | `48-customers-questions.js` | MKT-04, MKT-05, MKT-07 |
+| `49-hierarchies-transfer.js` | SEL-16, SEL-17, SEL-18 |
+| `50-products-cart.js` | MKT-09, MKT-12, MKT-15 |
+| `51-pricing-consent.js` | MKT-03, MKT-13 |
 | `icons.js` | the icons the library does not have yet, and the project's own drawn into the existing ones ([icons.md](../icons.md)); group 1 and every instance of its icons stay. A project gets it from `morphical generate --target figma` |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances

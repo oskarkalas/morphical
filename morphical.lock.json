@@ -167,10 +167,10 @@
       "id": "BHV-04",
       "version": "0.3.0",
       "inputs": "f758c02d1103922f",
-      "output": "5ec27f286fbdb672",
+      "output": "6d4f9e95014b1626",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/behaviors/presence.ts": {
       "id": "BHV-10",
@@ -225,6 +225,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/behaviors/timeZone.ts": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "64bec28cac156919",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/behaviors/typeahead.ts": {
       "id": "BHV-08",
@@ -617,19 +626,19 @@
       "id": "DAT-06",
       "version": "0.2.0",
       "inputs": "f74ff10124f12c65",
-      "output": "b858f55270f51ceb",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "output": "f5fd6251df7599f1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Card.ts": {
       "id": "DAT-06",
       "version": "0.2.0",
       "inputs": "f74ff10124f12c65",
-      "output": "9f1c2eca563fd080",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "output": "089518d3880e0801",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Carousel.css": {
       "id": "MED-03",
@@ -645,6 +654,42 @@
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
       "output": "80899a6c2a2f6da8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/CartItem.css": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "542dc824d6093b58",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/CartItem.ts": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "e9b549b5a94dc61b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/Cascader.css": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "2946796ddb8774e5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/Cascader.ts": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "16a22aae1c16d25a",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -770,7 +815,7 @@
       "id": "SEL-09",
       "version": "0.2.0",
       "inputs": "7e08447782676389",
-      "output": "59048b35ab05458f",
+      "output": "0a65033d08cf3a34",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -828,6 +873,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/components/CookieConsent.css": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "dd128b9f3161a8ab",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/CookieConsent.ts": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "d0bf96edfc957a09",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/CopyButton.ts": {
       "id": "ACT-10",
@@ -1086,18 +1149,18 @@
       "version": "0.3.1",
       "inputs": "bc6080b0226e22dc",
       "output": "9c61fe4976531981",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Dialog.ts": {
       "id": "OVL-07",
       "version": "0.3.1",
       "inputs": "bc6080b0226e22dc",
-      "output": "3fc53ae1ec9d0159",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "output": "6054ec6ef35462e0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Divider.css": {
       "id": "PRI-07",
@@ -1124,16 +1187,16 @@
       "output": "e3b9df92a547d99d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Drawer.ts": {
       "id": "OVL-09",
       "version": "0.1.0",
       "inputs": "c414e210e7df9112",
-      "output": "7c4acaa620035b66",
+      "output": "e8265d026b3b2bca",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/duration.ts": {
       "id": "DTM-10",
@@ -1574,7 +1637,7 @@
       "output": "328c83ab99402de3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ChartLegend.ts": {
       "id": "VIZ-09",
@@ -1583,7 +1646,7 @@
       "output": "eceefc50d5a1486b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ChartTooltip.css": {
       "id": "VIZ-10",
@@ -1700,16 +1763,16 @@
       "output": "71f3422f50f6e275",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Image.ts": {
       "id": "PRI-16",
       "version": "0.1.0",
       "inputs": "4a6e3e1d577cca29",
-      "output": "c45d82ced21a9769",
+      "output": "37611f57677937b9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ImageGallery.css": {
       "id": "MED-04",
@@ -1961,16 +2024,16 @@
       "output": "538fdcd957f2861b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Listbox.ts": {
       "id": "SEL-08",
       "version": "0.3.0",
       "inputs": "fa58e45f4a899bfd",
-      "output": "72ef8e1fce3da664",
+      "output": "369b59b4b25628b5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/LoadingOverlay.css": {
       "id": "FBK-10",
@@ -2169,6 +2232,24 @@
       "model": "claude-opus-5-5",
       "via": "morphical-angular",
       "stamped": "2026-12-21"
+    },
+    "packages/angular/src/components/MiniCart.css": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "918d7ee685f15c73",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/MiniCart.ts": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "d7ce753c1bea8b4e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/MonthPicker.css": {
       "id": "DTM-09",
@@ -2508,6 +2589,42 @@
       "version": "0.1.0",
       "inputs": "f2b881be4a5601a1",
       "output": "d484c5652878ec74",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/PricingTable.css": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "af9cb641f3b0ab28",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/PricingTable.ts": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "2553592b785830fc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/ProductCard.css": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "91f4ac7a8cb1a411",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/ProductCard.ts": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "645cd82a0dbe151e",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -2868,18 +2985,18 @@
       "version": "0.1.0",
       "inputs": "a1d22afda13296bd",
       "output": "788ebe8da8eec01d",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/SegmentedControl.ts": {
       "id": "SEL-10",
       "version": "0.1.0",
       "inputs": "a1d22afda13296bd",
-      "output": "db9accb7d6b98343",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "output": "f840b729693fd03c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Select.css": {
       "id": "SEL-05",
@@ -2894,7 +3011,7 @@
       "id": "SEL-05",
       "version": "0.2.0",
       "inputs": "c7d4b6f7658b99df",
-      "output": "947a1047a9f40552",
+      "output": "49714bf8e7d13e50",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -3291,18 +3408,18 @@
       "version": "0.1.0",
       "inputs": "23d63710f995a803",
       "output": "fd47b1f682a900de",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Switch.ts": {
       "id": "SEL-04",
       "version": "0.1.0",
       "inputs": "23d63710f995a803",
-      "output": "c6d8fdd97ef0ec81",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "output": "3dca5639eaba3f61",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Table.css": {
       "id": "DAT-15",
@@ -3520,6 +3637,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/angular/src/components/TimeZoneSelect.ts": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "f9e4f8ec8af7190f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/Toast.css": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -3628,6 +3754,24 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/angular/src/components/TransferList.css": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "48e0e6bbb6ba4ead",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/TransferList.ts": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "0b446b335802c20e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/Transition.css": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -3646,6 +3790,24 @@
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/TreeSelect.css": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "4dacf49e0e564288",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/TreeSelect.ts": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "f4519cfc12a0db51",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/TreeView.css": {
       "id": "DAT-12",
       "version": "0.2.0",
@@ -3659,7 +3821,7 @@
       "id": "DAT-12",
       "version": "0.2.0",
       "inputs": "ce2759dc78aec01f",
-      "output": "8cf2abd1d0cd7611",
+      "output": "c4e3fa140090ce9d",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -3957,15 +4119,33 @@
       "version": "0.2.0",
       "inputs": "f74ff10124f12c65",
       "output": "0e8c82d1a672ed1b",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Carousel.fixture.ts": {
       "id": "MED-03",
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
       "output": "808a6618377cd155",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/fixtures/CartItem.fixture.ts": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "652e7cbbddfa777c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/fixtures/Cascader.fixture.ts": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "3fb59c81ce7e0584",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -4068,6 +4248,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/angular/src/fixtures/CookieConsent.fixture.ts": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "b1b6415bf63ffd0e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/CopyButton.fixture.ts": {
       "id": "ACT-10",
@@ -4200,9 +4389,9 @@
       "version": "0.3.1",
       "inputs": "bc6080b0226e22dc",
       "output": "dac890f6db55a5bf",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/angular.md",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Drawer.fixture.ts": {
       "id": "OVL-09",
@@ -4211,7 +4400,7 @@
       "output": "404a98ddeba5b3ca",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/DurationInput.fixture.ts": {
       "id": "DTM-10",
@@ -4451,10 +4640,10 @@
       "id": "VIZ-09",
       "version": "0.1.0",
       "inputs": "06b2e4c3773b6dbb",
-      "output": "5f3d67f9d488ec11",
+      "output": "6b7f43af1c16910f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ChartTooltip.fixture.ts": {
       "id": "VIZ-10",
@@ -4517,7 +4706,7 @@
       "output": "255a5b982faf27fe",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ImageGallery.fixture.ts": {
       "id": "MED-04",
@@ -4643,7 +4832,7 @@
       "output": "f43e96e41e724c6c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/LoadingOverlay.fixture.ts": {
       "id": "FBK-10",
@@ -4752,6 +4941,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/MiniCart.fixture.ts": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "893d2a0d4ab2f7e7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/MonthPicker.fixture.ts": {
       "id": "DTM-09",
@@ -4924,6 +5122,24 @@
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/fixtures/PricingTable.fixture.ts": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "1c003c0235ee68c1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/fixtures/ProductCard.fixture.ts": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "b1c11a518ed9277c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/fixtures/PromptInput.fixture.ts": {
       "id": "AIX-01",
       "version": "0.1.1",
@@ -5073,9 +5289,9 @@
       "version": "0.1.0",
       "inputs": "a1d22afda13296bd",
       "output": "5cbfd0a065d85692",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Select.fixture.ts": {
       "id": "SEL-05",
@@ -5262,9 +5478,9 @@
       "version": "0.1.0",
       "inputs": "23d63710f995a803",
       "output": "43b679f3d25e3cff",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Table.fixture.ts": {
       "id": "DAT-15",
@@ -5374,6 +5590,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/angular/src/fixtures/TimeZoneSelect.fixture.ts": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "460504b295987728",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/fixtures/Toast.fixture.ts": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -5437,6 +5662,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/angular/src/fixtures/TransferList.fixture.ts": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "2dc49b1a7a359ff4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/fixtures/Transition.fixture.ts": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -5445,6 +5679,15 @@
       "model": "claude-opus-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/TreeSelect.fixture.ts": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "a1ca55f44648e3bd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/TreeView.fixture.ts": {
       "id": "DAT-12",
@@ -6346,6 +6589,24 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/figma/components/CartItem.js": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "68bf3b3d4fde5410",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/figma/components/Cascader.js": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "c0629e6fcf0f7d63",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/CloseButton.js": {
       "id": "ACT-09",
       "version": "0.2.0",
@@ -6435,6 +6696,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/figma/components/CookieConsent.js": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "db963de39a38cb5b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/CopyButton.js": {
       "id": "ACT-10",
@@ -7084,6 +7354,15 @@
       "via": "figma-builders",
       "stamped": "2026-12-21"
     },
+    "packages/figma/components/MiniCart.js": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "4599a9d07280fc6f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/MonthPicker.js": {
       "id": "DTM-09",
       "version": "0.1.0",
@@ -7251,6 +7530,24 @@
       "version": "0.1.0",
       "inputs": "f2b881be4a5601a1",
       "output": "9970e10662b47e2d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/figma/components/PricingTable.js": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "b96bfb4c5d788ebf",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/figma/components/ProductCard.js": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "79e89d579bb8c7b5",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -7768,6 +8065,24 @@
       "via": null,
       "stamped": "2026-12-20"
     },
+    "packages/figma/components/TransferList.js": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "ee4be927a0ef66b8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/figma/components/TreeSelect.js": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "787c7f27a4397d33",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/TreeView.js": {
       "id": "DAT-12",
       "version": "0.2.0",
@@ -8001,6 +8316,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/behaviors/timeZone.ts": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "64bec28cac156919",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/behaviors/virtualization.ts": {
       "id": "BHV-19",
@@ -8240,16 +8564,34 @@
       "id": "DAT-06",
       "version": "0.2.0",
       "inputs": "f74ff10124f12c65",
-      "output": "998eb9a1415bdb9b",
+      "output": "b8510e2c2bfa3914",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Carousel.tsx": {
       "id": "MED-03",
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
       "output": "d660e15fd9d77c12",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/components/CartItem.tsx": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "b4bd4ece7775a674",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/components/Cascader.tsx": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "3dabff1bebbc941c",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -8321,7 +8663,7 @@
       "id": "SEL-09",
       "version": "0.2.0",
       "inputs": "7e08447782676389",
-      "output": "ba1c1998301460ea",
+      "output": "aeb54e71cb23498f",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -8361,6 +8703,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/CookieConsent.tsx": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "92e733d91aa147fc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/CopyButton.tsx": {
       "id": "ACT-10",
@@ -8501,10 +8852,10 @@
       "id": "OVL-07",
       "version": "0.3.1",
       "inputs": "bc6080b0226e22dc",
-      "output": "02d12779ae9b2b86",
+      "output": "5fb0d1c3cb9dde4f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Divider.tsx": {
       "id": "PRI-07",
@@ -8519,10 +8870,10 @@
       "id": "OVL-09",
       "version": "0.1.0",
       "inputs": "c414e210e7df9112",
-      "output": "73240b84f0a4c118",
-      "model": "claude-opus-5-5",
+      "output": "0a3ca40c907f3528",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/DurationInput.tsx": {
       "id": "DTM-10",
@@ -8726,7 +9077,7 @@
       "id": "PRI-04",
       "version": "0.1.0",
       "inputs": "3c3c88a9aec38459",
-      "output": "87ff4bd975cde234",
+      "output": "35da718c35220d73",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -9005,10 +9356,10 @@
       "id": "SEL-08",
       "version": "0.3.0",
       "inputs": "fa58e45f4a899bfd",
-      "output": "5247cafe6995afa4",
+      "output": "f9aec3032541c83e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/LoadingOverlay.tsx": {
       "id": "FBK-10",
@@ -9126,6 +9477,15 @@
       "model": "claude-opus-5-5",
       "via": "morphical-react-native",
       "stamped": "2026-12-21"
+    },
+    "packages/react-native/src/components/MiniCart.tsx": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "2bcb4dbed04e6126",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/MonthPicker.tsx": {
       "id": "DTM-09",
@@ -9302,10 +9662,10 @@
       "id": "OVL-01",
       "version": "0.2.0",
       "inputs": "babec56e8e933cf7",
-      "output": "486a94a159161926",
+      "output": "09e9fe0e20c81a1e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Pressable.tsx": {
       "id": "PRI-12",
@@ -9320,7 +9680,25 @@
       "id": "MKT-10",
       "version": "0.1.0",
       "inputs": "f2b881be4a5601a1",
-      "output": "e60bb38ff416005d",
+      "output": "23d354125bdad6c9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/components/PricingTable.tsx": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "c72de6978443d31f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/components/ProductCard.tsx": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "520f7b2b1e6c8b95",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -9518,7 +9896,7 @@
       "id": "SEL-05",
       "version": "0.2.0",
       "inputs": "c7d4b6f7658b99df",
-      "output": "0cbd01bf38bb3f7d",
+      "output": "58b25f95b4fc66a1",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -9883,6 +10261,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/react-native/src/components/TimeZoneSelect.tsx": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "4921a633cc389d86",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/components/Toast.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -9946,6 +10333,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react-native/src/components/TransferList.tsx": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "0ef75c71e6c93016",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/components/Transition.tsx": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -9955,11 +10351,20 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/TreeSelect.tsx": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "2b7a4630acbd332e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/components/TreeView.tsx": {
       "id": "DAT-12",
       "version": "0.2.0",
       "inputs": "ce2759dc78aec01f",
-      "output": "d10f27f05356d443",
+      "output": "f6248c6b90bdbb32",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -10214,13 +10619,31 @@
       "output": "4361089fa2b97483",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Carousel.fixture.tsx": {
       "id": "MED-03",
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
       "output": "0956351d926005ee",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/fixtures/CartItem.fixture.tsx": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "242ab04c52b92a83",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/fixtures/Cascader.fixture.tsx": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "08e1608388c451e1",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -10323,6 +10746,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/CookieConsent.fixture.tsx": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "f9be51d6c4858321",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/CopyButton.fixture.tsx": {
       "id": "ACT-10",
@@ -10457,16 +10889,16 @@
       "output": "f52bc1c07690b22f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Drawer.fixture.tsx": {
       "id": "OVL-09",
       "version": "0.1.0",
       "inputs": "c414e210e7df9112",
       "output": "4287d0ade98709ad",
-      "model": "claude-opus-5-5",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/DurationInput.fixture.tsx": {
       "id": "DTM-10",
@@ -10898,7 +11330,7 @@
       "output": "84eff5ecbaf3ea9c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/LoadingOverlay.fixture.tsx": {
       "id": "FBK-10",
@@ -11007,6 +11439,15 @@
       "model": "claude-opus-5-6",
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/MiniCart.fixture.tsx": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "b233812a72b5a8c0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/MonthPicker.fixture.tsx": {
       "id": "DTM-09",
@@ -11168,7 +11609,7 @@
       "output": "dfec845edefdf9a0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Pressable.fixture.tsx": {
       "id": "PRI-12",
@@ -11178,6 +11619,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/fixtures/PricingTable.fixture.tsx": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "45670fc944f53509",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/fixtures/ProductCard.fixture.tsx": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "47bf1b45aa7859e8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/PromptInput.fixture.tsx": {
       "id": "AIX-01",
@@ -11620,6 +12079,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/react-native/src/fixtures/TimeZoneSelect.fixture.tsx": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "1d54760cf10d4352",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/fixtures/Toast.fixture.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -11683,6 +12151,15 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react-native/src/fixtures/TransferList.fixture.tsx": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "9da918ea9fb193ad",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/fixtures/Transition.fixture.tsx": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -11691,6 +12168,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/fixtures/TreeSelect.fixture.tsx": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "7806acedf3a5e410",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/TreeView.fixture.tsx": {
       "id": "DAT-12",
@@ -11813,7 +12299,7 @@
       "id": "BHV-06",
       "version": "0.2.0",
       "inputs": "11b98f73e579df33",
-      "output": "d13687a2ec696ef4",
+      "output": "f0e938f1843e4174",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -11930,10 +12416,10 @@
       "id": "BHV-04",
       "version": "0.3.0",
       "inputs": "f758c02d1103922f",
-      "output": "3274e9d80e3b6283",
+      "output": "109347690d756cc0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/behaviors/presence.ts": {
       "id": "BHV-10",
@@ -11988,6 +12474,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/behaviors/timeZone.ts": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "64bec28cac156919",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/behaviors/typeahead.ts": {
       "id": "BHV-08",
@@ -12407,19 +12902,19 @@
       "id": "DAT-06",
       "version": "0.2.0",
       "inputs": "f74ff10124f12c65",
-      "output": "b858f55270f51ceb",
+      "output": "f5fd6251df7599f1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Card.tsx": {
       "id": "DAT-06",
       "version": "0.2.0",
       "inputs": "f74ff10124f12c65",
-      "output": "e7a68f935eecc1df",
+      "output": "ab145e7e837950a1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Carousel.css": {
       "id": "MED-03",
@@ -12435,6 +12930,42 @@
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
       "output": "c1e4158eee36dd70",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/CartItem.css": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "542dc824d6093b58",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/CartItem.tsx": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "d2bcae811e030b23",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/Cascader.css": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "affbf142aafdbce5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/Cascader.tsx": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "05c346868e050df2",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -12560,7 +13091,7 @@
       "id": "SEL-09",
       "version": "0.2.0",
       "inputs": "7e08447782676389",
-      "output": "7a605c7f880538bd",
+      "output": "ba881f11e7b0d341",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -12636,6 +13167,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/components/CookieConsent.css": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "68fdf308679714c4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/CookieConsent.tsx": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "8b6b12715c1f001f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/CopyButton.tsx": {
       "id": "ACT-10",
@@ -14041,6 +14590,24 @@
       "via": "morphical-react",
       "stamped": "2026-12-21"
     },
+    "packages/react/src/components/MiniCart.css": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "918d7ee685f15c73",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/MiniCart.tsx": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "80df6b23d060ea4f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/MonthPicker.css": {
       "id": "DTM-09",
       "version": "0.1.0",
@@ -14406,6 +14973,42 @@
       "version": "0.1.0",
       "inputs": "f2b881be4a5601a1",
       "output": "7b10c23aab5e26ad",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/PricingTable.css": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "931a01bfedb0ef5d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/PricingTable.tsx": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "7498f9e9460bfcb6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/ProductCard.css": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "34dd161ff8a8cd29",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/ProductCard.tsx": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "c682a8db6aa89257",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -14783,7 +15386,16 @@
       "id": "SEL-05",
       "version": "0.2.0",
       "inputs": "c7d4b6f7658b99df",
-      "output": "1ab006a99ac621ad",
+      "output": "c8f111e188ff0e8c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/selectField.tsx": {
+      "id": "SEL-05",
+      "version": "0.2.0",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "b1eda4b4c07976ab",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -15180,18 +15792,18 @@
       "version": "0.1.0",
       "inputs": "23d63710f995a803",
       "output": "f4ab4f10d4710146",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Switch.tsx": {
       "id": "SEL-04",
       "version": "0.1.0",
       "inputs": "23d63710f995a803",
-      "output": "d1eed683c13a11af",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "output": "50860408de59d6c5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Table.css": {
       "id": "DAT-15",
@@ -15427,6 +16039,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/react/src/components/TimeZoneSelect.tsx": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "2e0960c62cb50220",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/Toast.css": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -15535,6 +16156,24 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react/src/components/TransferList.css": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "45c1349ade6ef364",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/TransferList.tsx": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "428b3a0025a0814a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/Transition.css": {
       "id": "PRI-17",
       "version": "0.2.0",
@@ -15553,6 +16192,24 @@
       "via": null,
       "stamped": "2026-12-31"
     },
+    "packages/react/src/components/TreeSelect.css": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "f223031573d80132",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/TreeSelect.tsx": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "afa6f132d9232938",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/TreeView.css": {
       "id": "DAT-12",
       "version": "0.2.0",
@@ -15566,7 +16223,7 @@
       "id": "DAT-12",
       "version": "0.2.0",
       "inputs": "ce2759dc78aec01f",
-      "output": "eca361a75262961a",
+      "output": "d4279e6d1e80912c",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -15866,13 +16523,31 @@
       "output": "5c8b871633b33003",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Carousel.fixture.tsx": {
       "id": "MED-03",
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
       "output": "6f4e4db6371161ed",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/fixtures/CartItem.fixture.tsx": {
+      "id": "MKT-12",
+      "version": "0.1.0",
+      "inputs": "1e971b81722c5bee",
+      "output": "a1c6bb3a0b16551e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/fixtures/Cascader.fixture.tsx": {
+      "id": "SEL-17",
+      "version": "0.1.0",
+      "inputs": "668bec113e2476c2",
+      "output": "a919838475197d2c",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -15975,6 +16650,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react/src/fixtures/CookieConsent.fixture.tsx": {
+      "id": "MKT-13",
+      "version": "0.1.0",
+      "inputs": "4cf5b3fea0b7b129",
+      "output": "f0c153495473d208",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/CopyButton.fixture.tsx": {
       "id": "ACT-10",
@@ -16660,6 +17344,15 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/react/src/fixtures/MiniCart.fixture.tsx": {
+      "id": "MKT-15",
+      "version": "0.1.0",
+      "inputs": "a6713365a2b23375",
+      "output": "2b36125d8aed4a90",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/fixtures/MonthPicker.fixture.tsx": {
       "id": "DTM-09",
       "version": "0.1.0",
@@ -16830,6 +17523,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/PricingTable.fixture.tsx": {
+      "id": "MKT-03",
+      "version": "0.1.0",
+      "inputs": "e7be570b3aedf92a",
+      "output": "75bac32a69615674",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/fixtures/ProductCard.fixture.tsx": {
+      "id": "MKT-09",
+      "version": "0.1.0",
+      "inputs": "957763d366691bd2",
+      "output": "b91bb7efc8b63ff3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/PromptInput.fixture.tsx": {
       "id": "AIX-01",
@@ -17169,9 +17880,9 @@
       "version": "0.1.0",
       "inputs": "23d63710f995a803",
       "output": "62244b7a533a2449",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D3 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Table.fixture.tsx": {
       "id": "DAT-15",
@@ -17290,6 +18001,15 @@
       "via": null,
       "stamped": "2026-12-29"
     },
+    "packages/react/src/fixtures/TimeZoneSelect.fixture.tsx": {
+      "id": "DTM-11",
+      "version": "0.1.0",
+      "inputs": "9170b0514d9fb4a7",
+      "output": "14d9f7d52f7e3632",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/fixtures/Toast.fixture.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
@@ -17353,11 +18073,29 @@
       "via": null,
       "stamped": "2026-12-19"
     },
+    "packages/react/src/fixtures/TransferList.fixture.tsx": {
+      "id": "SEL-18",
+      "version": "0.1.0",
+      "inputs": "204a251c4f8f221e",
+      "output": "01a337057884b639",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/fixtures/Transition.fixture.tsx": {
       "id": "PRI-17",
       "version": "0.2.0",
       "inputs": "dac7b610246479a0",
       "output": "e995bf3fe9e53257",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/fixtures/TreeSelect.fixture.tsx": {
+      "id": "SEL-16",
+      "version": "0.1.0",
+      "inputs": "657948a198661a44",
+      "output": "131cb3a6aaa3b06e",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -18049,6 +18787,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "1dd8d63"
+    "morphical": "eeae671"
   }
 }

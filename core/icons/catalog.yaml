@@ -7,29 +7,29 @@
 check:
   meaning: Chosen, done.
   source: check
-  usedBy: [ACT-10, ACT-13, DAT-12, DAT-16, FBK-17, FRM-18, NAV-08, OVL-04, SEL-01, SEL-08, SEL-11, SEL-12]
+  usedBy: [ACT-10, ACT-13, DAT-12, DAT-16, FBK-17, FRM-18, MKT-03, NAV-08, OVL-04, SEL-01, SEL-08, SEL-11, SEL-12]
 close:
   meaning: Close, dismiss or clear.
   source: x
-  usedBy: [ACT-09, FRM-11, FRM-18]
+  usedBy: [ACT-09, FRM-11, FRM-18, MKT-03]
 chevronDown:
   meaning: Opens something below; sorted descending.
   source: chevron-down
-  usedBy: [ACT-06, ACT-07, DAT-14, DAT-16, NAV-11, SEL-05, SEL-06, SEL-07, SEL-09]
+  usedBy: [ACT-06, ACT-07, DAT-14, DAT-16, NAV-11, SEL-05, SEL-06, SEL-07, SEL-09, SEL-18]
 chevronUp:
   meaning: Closes what is open below; sorted ascending.
   source: chevron-up
-  usedBy: [DAT-16]
+  usedBy: [DAT-16, SEL-18]
 chevronLeft:
   meaning: Back, previous.
   source: chevron-left
   mirror: true
-  usedBy: [DTM-01, MED-03, NAV-07, NAV-18, OVL-11]
+  usedBy: [DTM-01, MED-03, NAV-07, NAV-18, OVL-11, SEL-17, SEL-18]
 chevronRight:
   meaning: Forward, next, deeper level.
   source: chevron-right
   mirror: true
-  usedBy: [DAT-12, DTM-01, MED-03, NAV-06, NAV-07, OVL-11]
+  usedBy: [DAT-12, DTM-01, MED-03, NAV-06, NAV-07, OVL-11, SEL-17, SEL-18]
 externalLink:
   meaning: The link leaves the app or opens a new window.
   source: external-link
@@ -78,7 +78,7 @@ copy:
 inbox:
   meaning: Nothing here yet, no picture.
   source: inbox
-  usedBy: [FBK-11]
+  usedBy: [FBK-11, MKT-09, MKT-12]
 upload:
   meaning: Choose or drop files.
   source: upload
@@ -184,6 +184,8 @@ maximize:
 trash:
   meaning: Remove, delete.
   source: trash
+  usedBy: [MKT-12]
 cart:
   meaning: Shopping cart.
   source: shopping-cart
+  usedBy: [MKT-15]

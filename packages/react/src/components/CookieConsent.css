@@ -1,0 +1,70 @@
+/* @morphical-generated MKT-13 CookieConsent 0.1.0 inputs:4cf5b3fea0b7b129 output:68fdf308679714c4 */
+/* The bar lies over the page at the bottom edge and enters with a fade and a short slide (as Transition slideUp). Reject and accept have the same width everywhere. In the
+   settings the names start and the switches end the row. */
+@layer mf-base {
+  .mf-CookieConsent {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--mf-layer-sticky);
+    max-block-size: 100%;
+    overflow: auto;
+    border-inline-width: 0;
+    border-block-end-width: 0;
+    padding-block-end: max(var(--mf-space-inset-md), env(safe-area-inset-bottom));
+    transition-property: opacity, translate;
+  }
+  .mf-CookieConsent .mf-CookieConsent__content {
+    flex-shrink: 0;
+  }
+  .mf-CookieConsent .mf-CookieConsent__texts {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-CookieConsent .mf-CookieConsent__actions {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: auto 1fr 1fr;
+  }
+  .mf-CookieConsent :is(.mf-CookieConsent__reject, .mf-CookieConsent__accept) {
+    inline-size: 100%;
+  }
+  .mf-CookieConsent-categories {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-stack-lg);
+  }
+  .mf-CookieConsent-necessary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mf-space-inline-md);
+  }
+  .mf-CookieConsent__settings .mf-CookieConsent__categorySwitch {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    inline-size: 100%;
+  }
+}
+@layer mf-variants {
+  .mf-CookieConsent[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-CookieConsent[data-shown="false"] {
+    opacity: 0;
+    translate: 0 var(--mf-motion-distance-sm);
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-CookieConsent[data-reduced] {
+    transition: none;
+  }
+}
+@layer mf-states {
+  .mf-CookieConsent[data-state~="compact"] .mf-CookieConsent__texts {
+    flex: none;
+  }
+  .mf-CookieConsent[data-state~="compact"] .mf-CookieConsent__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

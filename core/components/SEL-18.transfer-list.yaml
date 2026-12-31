@@ -67,24 +67,26 @@ anatomy:
     parent: buttons
     role: control
     composes: ACT-01
-    description: Moves the marked available items to the chosen ones. Outline, disabled while nothing is marked.
+    description: Moves the marked available items to the chosen ones. Outline, disabled while nothing is marked. After its text a chevron towards the chosen list (chevronRight, stacked chevronDown).
     change: fixed
   remove:
     parent: buttons
     role: control
     composes: ACT-01
-    description: Moves the marked chosen items back.
+    description: Moves the marked chosen items back. Before its text a chevron towards the available list (chevronLeft, stacked chevronUp).
     change: fixed
   addAll:
     parent: buttons
     role: control
     composes: ACT-01
     presentWhen: { showMoveAll: true }
+    description: Moves all enabled available items, with the chevron of add.
   removeAll:
     parent: buttons
     role: control
     composes: ACT-01
     presentWhen: { showMoveAll: true }
+    description: Moves all enabled chosen items back, with the chevron of remove.
   chosenPane:
     parent: layout
     role: container
@@ -394,6 +396,17 @@ conformance:
       - { expect: focused, target: optLemon }
       - { expect: announced, text: 2 moved to Chosen, politeness: polite }
       - { expect: attribute, target: add, name: disabled, value: true }
+
+  - id: order
+    title: An earlier item moved later still comes first.
+    covers: [data-order]
+    given: { label: Fruit, children: items, defaultSelectedKeys: [date] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: optApple }
+      - { do: press, target: add }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [apple, date] } }
 
   - id: remove-last
     title: When the list is left empty, focus follows the item.

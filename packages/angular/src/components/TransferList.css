@@ -1,0 +1,47 @@
+/* @morphical-generated SEL-18 TransferList 0.1.0 inputs:204a251c4f8f221e output:48e0e6bbb6ba4ead */
+/* Both panes share the width beside the buttons; the lists scroll inside their frames. */
+@layer mf-base {
+  .mf-TransferList .mf-TransferList__availablePane,
+  .mf-TransferList .mf-TransferList__chosenPane {
+    flex: 1 1 0;
+  }
+  .mf-TransferList .mf-TransferList__buttons {
+    flex-shrink: 0;
+  }
+  .mf-TransferList:not([data-state~="stacked"]) .mf-TransferList__buttons .mf-Button {
+    inline-size: 100%;
+  }
+  .mf-TransferList .mf-TransferList__availableFrame,
+  .mf-TransferList .mf-TransferList__chosenFrame {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-TransferList .mf-Listbox {
+    flex-shrink: 0;
+  }
+  /* A long text has more lines, the row grows with them. */
+  .mf-TransferList .mf-TransferList__layout .mf-Listbox .mf-Listbox__option {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-md-height);
+  }
+  .mf-TransferList[data-size="sm"] .mf-TransferList__layout .mf-Listbox .mf-Listbox__option {
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-TransferList[data-size="lg"] .mf-TransferList__layout .mf-Listbox .mf-Listbox__option {
+    min-block-size: var(--mf-size-control-lg-height);
+  }
+}
+@layer mf-states {
+  .mf-TransferList[data-state~="stacked"] .mf-TransferList__availablePane,
+  .mf-TransferList[data-state~="stacked"] .mf-TransferList__chosenPane {
+    flex: none;
+    min-inline-size: 0;
+  }
+  .mf-TransferList[data-state~="stacked"] .mf-TransferList__buttons {
+    flex-wrap: wrap;
+  }
+  /* The frame scrolls and would cut a ring around the row. */
+  .mf-TransferList .mf-TransferList__layout .mf-Listbox__option[data-state~="focused"] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

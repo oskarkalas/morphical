@@ -1,0 +1,36 @@
+/* @morphical-generated SEL-18 TransferList 0.1.0 inputs:204a251c4f8f221e output:45c1349ade6ef364 */
+/* Both panes share the width beside the buttons; the lists scroll inside their frames. */
+@layer mf-base {
+  .mf-TransferList .mf-TransferList__availablePane,
+  .mf-TransferList .mf-TransferList__chosenPane {
+    flex: 1 1 0;
+  }
+  .mf-TransferList .mf-TransferList__buttons {
+    flex-shrink: 0;
+  }
+  .mf-TransferList:not([data-state~="stacked"]) .mf-TransferList__buttons > * {
+    inline-size: 100%;
+  }
+  .mf-TransferList .mf-TransferList__availableFrame,
+  .mf-TransferList .mf-TransferList__chosenFrame {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-TransferList .mf-Listbox {
+    flex-shrink: 0;
+  }
+}
+@layer mf-states {
+  .mf-TransferList[data-state~="stacked"] .mf-TransferList__availablePane,
+  .mf-TransferList[data-state~="stacked"] .mf-TransferList__chosenPane {
+    flex: none;
+    min-inline-size: 0;
+  }
+  .mf-TransferList[data-state~="stacked"] .mf-TransferList__buttons {
+    flex-wrap: wrap;
+  }
+  /* The frame scrolls and would cut a ring around the row. */
+  .mf-TransferList .mf-Listbox__option[data-state~="focused"] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

@@ -76,6 +76,7 @@ anatomy:
     parent: footer
     role: slot
     presentWhen: { extraAction: { not: null } }
+    description: Below the checkout and as wide as it, usually a LinkButton to the page of the cart.
 
 props:
   open:

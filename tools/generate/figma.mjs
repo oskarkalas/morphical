@@ -428,6 +428,11 @@ export const FIGMA_GROUPS = [
   { file: '46-prices-calls', section: 'Link buttons, prices and announcements', ids: ['ACT-15', 'MKT-10', 'MKT-11', 'MKT-14'] },
   { file: '47-marketing-bands', section: 'Marketing sections', ids: ['MKT-01', 'MKT-02', 'MKT-06', 'MKT-08'] },
   { file: '48-customers-questions', section: 'Customers and questions', ids: ['MKT-04', 'MKT-05', 'MKT-07'] },
+  // F3 components (TimeZoneSelect is a Combobox and has no set). TreeSelect instances TreeView (group 34), CartItem Icon/trash and MiniCart Icon/cart (icons.js),
+  // MiniCart CartItem, PricingTable SegmentedControl (group 12) and Price (group 46).
+  { file: '49-hierarchies-transfer', section: 'Hierarchies and transfer lists', ids: ['SEL-16', 'SEL-17', 'SEL-18'] },
+  { file: '50-products-cart', section: 'Products and cart', ids: ['MKT-09', 'MKT-12', 'MKT-15'] },
+  { file: '51-pricing-consent', section: 'Pricing and consent', ids: ['MKT-03', 'MKT-13'] },
 ];
 
 

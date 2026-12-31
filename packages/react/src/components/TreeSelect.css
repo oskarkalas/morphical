@@ -1,0 +1,22 @@
+/* @morphical-generated SEL-16 TreeSelect 0.1.0 inputs:657948a198661a44 output:f223031573d80132 */
+/* The value is one truncated line. The panel is at least as wide as the trigger and grows with the tree up to the window. */
+@layer mf-base {
+  .mf-TreeSelect .mf-TreeSelect__valueText {
+    flex: 1 1 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-Popover.mf-TreeSelect__popover {
+    box-sizing: border-box;
+    min-inline-size: var(--mf-anchor-width);
+    max-inline-size: max(var(--mf-available-width, 100vw), var(--mf-anchor-width));
+  }
+}
+@layer mf-states {
+  /* The panel scrolls and would cut a ring around the row. */
+  .mf-TreeSelect__popover .mf-TreeView__item[data-state~="focused"] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

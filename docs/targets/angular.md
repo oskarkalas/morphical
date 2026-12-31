@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(220 components after session F2, 1527 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(229 components after session F3, 1597 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -826,6 +826,16 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
 - A fixture can declare `static removedBy = 'onDismiss'`: the harness then destroys the component after that event, as an app would.
 - Navigation to a fragment does not work inside the iframe of Vitest: dispatch `beforematch` to test the search in the page.
 - The harness resolves test image names only in given props. A fixture with projected pictures embeds the data URLs itself.
+- An `@if` block with more than one root node goes to the default slot as a whole. Give each named slot its own `@if` with one root
+  (`ngProjectAs` on it).
+- A subclass part can replace a `<prop>Control` only when the base reads it lazily (`{ value: computed(() => this.xControl.value()) }`),
+  otherwise the base keeps its own control.
+- The load order of component CSS varies, so a rule over a composed component needs a higher specificity (a doubled root class).
+- A scrolling body cuts focus rings: let it reach past its edges by the width of the ring (MiniCart, CookieConsent).
+- `viewChild` must be a direct member of the class (NG8110).
+- `composedOutputs(outputs, models, handlers)` in `runtime.ts` listens to the events of a composed component in both idioms of
+  controllable values. Parts composed by others have a fixed selector (`mf-select-field-part`, `mf-card-part`, …), so they do not
+  depend on the selector idiom.
 
 ## In the project (D9)
 

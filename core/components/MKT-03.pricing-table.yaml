@@ -317,7 +317,7 @@ invariants:
   - id: data-order
     rule: The plans keep the order of the data on every width; the featured plan is not moved forward.
   - id: columns-from-width
-    rule: All plans have the same width and stand side by side where each has at least size.pricingTable.minWidth, otherwise fewer in a row, on a phone one.
+    rule: All plans have the same width and stand side by side where each has at least size.pricingTable.minWidth, otherwise fewer in a row, on a phone one. A plan is at most twice that wide; a row that does not fill the width stands in the middle.
   - id: one-switch
     rule: The switch exists only when a plan has a yearlyPrice and changes the prices and units of all plans at once; a plan without one keeps its monthly price and unit.
   - id: words-instead-of-price
@@ -468,6 +468,9 @@ conformance:
       - { expect: style, target: planPro, property: borderColor, value: "{color.intent.primary.solid.bg}" }
       - { expect: style, target: planFree, property: borderColor, value: "{color.border.default}" }
       - { expect: present, target: featuredBadge, value: true }
+      - { expect: style, target: actionPro, property: background, value: "{color.intent.primary.solid.bg}" }
+      - { do: setProps, props: { featuredKey: null } }
+      - { expect: style, target: actionPro, property: borderColor, value: "{color.intent.neutral.outline.border}" }
 
   - id: plan-tokens
     title: A plan has a border and its own padding (applies to Figma too).

@@ -231,7 +231,7 @@ invariants:
   - id: rating-only-when-rated
     rule: The rating is read-only and shown only when rating is set.
   - id: sold-out-in-words
-    rule: A sold-out product says soldOutLabel in place of the badge, its price stays and the card still opens.
+    rule: A sold-out product says soldOutLabel in place of the badge and its picture is dimmed; its price stays and the card still opens.
   - id: price-tokens
     rule: The price is a Price in the size md.
 
@@ -301,6 +301,7 @@ conformance:
     steps:
       - { do: render }
       - { expect: accessibleName, target: badge, value: Sold out }
+      - { expect: style, target: image, property: opacity, value: "{opacity.disabled}" }
       - { expect: present, target: price, value: true }
       - { do: press, target: media }
       - { expect: event, name: onPress, times: 1 }

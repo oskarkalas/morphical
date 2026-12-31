@@ -338,6 +338,25 @@ export class MfCompose {
 }
 
 /**
+ * Outputs of a component created by its class (mfComposeOutputs) by their spec events and with the spec payload, whatever the
+ * controllableValues idiom: a model() is a property without the Change of its output and brings the bare value.
+ * `composedOutputs(switchOutputs, switchModels, { onChange: ({ selected }) => … })`
+ */
+export function composedOutputs(
+  outputs: Record<string, string>,
+  models: Record<string, string>,
+  handlers: Record<string, (payload: any) => void>,
+): Record<string, (payload: any) => void> {
+  return Object.fromEntries(
+    Object.entries(handlers).map(([event, handler]) =>
+      event in models
+        ? [outputs[event].slice(0, -'Change'.length), (value: unknown) => handler({ [models[event]]: value })]
+        : [outputs[event], handler],
+    ),
+  );
+}
+
+/**
  * A part that exists only while it has content (anatomy presentWhen of children or named content). Projected content
  * cannot be tested in the template (Angular has no API for it), so the element checks its own children after render and
  * whenever they change: without an element or non-blank text it is taken out of the DOM (a comment keeps its place) and

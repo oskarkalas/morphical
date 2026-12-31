@@ -356,9 +356,27 @@ ${Object.entries(set).map(([k, els]) => `  ${k}: [\n${els.map((e) => `    ${JSON
 `);
 }
 
-/** Shared data as a module next to a component's contract: the calling codes of PhoneInput (FRM-14), the basic set of Illustration (MED-08). */
+function writeTimeZones(pkg) {
+  const { source, zones, aliases } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/data/time-zones.json'), 'utf8'));
+  return writeFile(`${pkg}/src/generated/timeZones.ts`, `// ${GENERATED_HEADER('core/data/time-zones.json')}
+// Source: ${source}
+
+/** IANA identifiers of the zones to offer, by the alphabet. */
+export const TIME_ZONES: readonly string[] = [
+${zones.map((z) => `  '${z}',`).join('\n')}
+];
+
+/** Older names and the zone each of them means now. */
+export const TIME_ZONE_ALIASES: Readonly<Record<string, string>> = {
+${Object.entries(aliases).map(([a, z]) => `  '${a}': '${z}',`).join('\n')}
+};
+`);
+}
+
+/** Shared data as a module next to a component's contract: the calling codes of PhoneInput (FRM-14), the zones of TimeZoneSelect (DTM-11), the basic set of Illustration (MED-08). */
 export function writeDataModules(pkg, specName) {
   if (specName === 'Illustration') return [writeIllustrations(pkg)];
+  if (specName === 'TimeZoneSelect') return [writeTimeZones(pkg)];
   if (specName !== 'PhoneInput') return [];
   const { source, countries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/data/calling-codes.json'), 'utf8'));
   const rows = Object.entries(countries).map(([c, v]) => `  ${c}: { ${Object.entries(v).map(([k, x]) => `${k}: ${typeof x === 'string' ? `'${x}'` : x}`).join(', ')} },`);

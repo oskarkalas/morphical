@@ -283,6 +283,8 @@ invariants:
     rule: The bar does not take the focus, does not lock the page and is not modal.
   - id: consent-reported
     rule: Accept all reports every category, Reject all only the necessary ones, Save choices the necessary ones and the switches that are on; each closes the settings and the bar.
+  - id: focus-goes-on
+    rule: After a choice the focus that was in the bar goes to what follows it in the page.
   - id: closing-is-not-consent
     rule: Escape or the close button of the settings reports no consent and the bar stays.
   - id: draft-discarded
@@ -370,6 +372,19 @@ conformance:
       - { do: render }
       - { do: press, target: reject }
       - { expect: event, name: onConsent, times: 1, with: { keys: [necessary] } }
+
+  - id: focus-after-choice
+    title: A choice made with the keyboard leads back to the page.
+    covers: [focus-goes-on]
+    given: { title: Cookies on this site, message: notice, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: reject }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onConsent, times: 1, with: { keys: [necessary] } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: pageButton }
 
   - id: settings
     title: In the settings everything optional is off, saving reports the switches.

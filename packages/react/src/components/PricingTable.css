@@ -1,0 +1,59 @@
+/* @morphical-generated MKT-03 PricingTable 0.1.0 inputs:e7be570b3aedf92a output:931a01bfedb0ef5d */
+/* As many equal columns as fit: a column is at least size.pricingTable.minWidth and at least the share of all plans, so there are
+   never more columns than plans; a container narrower than the minimum has one column as wide as itself. A plan is at most
+   twice its minimum wide, a few plans in a wide page stand in its middle. Outside of the layers, as the template of
+   Grid it replaces. */
+.mf-Grid.mf-PricingTable__plans {
+  --mf-pricing-gap: var(--mf-space-6);
+  --mf-pricing-share: calc((100% - (var(--mf-grid-columns) - 1) * var(--mf-pricing-gap)) / var(--mf-grid-columns));
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mf-size-pricing-table-min-width), var(--mf-pricing-share))), 1fr));
+  align-items: stretch;
+  gap: var(--mf-pricing-gap);
+  max-inline-size: calc(var(--mf-grid-columns) * 2 * var(--mf-size-pricing-table-min-width) + (var(--mf-grid-columns) - 1) * var(--mf-pricing-gap));
+  margin: 0;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+@layer mf-reset {
+  .mf-PricingTable .mf-PricingTable__features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+@layer mf-base {
+  .mf-PricingTable .mf-PricingTable__plan {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  /* The plans of one row share the lines of the grid. */
+  @supports (grid-template-rows: subgrid) {
+    .mf-PricingTable .mf-PricingTable__plan {
+      display: grid;
+      grid-row: span var(--mf-pricing-lines);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      align-items: start;
+    }
+  }
+  .mf-PricingTable .mf-PricingTable__nameRow {
+    flex-wrap: wrap;
+  }
+  .mf-PricingTable .mf-PricingTable__currentText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+  }
+  .mf-PricingTable .mf-PricingTable__price[data-text] .mf-Price__amount {
+    white-space: normal;
+  }
+  .mf-PricingTable .mf-PricingTable__feature {
+    position: relative;
+  }
+  .mf-PricingTable .mf-PricingTable__featureIcon {
+    display: inline-flex;
+  }
+}

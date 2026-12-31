@@ -39,6 +39,10 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Icon catalog `core/icons/catalog.yaml`: every icon name with its meaning, mirroring and the components that draw it. Icons `trash` and `cart`.
 - `npm run test:icons`, also in CI, and tests of mirrored icons and the icon adapter in the three packages.
 - TreeView 0.2.0 (`selectableItems`) on React, Angular and React Native.
+- The nine items of F3 on React, Angular and React Native, eight of them in the Figma library (groups 49 to 51; TimeZoneSelect has no look of its
+  own).
+- `core/data/time-zones.json`, the names of the IANA time zones and their older names (TimeZoneSelect), and `tools/vendor-time-zones.mjs`, which
+  refreshes them.
 
 ### Changed
 
@@ -53,11 +57,18 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Figma builders honor `variants.exclude` of a spec.
 - F2 specs clarified during implementation: FeatureGrid and LogoCloud report the link that was activated (`onNavigate`), QuantityStepper brings a
   quantity outside its limits back in whole steps, editing the email of NewsletterSignup hides the error of the server.
+- F3 specs clarified during implementation: the back row of Cascader has its visible text in its accessible name, an option says that its level
+  loads, and `onLoad` comes once; a later error of CartItem is announced; the picture of a sold-out ProductCard is dimmed; a plan of PricingTable is at
+  most twice its least width; after a choice in CookieConsent the focus goes on into the page.
+- React Native: the list of Combobox (SEL-09) scrolls within a maximum height and opens above the field when there is more room.
 - Text (TYP-01) rendered as a paragraph on the web has no margin of its own, so the description of Section takes less space (React).
 
 ### Fixed
 
 - Angular: the `iconArtwork` adapter also draws the icons inside other components (Button, Alert, Menu), before only a standalone Icon.
+- Generated web CSS: states of repeated parts inside a panel in a portal apply (Cascader options).
+- Angular: a controlled Combobox (SEL-09) reported a press on an item twice, and a long list did not scroll to the chosen item when first opened.
+- React Native: on a window wider than its maximum width Dialog (OVL-07) stands in the middle, not at the start.
 - Pagination in right-to-left text: the arrows of Previous and Next point the right way (React, Angular, React Native).
 - React ImageUpload drew an icon outside the catalog when the chosen picture could not be shown.
 - Figma library: arrows of Tooltip and Popover touch their panel, there was a small gap.

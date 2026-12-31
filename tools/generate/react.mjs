@@ -235,7 +235,8 @@ function rulesFor(spec, partsStyle, baseSel, partSel = '') {
           rules.get(sel).push(...decls);
           continue;
         }
-        const rootSel = `.${rootClass(spec)}${onItem ? '' : baseSel}${Object.entries(attrs).map(([k, x]) => attrSel(k, x)).join('')}`;
+        // An item in the panel (Cascader option) is under the portaled part, not under the root.
+        const rootSel = `.${(onItem && portalAncestor(spec, part)) || rootClass(spec)}${onItem ? '' : baseSel}${Object.entries(attrs).map(([k, x]) => attrSel(k, x)).join('')}`;
         const sel = part === 'root' ? rootSel
           : !onItem ? `${rootSel} .${partClass(spec, part)}`
           : item === part ? `${rootSel} .${partClass(spec, part)}${partSel}`

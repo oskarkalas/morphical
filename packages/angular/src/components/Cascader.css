@@ -1,0 +1,67 @@
+/* @morphical-generated SEL-17 Cascader 0.1.0 inputs:668bec113e2476c2 output:2946796ddb8774e5 */
+/* The value is one truncated line. In the panel every column scrolls on its own and the row of columns sideways, the back row
+   stays. The panel is in a portal, so its rules start from the panel. */
+@layer mf-base {
+  .mf-Cascader .mf-Cascader__valueText {
+    contain: inline-size;
+    flex: 1 1 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-Popover.mf-Cascader__popover {
+    box-sizing: border-box;
+    max-inline-size: var(--mf-available-width, 100vw);
+  }
+  .mf-Popover.mf-Cascader__popover[data-compact] {
+    inline-size: max(var(--mf-anchor-width), var(--mf-size-cascader-column));
+  }
+  .mf-Cascader__popover > .mf-Popover__content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mf-Cascader__popover .mf-Cascader__columns {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+  }
+  .mf-Cascader__popover .mf-Cascader__column {
+    flex-shrink: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-Cascader__popover .mf-Cascader__back,
+  .mf-Cascader__popover .mf-Cascader__option {
+    flex-shrink: 0;
+    cursor: default;
+    outline: none;
+    user-select: none;
+  }
+  .mf-Cascader__popover .mf-Cascader__back {
+    justify-content: flex-start;
+    margin-block-end: var(--mf-space-1);
+  }
+  .mf-Cascader__popover .mf-Cascader__back > span,
+  .mf-Cascader__popover .mf-Cascader__optionLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-Cascader__popover .mf-Cascader__optionLabel {
+    flex: 1 1 0;
+  }
+}
+@layer mf-states {
+  /* Inside the row, the scrolling column would cut a ring around it. */
+  .mf-Cascader__popover .mf-Cascader__back[data-state~="focusVisible"],
+  .mf-Cascader__popover .mf-Cascader__option[data-state~="focusVisible"] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+  .mf-Cascader__popover .mf-Cascader__option[data-state~="selected"] .mf-Cascader__optionIcon {
+    color: var(--mf-color-intent-primary-ghost-fg);
+  }
+}

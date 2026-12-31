@@ -266,6 +266,8 @@ invariants:
     rule: The total is shown exactly as given, never multiplied by the component; without it nothing is shown.
   - id: busy-usable
     rule: While busy the item says so and its controls keep working and keep the focus.
+  - id: later-error-announced
+    rule: An errorMessage that appears while the item is shown is announced politely.
   - id: read-only
     rule: Read-only, the quantity is a text and there are no controls.
   - id: look
@@ -360,6 +362,18 @@ conformance:
       - { expect: style, target: total, property: foreground, value: "{color.fg.muted}" }
       - { do: press, target: increment }
       - { expect: event, name: onQuantityChange, times: 1, with: { value: 3 } }
+
+  - id: error
+    title: An error that comes from the app later is shown and announced.
+    covers: [later-error-announced]
+    given: { title: Blue mug, value: 12, currency: USD, quantity: 3, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: error, value: false }
+      - { do: setProps, props: { errorMessage: Only 2 left in stock } }
+      - { expect: present, target: error, value: true }
+      - { expect: announced, text: Only 2 left in stock, politeness: polite }
 
   - id: read-only
     title: Read-only there is only text.

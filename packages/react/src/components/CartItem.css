@@ -1,0 +1,26 @@
+/* @morphical-generated MKT-12 CartItem 0.1.0 inputs:1e971b81722c5bee output:542dc824d6093b58 */
+/* The texts take the space the picture and the total leave, and wrap in it. */
+@layer mf-base {
+  .mf-CartItem .mf-CartItem__image {
+    flex: none;
+  }
+  .mf-CartItem .mf-CartItem__image .mf-Image__picture,
+  .mf-CartItem .mf-CartItem__image .mf-Image__fallback {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .mf-CartItem .mf-CartItem__content,
+  .mf-CartItem .mf-CartItem__texts {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-CartItem .mf-CartItem__title,
+  .mf-CartItem .mf-CartItem__variant {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .mf-CartItem .mf-CartItem__total {
+    flex: none;
+    white-space: nowrap;
+  }
+}

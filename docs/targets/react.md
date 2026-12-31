@@ -83,7 +83,8 @@ with `adapters: [name]` plugs them in.
 A part that composes a component rendered in a portal (its spec depends on BHV-03 or BHV-04, e.g. Popover in Select,
 Tooltip in IconButton) is not a descendant of the root. Its style has the selector `.mf-<Composed>.mf-<Name>__<part>` (higher specificity
 than the composed component's own style) and must not depend on props or state of the root, otherwise the generator fails with an error.
-The component gives the element in the portal the part class through `className`.
+The component gives the element in the portal the part class through `className`. State rules of repeated parts inside such a part (an option of
+Cascader) start from the class of the panel, not from the root.
 A part inside such a part (`parent: popover`, the panel of DateRangePicker, the empty text of Combobox) is out of reach of the
 root too. Its selector is `.mf-<Name>__<portaled part> .mf-<Name>__<part>`, followed by the state or the prop on the part
 itself (`[data-state~="stacked"]`, `[data-size="md"]`), so the component puts these attributes on that element.
@@ -492,6 +493,13 @@ the logic. It is LLM output with a header and hash.
   - React writes `hidden="until-found"` as a plain `hidden`: Transition sets the attribute on the element in a layout effect, otherwise the
     search in the page does not reach content kept by `keepMounted`.
   - `foreground: none` in a spec generates no CSS: `Link.css` makes `tone="inherit"` inherit. Text rendered as `p` has no margin of its own.
+
+**F3.** TreeSelect and Cascader share the field and the panel with Select (`components/selectField.tsx`); TimeZoneSelect is a Combobox with its own
+matching (`behaviors/timeZone.ts`, the same file on all three targets). `--mf-anchor-width` on a positioned panel is the width of its anchor.
+`focusableAfter(root)` in the focus scope finds where the focus goes when a component removes itself (CookieConsent). Button and LinkButton are
+`fit-content`, so `align-items: stretch` does not widen them: use `fullWidth`. PricingTable aligns the plans of a row with CSS subgrid; without its
+support the plans are shown, only their lines are not level. Import the composed components before the generated CSS of the composing one, so that it
+wins at the same specificity.
 
 ## Conformance tests
 

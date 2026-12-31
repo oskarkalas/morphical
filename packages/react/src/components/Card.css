@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-06 Card 0.2.0 inputs:f74ff10124f12c65 output:b858f55270f51ceb */
+/* @morphical-generated DAT-06 Card 0.2.0 inputs:f74ff10124f12c65 output:f5fd6251df7599f1 */
 /* Removes native heading and paragraph margins, full-width media, stretched link of the interactive card. */
 @layer mf-reset {
   .mf-Card :is(h1, h2, h3, h4, h5, h6, p) {
@@ -18,6 +18,9 @@
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
     overflow: hidden;
+  }
+  .mf-Card[data-media-after] .mf-Card__media {
+    order: -1;
   }
   .mf-Card[data-interactive] {
     cursor: pointer;

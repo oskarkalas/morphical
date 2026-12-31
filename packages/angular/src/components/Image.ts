@@ -1,5 +1,5 @@
-// @morphical-generated PRI-16 Image 0.1.0 inputs:4a6e3e1d577cca29 output:c45d82ced21a9769
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect, signal, untracked } from '@angular/core';
+// @morphical-generated PRI-16 Image 0.1.0 inputs:4a6e3e1d577cca29 output:37611f57677937b9
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect, input, signal, untracked, type Signal } from '@angular/core';
 import { ImageContract, imageSelector, injectImageAdapters } from '../generated/Image.contract';
 import { MfAttrs, MfOutlet } from '../runtime';
 
@@ -32,19 +32,10 @@ export function imageLoad(src: () => string | null | undefined) {
   };
 }
 
-/**
- * Image (PRI-16): one image named by alt in every state (aria-hidden with an empty alt). The state (loading, loaded,
- * failed) is measured from the load and error events of the inner img; without src the image is failed at once, shows the
- * fallback and fires no error. The project's imageSource adapter (D13) turns src into the loaded address; without it src is
- * used unchanged. Never a focus stop.
- */
-@Component({
-  selector: imageSelector,
-  imports: [MfAttrs, MfOutlet],
-  template: `
+const TEMPLATE = `
     @let p = contract().props;
     <span
-      [class]="contract().rootClass"
+      [class]="contract().rootClass + (partClass() ? ' ' + partClass() : '')"
       [mfAttrs]="contract().rootAttributes"
       role="img"
       [attr.aria-label]="p.alt === '' ? null : p.alt"
@@ -65,13 +56,26 @@ export function imageLoad(src: () => string | null | undefined) {
         <span [class]="classes.fallback"><ng-container [mfOutlet]="fallbackContent()" /><ng-content select="[mfFallback]" /></span>
       }
     </span>
-  `,
+`;
+
+/**
+ * Image (PRI-16): one image named by alt in every state (aria-hidden with an empty alt). The state (loading, loaded,
+ * failed) is measured from the load and error events of the inner img; without src the image is failed at once, shows the
+ * fallback and fires no error. The project's imageSource adapter (D13) turns src into the loaded address; without it src is
+ * used unchanged. Never a focus stop.
+ */
+@Component({
+  selector: imageSelector,
+  imports: [MfAttrs, MfOutlet],
+  template: TEMPLATE,
   styleUrls: ['../generated/Image.css', './Image.css'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display: contents' },
 })
 export class Image extends ImageContract {
+  /** Class of the root as a part of another component. */
+  protected readonly partClass: Signal<string> = signal('');
   private readonly picture = imageLoad(() => this.src());
   protected readonly source = this.picture.source;
   protected readonly pictureState = this.picture.state;
@@ -88,4 +92,18 @@ export class Image extends ImageContract {
   protected onFailed(src: string | null | undefined) {
     if (this.picture.settle(src, 'failed')) this.error.emit();
   }
+}
+
+/** The image with a fixed selector for a component that composes it with a fallback of its own (`[mfFallback]`), whatever the selector idiom. */
+@Component({
+  selector: 'mf-image-part',
+  imports: [MfAttrs, MfOutlet],
+  template: TEMPLATE,
+  styleUrls: ['../generated/Image.css', './Image.css'],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { style: 'display: contents' },
+})
+export class MfImagePart extends Image {
+  override readonly partClass = input('');
 }
