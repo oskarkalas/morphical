@@ -33,9 +33,21 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   (MKT-09), CartItem (MKT-12), CookieConsent (MKT-13) and MiniCart (MKT-15), split off from CartItem as an item of its own.
 - TreeView (DAT-12) 0.2.0 spec: `selectableItems: leaves` lets only the last items be selected (TreeSelect).
 - Tokens `size.cascader`, `size.transferList`, `size.pricingTable` and `size.cartItem`.
+- A project's own icons: SVG files in `morphical/icons/` replace icons of the default set by name or add new names, in code and in Figma
+  (`morphical generate --target figma`); `icons.yaml` for other file names, mirroring and icons drawn only by code. `check` lists what is own,
+  added and default and refuses a file with several colors or unsupported elements ([docs/icons.md](docs/icons.md)).
+- Icon catalog `core/icons/catalog.yaml`: every icon name with its meaning, mirroring and the components that draw it. Icons `trash` and `cart`.
+- `npm run test:icons`, also in CI, and tests of mirrored icons and the icon adapter in the three packages.
+- TreeView 0.2.0 (`selectableItems`) on React, Angular and React Native.
 
 ### Changed
 
+- Icon (PRI-15) 0.4.0: the drawing comes from the icon set, the project's own over the default one, and Icon itself mirrors an icon that points along
+  the text (chevrons, `send`, `externalLink`, `trendingUp`, `trendingDown`). Components no longer mirror icons themselves: after `upgrade`, regenerate
+  Icon together with the components that depend on it, otherwise a chevron can be mirrored twice.
+- `IconName` is the list of icon names instead of any string, so a wrong name is a type error.
+- React no longer depends on `lucide-react`; `icons.set` in the seed is `morphical` (`lucide` still works) or `project`, which requires the project's own
+  drawings.
 - Exported projects get the small page the Embed tests load (`test/embed-ok.html`, React and Angular).
 - PromptInput (AIX-01) 0.1.1: the send icon is mirrored in right-to-left text.
 - Figma builders honor `variants.exclude` of a spec.
@@ -45,6 +57,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Fixed
 
+- Angular: the `iconArtwork` adapter also draws the icons inside other components (Button, Alert, Menu), before only a standalone Icon.
+- Pagination in right-to-left text: the arrows of Previous and Next point the right way (React, Angular, React Native).
+- React ImageUpload drew an icon outside the catalog when the chosen picture could not be shown.
 - Figma library: arrows of Tooltip and Popover touch their panel, there was a small gap.
 - Alert (FBK-01) and Banner (FBK-02) on the web: when they are removed with the focus inside, the focus moves to the next element.
 - Link (TYP-05) with `tone="inherit"` on the web has the color of the text around it.

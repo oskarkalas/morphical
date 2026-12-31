@@ -13,6 +13,7 @@ import crypto from 'node:crypto';
 import YAML from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { ROOT, CONTRACT_VERSION, PACKAGE, hashInputs, interfaceHash, interfaceOf, configure, morphicalSource } from './generate/lib.mjs';
+import { resolveIconSet } from './icon-set.mjs';
 import { profileIdiomErrors, overrideIdiomErrors, describeIdioms, resolveIdioms } from './generate/idioms.mjs';
 
 export const DIR = 'morphical';
@@ -247,7 +248,22 @@ export function checkProject(root, { projectLabel = '.' } = {}) {
       for (const e of overrideIdiomErrors(profiles.get(plat), hint.idioms, `platforms.${plat}.idioms`)) err(file, e);
     }
   }
-  return { ok: errors.length === 0, errors, warnings, layers, items, adapters, idioms };
+  // icons: the project's own drawings (morphical/icons) over the default set, only when something draws an icon
+  const seedPath = path.join(base, 'seed.yaml');
+  let set = 'morphical';
+  try { set = readYaml(seedPath)?.icons?.set ?? set; } catch { /* no seed, or reported by the tokens */ }
+  const r = resolveIconSet({ dir: path.join(base, 'icons'), set, ids: new Set(specs.keys()) });
+  errors.push(...r.errors);
+  warnings.push(...r.warnings);
+  const named = (test) => Object.entries(r.icons).filter(([, i]) => test(i)).map(([n]) => n);
+  const icons = {
+    set,
+    own: named((i) => i.origin === 'project' && !i.added),
+    added: named((i) => i.added),
+    adapter: named((i) => i.origin === 'adapter' && !i.added),
+    default: named((i) => i.origin === 'default'),
+  };
+  return { ok: errors.length === 0, errors, warnings, layers, items, adapters, idioms, icons };
 }
 
 // ── guardrails (D11) ────────────────────────────────────────────

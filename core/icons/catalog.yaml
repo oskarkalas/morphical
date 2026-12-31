@@ -1,0 +1,189 @@
+# The icon catalog (FND-13): every abstract icon name components use. A name says what the icon means, not what it looks like.
+#   meaning  when to use it, and what a project's own drawing has to say
+#   source   the drawing in lucide the default set is taken from (npm run icons:vendor → default.json)
+#   mirror   it points along the text, so Icon mirrors it in right-to-left text
+#   usedBy   components that draw it themselves (checked by npm run test:icons)
+# A new icon: add it here, run npm run icons:vendor. Projects replace or add icons in <project>/morphical/icons/ (docs/icons.md).
+check:
+  meaning: Chosen, done.
+  source: check
+  usedBy: [ACT-10, ACT-13, DAT-12, DAT-16, FBK-17, FRM-18, NAV-08, OVL-04, SEL-01, SEL-08, SEL-11, SEL-12]
+close:
+  meaning: Close, dismiss or clear.
+  source: x
+  usedBy: [ACT-09, FRM-11, FRM-18]
+chevronDown:
+  meaning: Opens something below; sorted descending.
+  source: chevron-down
+  usedBy: [ACT-06, ACT-07, DAT-14, DAT-16, NAV-11, SEL-05, SEL-06, SEL-07, SEL-09]
+chevronUp:
+  meaning: Closes what is open below; sorted ascending.
+  source: chevron-up
+  usedBy: [DAT-16]
+chevronLeft:
+  meaning: Back, previous.
+  source: chevron-left
+  mirror: true
+  usedBy: [DTM-01, MED-03, NAV-07, NAV-18, OVL-11]
+chevronRight:
+  meaning: Forward, next, deeper level.
+  source: chevron-right
+  mirror: true
+  usedBy: [DAT-12, DTM-01, MED-03, NAV-06, NAV-07, OVL-11]
+externalLink:
+  meaning: The link leaves the app or opens a new window.
+  source: external-link
+  mirror: true
+  usedBy: [ACT-15, TYP-05]
+info:
+  meaning: Information.
+  source: info
+  usedBy: [FBK-01, FBK-03]
+alertCircle:
+  meaning: Error.
+  source: circle-exclamation-point
+  usedBy: [FBK-01, FBK-03, FBK-12, FRM-04, NAV-08]
+alertTriangle:
+  meaning: Warning.
+  source: triangle-exclamation-point
+  usedBy: [FBK-01, FBK-03]
+checkCircle:
+  meaning: Success.
+  source: circle-check
+  usedBy: [FBK-01, FBK-03, MKT-08]
+minus:
+  meaning: Less, partly chosen, no change.
+  source: minus
+  usedBy: [DAT-09, FRM-10, MKT-11, SEL-01]
+plus:
+  meaning: More, add.
+  source: plus
+  usedBy: [FRM-10, MKT-11]
+search:
+  meaning: Search.
+  source: search
+  usedBy: [FRM-11, NAV-17, PAT-07]
+eye:
+  meaning: Show what is hidden.
+  source: eye
+  usedBy: [FRM-09]
+eyeOff:
+  meaning: Hide what is shown.
+  source: eye-off
+  usedBy: [FRM-09]
+copy:
+  meaning: Copy to the clipboard.
+  source: copy
+  usedBy: [ACT-10]
+inbox:
+  meaning: Nothing here yet, no picture.
+  source: inbox
+  usedBy: [FBK-11]
+upload:
+  meaning: Choose or drop files.
+  source: upload
+  usedBy: [FRM-22, FRM-23]
+file:
+  meaning: A file.
+  source: file
+  usedBy: [FRM-23]
+ellipsis:
+  meaning: More actions, left-out items.
+  source: ellipsis
+  usedBy: [ACT-11, NAV-06]
+calendar:
+  meaning: Choose a date.
+  source: calendar
+  usedBy: [DTM-05, DTM-06]
+menu:
+  meaning: Open the navigation.
+  source: menu
+  usedBy: [NAV-01]
+grip:
+  meaning: Handle for dragging.
+  source: grip-vertical
+  usedBy: [DAT-21]
+pencil:
+  meaning: Edit.
+  source: pencil
+  usedBy: [FRM-18]
+star:
+  meaning: Rating, a star that does not count.
+  source: star
+  usedBy: [SEL-15]
+starFilled:
+  meaning: Rating, a star that counts. The same shape as star, filled.
+  source: star-filled
+  usedBy: [SEL-15]
+clock:
+  meaning: Choose a time.
+  source: clock
+  usedBy: [DTM-07]
+trendingUp:
+  meaning: A value grew.
+  source: trending-up
+  mirror: true
+  usedBy: [DAT-09]
+trendingDown:
+  meaning: A value fell.
+  source: trending-down
+  mirror: true
+  usedBy: [DAT-09]
+play:
+  meaning: Start playing.
+  source: play
+  usedBy: [MED-03, MED-09]
+pause:
+  meaning: Pause playing.
+  source: pause
+  usedBy: [MED-03, MED-09]
+send:
+  meaning: Send a message.
+  source: send
+  mirror: true
+  usedBy: [AIX-01]
+stop:
+  meaning: Stop what is running.
+  source: square-filled
+  usedBy: [AIX-01]
+paperclip:
+  meaning: Attach a file.
+  source: paperclip
+  usedBy: [AIX-01]
+thumbsUp:
+  meaning: Good answer.
+  source: thumbs-up
+  usedBy: [AIX-07]
+thumbsDown:
+  meaning: Bad answer.
+  source: thumbs-down
+  usedBy: [AIX-07]
+refresh:
+  meaning: Try again, generate again.
+  source: refresh-cw
+  usedBy: [AIX-07]
+share:
+  meaning: Share.
+  source: share-2
+  usedBy: [ACT-13]
+link:
+  meaning: A link, copy a link.
+  source: link
+  usedBy: [ACT-13]
+mail:
+  meaning: Email.
+  source: mail
+  usedBy: [ACT-13, MKT-08]
+wifiOff:
+  meaning: No connection.
+  source: wifi-off
+  usedBy: [FBK-16]
+maximize:
+  meaning: Show over the whole screen.
+  source: maximize-2
+trash:
+  meaning: Remove, delete.
+  source: trash
+cart:
+  meaning: Shopping cart.
+  source: shopping-cart

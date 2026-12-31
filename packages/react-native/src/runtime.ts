@@ -1,13 +1,20 @@
 // Runtime support for generated contracts (src/generated/*.contract.ts).
 // Part of the generator, not its output: changed by hand together with tools/generate/react-native.mjs.
 import { createContext, createElement, useContext, type ReactNode } from 'react';
-import { Platform, type TextStyle, type ViewStyle } from 'react-native';
+import { I18nManager, Platform, type TextStyle, type ViewStyle } from 'react-native';
 import { MORPHICAL_DENSITIES, MORPHICAL_TOKENS, type MorphicalDensity, type MorphicalMode, type MorphicalTokens } from './generated/tokens';
 
 export type { MorphicalMode, MorphicalTokens };
 export type PointerType = 'mouse' | 'touch' | 'pen' | 'keyboard' | 'virtual';
-/** Abstract icon name (check, chevronDown). Icon holds the map to the icon set. */
-export type IconName = string;
+/** Abstract icon name (check, chevronDown): the names of the icon set, the project's own included. */
+export type { IconName } from './generated/icons';
+
+/** Direction of the layout around, set by LocaleProvider and by a component with a locale of its own; null = the app's (I18nManager). */
+export const LayoutRtlContext = createContext<boolean | null>(null);
+/** Whether the layout around runs right to left. */
+export function useIconMirror(): boolean {
+  return useContext(LayoutRtlContext) ?? I18nManager.isRTL;
+}
 
 // --- token values -------------------------------------------------------------
 

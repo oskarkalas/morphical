@@ -10,7 +10,7 @@ import path from 'node:path';
 import {
   CTX, MODES, loadSpecs, inputHash, tokenIndex, flattenTokens, loadTokens, camel, writeFile, writeDataModules, GENERATED_HEADER,
   getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs, payloadType } from './lib.mjs';
-import { ICONS, lucideNodes } from './icons.mjs';
+import { iconsTs, legacyIconsTs } from './icons.mjs';
 import { densityTokens } from './tokens.mjs';
 
 export const TARGET = 'react-native';
@@ -63,18 +63,6 @@ export function tokensTs() {
   s += `export type MorphicalDensity = ${Object.keys(densities).map(J).join(' | ') || 'never'};\n`;
   s += `export const MORPHICAL_DENSITIES: Record<MorphicalDensity, Partial<Record<keyof MorphicalTokens, keyof MorphicalTokens>>> = {\n`;
   for (const [d, pairs] of Object.entries(densities)) s += `  ${J(d)}: ${J(Object.fromEntries(pairs))},\n`;
-  return s + `};\n`;
-}
-
-export function iconsTs() {
-  let s = `// ${GENERATED_HEADER('the lucide set (tools/generate/icons.mjs)')}\n`;
-  s += `/** Icon elements by abstract name (Icon.name): [tag, attributes], viewBox 24 × 24. Stroke width comes from the icon.strokeWidth token. */\n`;
-  s += `export type IconNode = [tag: 'path' | 'circle' | 'line' | 'rect' | 'polyline' | 'polygon' | 'ellipse', attributes: Record<string, string>];\n\n`;
-  s += `export const MORPHICAL_ICONS: Record<string, IconNode[]> = {\n`;
-  for (const [k, file] of Object.entries(ICONS)) {
-    const nodes = lucideNodes(file).map(([tag, a]) => [tag, Object.fromEntries(Object.entries(a).filter(([n]) => n !== 'key').map(([n, v]) => [n, String(v)]))]);
-    s += `  ${J(k)}: ${J(nodes)},\n`;
-  }
   return s + `};\n`;
 }
 
@@ -333,7 +321,7 @@ export function llmFiles() {
 }
 
 export function generateReactNative() {
-  const written = [writeFile(`${PKG}/src/generated/tokens.ts`, tokensTs()), writeFile(`${PKG}/src/generated/icons.ts`, iconsTs())];
+  const written = [writeFile(`${PKG}/src/generated/tokens.ts`, tokensTs()), writeFile(`${PKG}/src/generated/icons.ts`, iconsTs('props') + legacyIconsTs)];
   const files = llmFiles();
   const impl = new Map(files.filter((x) => x.dir === 'src/components').map((x) => [x.id, x]));
   const report = { ok: [], stale: [], missing: [] };

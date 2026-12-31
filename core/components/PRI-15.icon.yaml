@@ -3,16 +3,18 @@ specVersion: "0.3"
 id: PRI-15
 name: Icon
 kind: primitive
-version: 0.3.0
+version: 0.4.0
 phase: MVP
 status: draft
-summary: An icon from the brand set (icon.set) at a token size, with an inherited color or one from the foreground roles, decorative or labeled.
+summary: An icon from the icon set, the default one or the project's own, at a token size, with an inherited color or one from the foreground roles, decorative or labeled.
 description: >
-  The only way to render an icon in components. The set and stroke width come from the seed (icon.set, icon.strokeWidth),
-  so changing the set does not change component specs. The icon name is abstract (check, chevronDown, externalLink),
-  the generator maps it to a concrete set (lucide, SF Symbols). A project with its own icon artwork plugs it in through
-  the iconArtwork adapter: one implementation for the whole app, every component that uses Icon picks it up.
-rationale: Components never name a concrete icon set, so changing the brand set in the seed changes every icon without touching a spec.
+  The only way to render an icon in components. The icon name is abstract (check, chevronDown, externalLink) and comes from
+  the icon catalog (core/icons/catalog.yaml), which says what each one means. The drawing comes from the project's own
+  icons (morphical/icons/<name>.svg) where it has one, otherwise from the default set, so replacing icons does not change
+  component specs; a project can also add names of its own. Icons that exist only in code (an icon library, an internal
+  package) plug in through the iconArtwork adapter: one implementation for the whole app, every component that uses Icon
+  picks it up.
+rationale: Components never name a concrete icon set, so a project's own icons change every component without touching a spec.
 
 dependsOn:
   - FND-01   # Color
@@ -28,7 +30,7 @@ props:
   name:
     type: icon
     required: true
-    description: Abstract icon name from the icon catalog.
+    description: Abstract icon name from the icon catalog, or one the project added.
     change: fixed
     rationale: Abstract names keep specs independent of the icon set.
   size:
@@ -68,7 +70,7 @@ a11y:
   notes: >
     A decorative icon (next to text that says the same thing) is hidden. An icon that carries meaning on its own (a status, an icon
     button without text) has a label, or its parent carries the name (IconButton). Directional icons (arrows, chevrons)
-    are mirrored in RTL, the generator takes this from the icon catalog (the mirrorInRtl flag).
+    are mirrored in right-to-left text; the mirror flag of the icon says which.
 
 adapters:
   iconArtwork:
@@ -79,7 +81,7 @@ adapters:
       name: { type: icon, required: true }
       size: { type: enum, values: [sm, md, lg] }
     returns: node
-    fallback: The set from the seed (icon.set).
+    fallback: The icon set, the project's own drawing or the default one.
 
 fixture:
   description: Icon next to text. The test implementation of iconArtwork draws a plain square marked artwork.
@@ -95,32 +97,35 @@ invariants:
   - id: size-and-color-from-tokens
     rule: Size comes from size.icon and color from the foreground roles. Without tone the color is inherited from the surroundings.
   - id: abstract-name
-    rule: The icon name is abstract from the icon catalog. The generator maps it to the concrete set from the seed.
+    rule: The icon name is abstract, from the icon catalog or added by the project. A name that is not in the set is an error.
+    verifiedBy: review
+  - id: mirrored-by-icon
+    rule: An icon that points along the text (mirror in the icon set) is mirrored in right-to-left text by Icon itself, the adapter's artwork included.
     verifiedBy: review
   - id: artwork-from-adapter
     rule: >
       With the iconArtwork adapter the glyph is the adapter's artwork inside the same root; size, color and semantics
-      (decorative or labeled) do not change. Without it the glyph comes from the seed's set.
+      (decorative or labeled) do not change. Without it, or when it returns nothing, the glyph comes from the icon set.
 
 mustNot:
   - Render an icon in a component other than through Icon (inline vector, a platform symbol directly).
   - Name a concrete icon set or file in a spec. Names are abstract.
   - Leave an icon that carries meaning on its own without a label, unless its parent carries the name (IconButton).
-  - Mirror directional icons by hand. RTL mirroring comes from the mirrorInRtl flag in the icon catalog.
+  - Mirror an icon in the component that uses it, or swap left and right by the direction. Icon mirrors it.
 
 platforms:
   react:
     implementation:
-      - { library: lucide-react, api: "icon from the name → component map, strokeWidth from a token" }
+      - { library: SVG, api: "the elements of the drawing from generated/icons.ts, stroke-width from a token" }
     element: svg
   swiftui:
     implementation:
       - { library: SwiftUI, api: "Image(systemName:) from the name → SF Symbol map, .font / .imageScale from size.icon" }
-    notes: The map of abstract names to SF Symbols sits next to the lucide map. A missing symbol = a build error.
+    notes: The map of abstract names to SF Symbols sits in Icon.swift. A missing symbol = a build error.
   compose:
     implementation:
-      - { library: Compose UI, api: "Image with an ImageVector from MorphicalIcons (generated lucide paths), ColorFilter.tint" }
-    notes: The same set as web and Figma (lucide), not Material icons. A decorative icon uses hideFromAccessibility, the color without tone comes from LocalMorphicalContentColor.
+      - { library: Compose UI, api: "Image with an ImageVector from MorphicalIcons (generated paths of the default set), ColorFilter.tint" }
+    notes: The same default set as web and Figma, not Material icons. A decorative icon uses hideFromAccessibility, the color without tone comes from LocalMorphicalContentColor.
   figma:
     componentSetName: Icon
     instanceSwapProps: [name]

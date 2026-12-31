@@ -207,6 +207,7 @@ v projektu najde nové specifikace v `node_modules/morphical` a v CLI. Projekty 
 - [`docs/generation-flow.md`](docs/generation-flow.md): rozhodnutí D1–D10 a procesy tvorby spec a buildu kontextu
 - [`docs/component-spec.md`](docs/component-spec.md): jak psát spec komponent a chování, slovník přístupnosti
 - [`docs/tokens.md`](docs/tokens.md): seed, recepty a režimy tokenů
+- [`docs/icons.md`](docs/icons.md): katalog ikon a vlastní ikony projektu
 - [`docs/targets.md`](docs/targets.md): kontrakt generátoru, profily platforem, stav; po platformách v [`docs/targets/`](docs/targets/) (React, Angular, SwiftUI, Compose, React Native, Figma)
 - [`docs/review-mvp.md`](docs/review-mvp.md): nálezy z review spec MVP
 - [`docs/brand.md`](docs/brand.md): použití názvu a značky, badge „Built with Morphical“

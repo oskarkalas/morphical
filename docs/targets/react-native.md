@@ -38,7 +38,7 @@ turns it into points. The active mode is carried by `MorphicalThemeContext` (`us
 only after the app calls `registerFonts('Inter', 'JetBrains Mono')`; otherwise it takes the first generic name: monospace →
 Menlo (iOS) / monospace (Android), serif → Georgia / serif, sans → the system font. Code and Kbd therefore stay monospaced.
 
-Icons (`generated/icons.ts`) are the same lucide set as Compose and Figma (`tools/generate/icons.mjs`), as element data
+Icons (`generated/icons.ts`) are the icon set ([icons.md](../icons.md)), as element data
 for `react-native-svg`. The color inherited by nested icons and the spinner (the counterpart of `currentColor`) is
 carried by `ForegroundContext`.
 
@@ -61,7 +61,8 @@ composing component passes its own report to the composed one as `mfInspect` (Bu
 `buttonInspect('spinner', …)`), so the composed root reports the composing identity.
 
 A spec with `adapters` (D13) adds `<Name>Adapters` and `use<Name>Adapters()`, the same as React; the app plugs
-implementations in with `<MorphicalAdapters adapters={…}>` from the runtime. Node artwork (Icon, Logo) reads the color
+implementations in with `<MorphicalAdapters adapters={…}>` from the runtime. Icon mirrors an icon by `LayoutRtlContext` (runtime), which
+LocaleProvider and a calendar with its own locale set; without it by `I18nManager`. Node artwork (Icon, Logo) reads the color
 from `ForegroundContext`. Test implementations sit in the fixture (`adapters`) and carry `testID="mf-fixture.<part>"`.
 
 ## Components

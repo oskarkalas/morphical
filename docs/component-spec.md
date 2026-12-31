@@ -43,7 +43,7 @@ Context: [generation-flow.md](generation-flow.md).
 **Names.** Component in PascalCase, parts, props and states in camelCase, events `onXxx`.
 
 **Prop types.** `boolean`, `string`, `number`, `integer`, `enum` (with `values`), `list` (with `items: string | integer | number`; `number` for decimals such as a data series),
-`node` (nested content) and `icon` (a name from the icon set). A `list` is an ordered list of values: selected keys
+`node` (nested content) and `icon` (a name from the icon catalog, [icons.md](icons.md)). A `list` is an ordered list of values: selected keys
 (Listbox, SEL-08), checked values (CheckboxGroup, SEL-02; ToggleGroup, ACT-05) or offered page sizes (Pagination, NAV-07).
 Its `default` and values in `given` are YAML lists (`value: [email, sms]`); a condition can only test it for `null`.
 Contracts type it as a read-only array (`readonly string[]`, Kotlin `List<String>`, Swift `[String]`), never as a
@@ -306,7 +306,7 @@ adapters:
     description: The project's own artwork for an abstract icon name.
     params: { name: { type: icon, required: true }, size: { type: enum, values: [sm, md, lg] } }
     returns: node                 # node | boolean | string | number | files | void
-    fallback: The set from the seed (icon.set).
+    fallback: The icon set, the project's own drawing or the default one.
 ```
 
 `async: true` on an adapter means that its implementation answers later (the contract types a promise): it opens system UI,

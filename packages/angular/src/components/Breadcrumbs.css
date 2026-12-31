@@ -1,12 +1,9 @@
-/* @morphical-generated NAV-06 Breadcrumbs 0.1.0 inputs:1f7629d1fc4e8f55 output:5207cb7e98e9dc12 */
-/* The list without markers and indent, the separator chevron mirrored in right-to-left text. */
+/* @morphical-generated NAV-06 Breadcrumbs 0.1.0 inputs:64c3ff1e2bbf92dc output:10b1a8c226f5ea58 */
+/* The list without markers and indent. Icon mirrors the separators in right-to-left text. */
 @layer mf-base {
   .mf-Breadcrumbs .mf-Breadcrumbs__list {
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-  .mf-Breadcrumbs .mf-Breadcrumbs__separator:dir(rtl) {
-    scale: -1 1;
   }
 }

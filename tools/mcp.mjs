@@ -26,7 +26,7 @@ copy is the source of truth (it may differ from the Morphical core).
 - Never edit generated or stamped code by hand. Stamping (npx morphical stamp) records the user's review: leave it to them.
 - The whole process (from an image or the catalog to components) is in the guide: get_doc with doc "guide".`;
 
-export const DOCS = { guide: 'docs/guide.md', 'component-spec': 'docs/component-spec.md', tokens: 'docs/tokens.md', cli: 'docs/cli.md', 'generation-flow': 'docs/generation-flow.md', targets: 'docs/targets.md' };
+export const DOCS = { guide: 'docs/guide.md', 'component-spec': 'docs/component-spec.md', tokens: 'docs/tokens.md', icons: 'docs/icons.md', cli: 'docs/cli.md', 'generation-flow': 'docs/generation-flow.md', targets: 'docs/targets.md' };
 for (const f of fs.readdirSync(path.join(ROOT, 'docs/targets')).filter((f) => f.endsWith('.md'))) DOCS[`targets/${f.replace('.md', '')}`] = `docs/targets/${f}`;
 const TOOLS = toolDefinitions(Object.keys(DOCS));
 

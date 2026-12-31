@@ -99,12 +99,12 @@
       "default": "subtle"
     },
     "icons": {
-      "description": "Sada ikon (FND-13).",
+      "description": "Icon set (FND-13): morphical = the default set with the project's own drawings (morphical/icons) over it, project = only the project's drawings, a missing one is an error. lucide is the former name of morphical.",
       "type": "object",
       "default": {},
       "additionalProperties": false,
       "properties": {
-        "set": { "type": "string", "default": "lucide" },
+        "set": { "type": "string", "default": "morphical" },
         "strokeWidth": { "type": "number", "minimum": 1, "maximum": 3, "default": 1.75 }
       }
     },

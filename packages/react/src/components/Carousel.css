@@ -1,4 +1,4 @@
-/* @morphical-generated MED-03 Carousel 0.1.0 inputs:917462f8e3ea867b output:0fd55f8721a45d6c */
+/* @morphical-generated MED-03 Carousel 0.1.0 inputs:917462f8e3ea867b output:5bd563192e717903 */
 /* The slides stand in one row as wide as the viewport each, the row moves by the index. A horizontal stroke is the swipe, the
    browser keeps vertical movement and the pinch. The pressable area of an indicator reaches over its dot (size.target.min). The
    chevrons point to the start and the end of the line. */
@@ -37,10 +37,6 @@
     flex: 0 0 100%;
     box-sizing: border-box;
     min-inline-size: 0;
-  }
-  .mf-Carousel .mf-Carousel__previous:dir(rtl) svg,
-  .mf-Carousel .mf-Carousel__next:dir(rtl) svg {
-    transform: scaleX(-1);
   }
   .mf-Carousel .mf-Carousel__indicator {
     position: relative;

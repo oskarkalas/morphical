@@ -75,7 +75,7 @@ An LLM reads an image with a UI sample and proposes a seed. It justifies each va
 | Corner radius of buttons and cards | `shape` | sharp → `sharp`, slight → `soft`, strong → `round`, capsule → `pill` |
 | Density (spacing, control height) | `density` | `compact` / `comfortable` / `spacious` |
 | Shadows | `elevation` | none → `flat`, soft → `subtle`, strong → `pronounced` |
-| Icons (stroke, fill) | `icons` | set and stroke width |
+| Icons (stroke, fill) | `icons` | stroke width; the project's own drawings go into `morphical/icons/` ([icons.md](icons.md)) |
 
 Motion and modes are not visible in an image: `motion` and `modes` are asked about (⏸) or stay at their defaults.
 The image must be your own or one you have the right to use.
@@ -178,7 +178,8 @@ What the manifest cannot express goes through an adapter (D13): declare it in th
 implementation in your own folder (e.g. `custom/`) and point to it with `implementations`. Never put own code inside a
 generated file. The app plugs the implementations in once near its root: `<MorphicalAdapters adapters={{ Icon: { iconArtwork } }}>`
 (React, React Native) or `provideMorphicalAdapters({ Icon: { iconArtwork } })` (Angular); the type is `<Name>Adapters`
-from the component's contract. Brand icons, the logo and image addresses (CDN, signed URLs) go this way.
+from the component's contract. Brand icons as SVG files need no adapter, they go into `morphical/icons/`
+([icons.md](icons.md)); icons that exist only in code, the logo and image addresses (CDN, signed URLs) go this way.
 
 The manifest in the Morphical core is never touched. Newer core versions come only as proposals:
 `upgrade .` lists them, `upgrade . --apply` updates manifests the project did not change, and for changed ones it writes

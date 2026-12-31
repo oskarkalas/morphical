@@ -17,9 +17,10 @@ Usage: morphical <command> [project folder] [options]      (project folder defau
   export [ID…] [--target react,swiftui,compose] [--to <folder>] [--no-agents]
                                              copy manifests with their dependencies into morphical/ (never overwrites),
                                              add a Morphical block to AGENTS.md and CLAUDE.md
-  check [--json]                             validate the local manifests, guardrails (D11) and adapters (D13)
+  check [--json]                             validate the local manifests, guardrails (D11), adapters (D13) and icons
   generate --target <t> [--into <folder>] [--strict]
-                                             tokens, contracts and conformance tests from the local manifests
+                                             tokens, icons, contracts and conformance tests from the local manifests;
+                                             --target figma: a script with your icons for the Figma library
   stamp [--target <t>] [--reviewed ID…] [--model <id>] [--via <skill>]
                                              input and output hashes into LLM-written files, morphical.lock.json (D12)
   verify                                     fail on generated code edited by hand, unstamped or stale (CI, pre-commit)

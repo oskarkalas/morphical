@@ -1,4 +1,4 @@
-// @morphical-generated DAT-04 Tag 0.1.0 inputs:af86062b4bcb4f0a output:840fae858908c07c
+// @morphical-generated DAT-04 Tag 0.1.0 inputs:a8e8157c0e287a98 output:79f2fba84341949c
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { TagContract, tagSelector } from '../generated/Tag.contract';
 import { MfIconGlyph } from './Icon';

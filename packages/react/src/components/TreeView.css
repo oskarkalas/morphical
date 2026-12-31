@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-12 TreeView 0.1.0 inputs:df49bdea98ec9a85 output:3cc19e9242e3b374 */
+/* @morphical-generated DAT-12 TreeView 0.2.0 inputs:ce2759dc78aec01f output:9bc74cfaeec96e2b */
 /* A row is one line with a truncated text. The chevron points along the text direction and turns down while the branch is
    open; its pressable area is at least the target size. */
 @layer mf-base {
@@ -39,13 +39,14 @@
     margin-block-start: calc(var(--mf-size-target-min) / -2);
     margin-inline-start: calc(var(--mf-size-target-min) / -2);
   }
-  .mf-TreeView .mf-TreeView__chevron:dir(rtl) {
-    rotate: 180deg;
-  }
 }
 @layer mf-states {
   .mf-TreeView .mf-TreeView__item[data-state~="expanded"] .mf-TreeView__chevron {
     rotate: 90deg;
+  }
+  /* Icon mirrors the chevron in right-to-left text, it turns down the other way. */
+  .mf-TreeView .mf-TreeView__item[data-state~="expanded"] .mf-TreeView__chevron:dir(rtl) {
+    rotate: -90deg;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-07 MultiSelect 0.1.0 inputs:df6dc6674b32d593 output:bee850cbbfdda2d9 */
+/* @morphical-generated SEL-07 MultiSelect 0.1.0 inputs:b96c678551781654 output:47f6a1aefedda8ec */
 /* The chips wrap in the space left by the trigger, which keeps at least its chevron and fills the rest of the row. */
 @layer mf-base {
   .mf-MultiSelect .mf-MultiSelect__field {

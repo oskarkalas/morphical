@@ -13,5 +13,8 @@ You may show the official "Built with Morphical" badge, unchanged, in any of the
 shapes, sizes and themes that Morphical generates (`morphical badge`, see
 docs/brand.md), to say that your product was designed or built with Morphical.
 
+core/icons/default.json contains drawings of lucide (https://lucide.dev), licensed under the
+ISC License; the license text is in the file.
+
 core/data/calling-codes.json is derived from the metadata of Google libphonenumber,
 Copyright The Libphonenumber Authors, licensed under the Apache License, Version 2.0.

@@ -259,7 +259,7 @@ function mfRecolor(node, color) {
       v.strokes = [mfSolid(mfTok(color))];
       if (v.type === 'VECTOR' && v.fills.length) v.fills = [mfSolid(mfTok(color))]; // a filled icon (starFilled)
     }
-    else if (v.type === 'ELLIPSE' && v.fills.length) v.fills = [mfSolid(mfTok(color))];
+    else if ((v.type === 'ELLIPSE' || v.name === 'glyph') && v.fills.length) v.fills = [mfSolid(mfTok(color))];
   }
 }
 
@@ -719,40 +719,84 @@ function mfStructure(spec, opts, set) {
 
 // --- library foundation: icons and placeholder slot ---------------------------------------------------------------------
 
-/** One Icon/<name> component in the icon row of the section. */
-function mfIcon(section, name, svg, x) {
-  mfRemove('Icon/' + name);
-  const frame = figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + svg + '</svg>');
+/** An icon as a 24 × 24 frame with one vector named glyph. icon: SVG elements, or [elements, viewBox] of another box. */
+function mfGlyph(icon) {
+  const [svg, box] = typeof icon === 'string' ? [icon, '0 0 24 24'] : icon;
+  const frame = figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="' + box + '" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + svg + '</svg>');
+  // Elements that are only filled next to stroked ones, or widths of their own that differ: the strokes become shapes.
+  const shapes = frame.findAll((n) => 'strokes' in n && !('children' in n));
+  const stroked = shapes.filter((n) => n.strokes.length);
+  const own = svg.includes('stroke-width=');
+  if (stroked.length && (stroked.length < shapes.length || new Set(stroked.map((n) => n.strokeWeight)).size > 1)) {
+    for (const n of stroked) {
+      const o = n.outlineStroke();
+      if (o) { const m = o.absoluteTransform, p = n.parent.absoluteTransform; n.parent.appendChild(o); o.x = m[0][2] - p[0][2]; o.y = m[1][2] - p[1][2]; }
+      if (n.fills.length) n.strokes = []; else n.remove();
+    }
+  }
+  const lines = !!frame.findOne((n) => 'strokes' in n && !('children' in n) && n.strokes.length);
   const glyph = figma.flatten(frame.children, frame);
   glyph.name = 'glyph';
-  glyph.strokes = [mfSolid('color.fg.default')];
-  if (svg.includes('fill="currentColor"')) glyph.fills = [mfSolid('color.fg.default')]; // a filled icon (starFilled)
-  glyph.setBoundVariable('strokeWeight', MF.vars['icon/strokeWidth']);
+  glyph.strokes = lines ? [mfSolid('color.fg.default')] : [];
+  glyph.fills = !lines || svg.includes('fill="currentColor"') ? [mfSolid('color.fg.default')] : []; // a filled icon (starFilled)
+  if (lines && !own) glyph.setBoundVariable('strokeWeight', MF.vars['icon/strokeWidth']);
   glyph.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
+  return { frame, glyph };
+}
+
+/** One Icon/<name> component in the icon row of the section. */
+function mfIcon(section, name, icon, x) {
+  mfRemove('Icon/' + name);
+  const { frame } = mfGlyph(icon);
   const comp = figma.createComponentFromNode(frame);
   comp.name = 'Icon/' + name;
   comp.fills = [];
-  comp.description = 'Icon ' + name + ' (lucide set, token icon.set). Generated, do not edit.';
+  comp.description = 'Icon ' + name + ' (icon set, docs/icons.md). Generated, do not edit.';
   section.appendChild(comp);
   comp.x = x; comp.y = 80;
   MF.sets[comp.name] = comp;
   return comp.id;
 }
 
-/** Adds only the icons the library does not have yet, after the last one: the existing components and their instances stay. */
-function mfAddIcons(icons, sectionName) {
-  const section = mfSection(sectionName);
-  const added = {};
-  for (const [name, svg] of Object.entries(icons)) {
-    if (MF.sets['Icon/' + name]) continue;
-    const row = section.children.filter((n) => n.name.startsWith('Icon/'));
-    added[name] = mfIcon(section, name, svg, row.reduce((m, n) => Math.max(m, n.x + 48), 80));
+/** Another drawing in an existing Icon/<name>: the component and its vector stay, so every instance keeps its size and color. */
+async function mfRedraw(comp, icon) {
+  const old = comp.findOne((n) => n.name === 'glyph');
+  const { frame, glyph } = mfGlyph(icon);
+  await old.setVectorNetworkAsync(glyph.vectorNetwork);
+  old.resize(Math.max(glyph.width, 0.01), Math.max(glyph.height, 0.01));
+  old.x = glyph.x; old.y = glyph.y;
+  const weight = glyph.boundVariables && glyph.boundVariables.strokeWeight;
+  old.setBoundVariable('strokeWeight', weight ? MF.vars['icon/strokeWidth'] : null);
+  if (!weight) old.strokeWeight = glyph.strokeWeight;
+  const lines = glyph.strokes.length > 0, filled = glyph.fills.length > 0;
+  old.strokes = glyph.strokes; old.fills = glyph.fills;
+  frame.remove();
+  // Instances carry the color of their surroundings on the strokes or the fills of the vector: it moves to what the drawing has.
+  for (const inst of await comp.getInstancesAsync()) {
+    const v = inst.findOne((n) => n.name === 'glyph');
+    if (!v) continue;
+    const color = v.strokes.length ? v.strokes : v.fills;
+    if (lines !== v.strokes.length > 0) v.strokes = lines ? color : [];
+    if (filled) v.fills = color; else if (v.fills.length) v.fills = [];
   }
-  section.resizeWithoutConstraints(Math.max(section.width, ...section.children.map((n) => n.x + n.width + 80)), section.height);
-  return { added };
+  return comp.id;
 }
 
-/** Icons from the brand set (lucide) as Icon/<name> components: one vector, stroke bound to color/fg/default
+/** Adds the icons the library does not have yet, after the last one, and redraws the listed ones: the existing components and their instances stay. */
+async function mfAddIcons(icons, sectionName, redraw = []) {
+  const section = mfSection(sectionName);
+  const added = {}, redrawn = {};
+  for (const [name, icon] of Object.entries(icons)) {
+    const comp = MF.sets['Icon/' + name];
+    if (comp) { if (redraw.includes(name)) redrawn[name] = await mfRedraw(comp, icon); continue; }
+    const row = section.children.filter((n) => n.name.startsWith('Icon/'));
+    added[name] = mfIcon(section, name, icon, row.reduce((m, n) => Math.max(m, n.x + 48), 80));
+  }
+  section.resizeWithoutConstraints(Math.max(section.width, ...section.children.map((n) => n.x + n.width + 80)), section.height);
+  return { added, redrawn };
+}
+
+/** The icon set as Icon/<name> components: one vector, stroke bound to color/fg/default
  *  and icon/strokeWidth, it scales when the instance is resized. */
 function mfIcons(icons, sectionName) {
   const section = mfSection(sectionName);

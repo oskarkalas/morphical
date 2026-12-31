@@ -1,4 +1,4 @@
-// @morphical-generated SEL-06 NativeSelect 0.1.0 inputs:07848df97ed872c1 output:46623fa57169fefb
+// @morphical-generated SEL-06 NativeSelect 0.1.0 inputs:2def1e98aca86efa output:863f848583654f5a
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MfPart } from '../runtime';
 

@@ -15,7 +15,6 @@
     "react-dom": ">=19"
   },
   "dependencies": {
-    "lucide-react": "1.87.0",
     "mdast-util-from-markdown": "2.1.0",
     "mdast-util-gfm-table": "2.0.1",
     "micromark-extension-gfm-table": "2.1.2",

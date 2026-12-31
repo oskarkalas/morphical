@@ -156,9 +156,9 @@ function check() {
   const project = PROJECT;
   let r;
   try { r = checkProject(here(project), { projectLabel: project }); } catch (e) { die(e.message); }
-  const { errors, warnings, layers, items: report, adapters, idioms } = r;
+  const { errors, warnings, layers, items: report, adapters, idioms, icons } = r;
   if (argv.includes('--json')) {
-    console.log(JSON.stringify({ errors, warnings, layers, items: report, adapters, idioms }, null, 2));
+    console.log(JSON.stringify({ errors, warnings, layers, items: report, adapters, idioms, icons }, null, 2));
   } else {
     const count = (s) => Object.values(report).filter((x) => x.status === s).length;
     console.log(`project: ${Object.keys(report).length} manifests (${count('adopted')} adopted, ${count('modified')} modified, ${count('own')} own) · ${layers.length} generation layers`);
@@ -169,6 +169,10 @@ function check() {
       const unset = list.filter((i) => i.unset).map((i) => i.name);
       if (unset.length) console.log(`    unset (${unset.join(', ')}): decide from the project's code and record idioms.<name>.chosen in ${DIR}/platforms/${t}.yaml`);
     }
+    if (icons.own.length || icons.added.length || icons.adapter.length) {
+      console.log(`  icons: ${icons.own.length} own (${icons.own.join(', ') || 'none'})${icons.added.length ? ` · ${icons.added.length} added (${icons.added.join(', ')})` : ''}${icons.adapter.length ? ` · ${icons.adapter.length} from the iconArtwork adapter (${icons.adapter.join(', ')})` : ''} · ${icons.default.length} default`);
+      if (icons.default.length) console.log(`    default: ${icons.default.join(', ')}`);
+    } else console.log(`  icons: the default set (${icons.default.length}), your own go into ${DIR}/icons/<name>.svg (docs/icons.md)`);
     for (const w of warnings) console.log(`  ⚠ ${w}`);
     for (const e of errors) console.log(`  ✗ ${e}`);
     if (!errors.length) console.log('OK');
@@ -387,6 +391,9 @@ its header and into \`morphical.lock.json\` in the project root, together with t
 stale one; run it in CI and in a pre-commit hook. Only the components whose manifest, or the interface of a direct
 dependency, changed become stale; regenerate just those, from the existing file and the manifest diff.
 
+**Icons.** Your own SVG files go into \`icons/<name>.svg\` here: they replace the default icon of that name or add a new one
+(\`check\` lists them, the rules are in Morphical's docs/icons.md).
+
 **Stack idioms.** \`platforms/<target>.yaml\` lists \`idioms\`: API shapes the generated code can take so it fits this
 project (Angular: how host attributes, named content and controllable values look, and the selector). Morphical sets only
 \`default\`. Before generating, read the project's existing code, pick an option for each idiom and record it as
@@ -430,7 +437,22 @@ function projectTarget({ needInto }) {
   return { root, base, target, t, manifest, manifestPath, into, pkg: path.posix.join(into, t.pkg) };
 }
 
+// Figma has no package in the project: the library is built from the core (docs/targets/figma.md). What a project generates is
+// the script that puts its own icons into that library (morphical/icons, docs/icons.md).
+async function generateFigmaIconsScript() {
+  const root = here(PROJECT), base = path.join(root, DIR);
+  if (!fs.existsSync(path.join(base, 'manifest.json'))) die(`${path.join(DIR, 'manifest.json')} does not exist (run export first)`);
+  const seed = YAML.parse(fs.readFileSync(path.join(base, 'seed.yaml'), 'utf8'));
+  configure({ outRoot: root, iconsDir: path.join(base, 'icons'), iconSet: seed.icons?.set });
+  try {
+    const r = await (await import('./generate/figma.mjs')).generateFigmaIcons(`${DIR}/build/figma/icons.js`);
+    console.log(`figma → ${r.file}  (${r.added} icons, ${r.own.length} of them yours${r.own.length ? `: ${r.own.join(', ')}` : ''})`);
+    console.log('  run it in the library file (Figma MCP use_figma, or a plugin console): missing icons are added, yours are redrawn, instances stay');
+  } catch (e) { die(e.message); }
+}
+
 async function generate() {
+  if (opt('target') === 'figma') return generateFigmaIconsScript();
   const { root, base, target, t, manifest, manifestPath, into, pkg } = projectTarget({ needInto: true });
   if (!fs.existsSync(path.join(base, 'platforms', `${target}.yaml`))) die(`missing profile morphical/platforms/${target}.yaml (export --target ${target})`);
 
@@ -475,6 +497,8 @@ async function generate() {
     modes,
     pkg: { [target]: pkg },
     conformanceDir: `${DIR}/build/conformance`,
+    iconsDir: path.join(base, 'icons'),
+    iconSet: seed.icons?.set,
   });
   const tokens = await import('./generate/tokens.mjs');
   let r;

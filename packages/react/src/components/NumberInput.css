@@ -1,4 +1,4 @@
-/* @morphical-generated FRM-10 NumberInput 0.2.0 inputs:01876804c43a1934 output:611b661f7f5add33 */
+/* @morphical-generated FRM-10 NumberInput 0.2.0 inputs:51212e9862f3bc13 output:4681075b8aaad50e */
 /* The step buttons have the field's icon size (spec visual); IconButton's own size variant sits in mf-variants, so the
    size is repeated there with a higher specificity. An invisible hit area keeps the minimum target size. */
 @layer mf-base {

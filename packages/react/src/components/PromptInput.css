@@ -1,4 +1,4 @@
-/* @morphical-generated AIX-01 PromptInput 0.1.1 inputs:c153f5ecda1e88b8 output:d47b3a43cc4c2b95 */
+/* @morphical-generated AIX-01 PromptInput 0.1.1 inputs:c153f5ecda1e88b8 output:b9bddef8e8911245 */
 /* The textarea sits in the frame without a look of its own. Send and Stop stand at the end of the bar; the project's actions wrap
    inside the space that is left. The paper plane of Send points along the text. */
 @layer mf-reset {
@@ -44,9 +44,6 @@
   .mf-PromptInput :is(.mf-PromptInput__send, .mf-PromptInput__stop) {
     margin-inline-start: auto;
     align-self: flex-end;
-  }
-  .mf-PromptInput .mf-PromptInput__send:dir(rtl) svg {
-    transform: scaleX(-1);
   }
   .mf-PromptInput[data-state~="disabled"] .mf-PromptInput__frame {
     cursor: default;

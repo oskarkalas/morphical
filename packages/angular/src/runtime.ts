@@ -34,8 +34,8 @@ import {
 import { SIGNAL } from '@angular/core/primitives/signals';
 
 export type PointerType = 'mouse' | 'touch' | 'pen' | 'keyboard' | 'virtual';
-/** Abstract icon name (check, chevronDown). Icon holds the map to the icon set. */
-export type IconName = string;
+/** Abstract icon name (check, chevronDown): the names of the icon set, the project's own included. */
+export type { IconName } from './generated/icons';
 /** Content of a node prop other than children (children are projected with ng-content): a template or plain text. */
 export type MfContent = TemplateRef<unknown> | string;
 

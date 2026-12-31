@@ -292,7 +292,8 @@ export async function mount(
       const read = (e: TestInstance): unknown => {
         switch (key) {
           case 'disabled': return computeAriaDisabled(e);
-          case 'selected': return computeAriaSelected(e);
+          // RNTL reads a missing selected as false; null asks whether the element says anything about it.
+          case 'selected': return value === null ? e.props['aria-selected'] ?? e.props.accessibilityState?.selected : computeAriaSelected(e);
           // RNTL reads checked only for checkbox, radio and switch; a toggle button (pressed → checked in the profile)
           // carries it in aria-checked / accessibilityState.checked as a device reads it.
           case 'checked': return computeAriaChecked(e) ?? e.props['aria-checked'] ?? e.props.accessibilityState?.checked;

@@ -1,42 +1,57 @@
-// Icons: abstract name (as in Icon for React and SwiftUI) → file in the lucide set. Shared by Figma and Compose.
-import fs from 'node:fs';
-import path from 'node:path';
-import { ROOT } from './lib.mjs';
+// Icons for the generators: the icon set (tools/icon-set.mjs) as TypeScript, SVG and path data. Which set: CTX.iconsDir (the
+// project's own drawings) and CTX.iconSet, both set by configure(); the core has the default set only.
+import { CTX, GENERATED_HEADER } from './lib.mjs';
+import { resolveIconSet } from '../icon-set.mjs';
 
-export const ICONS = {
-  check: 'check', close: 'x', chevronDown: 'chevron-down', chevronUp: 'chevron-up', chevronLeft: 'chevron-left',
-  chevronRight: 'chevron-right', externalLink: 'external-link', info: 'info', alertCircle: 'circle-exclamation-point',
-  alertTriangle: 'triangle-exclamation-point', checkCircle: 'circle-check', minus: 'minus', plus: 'plus', search: 'search', eye: 'eye', eyeOff: 'eye-off', copy: 'copy', inbox: 'inbox', upload: 'upload', file: 'file', ellipsis: 'ellipsis', calendar: 'calendar', menu: 'menu', grip: 'grip-vertical', pencil: 'pencil',
-  star: 'star', starFilled: 'star-filled', clock: 'clock', trendingUp: 'trending-up', trendingDown: 'trending-down', play: 'play', pause: 'pause',
-  send: 'send', stop: 'square-filled', paperclip: 'paperclip', thumbsUp: 'thumbs-up', thumbsDown: 'thumbs-down', refresh: 'refresh-cw',
-  share: 'share-2', link: 'link', mail: 'mail', wifiOff: 'wifi-off', maximize: 'maximize-2',
+/** Every icon by name, a problem in the project's icons is an error. */
+export function iconSet() {
+  const r = resolveIconSet({ dir: CTX.iconsDir ?? null, set: CTX.iconSet });
+  if (r.errors.length) throw new Error(`Icons:\n  ${r.errors.join('\n  ')}`);
+  return r.icons;
+}
+/** The default set by name (Compose is paused and has only this one). */
+export const defaultIcons = () => resolveIconSet().icons;
+
+const camel = (k) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+
+/** src/generated/icons.ts of React, Angular and React Native. attributes: dom (stroke-width) or props (strokeWidth). */
+export function iconsTs(attributes) {
+  const icons = iconSet(), J = JSON.stringify;
+  const key = (k) => (attributes === 'props' ? camel(k) : k);
+  const rows = Object.entries(icons).map(([name, i]) => `  ${name}: ${i.nodes
+    ? `{ viewBox: ${J(i.viewBox)}, ${i.mirror ? 'mirror: true, ' : ''}nodes: ${J(i.nodes.map(([t, a]) => [t, Object.fromEntries(Object.entries(a).map(([k, v]) => [key(k), v]))]))} }`
+    : `{ viewBox: ${J(i.viewBox)}, ${i.mirror ? 'mirror: true, ' : ''}nodes: null }`},`);
+  return `// ${GENERATED_HEADER('the icon set (core/icons, morphical/icons in a project)')}
+
+/** An element of a drawing. Without its own paint it has no fill and a round stroke in the current color, icon.strokeWidth wide. */
+export type IconNode = readonly [tag: 'path' | 'circle' | 'line' | 'rect' | 'polyline' | 'polygon' | 'ellipse', attributes: Readonly<Record<string, string>>];
+export interface IconDrawing {
+  readonly viewBox: string;
+  /** Points along the text: mirrored in right-to-left text. */
+  readonly mirror?: true;
+  /** null = drawn only by the iconArtwork adapter. */
+  readonly nodes: readonly IconNode[] | null;
+}
+
+/** Names of the icons: the catalog and the project's own. */
+export type IconName =
+${Object.keys(icons).map((n) => `  | ${J(n)}`).join('\n')};
+
+export const ICON_SET: Readonly<Record<IconName, IconDrawing>> = {
+${rows.join('\n')}
 };
-
-// Icon elements: [[tag, attributes]], tags path, circle, line, rect, polyline, polygon, ellipse (viewBox 24×24, stroke 2, round caps). Read from the vendored
-// core/icons/lucide.json (an installed Morphical has no lucide-react); npm run icons:vendor refreshes it from lucide-react.
-const VENDORED = path.join(ROOT, 'core/icons/lucide.json');
-let vendored;
-export function lucideNodes(file) {
-  if (!process.env.MORPHICAL_ICONS_FROM_PACKAGE && fs.existsSync(VENDORED)) {
-    vendored ??= JSON.parse(fs.readFileSync(VENDORED, 'utf8')).icons;
-    if (vendored[file]) return vendored[file];
-    throw new Error(`Icon ${file} is not in core/icons/lucide.json (npm run icons:vendor).`);
-  }
-  return lucidePackageNodes(file);
-}
-function lucidePackageNodes(file) {
-  // lucide has outlines only: <name>-filled is the same outline filled with the icon color (Rating, SEL-15).
-  if (file.endsWith('-filled')) return lucidePackageNodes(file.slice(0, -'-filled'.length)).map(([t, a]) => [t, { ...a, fill: 'currentColor' }]);
-  const src = fs.readFileSync(path.join(ROOT, 'node_modules/lucide-react/dist/esm/icons', `${file}.mjs`), 'utf8');
-  const m = src.match(/const __iconData = (\{[\s\S]*?\n\});/);
-  if (!m) throw new Error(`Icon ${file} has no readable data in lucide-react.`);
-  return Function(`return ${m[1]}`)().node;
+`;
 }
 
-export function lucideSvg(file) {
-  const attrs = (a) => Object.entries(a).filter(([k]) => k !== 'key').map(([k, v]) => `${k}="${v}"`).join(' ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${lucideNodes(file).map(([t, a]) => `<${t} ${attrs(a)}/>`).join('')}</svg>`;
-}
+/** React Native before Icon 0.4.0 read only the elements: an Icon generated from an older manifest keeps working. */
+export const legacyIconsTs = `
+/** The elements by name, for an Icon generated before 0.4.0 (24 × 24 drawings only). */
+export const MORPHICAL_ICONS: Record<string, IconNode[]> = Object.fromEntries(Object.entries(ICON_SET).map(([name, icon]) => [name, [...(icon.nodes ?? [])]]));
+`;
+
+const attrs = (a) => Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ');
+/** The elements of a drawing as SVG source. */
+export const svgNodes = (icon) => icon.nodes.map(([t, a]) => `<${t} ${attrs(a)}/>`).join('');
 
 // Element as SVG path data (for platforms that only support paths: Compose ImageVector).
 export function nodePath([tag, a]) {

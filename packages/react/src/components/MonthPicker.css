@@ -1,4 +1,4 @@
-/* @morphical-generated DTM-09 MonthPicker 0.1.0 inputs:df37640f12564986 output:bc6a1f62ad2f8d54 */
+/* @morphical-generated DTM-09 MonthPicker 0.1.0 inputs:df37640f12564986 output:2d0669652387f5dc */
 /* Four rows of three cells of the same width; the gap of the grid is between the cells of a row too. */
 @layer mf-reset {
   .mf-MonthPicker .mf-MonthPicker__cell {
@@ -14,10 +14,6 @@
   }
   .mf-MonthPicker .mf-MonthPicker__cell[aria-disabled='true'] {
     cursor: default;
-  }
-  .mf-MonthPicker[dir='rtl'] .mf-MonthPicker__previous svg,
-  .mf-MonthPicker[dir='rtl'] .mf-MonthPicker__next svg {
-    transform: scaleX(-1);
   }
 }
 @layer mf-variants {

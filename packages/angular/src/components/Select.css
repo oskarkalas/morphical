@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-05 Select 0.2.0 inputs:0f536c26ad749f20 output:a89a36501bcda7d8 */
+/* @morphical-generated SEL-05 Select 0.2.0 inputs:c7d4b6f7658b99df output:b9a8e59b64d202f8 */
 /* The trigger without a frame (PhoneInput's country, CurrencyInput's currency): as high as the field, only the text and
    the chevron. Its focus ring is its own, the frame's ring belongs to the input. */
 @layer mf-reset {

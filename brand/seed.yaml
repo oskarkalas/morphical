@@ -24,7 +24,7 @@ shape: soft
 density: comfortable
 motion: standard
 elevation: subtle
-icons: { set: lucide, strokeWidth: 1.75 }
+icons: { set: morphical, strokeWidth: 1.75 }
 
 modes: [light, dark, highContrast]
 contrast: AA

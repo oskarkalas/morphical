@@ -1,4 +1,4 @@
-/* @morphical-generated ACT-15 LinkButton 0.1.0 inputs:559251d3fb274f66 output:ad377bc2c86ae34f */
+/* @morphical-generated ACT-15 LinkButton 0.1.0 inputs:d8a91450e114c4f3 output:e5184fea4a7ec815 */
 /* A label that does not fit into the width of the parent breaks into balanced lines and the button grows, instead of the text
    leaving it; with one line the height is that of a Button. In a row the button wraps or keeps its width, it does not shrink. */
 @layer mf-base {

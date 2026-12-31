@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-11 FilterChip 0.1.0 inputs:4a56b2c3985f9205 output:7b3b114053cfe013 */
+/* @morphical-generated SEL-11 FilterChip 0.1.0 inputs:f766b31c19481e7a output:0f4e69ffdf75b868 */
 /* The small chip is shorter than the minimum target: an invisible pseudo element extends the touch area to size.target.min. */
 @layer mf-base {
   .mf-FilterChip {

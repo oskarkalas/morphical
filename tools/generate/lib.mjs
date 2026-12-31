@@ -34,6 +34,8 @@ export const CTX = {
   platformsDir: path.join(ROOT, 'core/platforms'),
   tokensDir: path.join(ROOT, 'build/tokens', BRAND),
   seedPath: path.join(ROOT, 'brand/seed.yaml'), // the brand name on the Figma cover
+  iconsDir: null, // the project's own icons (morphical/icons), the core has the default set only
+  iconSet: 'morphical', // seed icons.set
   outRoot: ROOT,
   contractVersion: CONTRACT_VERSION,
   pkg: { react: 'packages/react', swiftui: 'packages/swiftui', compose: 'packages/compose/morphical', 'react-native': 'packages/react-native', angular: 'packages/angular' },

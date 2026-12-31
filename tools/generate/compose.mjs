@@ -12,7 +12,7 @@ import {
   getPlatform, semantic, buildScenario, emptyStats, readyForDone,
   payloadType,
 } from './lib.mjs';
-import { ICONS, lucideNodes, nodePath } from './icons.mjs';
+import { defaultIcons, nodePath } from './icons.mjs';
 
 // Gradle module (default packages/compose/morphical, in a project <into>/morphical). In a project it is imported only after configure().
 const PKG = CTX.pkg.compose;
@@ -99,8 +99,9 @@ export function tokensKotlin() {
 
 // Icons: lucide paths (viewBox 24, stroke from the icon.strokeWidth token) as ImageVector.
 export function iconsKotlin() {
+  const ICONS = defaultIcons();
   const stroke = TOKENS.get('icon.strokeWidth')?.value ?? 2;
-  let s = `// ${GENERATED_HEADER('the lucide set (tools/generate/icons.mjs)')}\npackage dev.morphical\n\n`;
+  let s = `// ${GENERATED_HEADER('the default icon set (core/icons)')}\npackage dev.morphical\n\n`;
   s += `import androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.graphics.SolidColor\nimport androidx.compose.ui.graphics.StrokeCap\n`;
   s += `import androidx.compose.ui.graphics.StrokeJoin\nimport androidx.compose.ui.graphics.vector.ImageVector\nimport androidx.compose.ui.graphics.vector.PathParser\nimport androidx.compose.ui.unit.dp\n\n`;
   s += `/** Icons by abstract name (Icon.name). Icon supplies the color (tint), the stroke comes from the icon.strokeWidth token. */\nobject MorphicalIcons {\n`;
@@ -112,7 +113,7 @@ export function iconsKotlin() {
   s += `        for (p in d) b.addPath(PathParser().parsePathString(p).toNodes(), stroke = SolidColor(Color.Black), strokeLineWidth = ${stroke}f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round)\n`;
   s += `        return b.build()\n    }\n\n`;
   s += `    private val paths: Map<String, List<String>> = mapOf(\n`;
-  s += Object.entries(ICONS).map(([k, file]) => `        ${str(k)} to listOf(${lucideNodes(file).map((n) => str(nodePath(n))).join(', ')})`).join(',\n');
+  s += Object.entries(ICONS).map(([k, icon]) => `        ${str(k)} to listOf(${icon.nodes.map((n) => str(nodePath(n))).join(', ')})`).join(',\n');
   s += `,\n    )\n}\n`;
   return s;
 }

@@ -277,8 +277,9 @@ the logic. It is LLM output with a header and hash.
   below the header's measured height (`--mf-app-shell-header-size`). `main` has an id and `tabindex -1` (SkipLink
   target; SkipLink takes `linkClassName`, so the AppShell part class is on the focusable link), the aside an explicit
   `role="complementary"`, the footer `role="contentinfo"`.
-- **Icons:** abstract name → lucide through a map in `Icon.tsx` (`close` → X, `alertCircle` → CircleExclamationPoint,
-  `alertTriangle`, `checkCircle`, `grip` → GripVertical, because lucide's Grip is another icon), others PascalCase.
+- **Icons:** `generated/icons.ts` (the icon set, [icons.md](../icons.md)); Icon draws the elements itself and marks a mirrored one
+  with `data-mirror`. It is mirrored with the `scale` property, so a component can still rotate it (TreeView turns the chevron
+  the other way in right-to-left text).
 - **Fill in a scenario:** a `width` or `height` `fill` check compares with an absolutely positioned probe, which sizes against the
   nearest positioned ancestor. When the target's parent is not positioned, the probe sits in an absolute holder of the
   parent's content-box size, so `fill` resolves against the same box as the target in flow (Sparkline `fullWidth`
@@ -587,7 +588,7 @@ from the project's local manifests. The package folder has the same layout as `p
 | `test/conformance/` | template | no |
 | `src/components/`, `src/behaviors/`, `src/fixtures/` | the project's LLM, header with hash (`stamp`) | yes |
 
-The project needs dependencies like `packages/react/package.json`: `react`, `react-dom`, `react-aria`, `lucide-react`,
+The project needs dependencies like `packages/react/package.json`: `react`, `react-dom`, `react-aria`,
 for Markdown `mdast-util-from-markdown`, `mdast-util-gfm-table` and `micromark-extension-gfm-table`,
 and for tests `vitest`, `@vitest/browser-playwright`, `playwright`, `vitest-browser-react`, `dom-accessibility-api`,
 `@vitejs/plugin-react`. Tests: `vitest run` in the package folder.

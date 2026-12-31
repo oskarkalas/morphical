@@ -1,4 +1,4 @@
-/* @morphical-generated DTM-01 Calendar 0.2.0 inputs:7583d51e4cc066d9 output:59e0cb52c4d03fd1 */
+/* @morphical-generated DTM-01 Calendar 0.2.0 inputs:7583d51e4cc066d9 output:50a96a662a55c413 */
 /* The grid is a table: no spacing between cells, days centered. Previous and Next mirror in right-to-left text. */
 @layer mf-reset {
   .mf-Calendar .mf-Calendar__grid {
@@ -22,10 +22,6 @@
   }
   .mf-Calendar .mf-Calendar__day[aria-disabled='true'] {
     cursor: default;
-  }
-  .mf-Calendar[dir='rtl'] .mf-Calendar__previous svg,
-  .mf-Calendar[dir='rtl'] .mf-Calendar__next svg {
-    transform: scaleX(-1);
   }
 }
 @layer mf-states {

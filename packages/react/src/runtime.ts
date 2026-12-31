@@ -4,8 +4,8 @@
 import { createContext, createElement, useContext, type ReactNode } from 'react';
 
 export type PointerType = 'mouse' | 'touch' | 'pen' | 'keyboard' | 'virtual';
-/** Abstract icon name (check, chevronDown). Icon holds the map to the icon set. */
-export type IconName = string;
+/** Abstract icon name (check, chevronDown): the names of the icon set, the project's own included. */
+export type { IconName } from './generated/icons';
 
 type Scalar = string | number | boolean | null;
 export type Condition = { $state?: string | string[] } & Record<string, Scalar | { in: Scalar[] } | { not: Scalar } | string[] | undefined>;

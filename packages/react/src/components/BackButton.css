@@ -1,7 +1,0 @@
-/* @morphical-generated NAV-18 BackButton 0.1.0 inputs:bfe76f0f21cca222 output:e1aa413dbc5ae170 */
-/* The chevron points to the start side: mirrored in right-to-left layouts. */
-@layer mf-base {
-  .mf-BackButton .mf-BackButton__icon:dir(rtl) {
-    transform: scaleX(-1);
-  }
-}

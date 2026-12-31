@@ -136,7 +136,7 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
 - **VisuallyHidden (PRI-14):** the same clipping declarations as react-aria `useVisuallyHidden` as an inline style on the
   root (no `display: none`, `visibility` or `aria-hidden`), removed while focus is inside when `revealOnFocus` is set
   (`focusin`, `focusout` with `relatedTarget`).
-- **Icon, ErrorMessage:** the icon drawing is the internal `svg[mfIconGlyph]` component in `Icon.ts` (the vendored lucide icons of `core/icons/lucide.json` are inlined as path, circle, line, rect, polyline, polygon and ellipse elements, so the package needs no icon library); ErrorMessage draws its icon part with it instead of the `Icon` component, whose selector depends on the idiom.
+- **Icon, ErrorMessage:** the icon drawing is the internal `svg[mfIconGlyph]` component in `Icon.ts` (the icon set from `generated/icons.ts`, [icons.md](../icons.md), as path, circle, line, rect, polyline, polygon and ellipse elements, so the package needs no icon library); ErrorMessage draws its icon part with it instead of the `Icon` component, whose selector depends on the idiom. It also asks the `iconArtwork` adapter and draws its component in a `foreignObject`, so an adapter changes the icons inside other components too.
 - **Spacer, Text:** their own CSS (`flex` for Spacer, truncation for Text) is the same file content as on React.
 - **Media query (BHV-23, `src/behaviors/mediaQuery.ts`):** reads the breakpoint token custom properties and `matchMedia`; compact until
   measured. Used by Show. `containerSizeClass(element)` gives the size class of an element's own width (MasterDetail), null
@@ -295,7 +295,7 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   the control's own `validity` (email, url, maxLength, min, max, pattern) with the short messages of `VALIDATION_MESSAGES`.
 - **CopyButton (ACT-10), BackButton (NAV-18):** CopyButton is `mf-close-button-part` (`icon` copy / check, `iconClass`
   for its icon part) with the classes `mf-IconButton mf-CopyButton`; BackButton is Button's markup with the chevronLeft
-  icon, mirrored in right-to-left by its own CSS.
+  icon, mirrored in right-to-left text by Icon.css.
 - **Banner (FBK-02), ErrorState (FBK-12):** composed by markup, like CloseButton: Banner draws Alert's root and parts
   with both classes (`mf-Alert mf-Banner`), ErrorState draws EmptyState's (`mf-EmptyState mf-ErrorState`) and Button's
   retry markup with the loading spinner. The live content gets its text a frame after mount, as Alert does.

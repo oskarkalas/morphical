@@ -1,4 +1,4 @@
-// @morphical-generated ACT-04 ToggleButton 0.1.0 inputs:0b24d6c94b138cd4 output:573f42b0dc581ea4
+// @morphical-generated ACT-04 ToggleButton 0.1.0 inputs:a87c7bc5411c79f0 output:f5df865f25b45ead
 import { useRef, type HTMLAttributes, type Ref } from 'react';
 import { mergeProps, useFocusRing, useHover, usePress } from 'react-aria';
 import '../generated/ToggleButton.css';

@@ -1,4 +1,4 @@
-/* @morphical-generated OVL-11 Lightbox 0.1.0 inputs:27aa7ca793b61a0f output:f6765129a9f405db */
+/* @morphical-generated OVL-11 Lightbox 0.1.0 inputs:27aa7ca793b61a0f output:917854b5e6cdf7a8 */
 /* The window over everything, clear of the system's insets. The stage takes the height that is left; the picture is shown
    whole in it and never larger than it is. Chevrons follow the text direction. */
 @layer mf-base {
@@ -23,10 +23,6 @@
   .mf-Lightbox .mf-Lightbox__previous,
   .mf-Lightbox .mf-Lightbox__next {
     flex-shrink: 0;
-  }
-  .mf-Lightbox .mf-Lightbox__previous .mf-Icon:dir(rtl),
-  .mf-Lightbox .mf-Lightbox__next .mf-Icon:dir(rtl) {
-    transform: scaleX(-1);
   }
   .mf-Lightbox .mf-Lightbox__caption {
     max-block-size: 30%;

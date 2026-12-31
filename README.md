@@ -209,6 +209,7 @@ an AI tool in your project finds new specs in `node_modules/morphical` and the C
 - [`docs/generation-flow.md`](docs/generation-flow.md): decisions D1–D10, how specs and the context are built
 - [`docs/component-spec.md`](docs/component-spec.md): writing component and behavior specs, accessibility vocabulary
 - [`docs/tokens.md`](docs/tokens.md): seed, recipes and token modes
+- [`docs/icons.md`](docs/icons.md): the icon catalog and a project's own icons
 - [`docs/targets.md`](docs/targets.md): generator contract, platform profiles, status; per platform in [`docs/targets/`](docs/targets/) (React, Angular, SwiftUI, Compose, React Native, Figma)
 - [`docs/review-mvp.md`](docs/review-mvp.md): findings from the MVP spec review
 - [`docs/brand.md`](docs/brand.md): using the name and the mark, the "Built with Morphical" badge

@@ -1,4 +1,4 @@
-/* @morphical-generated MKT-02 FeatureGrid 0.1.0 inputs:664c0b462bd2832b output:4a5a3d17274de9df */
+/* @morphical-generated MKT-02 FeatureGrid 0.1.0 inputs:217648b4b6e4cf59 output:c27b158300761fd4 */
 /* As many equal columns as fit: a column is at least size.featureGrid.minWidth wide and at least one share of the most columns,
    so there are never more of them. auto-fill keeps the empty columns, a few features do not get wider. In a grid narrower
    than minWidth the one column is as wide as the grid. */

@@ -31,7 +31,7 @@ The same members as for SwiftUI: `Part`, prop enums, `Props` (data class with de
 carry the values from the spec (`Intent.primary`), a Kotlin keyword or a leading digit goes into backticks.
 A prop in `platforms.compose.unsupportedProps` (Button `type`) does not appear in the contract and scenarios with it are N/A.
 
-Icons (`generated/MorphicalIcons.kt`) are the same lucide set as on the web and in Figma (`tools/generate/icons.mjs`),
+Icons (`generated/MorphicalIcons.kt`) are the default icon set, the same as on the web and in Figma (`tools/generate/icons.mjs`),
 converted to `ImageVector` (stroke from the token `icon.strokeWidth`), not Material icons. The color inherited by nested icons
 and the spinner (the counterpart of `currentColor`) is carried by `LocalMorphicalContentColor`.
 

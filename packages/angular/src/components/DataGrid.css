@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-16 DataGrid 0.1.0 inputs:63352f3b711dee45 output:918bf83be7c51f3c */
+/* @morphical-generated DAT-16 DataGrid 0.1.0 inputs:54f15446ebf19088 output:a9c0bc6d0fb55f94 */
 /* The rows are CSS grids with the same tracks, so the cells stay under their headers also when the rows are placed absolutely.
    The scroller is a size container: 100cqi is its width without the scrollbar. Pinned cells and the header are sticky and
    take the opaque background of their row; what is dimmed in a disabled row is the content of its cells, never the row. */

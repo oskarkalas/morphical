@@ -1,4 +1,4 @@
-/* @morphical-generated DTM-01 Calendar 0.2.0 inputs:7583d51e4cc066d9 output:4ce742f08303905b */
+/* @morphical-generated DTM-01 Calendar 0.2.0 inputs:7583d51e4cc066d9 output:1414be674a327cbc */
 /* The grid shared by Calendar, RangeCalendar and MonthPicker: rows of cells with their content centered; empty cells keep the
    size of a day; unavailable cells struck through (not only color); Previous and Next mirrored in right-to-left text. */
 @layer mf-reset {
@@ -43,8 +43,5 @@
 @layer mf-base {
   .mf-CalendarGrid__cell[data-state~="unavailable"] {
     text-decoration: line-through;
-  }
-  .mf-CalendarGrid__nav .mf-Icon:dir(rtl) {
-    scale: -1 1;
   }
 }

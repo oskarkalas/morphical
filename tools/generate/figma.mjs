@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, CTX, MODES, loadTokens, loadSpecs, inputHash, cssVar, writeFile, GENERATED_HEADER, illustrations } from './lib.mjs';
-import { ICONS, lucideSvg } from './icons.mjs';
+import { iconSet, svgNodes } from './icons.mjs';
+import { VIEW_BOX } from '../icon-set.mjs';
 import YAML from 'yaml';
 import { MARK } from '../badge/mark.mjs';
 import { LABEL, PLATFORMS, THEMES } from '../badge/badge.mjs';
@@ -472,6 +473,30 @@ async function minify(code) {
   return out.code;
 }
 
+/** Icons for the Figma runtime: SVG elements by name, with the viewBox when it is not 24 × 24. */
+function figmaIcons() {
+  const icons = {}, own = [];
+  for (const [name, i] of Object.entries(iconSet())) {
+    if (!i.nodes) continue; // drawn by code only (the iconArtwork adapter)
+    icons[name] = i.viewBox === VIEW_BOX ? svgNodes(i) : [svgNodes(i), i.viewBox];
+    if (i.origin === 'project') own.push(name);
+  }
+  return { icons, own };
+}
+
+/** build/figma/icons.js: adds the icons the library does not have and redraws the project's own, everything else stays. */
+export async function generateFigmaIcons(rel = 'build/figma/icons.js') {
+  const src = fs.readFileSync(path.join(ROOT, FIGMA_PKG, 'runtime.js'), 'utf8');
+  const fn = (name) => src.match(new RegExp(`^(?:async )?function ${name}\\([\\s\\S]*?^}`, 'm'))[0];
+  const runtime = await minify([src.match(/^const MF = .*$/m)[0], ...['mfInit', 'mfVar', 'mfColor', 'mfSection', 'mfRemove'].map(fn), src.match(/^const mfSolid = .*$/m)[0],
+    ...['mfGlyph', 'mfIcon', 'mfRedraw', 'mfAddIcons'].map(fn)].join('\n'));
+  const { icons, own } = figmaIcons();
+  const script = `// ${GENERATED_HEADER('Figma: icons missing in the library, and the project\'s own drawings')}\n${runtime}\n` +
+    `await mfInit(${JSON.stringify(PAGE)});\nreturn await mfAddIcons(${JSON.stringify(icons)}, ${JSON.stringify(FIGMA_GROUPS.find((g) => g.foundation).section)}, ${JSON.stringify(own)});\n`;
+  if (script.length > 50000) throw new Error(`Figma: ${rel} has ${script.length} characters, the use_figma limit is 50,000 (simplify the drawings in icons/).`);
+  return { file: writeFile(rel, script), added: Object.keys(icons).length, own };
+}
+
 export async function generateFigmaComponents() {
   const specs = loadSpecs();
   const files = new Map(figmaLlmFiles().map((f) => [f.id, f]));
@@ -491,14 +516,8 @@ export async function generateFigmaComponents() {
   const runtime = await minify(coreSrc);
   const iconsRuntime = await minify(iconsSrc);
   const importRuntime = await minify(importSrc);
-  const fn = (src, name) => src.match(new RegExp(`^(?:async )?function ${name}\\([\\s\\S]*?^}`, 'm'))[0];
-  // Icons added to the brand set after the library was built: only the missing ones, group 1 and its instances stay.
-  const allIcons = Object.fromEntries(Object.entries(ICONS).map(([k, v]) => [k, lucideSvg(v).replace(/^<svg[^>]*>|<\/svg>$/g, '')])); // mfIcon adds the svg element back
-  const foundation = FIGMA_GROUPS.find((g) => g.foundation).section;
-  const addRuntime = await minify(coreSrc.match(/^const MF = .*$/m)[0] + '\n' + ['mfInit', 'mfVar', 'mfColor', 'mfSection', 'mfRemove'].map((n) => fn(coreSrc, n)).join('\n') +
-    '\n' + coreSrc.match(/^const mfSolid = .*$/m)[0] + '\n' + ['mfIcon', 'mfAddIcons'].map((n) => fn(iconsSrc, n)).join('\n'));
-  written.push(writeFile('build/figma/icons.js', `// ${GENERATED_HEADER('Figma: icons missing in the library')}\n${addRuntime}\n` +
-    `await mfInit(${JSON.stringify(PAGE)});\nreturn mfAddIcons(${JSON.stringify(allIcons)}, ${JSON.stringify(foundation)});\n`));
+  const allIcons = figmaIcons().icons;
+  written.push((await generateFigmaIcons()).file);
   for (const g of FIGMA_GROUPS) {
     const contracts = {};
     let builders = '';

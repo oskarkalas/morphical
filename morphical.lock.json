@@ -301,8 +301,8 @@
     "packages/angular/src/components/Alert.css": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "770d5d98f0d050af",
+      "inputs": "f7f8cf716e0ae498",
+      "output": "055a5da692c1f878",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -310,8 +310,8 @@
     "packages/angular/src/components/Alert.ts": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "db3985bfd91ceb9b",
+      "inputs": "f7f8cf716e0ae498",
+      "output": "05b4f2d862616979",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -451,23 +451,14 @@
       "via": null,
       "stamped": "2026-12-30"
     },
-    "packages/angular/src/components/BackButton.css": {
-      "id": "NAV-18",
-      "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "6c7791f4b19a7ff4",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
-    },
     "packages/angular/src/components/BackButton.ts": {
       "id": "NAV-18",
       "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "76baabbfba86165a",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "52d57e93ddc36ada",
+      "output": "0a6f536e83889cff",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Badge.ts": {
       "id": "DAT-03",
@@ -526,20 +517,20 @@
     "packages/angular/src/components/BottomNav.css": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "a479917a496dfa72",
-      "model": "claude-opus-5-5",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "917cd9fd2ca1caca",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/BottomNav.ts": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "f2667c22ddadcbda",
-      "model": "claude-opus-5-5",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "21654d8ade6357ab",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/BottomSheet.css": {
       "id": "OVL-10",
@@ -571,29 +562,29 @@
     "packages/angular/src/components/Breadcrumbs.css": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "5207cb7e98e9dc12",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "10b1a8c226f5ea58",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Breadcrumbs.ts": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "938e5aa5b7806981",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "1bb11308e9fa8bc3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Button.ts": {
       "id": "ACT-01",
       "version": "0.2.0",
-      "inputs": "701c0b7b2e0f6214",
-      "output": "25b91bc7f243c16b",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "c32f40be78925202",
+      "output": "34e3bdb198d53886",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ButtonGroup.ts": {
       "id": "ACT-03",
@@ -608,10 +599,10 @@
       "id": "DTM-01",
       "version": "0.2.0",
       "inputs": "7583d51e4cc066d9",
-      "output": "4ce742f08303905b",
+      "output": "1414be674a327cbc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Calendar.ts": {
       "id": "DTM-01",
@@ -620,7 +611,7 @@
       "output": "038db2d0281e9b13",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Card.css": {
       "id": "DAT-06",
@@ -644,10 +635,10 @@
       "id": "MED-03",
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
-      "output": "c454dd785e3cab1e",
+      "output": "0a756364b72ffce1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Carousel.ts": {
       "id": "MED-03",
@@ -656,7 +647,7 @@
       "output": "80899a6c2a2f6da8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Center.ts": {
       "id": "PRI-05",
@@ -733,20 +724,20 @@
     "packages/angular/src/components/Collapsible.css": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "4eb5b8043371cd6d",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "86ae7800bae8558e",
+      "output": "64554a6c78a96ead",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Collapsible.ts": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "082b3c3d3b7e84a2",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "86ae7800bae8558e",
+      "output": "87c79de6afc892e1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ColorSwatch.css": {
       "id": "SEL-19",
@@ -769,38 +760,38 @@
     "packages/angular/src/components/Combobox.css": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "3753cd35adb94e3f",
+      "inputs": "7e08447782676389",
+      "output": "13505e36f7df1151",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Combobox.ts": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "4f70c45fb60b4470",
+      "inputs": "7e08447782676389",
+      "output": "59048b35ab05458f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/CommandPalette.css": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "252e9c9aaaecaab5",
+      "inputs": "f204c35f8b87c40b",
+      "output": "bb85fd63d19cc408",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/CommandPalette.ts": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "d2b893ce66375dfe",
+      "inputs": "f204c35f8b87c40b",
+      "output": "a94ab80a854710b2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ConfirmButton.ts": {
       "id": "ACT-14",
@@ -841,11 +832,11 @@
     "packages/angular/src/components/CopyButton.ts": {
       "id": "ACT-10",
       "version": "0.2.0",
-      "inputs": "2724d20ddecb4d52",
-      "output": "2f848c494f518daf",
+      "inputs": "0ff10091103808f7",
+      "output": "b38668da4a5670c1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Countdown.css": {
       "id": "DTM-13",
@@ -904,20 +895,20 @@
     "packages/angular/src/components/DataGrid.css": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "918bf83be7c51f3c",
+      "inputs": "54f15446ebf19088",
+      "output": "a9c0bc6d0fb55f94",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/DataGrid.ts": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "83538d24e539cfd5",
+      "inputs": "54f15446ebf19088",
+      "output": "dcb448fc1c7a6d53",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/DataTablePage.css": {
       "id": "PAT-07",
@@ -1192,20 +1183,20 @@
     "packages/angular/src/components/EmptyState.css": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "cbfcb619aa37f474",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "228930fe93f254f7",
+      "output": "fa577408d7045c71",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/EmptyState.ts": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "34073d2c10a0f754",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "228930fe93f254f7",
+      "output": "95acabbc1cb472a5",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ErrorBoundary.ts": {
       "id": "SYS-03",
@@ -1219,11 +1210,11 @@
     "packages/angular/src/components/ErrorMessage.ts": {
       "id": "FRM-04",
       "version": "0.2.1",
-      "inputs": "56a2b42d848022f1",
-      "output": "c00c79103579c49d",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "58f33247ef10e009",
+      "output": "356f364a6116edd9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ErrorPage.css": {
       "id": "PAT-14",
@@ -1246,29 +1237,29 @@
     "packages/angular/src/components/ErrorState.ts": {
       "id": "FBK-12",
       "version": "0.1.0",
-      "inputs": "26bbc67d731d5846",
-      "output": "d5f2c88a0074137a",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "d50a41750607d572",
+      "output": "1452dda54e19bf16",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/FAB.css": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "4c1b9c8910db9b19",
+      "inputs": "45c6fd13477eff70",
+      "output": "b23865bd6d1cdc91",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/FAB.ts": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "4f473354a7a1dcaa",
+      "inputs": "45c6fd13477eff70",
+      "output": "80d4ed08f7cf0044",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/FAQ.css": {
       "id": "MKT-07",
@@ -1291,8 +1282,8 @@
     "packages/angular/src/components/FeatureGrid.css": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "4a5a3d17274de9df",
+      "inputs": "217648b4b6e4cf59",
+      "output": "c27b158300761fd4",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -1300,8 +1291,8 @@
     "packages/angular/src/components/FeatureGrid.ts": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "60322d258958c99d",
+      "inputs": "217648b4b6e4cf59",
+      "output": "6158fbdafeab8f12",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -1363,11 +1354,11 @@
     "packages/angular/src/components/FileUpload.ts": {
       "id": "FRM-22",
       "version": "0.1.0",
-      "inputs": "09f7448163c32a2a",
-      "output": "77f4e811b1b17a8e",
+      "inputs": "9422b13869e11535",
+      "output": "af20f6cf59fd8624",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/FilterBar.css": {
       "id": "DAT-24",
@@ -1390,20 +1381,20 @@
     "packages/angular/src/components/FilterChip.css": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "7b3b114053cfe013",
+      "inputs": "f766b31c19481e7a",
+      "output": "0f4e69ffdf75b868",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/FilterChip.ts": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "2480f321028bca7e",
+      "inputs": "f766b31c19481e7a",
+      "output": "569e808b96ac1e6a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Footer.css": {
       "id": "LAY-08",
@@ -1615,20 +1606,20 @@
     "packages/angular/src/components/Checkbox.css": {
       "id": "SEL-01",
       "version": "0.3.0",
-      "inputs": "907d4405a4766abb",
-      "output": "ae719d0cb1a12060",
+      "inputs": "93a7b9dd234ce74a",
+      "output": "6082ed9713eaf145",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Checkbox.ts": {
       "id": "SEL-01",
       "version": "0.3.0",
-      "inputs": "907d4405a4766abb",
-      "output": "8340812094b00f02",
+      "inputs": "93a7b9dd234ce74a",
+      "output": "ea981e41169d7e66",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/CheckboxGroup.ts": {
       "id": "SEL-02",
@@ -1642,47 +1633,47 @@
     "packages/angular/src/components/ChoiceCard.css": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "61285e6e6b8ead6c",
+      "inputs": "06695b408446169e",
+      "output": "2d7c6b6caa965195",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ChoiceCard.ts": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "8c0f32ed2c81db10",
+      "inputs": "06695b408446169e",
+      "output": "dc6463a82914df4c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Icon.css": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "6e6e8c010cc1079b",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "42799612fd4f5264",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Icon.ts": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "d0cbd821f42748c4",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "eb6a462627b753fd",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/IconButton.ts": {
       "id": "ACT-02",
       "version": "0.2.0",
-      "inputs": "de0de1afb68d4a71",
-      "output": "73c227e483aea3ab",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "d81a74c07c494352",
+      "output": "785d53dba2e8714b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Illustration.css": {
       "id": "MED-08",
@@ -1741,20 +1732,20 @@
     "packages/angular/src/components/ImageUpload.css": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "5953350ff1b7ba28",
+      "inputs": "abffc794616e8e61",
+      "output": "3e4457f1e606a560",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ImageUpload.ts": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "e6483f39917082dd",
+      "inputs": "abffc794616e8e61",
+      "output": "94e5a592f25ec238",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Inline.ts": {
       "id": "PRI-03",
@@ -1768,38 +1759,38 @@
     "packages/angular/src/components/InlineConfirmation.css": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "be009998c715bbd3",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "d5786494067678f4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/InlineConfirmation.ts": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "55cc523928dba5aa",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "db0a907fb9eccf6e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/InlineEdit.css": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "0029e8d8acd69902",
+      "inputs": "526211418b179bc2",
+      "output": "967662225b2a6a28",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/InlineEdit.ts": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "2486ebd74dd400bd",
+      "inputs": "526211418b179bc2",
+      "output": "34b300ad87f0ddc9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/InputGroup.css": {
       "id": "FRM-07",
@@ -1859,10 +1850,10 @@
       "id": "OVL-11",
       "version": "0.1.0",
       "inputs": "27aa7ca793b61a0f",
-      "output": "f6765129a9f405db",
+      "output": "917854b5e6cdf7a8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Lightbox.ts": {
       "id": "OVL-11",
@@ -1871,7 +1862,7 @@
       "output": "4cdf273e9eae3366",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/LineChart.css": {
       "id": "VIZ-02",
@@ -1894,8 +1885,8 @@
     "packages/angular/src/components/Link.css": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "611472edfaaf3eb7",
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "7e4a7c3e643f6663",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -1903,8 +1894,8 @@
     "packages/angular/src/components/Link.ts": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "37acb4c558a6c672",
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "bf14ae19d18b36b6",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -1912,8 +1903,8 @@
     "packages/angular/src/components/LinkButton.css": {
       "id": "ACT-15",
       "version": "0.1.0",
-      "inputs": "559251d3fb274f66",
-      "output": "ad3a5cc577822d39",
+      "inputs": "d8a91450e114c4f3",
+      "output": "17bf3fda3011baa6",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -1921,8 +1912,8 @@
     "packages/angular/src/components/LinkButton.ts": {
       "id": "ACT-15",
       "version": "0.1.0",
-      "inputs": "559251d3fb274f66",
-      "output": "47ccf31ac929baaf",
+      "inputs": "d8a91450e114c4f3",
+      "output": "755c4c8df4a99681",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -2137,20 +2128,20 @@
     "packages/angular/src/components/Menu.css": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "b1728952e691c7ff",
+      "inputs": "e5b041bfd3700e91",
+      "output": "6a210ed90c8f998f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Menu.ts": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "3af62a9accb56596",
+      "inputs": "e5b041bfd3700e91",
+      "output": "a37f9fdfeacab5bc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/MenuButton.ts": {
       "id": "ACT-07",
@@ -2200,98 +2191,98 @@
     "packages/angular/src/components/MultiSelect.css": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "bee850cbbfdda2d9",
+      "inputs": "b96c678551781654",
+      "output": "47f6a1aefedda8ec",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/MultiSelect.ts": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "7f7fc6ce346f1f01",
+      "inputs": "b96c678551781654",
+      "output": "bcbe0246ac415273",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NativeSelect.css": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "46ba091143b8c8eb",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "2def1e98aca86efa",
+      "output": "67a7424f0b99f79f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NativeSelect.ts": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "c2fdf4d0461a774b",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "2def1e98aca86efa",
+      "output": "0eca93e89259baf4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NavigationMenu.css": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "87cb3a2ae672160c",
+      "inputs": "9c4cb852c259c28e",
+      "output": "550853ae7080e73a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NavigationMenu.ts": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "1c17bf80e777ad7f",
+      "inputs": "9c4cb852c259c28e",
+      "output": "a74879e8ffa92004",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NavigationRail.css": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "5619cf8859c1b7e7",
+      "inputs": "af6423c016727d22",
+      "output": "c541863e692b580e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NavigationRail.ts": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "720c06ee350e50b5",
+      "inputs": "af6423c016727d22",
+      "output": "953d1ae5cb3d7ff1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NavItem.css": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "3d0a49564ffe78ee",
+      "inputs": "c97d3bfdfd841917",
+      "output": "a697ff28d7fb4ed0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NavItem.ts": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "73251b458c699fd3",
+      "inputs": "c97d3bfdfd841917",
+      "output": "ba77f95092f6e1ac",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/NewsletterSignup.css": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "a7d5cb75d161b6f3",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "8b87595bc3d561c4",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -2299,8 +2290,8 @@
     "packages/angular/src/components/NewsletterSignup.ts": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "2995aa8f9fec4b04",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "6e5ebe8c6a097e39",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -2308,11 +2299,11 @@
     "packages/angular/src/components/NumberInput.ts": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "ebb0f48a9013bc93",
+      "inputs": "51212e9862f3bc13",
+      "output": "3dce003ca8f938de",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/OfflineIndicator.ts": {
       "id": "FBK-16",
@@ -2380,20 +2371,20 @@
     "packages/angular/src/components/Pagination.css": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "47bc7fe4e1c5f4ad",
+      "inputs": "7c6876964d6902ed",
+      "output": "35beed6d9c1ae0d4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Pagination.ts": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "492eac984839743d",
+      "inputs": "7c6876964d6902ed",
+      "output": "eda54e0e23d683f2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Paragraph.css": {
       "id": "TYP-03",
@@ -2561,10 +2552,10 @@
       "id": "AIX-01",
       "version": "0.1.1",
       "inputs": "c153f5ecda1e88b8",
-      "output": "74230657a91490e2",
+      "output": "3ae91ca8ea762e0b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/PromptInput.ts": {
       "id": "AIX-01",
@@ -2573,7 +2564,7 @@
       "output": "5c1a3111dc17f64a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Prose.css": {
       "id": "TYP-12",
@@ -2686,20 +2677,20 @@
     "packages/angular/src/components/Rating.css": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "aa56bd20630350dd",
+      "inputs": "4988d73bdc6545d5",
+      "output": "6a39d6d2c16e53ad",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Rating.ts": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "9c7d7ddde7923b51",
+      "inputs": "4988d73bdc6545d5",
+      "output": "5cfcd481eabd8714",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/RecordForm.css": {
       "id": "PAT-09",
@@ -2767,38 +2758,38 @@
     "packages/angular/src/components/ResponseFeedback.css": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "708d1b92f99bb4b7",
+      "inputs": "02884e557fc5081a",
+      "output": "80ec18305a9bb1e7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ResponseFeedback.ts": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "08914bea1174a7ad",
+      "inputs": "02884e557fc5081a",
+      "output": "e1431f2a3da1d524",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ResultPage.css": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "b780609fc8a455b2",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "6372348c2ae53d6a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ResultPage.ts": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "0ed4f168d4e89be6",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "e21fa09c44dd6608",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ScrollArea.css": {
       "id": "PRI-11",
@@ -2839,20 +2830,20 @@
     "packages/angular/src/components/SearchInput.css": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "3e31fad9aa831dd2",
+      "inputs": "80adb80b971fb1d5",
+      "output": "2fea0aed0ccc3515",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/SearchInput.ts": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "7fefc2a7fdb51ff1",
+      "inputs": "80adb80b971fb1d5",
+      "output": "f40ae7ccaecb7014",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Section.css": {
       "id": "LAY-03",
@@ -2893,20 +2884,20 @@
     "packages/angular/src/components/Select.css": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "a89a36501bcda7d8",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "b9a8e59b64d202f8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Select.ts": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "387b80523b9c6bb2",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "947a1047a9f40552",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/SettingsPage.css": {
       "id": "PAT-05",
@@ -3064,20 +3055,20 @@
     "packages/angular/src/components/SortableList.css": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "5c3a121d1a3a38b3",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "6e5d948d44290ac7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/SortableList.ts": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "80aeba82d0d2895a",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "4717c5683a7fe026",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Spacer.css": {
       "id": "PRI-06",
@@ -3172,11 +3163,11 @@
     "packages/angular/src/components/Stat.ts": {
       "id": "DAT-09",
       "version": "0.1.0",
-      "inputs": "82d0983036232d16",
-      "output": "08734715c0cfb69b",
+      "inputs": "8d45dc28189e1fd4",
+      "output": "4ad2179af8d00092",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/StatusIndicator.css": {
       "id": "FBK-14",
@@ -3199,20 +3190,20 @@
     "packages/angular/src/components/Stepper.css": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "a4c0b58a3d856941",
+      "inputs": "e1c97c106962a442",
+      "output": "a05560498a89f294",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Stepper.ts": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "6d4f5fa33cdd0964",
+      "inputs": "e1c97c106962a442",
+      "output": "0eb6ce85c967e4d8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Sticky.css": {
       "id": "LAY-06",
@@ -3370,20 +3361,20 @@
     "packages/angular/src/components/Tag.css": {
       "id": "DAT-04",
       "version": "0.1.0",
-      "inputs": "af86062b4bcb4f0a",
-      "output": "c99a28a0a3634799",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "a8e8157c0e287a98",
+      "output": "027f21ac6eba120d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Tag.ts": {
       "id": "DAT-04",
       "version": "0.1.0",
-      "inputs": "af86062b4bcb4f0a",
-      "output": "840fae858908c07c",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "a8e8157c0e287a98",
+      "output": "79f2fba84341949c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/TagsInput.css": {
       "id": "FRM-16",
@@ -3460,8 +3451,8 @@
     "packages/angular/src/components/TextField.css": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "df3e5af994850634",
+      "inputs": "de48094f5717e13a",
+      "output": "a3a92a3cc55d8dfb",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -3469,8 +3460,8 @@
     "packages/angular/src/components/TextField.ts": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "614ee1aa0544f2a0",
+      "inputs": "de48094f5717e13a",
+      "output": "7ecae67391116ecd",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -3496,20 +3487,20 @@
     "packages/angular/src/components/Timeline.css": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "cbf328f198a47d4b",
+      "inputs": "8dba3731c00059c0",
+      "output": "f5885f17ff5e03cc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Timeline.ts": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "2d5213cf89771d72",
+      "inputs": "8dba3731c00059c0",
+      "output": "2b3d1fc34b12bd22",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/TimePicker.css": {
       "id": "DTM-07",
@@ -3532,20 +3523,20 @@
     "packages/angular/src/components/Toast.css": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "732295d0c56769b5",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "07c89b286885e0c9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Toast.ts": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "5d42bd6d0202dcfa",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "44f266878b39fca8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ToastProvider.css": {
       "id": "SYS-05",
@@ -3568,11 +3559,11 @@
     "packages/angular/src/components/ToggleButton.ts": {
       "id": "ACT-04",
       "version": "0.1.0",
-      "inputs": "0b24d6c94b138cd4",
-      "output": "68c67aafceb960e1",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "a87c7bc5411c79f0",
+      "output": "3a5ed473cdd8b5b0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ToggleGroup.ts": {
       "id": "ACT-05",
@@ -3657,21 +3648,21 @@
     },
     "packages/angular/src/components/TreeView.css": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "35740fdccbe11849",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "8547669c2d73431c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/TreeView.ts": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "af10d72420c86bd1",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "8cf2abd1d0cd7611",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Truncate.css": {
       "id": "TYP-11",
@@ -3802,8 +3793,8 @@
     "packages/angular/src/fixtures/Alert.fixture.ts": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "21e1f104e91fe254",
+      "inputs": "f7f8cf716e0ae498",
+      "output": "da0a923dc569a087",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -3883,11 +3874,11 @@
     "packages/angular/src/fixtures/BackButton.fixture.ts": {
       "id": "NAV-18",
       "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "3ca8ef2f040c39a8",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "52d57e93ddc36ada",
+      "output": "61d7e4bb15101f1b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Banner.fixture.ts": {
       "id": "FBK-02",
@@ -3919,11 +3910,11 @@
     "packages/angular/src/fixtures/BottomNav.fixture.ts": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "7347b05248641cfc",
-      "model": "claude-opus-5-5",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "cf30cccd1e7557eb",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/BottomSheet.fixture.ts": {
       "id": "OVL-10",
@@ -3937,11 +3928,11 @@
     "packages/angular/src/fixtures/Breadcrumbs.fixture.ts": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "978346a00df3db8d",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "a8e504b9f9bc0251",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ButtonGroup.fixture.ts": {
       "id": "ACT-03",
@@ -3959,7 +3950,7 @@
       "output": "e52ee944fe4d9f96",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Card.fixture.ts": {
       "id": "DAT-06",
@@ -3977,7 +3968,7 @@
       "output": "808a6618377cd155",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Center.fixture.ts": {
       "id": "PRI-05",
@@ -4018,11 +4009,11 @@
     "packages/angular/src/fixtures/Collapsible.fixture.ts": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "eaa5a3770bcd1459",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "86ae7800bae8558e",
+      "output": "603ff2b2c05bc2b8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ColorSwatch.fixture.ts": {
       "id": "SEL-19",
@@ -4036,20 +4027,20 @@
     "packages/angular/src/fixtures/Combobox.fixture.ts": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "e65651befca45403",
+      "inputs": "7e08447782676389",
+      "output": "4d1222aeb8ab862c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/CommandPalette.fixture.ts": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "fe52445e33a3f639",
+      "inputs": "f204c35f8b87c40b",
+      "output": "9304249d9940046c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ConfirmButton.fixture.ts": {
       "id": "ACT-14",
@@ -4081,11 +4072,11 @@
     "packages/angular/src/fixtures/CopyButton.fixture.ts": {
       "id": "ACT-10",
       "version": "0.2.0",
-      "inputs": "2724d20ddecb4d52",
-      "output": "f307f6fe7bbe06db",
+      "inputs": "0ff10091103808f7",
+      "output": "a612b27622939b82",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/CTASection.fixture.ts": {
       "id": "MKT-06",
@@ -4108,11 +4099,11 @@
     "packages/angular/src/fixtures/DataGrid.fixture.ts": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "1ce0af16ef4c1b7a",
+      "inputs": "54f15446ebf19088",
+      "output": "c962f3b7e2e8618a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/DataTablePage.fixture.ts": {
       "id": "PAT-07",
@@ -4243,11 +4234,11 @@
     "packages/angular/src/fixtures/EmptyState.fixture.ts": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "219374e607b7001d",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "228930fe93f254f7",
+      "output": "2d6f524504fd6ea2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ErrorBoundary.fixture.ts": {
       "id": "SYS-03",
@@ -4261,11 +4252,11 @@
     "packages/angular/src/fixtures/ErrorMessage.fixture.ts": {
       "id": "FRM-04",
       "version": "0.2.1",
-      "inputs": "56a2b42d848022f1",
-      "output": "dd6f5ee8cb66cf6e",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "58f33247ef10e009",
+      "output": "c2d9012d38152cfc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ErrorPage.fixture.ts": {
       "id": "PAT-14",
@@ -4279,20 +4270,20 @@
     "packages/angular/src/fixtures/ErrorState.fixture.ts": {
       "id": "FBK-12",
       "version": "0.1.0",
-      "inputs": "26bbc67d731d5846",
-      "output": "03c6c0add7937c56",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "d50a41750607d572",
+      "output": "fd8d56a8e997d825",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/FAB.fixture.ts": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "9fba12fbf825b38c",
+      "inputs": "45c6fd13477eff70",
+      "output": "4308d368cd8cd5e9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/FAQ.fixture.ts": {
       "id": "MKT-07",
@@ -4306,8 +4297,8 @@
     "packages/angular/src/fixtures/FeatureGrid.fixture.ts": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "d6756b3bb97df656",
+      "inputs": "217648b4b6e4cf59",
+      "output": "6c7f0f51828f84ab",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -4342,11 +4333,11 @@
     "packages/angular/src/fixtures/FileUpload.fixture.ts": {
       "id": "FRM-22",
       "version": "0.1.0",
-      "inputs": "09f7448163c32a2a",
-      "output": "fdff009f54941caa",
+      "inputs": "9422b13869e11535",
+      "output": "d254b38431d8592a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/FilterBar.fixture.ts": {
       "id": "DAT-24",
@@ -4360,11 +4351,11 @@
     "packages/angular/src/fixtures/FilterChip.fixture.ts": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "719d87f54b14e037",
+      "inputs": "f766b31c19481e7a",
+      "output": "9500460ba70e29c1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Footer.fixture.ts": {
       "id": "LAY-08",
@@ -4486,29 +4477,29 @@
     "packages/angular/src/fixtures/ChoiceCard.fixture.ts": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "db36f8450aa89f80",
+      "inputs": "06695b408446169e",
+      "output": "9e0cbad1797b07f4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Icon.fixture.ts": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "ff71b1ee83b8580a",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "0ceb77c8a7506b37",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/IconButton.fixture.ts": {
       "id": "ACT-02",
       "version": "0.2.0",
-      "inputs": "de0de1afb68d4a71",
-      "output": "873ba906127eca89",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "d81a74c07c494352",
+      "output": "12633187c60feb72",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Illustration.fixture.ts": {
       "id": "MED-08",
@@ -4540,29 +4531,29 @@
     "packages/angular/src/fixtures/ImageUpload.fixture.ts": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "34184cfee48733bc",
+      "inputs": "abffc794616e8e61",
+      "output": "d5e23f05bd81ea73",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/InlineConfirmation.fixture.ts": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "8f4cfe0eeb329d58",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "16ff2f3c8972c705",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/InlineEdit.fixture.ts": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "7dc002ed9ff625b1",
+      "inputs": "526211418b179bc2",
+      "output": "191ccac7b8123ffc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/InputGroup.fixture.ts": {
       "id": "FRM-07",
@@ -4607,7 +4598,7 @@
       "output": "5fc75e66d7477726",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/LineChart.fixture.ts": {
       "id": "VIZ-02",
@@ -4621,8 +4612,8 @@
     "packages/angular/src/fixtures/Link.fixture.ts": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "5f503de4339c1997",
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "9399fda9fbcc3e9e",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -4747,11 +4738,11 @@
     "packages/angular/src/fixtures/Menu.fixture.ts": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "cba107be30129f5f",
+      "inputs": "e5b041bfd3700e91",
+      "output": "ee740b3179218d3f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/MenuButton.fixture.ts": {
       "id": "ACT-07",
@@ -4774,53 +4765,53 @@
     "packages/angular/src/fixtures/MultiSelect.fixture.ts": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "09f49b51412a3414",
+      "inputs": "b96c678551781654",
+      "output": "8ba1434a58e1fa63",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/NativeSelect.fixture.ts": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "46623fa57169fefb",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "2def1e98aca86efa",
+      "output": "863f848583654f5a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/NavigationMenu.fixture.ts": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "8bc1e51a224eca87",
+      "inputs": "9c4cb852c259c28e",
+      "output": "9f1243f2a7efebe2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/NavigationRail.fixture.ts": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "9e3efad21c096c45",
+      "inputs": "af6423c016727d22",
+      "output": "8fee37136e8a5e30",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/NavItem.fixture.ts": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "3e99b2325d3f6f63",
+      "inputs": "c97d3bfdfd841917",
+      "output": "de47d48aadc20ee6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/NewsletterSignup.fixture.ts": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "fc249cbfb42563d1",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "3f7ce3e126cec455",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -4828,11 +4819,11 @@
     "packages/angular/src/fixtures/NumberInput.fixture.ts": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "538e742367fc6b0b",
+      "inputs": "51212e9862f3bc13",
+      "output": "a33ebb1a4db844a1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/OverlayProvider.fixture.ts": {
       "id": "SYS-06",
@@ -4864,11 +4855,11 @@
     "packages/angular/src/fixtures/Pagination.fixture.ts": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "9493cc3fcf44af94",
+      "inputs": "7c6876964d6902ed",
+      "output": "8a1a9cb7894b1b58",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Paragraph.fixture.ts": {
       "id": "TYP-03",
@@ -4940,7 +4931,7 @@
       "output": "bbe130aa3663fef5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Prose.fixture.ts": {
       "id": "TYP-12",
@@ -4990,11 +4981,11 @@
     "packages/angular/src/fixtures/Rating.fixture.ts": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "d30a52fab3a2d0c1",
+      "inputs": "4988d73bdc6545d5",
+      "output": "c2a391e407378ac1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/RecordForm.fixture.ts": {
       "id": "PAT-09",
@@ -5026,20 +5017,20 @@
     "packages/angular/src/fixtures/ResponseFeedback.fixture.ts": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "1678ddbda4c8936d",
+      "inputs": "02884e557fc5081a",
+      "output": "d425b4837ca4e093",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ResultPage.fixture.ts": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "0dd5d9a0b3a1c549",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "b7fbfce56a2846b3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ScrollArea.fixture.ts": {
       "id": "PRI-11",
@@ -5062,11 +5053,11 @@
     "packages/angular/src/fixtures/SearchInput.fixture.ts": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "723c5ac01330cdff",
+      "inputs": "80adb80b971fb1d5",
+      "output": "6eca9b637eeef129",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Section.fixture.ts": {
       "id": "LAY-03",
@@ -5089,11 +5080,11 @@
     "packages/angular/src/fixtures/Select.fixture.ts": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "e56d0179641fac48",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "1666604e0733b165",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/SettingsPage.fixture.ts": {
       "id": "PAT-05",
@@ -5188,11 +5179,11 @@
     "packages/angular/src/fixtures/SortableList.fixture.ts": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "da235d39c052ffd7",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "5a4b9c8b5c5e6cd1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/SplitButton.fixture.ts": {
       "id": "ACT-06",
@@ -5215,20 +5206,20 @@
     "packages/angular/src/fixtures/Stat.fixture.ts": {
       "id": "DAT-09",
       "version": "0.1.0",
-      "inputs": "82d0983036232d16",
-      "output": "2932fd45f1bcfab5",
+      "inputs": "8d45dc28189e1fd4",
+      "output": "52543744b49849a7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Stepper.fixture.ts": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "e2ef2c043fd2817b",
+      "inputs": "e1c97c106962a442",
+      "output": "91693c1e58e93dc0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Sticky.fixture.ts": {
       "id": "LAY-06",
@@ -5341,8 +5332,8 @@
     "packages/angular/src/fixtures/TextField.fixture.ts": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "bfb8dd6125743efb",
+      "inputs": "de48094f5717e13a",
+      "output": "79378984beebbff1",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -5368,11 +5359,11 @@
     "packages/angular/src/fixtures/Timeline.fixture.ts": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "6c65b8d2b109c228",
+      "inputs": "8dba3731c00059c0",
+      "output": "e41d44e4fb18f72f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/TimePicker.fixture.ts": {
       "id": "DTM-07",
@@ -5386,11 +5377,11 @@
     "packages/angular/src/fixtures/Toast.fixture.ts": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "407a7e801e0d21a0",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "9325d087683d559c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ToastProvider.fixture.ts": {
       "id": "SYS-05",
@@ -5404,11 +5395,11 @@
     "packages/angular/src/fixtures/ToggleButton.fixture.ts": {
       "id": "ACT-04",
       "version": "0.1.0",
-      "inputs": "0b24d6c94b138cd4",
-      "output": "b52aeff4ca9dfc13",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "a87c7bc5411c79f0",
+      "output": "14cf3ae914240de8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ToggleGroup.fixture.ts": {
       "id": "ACT-05",
@@ -5457,12 +5448,12 @@
     },
     "packages/angular/src/fixtures/TreeView.fixture.ts": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "d39c367d7ca09d10",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "e0f88f899167e1dc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Truncate.fixture.ts": {
       "id": "TYP-11",
@@ -6169,11 +6160,11 @@
     "packages/figma/components/Alert.js": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "25bd99c2e32627e0",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "f7f8cf716e0ae498",
+      "output": "8c9a03664c0a51bd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/AlertDialog.js": {
       "id": "OVL-08",
@@ -6241,11 +6232,11 @@
     "packages/figma/components/BackButton.js": {
       "id": "NAV-18",
       "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "c7ea5fcd6bf0c3a9",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "52d57e93ddc36ada",
+      "output": "32ed711ad4464889",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Badge.js": {
       "id": "DAT-03",
@@ -6286,11 +6277,11 @@
     "packages/figma/components/BottomNav.js": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "1efae609fc8112f6",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "53b109ceca44d021",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/BottomSheet.js": {
       "id": "OVL-10",
@@ -6304,20 +6295,20 @@
     "packages/figma/components/Breadcrumbs.js": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "cd06aaef080320e9",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "d42c6b8b4fb339b6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Button.js": {
       "id": "ACT-01",
       "version": "0.2.0",
-      "inputs": "701c0b7b2e0f6214",
-      "output": "02d4dc63298b71ba",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "c32f40be78925202",
+      "output": "ab48eb1a5b432edd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ButtonGroup.js": {
       "id": "ACT-03",
@@ -6394,11 +6385,11 @@
     "packages/figma/components/Collapsible.js": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "d0913d35023e13e2",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "86ae7800bae8558e",
+      "output": "2c0568a07a8c1ade",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ColorSwatch.js": {
       "id": "SEL-19",
@@ -6412,20 +6403,20 @@
     "packages/figma/components/Combobox.js": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "353237dba81a7cd6",
+      "inputs": "7e08447782676389",
+      "output": "48930424bdbef7c9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/CommandPalette.js": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "167203f9c4e5b939",
+      "inputs": "f204c35f8b87c40b",
+      "output": "71e51df3e6b8bcea",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ConfirmButton.js": {
       "id": "ACT-14",
@@ -6448,11 +6439,11 @@
     "packages/figma/components/CopyButton.js": {
       "id": "ACT-10",
       "version": "0.2.0",
-      "inputs": "2724d20ddecb4d52",
-      "output": "1a8c1a756e013117",
+      "inputs": "0ff10091103808f7",
+      "output": "5e63de6c2fecb4f0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/CTASection.js": {
       "id": "MKT-06",
@@ -6475,11 +6466,11 @@
     "packages/figma/components/DataGrid.js": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "bb5a2b0821a875da",
+      "inputs": "54f15446ebf19088",
+      "output": "2db78448ecede340",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/DataTablePage.js": {
       "id": "PAT-07",
@@ -6610,20 +6601,20 @@
     "packages/figma/components/EmptyState.js": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "72caf17e146fc7de",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "228930fe93f254f7",
+      "output": "2c5ce5ac651e516c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ErrorMessage.js": {
       "id": "FRM-04",
       "version": "0.2.1",
-      "inputs": "56a2b42d848022f1",
-      "output": "6aed9ad590bd142f",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "58f33247ef10e009",
+      "output": "66d4ab399e42837f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ErrorPage.js": {
       "id": "PAT-14",
@@ -6637,20 +6628,20 @@
     "packages/figma/components/ErrorState.js": {
       "id": "FBK-12",
       "version": "0.1.0",
-      "inputs": "26bbc67d731d5846",
-      "output": "e0522c2a051234a3",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "d50a41750607d572",
+      "output": "c5f117127a698d5c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/FAB.js": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "0895adb10cefc3b1",
+      "inputs": "45c6fd13477eff70",
+      "output": "a9a68fa573b8c323",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/FAQ.js": {
       "id": "MKT-07",
@@ -6664,8 +6655,8 @@
     "packages/figma/components/FeatureGrid.js": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "43a89c5c687a77f7",
+      "inputs": "217648b4b6e4cf59",
+      "output": "7972deeffabc5d30",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -6700,11 +6691,11 @@
     "packages/figma/components/FileUpload.js": {
       "id": "FRM-22",
       "version": "0.1.0",
-      "inputs": "09f7448163c32a2a",
-      "output": "2ff1a1bdb2f09acc",
+      "inputs": "9422b13869e11535",
+      "output": "8ddf8b3c865a4e87",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/FilterBar.js": {
       "id": "DAT-24",
@@ -6718,11 +6709,11 @@
     "packages/figma/components/FilterChip.js": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "fd1fa4686cbba1ad",
+      "inputs": "f766b31c19481e7a",
+      "output": "a1145d763d6878d0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Footer.js": {
       "id": "LAY-08",
@@ -6808,11 +6799,11 @@
     "packages/figma/components/Checkbox.js": {
       "id": "SEL-01",
       "version": "0.3.0",
-      "inputs": "907d4405a4766abb",
-      "output": "9125e3aba410d062",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "93a7b9dd234ce74a",
+      "output": "3137cdf76b2bf35c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/CheckboxGroup.js": {
       "id": "SEL-02",
@@ -6826,29 +6817,29 @@
     "packages/figma/components/ChoiceCard.js": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "6c93b867e6c2b6f4",
+      "inputs": "06695b408446169e",
+      "output": "20cc490884bdd228",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Icon.js": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "14bad00debca9c0c",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "95ff316ccdc19f9d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/IconButton.js": {
       "id": "ACT-02",
       "version": "0.2.0",
-      "inputs": "de0de1afb68d4a71",
-      "output": "eaf13d4096e9f742",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "d81a74c07c494352",
+      "output": "9967b39771e9c26e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Illustration.js": {
       "id": "MED-08",
@@ -6880,29 +6871,29 @@
     "packages/figma/components/ImageUpload.js": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "cf8f62c18dc7125d",
+      "inputs": "abffc794616e8e61",
+      "output": "6b1fa8b5d44c1669",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/InlineConfirmation.js": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "320a51eb6e373091",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "04f9a6b74d5dcbb1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/InlineEdit.js": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "ebf24ddb6fbafb25",
+      "inputs": "526211418b179bc2",
+      "output": "06be978540ccbe5a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/InputGroup.js": {
       "id": "FRM-07",
@@ -6961,17 +6952,17 @@
     "packages/figma/components/Link.js": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "94b6f6352ea74ee6",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "89299787ca9d5688",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/LinkButton.js": {
       "id": "ACT-15",
       "version": "0.1.0",
-      "inputs": "559251d3fb274f66",
-      "output": "db00349801579ff0",
+      "inputs": "d8a91450e114c4f3",
+      "output": "baf7809b1cb894d1",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -7069,11 +7060,11 @@
     "packages/figma/components/Menu.js": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "669811c259c9dfbb",
+      "inputs": "e5b041bfd3700e91",
+      "output": "6e3a74d638f5aa57",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/MenuButton.js": {
       "id": "ACT-07",
@@ -7105,53 +7096,53 @@
     "packages/figma/components/MultiSelect.js": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "0ce916694d5700d4",
+      "inputs": "b96c678551781654",
+      "output": "3a10201860f13cbb",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/NativeSelect.js": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "a24c8a24e31cc5aa",
+      "inputs": "2def1e98aca86efa",
+      "output": "be7a9e49577fba6d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/NavigationMenu.js": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "508efaf9fb717c72",
+      "inputs": "9c4cb852c259c28e",
+      "output": "095be6cfa231da1b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/NavigationRail.js": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "9ca34c9e672526c1",
+      "inputs": "af6423c016727d22",
+      "output": "a1352057f5bb4fcc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/NavItem.js": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "bd22431a32da4033",
+      "inputs": "c97d3bfdfd841917",
+      "output": "0d9662043f65a21d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/NewsletterSignup.js": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "9fd90039832925e1",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "f6f701037ac8d1c9",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -7159,11 +7150,11 @@
     "packages/figma/components/NumberInput.js": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "82d1281727e861ee",
+      "inputs": "51212e9862f3bc13",
+      "output": "5d1694d3b81e211e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/OfflineIndicator.js": {
       "id": "FBK-16",
@@ -7204,11 +7195,11 @@
     "packages/figma/components/Pagination.js": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "fcb5122682a84941",
+      "inputs": "7c6876964d6902ed",
+      "output": "c8547865cb90ee7b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/PasswordInput.js": {
       "id": "FRM-09",
@@ -7348,11 +7339,11 @@
     "packages/figma/components/Rating.js": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "0035974b070df193",
+      "inputs": "4988d73bdc6545d5",
+      "output": "b3a1cb306a2fce5c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/RecordForm.js": {
       "id": "PAT-09",
@@ -7384,29 +7375,29 @@
     "packages/figma/components/ResponseFeedback.js": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "b321efb30160d7cc",
+      "inputs": "02884e557fc5081a",
+      "output": "c874acfdc3b05ab4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ResultPage.js": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "45942c1847264680",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "ec5dbec418abea1c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/SearchInput.js": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "1fec53aaba1e3b85",
+      "inputs": "80adb80b971fb1d5",
+      "output": "5745e510510cf7a1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Section.js": {
       "id": "LAY-03",
@@ -7429,11 +7420,11 @@
     "packages/figma/components/Select.js": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "883597536b85aab8",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "e70dee6297355cc8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/SettingsPage.js": {
       "id": "PAT-05",
@@ -7510,11 +7501,11 @@
     "packages/figma/components/SortableList.js": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "dd0f36ef3bf31698",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "df65eae1cf8e4a96",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Sparkline.js": {
       "id": "VIZ-08",
@@ -7555,11 +7546,11 @@
     "packages/figma/components/Stat.js": {
       "id": "DAT-09",
       "version": "0.1.0",
-      "inputs": "82d0983036232d16",
-      "output": "cf38cccb127b7e24",
+      "inputs": "8d45dc28189e1fd4",
+      "output": "c986037da859d980",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/StatusIndicator.js": {
       "id": "FBK-14",
@@ -7573,11 +7564,11 @@
     "packages/figma/components/Stepper.js": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "4d3cfa6d55b12bf6",
+      "inputs": "e1c97c106962a442",
+      "output": "17a35bcd3e9a0a6e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/StreamingMessage.js": {
       "id": "AIX-02",
@@ -7654,11 +7645,11 @@
     "packages/figma/components/Tag.js": {
       "id": "DAT-04",
       "version": "0.1.0",
-      "inputs": "af86062b4bcb4f0a",
-      "output": "ef9b969950d20565",
+      "inputs": "a8e8157c0e287a98",
+      "output": "71aab55e048c047e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/TagsInput.js": {
       "id": "FRM-16",
@@ -7690,11 +7681,11 @@
     "packages/figma/components/TextField.js": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "b057af328b2ab080",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "de48094f5717e13a",
+      "output": "dfbd0bd00501afba",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/TimeField.js": {
       "id": "DTM-04",
@@ -7708,11 +7699,11 @@
     "packages/figma/components/Timeline.js": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "1e4dc89848258042",
+      "inputs": "8dba3731c00059c0",
+      "output": "43755be253d65420",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/TimePicker.js": {
       "id": "DTM-07",
@@ -7726,20 +7717,20 @@
     "packages/figma/components/Toast.js": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "404bd99245e8f3d5",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "efb047437e4cc029",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ToggleButton.js": {
       "id": "ACT-04",
       "version": "0.1.0",
-      "inputs": "0b24d6c94b138cd4",
-      "output": "fd2bb0af889a1a8d",
+      "inputs": "a87c7bc5411c79f0",
+      "output": "606e22d8f54e77e1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ToggleGroup.js": {
       "id": "ACT-05",
@@ -7779,12 +7770,12 @@
     },
     "packages/figma/components/TreeView.js": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "d620d98e674ccd0c",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "84533724eeeef0ac",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/TypingIndicator.js": {
       "id": "COM-04",
@@ -8059,11 +8050,11 @@
     "packages/react-native/src/components/Alert.tsx": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "a34a808131b62646",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "f7f8cf716e0ae498",
+      "output": "7c17e3c42cde21f8",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/AlertDialog.tsx": {
       "id": "OVL-08",
@@ -8140,11 +8131,11 @@
     "packages/react-native/src/components/BackButton.tsx": {
       "id": "NAV-18",
       "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "8b13c50a30a7f3af",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "52d57e93ddc36ada",
+      "output": "d747cba787d01622",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Badge.tsx": {
       "id": "DAT-03",
@@ -8185,11 +8176,11 @@
     "packages/react-native/src/components/BottomNav.tsx": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "dbc587ee8d675d46",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "3b5913eb70c47eb0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/BottomSheet.tsx": {
       "id": "OVL-10",
@@ -8212,20 +8203,20 @@
     "packages/react-native/src/components/Breadcrumbs.tsx": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "cb50b9c6f90a55a9",
-      "model": "claude-opus-5-5",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "aaa3423e3f7e321c",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Button.tsx": {
       "id": "ACT-01",
       "version": "0.2.0",
-      "inputs": "701c0b7b2e0f6214",
-      "output": "21b0dae1a629ff5e",
+      "inputs": "c32f40be78925202",
+      "output": "0fdae6e4dfa1478f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ButtonGroup.tsx": {
       "id": "ACT-03",
@@ -8240,10 +8231,10 @@
       "id": "DTM-01",
       "version": "0.2.0",
       "inputs": "7583d51e4cc066d9",
-      "output": "4b3187f88beb7f10",
+      "output": "4e1448aaa96e7863",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Card.tsx": {
       "id": "DAT-06",
@@ -8258,10 +8249,10 @@
       "id": "MED-03",
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
-      "output": "f044525ada9bb6ab",
+      "output": "d660e15fd9d77c12",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Center.tsx": {
       "id": "PRI-05",
@@ -8311,11 +8302,11 @@
     "packages/react-native/src/components/Collapsible.tsx": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "23eaedcd3653ae11",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "86ae7800bae8558e",
+      "output": "6f56fee4e842e881",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ColorSwatch.tsx": {
       "id": "SEL-19",
@@ -8329,20 +8320,20 @@
     "packages/react-native/src/components/Combobox.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "c15948c27a9e0a6a",
+      "inputs": "7e08447782676389",
+      "output": "ba1c1998301460ea",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/CommandPalette.tsx": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "7b7fba012b9a19fb",
+      "inputs": "f204c35f8b87c40b",
+      "output": "522f1c71f2b74399",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ConfirmButton.tsx": {
       "id": "ACT-14",
@@ -8374,11 +8365,11 @@
     "packages/react-native/src/components/CopyButton.tsx": {
       "id": "ACT-10",
       "version": "0.2.0",
-      "inputs": "2724d20ddecb4d52",
-      "output": "65b42e919ca45728",
+      "inputs": "0ff10091103808f7",
+      "output": "8a660069cfab70dc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Countdown.tsx": {
       "id": "DTM-13",
@@ -8410,11 +8401,11 @@
     "packages/react-native/src/components/DataGrid.tsx": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "2927ae4ea0f215e6",
+      "inputs": "54f15446ebf19088",
+      "output": "6c25ed038d813f4a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/DataTablePage.tsx": {
       "id": "PAT-07",
@@ -8554,11 +8545,11 @@
     "packages/react-native/src/components/EmptyState.tsx": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "8101021b5f58a1f5",
+      "inputs": "228930fe93f254f7",
+      "output": "7ad4acfbf91361f3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ErrorBoundary.tsx": {
       "id": "SYS-03",
@@ -8572,11 +8563,11 @@
     "packages/react-native/src/components/ErrorMessage.tsx": {
       "id": "FRM-04",
       "version": "0.2.1",
-      "inputs": "56a2b42d848022f1",
-      "output": "757c03a25ff78804",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "58f33247ef10e009",
+      "output": "188c049f03551681",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ErrorPage.tsx": {
       "id": "PAT-14",
@@ -8590,20 +8581,20 @@
     "packages/react-native/src/components/ErrorState.tsx": {
       "id": "FBK-12",
       "version": "0.1.0",
-      "inputs": "26bbc67d731d5846",
-      "output": "c35bfdd4a094c644",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "d50a41750607d572",
+      "output": "a452514002214413",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/FAB.tsx": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "89c8bafdb4760601",
+      "inputs": "45c6fd13477eff70",
+      "output": "7a0452aada93092c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/FAQ.tsx": {
       "id": "MKT-07",
@@ -8617,8 +8608,8 @@
     "packages/react-native/src/components/FeatureGrid.tsx": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "1d838feb014c7f85",
+      "inputs": "217648b4b6e4cf59",
+      "output": "46cb312b84c8781c",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -8653,11 +8644,11 @@
     "packages/react-native/src/components/FileUpload.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
-      "inputs": "09f7448163c32a2a",
-      "output": "04b4ed8e37838606",
+      "inputs": "9422b13869e11535",
+      "output": "61be1a6a533cf73c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/FilterBar.tsx": {
       "id": "DAT-24",
@@ -8671,11 +8662,11 @@
     "packages/react-native/src/components/FilterChip.tsx": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "6592b7173147b361",
-      "model": "claude-opus-5-6",
+      "inputs": "f766b31c19481e7a",
+      "output": "b19acc1689fb8cb1",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Footer.tsx": {
       "id": "LAY-08",
@@ -8806,11 +8797,11 @@
     "packages/react-native/src/components/Checkbox.tsx": {
       "id": "SEL-01",
       "version": "0.3.0",
-      "inputs": "907d4405a4766abb",
-      "output": "5fa30f29ea2ec99f",
+      "inputs": "93a7b9dd234ce74a",
+      "output": "94e07a1c0c3ffc0f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/CheckboxGroup.tsx": {
       "id": "SEL-02",
@@ -8824,29 +8815,29 @@
     "packages/react-native/src/components/ChoiceCard.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "cc83e4a7eed077b9",
+      "inputs": "06695b408446169e",
+      "output": "242f8939409e7991",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Icon.tsx": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "06b6db93c4063034",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "79d8ac294472dbba",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/IconButton.tsx": {
       "id": "ACT-02",
       "version": "0.2.0",
-      "inputs": "de0de1afb68d4a71",
-      "output": "7d49aadefe8b83ea",
+      "inputs": "d81a74c07c494352",
+      "output": "d7413109e6aad990",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Illustration.tsx": {
       "id": "MED-08",
@@ -8878,11 +8869,11 @@
     "packages/react-native/src/components/ImageUpload.tsx": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "260cd89a4cca85f6",
+      "inputs": "abffc794616e8e61",
+      "output": "efb3caef47a9a0b9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Inline.tsx": {
       "id": "PRI-03",
@@ -8896,20 +8887,20 @@
     "packages/react-native/src/components/InlineConfirmation.tsx": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "9b96d01612216343",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "e2b200e6616f6ee5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/InlineEdit.tsx": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "046d0c87fdfe4aac",
+      "inputs": "526211418b179bc2",
+      "output": "e9440ddb9b55986b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/InputGroup.tsx": {
       "id": "FRM-07",
@@ -8960,10 +8951,10 @@
       "id": "OVL-11",
       "version": "0.1.0",
       "inputs": "27aa7ca793b61a0f",
-      "output": "00277f2c826b195f",
+      "output": "318f24b9bf12a7c2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/LineChart.tsx": {
       "id": "VIZ-02",
@@ -8977,17 +8968,17 @@
     "packages/react-native/src/components/Link.tsx": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "eebd8084edb81c85",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "e680826e311a6f62",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/LinkButton.tsx": {
       "id": "ACT-15",
       "version": "0.1.0",
-      "inputs": "559251d3fb274f66",
-      "output": "24ea2760e04c44d6",
+      "inputs": "d8a91450e114c4f3",
+      "output": "1c298c1a56e42f96",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -9032,10 +9023,10 @@
       "id": "SYS-02",
       "version": "0.1.0",
       "inputs": "996a1876f11d979c",
-      "output": "474f0e664b86324b",
+      "output": "cd5dab7211ec058f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Login.tsx": {
       "id": "PAT-01",
@@ -9112,11 +9103,11 @@
     "packages/react-native/src/components/Menu.tsx": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "3c6463eb3802922e",
+      "inputs": "e5b041bfd3700e91",
+      "output": "0b0df75c6783b5ae",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/MenuButton.tsx": {
       "id": "ACT-07",
@@ -9148,35 +9139,35 @@
     "packages/react-native/src/components/MultiSelect.tsx": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "8bb652e950a757f7",
+      "inputs": "b96c678551781654",
+      "output": "114e97dd9deac577",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/NativeSelect.tsx": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "956f6c6585401380",
+      "inputs": "2def1e98aca86efa",
+      "output": "1d9094209fdf0386",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/NavigationMenu.tsx": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "d27d6c01c175fcd5",
+      "inputs": "9c4cb852c259c28e",
+      "output": "5aa45d04e509799a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/NavigationRail.tsx": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "939e0f7fe9a49ef3",
+      "inputs": "af6423c016727d22",
+      "output": "c580c8107e82c809",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -9184,17 +9175,17 @@
     "packages/react-native/src/components/NavItem.tsx": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "9432bf80dd323c63",
+      "inputs": "c97d3bfdfd841917",
+      "output": "b3732adecea3ec01",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/NewsletterSignup.tsx": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "0b83a20185bf8355",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "129a4851d967398e",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -9202,11 +9193,11 @@
     "packages/react-native/src/components/NumberInput.tsx": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "a2517db8a4edeeb9",
+      "inputs": "51212e9862f3bc13",
+      "output": "9e9b44aac901763a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/OfflineIndicator.tsx": {
       "id": "FBK-16",
@@ -9256,11 +9247,11 @@
     "packages/react-native/src/components/Pagination.tsx": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "6debe916b7345bd3",
+      "inputs": "7c6876964d6902ed",
+      "output": "be483c93bf22bac1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Paragraph.tsx": {
       "id": "TYP-03",
@@ -9356,10 +9347,10 @@
       "id": "AIX-01",
       "version": "0.1.1",
       "inputs": "c153f5ecda1e88b8",
-      "output": "cca7d17f7fff5fbc",
+      "output": "5899df92dab63ab3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Prose.tsx": {
       "id": "TYP-12",
@@ -9418,11 +9409,11 @@
     "packages/react-native/src/components/Rating.tsx": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "40595bc156537ad6",
+      "inputs": "4988d73bdc6545d5",
+      "output": "64d2685deb9cd916",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/RecordForm.tsx": {
       "id": "PAT-09",
@@ -9463,20 +9454,20 @@
     "packages/react-native/src/components/ResponseFeedback.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "fe08f42041e513d6",
+      "inputs": "02884e557fc5081a",
+      "output": "fe32e4de2d36a51a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ResultPage.tsx": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "a89bc72066ecd97f",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "c1708127437dc5a5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ScrollArea.tsx": {
       "id": "PRI-11",
@@ -9499,11 +9490,11 @@
     "packages/react-native/src/components/SearchInput.tsx": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "3cb2567c8631d2eb",
-      "model": "claude-opus-5-6",
+      "inputs": "80adb80b971fb1d5",
+      "output": "147fd4bd883e8f58",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Section.tsx": {
       "id": "LAY-03",
@@ -9526,11 +9517,11 @@
     "packages/react-native/src/components/Select.tsx": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "776b8403ca9d4885",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "0cbd01bf38bb3f7d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/SettingsPage.tsx": {
       "id": "PAT-05",
@@ -9625,11 +9616,11 @@
     "packages/react-native/src/components/SortableList.tsx": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "302dd8ba2c7764b4",
-      "model": "claude-opus-5-6",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "87d8c56234f2ac97",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Spacer.tsx": {
       "id": "PRI-06",
@@ -9688,11 +9679,11 @@
     "packages/react-native/src/components/Stat.tsx": {
       "id": "DAT-09",
       "version": "0.1.0",
-      "inputs": "82d0983036232d16",
-      "output": "88fc5395b5ae5645",
+      "inputs": "8d45dc28189e1fd4",
+      "output": "253d2a9e2300ebe4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/StatusIndicator.tsx": {
       "id": "FBK-14",
@@ -9706,11 +9697,11 @@
     "packages/react-native/src/components/Stepper.tsx": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "447211dd7e77c4fd",
+      "inputs": "e1c97c106962a442",
+      "output": "b491fdd377d54d63",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Sticky.tsx": {
       "id": "LAY-06",
@@ -9796,11 +9787,11 @@
     "packages/react-native/src/components/Tag.tsx": {
       "id": "DAT-04",
       "version": "0.1.0",
-      "inputs": "af86062b4bcb4f0a",
-      "output": "e16321973aef5712",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "a8e8157c0e287a98",
+      "output": "d32b564cb79856af",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/TagsInput.tsx": {
       "id": "FRM-16",
@@ -9841,11 +9832,11 @@
     "packages/react-native/src/components/TextField.tsx": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "21ed03fe163411f6",
+      "inputs": "de48094f5717e13a",
+      "output": "8b72f40662710f0b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/textSlot.tsx": {
       "id": "MKT-07",
@@ -9877,11 +9868,11 @@
     "packages/react-native/src/components/Timeline.tsx": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "74f956ebd3341d46",
+      "inputs": "8dba3731c00059c0",
+      "output": "dcc1b338de8b8ff2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/TimePicker.tsx": {
       "id": "DTM-07",
@@ -9895,11 +9886,11 @@
     "packages/react-native/src/components/Toast.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "d1b5fd01b20db847",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "5c92781aa075e9c1",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ToastProvider.tsx": {
       "id": "SYS-05",
@@ -9913,11 +9904,11 @@
     "packages/react-native/src/components/ToggleButton.tsx": {
       "id": "ACT-04",
       "version": "0.1.0",
-      "inputs": "0b24d6c94b138cd4",
-      "output": "3f7b82617b7dd665",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "a87c7bc5411c79f0",
+      "output": "e2371115916dc768",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ToggleGroup.tsx": {
       "id": "ACT-05",
@@ -9966,12 +9957,12 @@
     },
     "packages/react-native/src/components/TreeView.tsx": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "8e58c731a3560dff",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "d10f27f05356d443",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Truncate.tsx": {
       "id": "TYP-11",
@@ -10057,11 +10048,11 @@
     "packages/react-native/src/fixtures/Alert.fixture.tsx": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "96da4e9f5ce4bc72",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "f7f8cf716e0ae498",
+      "output": "8365d2d34d9a2aec",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/AlertDialog.fixture.tsx": {
       "id": "OVL-08",
@@ -10138,11 +10129,11 @@
     "packages/react-native/src/fixtures/BackButton.fixture.tsx": {
       "id": "NAV-18",
       "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "4c967cf344423f7e",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "52d57e93ddc36ada",
+      "output": "3baa0d5f17ca35fa",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Banner.fixture.tsx": {
       "id": "FBK-02",
@@ -10174,11 +10165,11 @@
     "packages/react-native/src/fixtures/BottomNav.fixture.tsx": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "e3cbe90098ebd004",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "fea5ad6ab5dc1be8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/BottomSheet.fixture.tsx": {
       "id": "OVL-10",
@@ -10192,11 +10183,11 @@
     "packages/react-native/src/fixtures/Breadcrumbs.fixture.tsx": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "fbe80396fff58862",
-      "model": "claude-opus-5-5",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "c4b5bd362e73f7b5",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ButtonGroup.fixture.tsx": {
       "id": "ACT-03",
@@ -10214,7 +10205,7 @@
       "output": "4e69975f4e93f21c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Card.fixture.tsx": {
       "id": "DAT-06",
@@ -10232,7 +10223,7 @@
       "output": "0956351d926005ee",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Center.fixture.tsx": {
       "id": "PRI-05",
@@ -10273,11 +10264,11 @@
     "packages/react-native/src/fixtures/Collapsible.fixture.tsx": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "530609a45f6d973a",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "86ae7800bae8558e",
+      "output": "0dbbfb261771f63a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ColorSwatch.fixture.tsx": {
       "id": "SEL-19",
@@ -10291,20 +10282,20 @@
     "packages/react-native/src/fixtures/Combobox.fixture.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "0f18cf61f1c460a9",
+      "inputs": "7e08447782676389",
+      "output": "e05e3e8913c09c3a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/CommandPalette.fixture.tsx": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "8e38a727eaa08d05",
+      "inputs": "f204c35f8b87c40b",
+      "output": "eb64797cfa0928c8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ConfirmButton.fixture.tsx": {
       "id": "ACT-14",
@@ -10336,11 +10327,11 @@
     "packages/react-native/src/fixtures/CopyButton.fixture.tsx": {
       "id": "ACT-10",
       "version": "0.2.0",
-      "inputs": "2724d20ddecb4d52",
-      "output": "5e85f9d3e1dea594",
+      "inputs": "0ff10091103808f7",
+      "output": "8ef8513ae44bd714",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/CTASection.fixture.tsx": {
       "id": "MKT-06",
@@ -10363,11 +10354,11 @@
     "packages/react-native/src/fixtures/DataGrid.fixture.tsx": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "34d3546604556052",
+      "inputs": "54f15446ebf19088",
+      "output": "4cd2638f69531c96",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/DataTablePage.fixture.tsx": {
       "id": "PAT-07",
@@ -10498,11 +10489,11 @@
     "packages/react-native/src/fixtures/EmptyState.fixture.tsx": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "f5f8080036d63844",
+      "inputs": "228930fe93f254f7",
+      "output": "0f83a78c8ee8a0bf",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ErrorBoundary.fixture.tsx": {
       "id": "SYS-03",
@@ -10516,11 +10507,11 @@
     "packages/react-native/src/fixtures/ErrorMessage.fixture.tsx": {
       "id": "FRM-04",
       "version": "0.2.1",
-      "inputs": "56a2b42d848022f1",
-      "output": "349d1d8b6554de25",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "58f33247ef10e009",
+      "output": "42ff51111afd0613",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ErrorPage.fixture.tsx": {
       "id": "PAT-14",
@@ -10534,20 +10525,20 @@
     "packages/react-native/src/fixtures/ErrorState.fixture.tsx": {
       "id": "FBK-12",
       "version": "0.1.0",
-      "inputs": "26bbc67d731d5846",
-      "output": "3922e3bdb253c165",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "d50a41750607d572",
+      "output": "c0af80d2acb8270e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/FAB.fixture.tsx": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "65e8ccbf5936c2e6",
+      "inputs": "45c6fd13477eff70",
+      "output": "df970b069aaf1ddf",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/FAQ.fixture.tsx": {
       "id": "MKT-07",
@@ -10561,8 +10552,8 @@
     "packages/react-native/src/fixtures/FeatureGrid.fixture.tsx": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "c55afde4d5a27250",
+      "inputs": "217648b4b6e4cf59",
+      "output": "37d20a82a5b8b236",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -10597,11 +10588,11 @@
     "packages/react-native/src/fixtures/FileUpload.fixture.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
-      "inputs": "09f7448163c32a2a",
-      "output": "55e41b16f13d88e3",
+      "inputs": "9422b13869e11535",
+      "output": "9a40722d7669176d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/FilterBar.fixture.tsx": {
       "id": "DAT-24",
@@ -10615,11 +10606,11 @@
     "packages/react-native/src/fixtures/FilterChip.fixture.tsx": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "4228d2bf14c05847",
-      "model": "claude-opus-5-6",
+      "inputs": "f766b31c19481e7a",
+      "output": "55b4d6c3d48c177a",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Footer.fixture.tsx": {
       "id": "LAY-08",
@@ -10741,29 +10732,29 @@
     "packages/react-native/src/fixtures/ChoiceCard.fixture.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "9984c8921efc5e36",
+      "inputs": "06695b408446169e",
+      "output": "63c1d20d73bd766a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Icon.fixture.tsx": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "c3625cf021fda0bf",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "b600050b4baa3219",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/IconButton.fixture.tsx": {
       "id": "ACT-02",
       "version": "0.2.0",
-      "inputs": "de0de1afb68d4a71",
-      "output": "2f2359efba407249",
+      "inputs": "d81a74c07c494352",
+      "output": "09f395f930ac6491",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Illustration.fixture.tsx": {
       "id": "MED-08",
@@ -10795,29 +10786,29 @@
     "packages/react-native/src/fixtures/ImageUpload.fixture.tsx": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "bc71c2fcc012061d",
+      "inputs": "abffc794616e8e61",
+      "output": "2b78953e45bbd17c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/InlineConfirmation.fixture.tsx": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "b421f8cd0caae727",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "470f55949eb0dafc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/InlineEdit.fixture.tsx": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "0e095be1ee4c2018",
+      "inputs": "526211418b179bc2",
+      "output": "4c76b5074d39ae93",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/InputGroup.fixture.tsx": {
       "id": "FRM-07",
@@ -10862,7 +10853,7 @@
       "output": "caa0a80de20404e9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/LineChart.fixture.tsx": {
       "id": "VIZ-02",
@@ -10876,11 +10867,11 @@
     "packages/react-native/src/fixtures/Link.fixture.tsx": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "c21d03b9534e2b04",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "98aa36b2430a430c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/LinkList.fixture.tsx": {
       "id": "NAV-19",
@@ -10925,7 +10916,7 @@
       "output": "4eda8035db89ae0d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Login.fixture.tsx": {
       "id": "PAT-01",
@@ -11002,11 +10993,11 @@
     "packages/react-native/src/fixtures/Menu.fixture.tsx": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "750b00403bc955fa",
+      "inputs": "e5b041bfd3700e91",
+      "output": "d0a1a7b177fbd95c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/MenuButton.fixture.tsx": {
       "id": "ACT-07",
@@ -11029,35 +11020,35 @@
     "packages/react-native/src/fixtures/MultiSelect.fixture.tsx": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "976441ca5248a57b",
+      "inputs": "b96c678551781654",
+      "output": "5f6d29d7ebbe0caa",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/NativeSelect.fixture.tsx": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "17faae139bb51e3b",
+      "inputs": "2def1e98aca86efa",
+      "output": "79795b3d20fcf8d0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/NavigationMenu.fixture.tsx": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "977b1fd9d1d27ace",
+      "inputs": "9c4cb852c259c28e",
+      "output": "a3b882256cbc5ee5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/NavigationRail.fixture.tsx": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "9c2987729e973541",
+      "inputs": "af6423c016727d22",
+      "output": "c7586a17b3f3799f",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -11065,17 +11056,17 @@
     "packages/react-native/src/fixtures/NavItem.fixture.tsx": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "64aa8ffa6389ec3e",
+      "inputs": "c97d3bfdfd841917",
+      "output": "d74f54ec1ea048c7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/NewsletterSignup.fixture.tsx": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "d105dad55e456c44",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "3848935a91d1c70c",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -11083,11 +11074,11 @@
     "packages/react-native/src/fixtures/NumberInput.fixture.tsx": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "256a776dd5e389b2",
+      "inputs": "51212e9862f3bc13",
+      "output": "b16f882656b6e2e3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/OverlayProvider.fixture.tsx": {
       "id": "SYS-06",
@@ -11119,11 +11110,11 @@
     "packages/react-native/src/fixtures/Pagination.fixture.tsx": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "1f7f6a19cfe7be1f",
+      "inputs": "7c6876964d6902ed",
+      "output": "6c1b1231910904af",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Paragraph.fixture.tsx": {
       "id": "TYP-03",
@@ -11195,7 +11186,7 @@
       "output": "ea7f0dda848bf9ae",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Prose.fixture.tsx": {
       "id": "TYP-12",
@@ -11245,11 +11236,11 @@
     "packages/react-native/src/fixtures/Rating.fixture.tsx": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "ec9d7ccd6020383b",
+      "inputs": "4988d73bdc6545d5",
+      "output": "ae3a0db07956564f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/RecordForm.fixture.tsx": {
       "id": "PAT-09",
@@ -11281,20 +11272,20 @@
     "packages/react-native/src/fixtures/ResponseFeedback.fixture.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "a6f223d3bcdf9c6f",
+      "inputs": "02884e557fc5081a",
+      "output": "c38f7b0abbae89cd",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ResultPage.fixture.tsx": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "57388cce258c1d8c",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "b9d4b0c5d5fb251c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ScrollArea.fixture.tsx": {
       "id": "PRI-11",
@@ -11317,11 +11308,11 @@
     "packages/react-native/src/fixtures/SearchInput.fixture.tsx": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "8aadd634674f7034",
-      "model": "claude-opus-5-6",
+      "inputs": "80adb80b971fb1d5",
+      "output": "570bacfafb2adf12",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Section.fixture.tsx": {
       "id": "LAY-03",
@@ -11344,11 +11335,11 @@
     "packages/react-native/src/fixtures/Select.fixture.tsx": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "e5b55cdf076c3aae",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "91c87cb235f01ef4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/SettingsPage.fixture.tsx": {
       "id": "PAT-05",
@@ -11434,11 +11425,11 @@
     "packages/react-native/src/fixtures/SortableList.fixture.tsx": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "ae70824c4a192a32",
-      "model": "claude-opus-5-6",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "c010be73beacb417",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/SplitButton.fixture.tsx": {
       "id": "ACT-06",
@@ -11461,20 +11452,20 @@
     "packages/react-native/src/fixtures/Stat.fixture.tsx": {
       "id": "DAT-09",
       "version": "0.1.0",
-      "inputs": "82d0983036232d16",
-      "output": "fed64344ca85d7a8",
+      "inputs": "8d45dc28189e1fd4",
+      "output": "34def8da7b47e0d6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Stepper.fixture.tsx": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "daf735dc6556a6d4",
+      "inputs": "e1c97c106962a442",
+      "output": "5154eca06e8c892e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Sticky.fixture.tsx": {
       "id": "LAY-06",
@@ -11587,11 +11578,11 @@
     "packages/react-native/src/fixtures/TextField.fixture.tsx": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "735c4087c9700614",
+      "inputs": "de48094f5717e13a",
+      "output": "b7311bea926f2b50",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ThemeProvider.fixture.tsx": {
       "id": "SYS-01",
@@ -11614,11 +11605,11 @@
     "packages/react-native/src/fixtures/Timeline.fixture.tsx": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "20f8d863765f0547",
+      "inputs": "8dba3731c00059c0",
+      "output": "7a1af66f6e30ff44",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/TimePicker.fixture.tsx": {
       "id": "DTM-07",
@@ -11632,11 +11623,11 @@
     "packages/react-native/src/fixtures/Toast.fixture.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "ed59fdf5bdf02f37",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "51987ad38b49c22c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ToastProvider.fixture.tsx": {
       "id": "SYS-05",
@@ -11650,11 +11641,11 @@
     "packages/react-native/src/fixtures/ToggleButton.fixture.tsx": {
       "id": "ACT-04",
       "version": "0.1.0",
-      "inputs": "0b24d6c94b138cd4",
-      "output": "af28a785b358d2cd",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "a87c7bc5411c79f0",
+      "output": "809dad20e2626ea9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ToggleGroup.fixture.tsx": {
       "id": "ACT-05",
@@ -11703,12 +11694,12 @@
     },
     "packages/react-native/src/fixtures/TreeView.fixture.tsx": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "f642d4e29f4f7ebd",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "288f3d54e71f5576",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Truncate.fixture.tsx": {
       "id": "TYP-11",
@@ -12082,8 +12073,8 @@
     "packages/react/src/components/Alert.css": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "770d5d98f0d050af",
+      "inputs": "f7f8cf716e0ae498",
+      "output": "055a5da692c1f878",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -12091,8 +12082,8 @@
     "packages/react/src/components/Alert.tsx": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "af35889096215b7e",
+      "inputs": "f7f8cf716e0ae498",
+      "output": "07fade5480f82049",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -12232,23 +12223,14 @@
       "via": null,
       "stamped": "2026-12-30"
     },
-    "packages/react/src/components/BackButton.css": {
-      "id": "NAV-18",
-      "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "e1aa413dbc5ae170",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
-    },
     "packages/react/src/components/BackButton.tsx": {
       "id": "NAV-18",
       "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "0eb1a9e53de44d29",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "52d57e93ddc36ada",
+      "output": "50a85cf2bd1ae1c6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Badge.css": {
       "id": "DAT-03",
@@ -12316,20 +12298,20 @@
     "packages/react/src/components/BottomNav.css": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "bdf0f30a3730f069",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "a6fa5aa62c76a683",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/BottomNav.tsx": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "b95158c7e6f22541",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "a71843a021f48f5e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/BottomSheet.css": {
       "id": "OVL-10",
@@ -12361,29 +12343,29 @@
     "packages/react/src/components/Breadcrumbs.css": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "466049e7bea8ff80",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "079ad6f55e9503ab",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Breadcrumbs.tsx": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "b5640e3fccfda94e",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "7050628e2fb2cb1e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Button.tsx": {
       "id": "ACT-01",
       "version": "0.2.0",
-      "inputs": "701c0b7b2e0f6214",
-      "output": "c592dc1f90b79cfc",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react (D5 platform agent)",
-      "stamped": "2026-12-15"
+      "inputs": "c32f40be78925202",
+      "output": "2b7c2e0051f676cd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ButtonGroup.tsx": {
       "id": "ACT-03",
@@ -12398,10 +12380,10 @@
       "id": "DTM-01",
       "version": "0.2.0",
       "inputs": "7583d51e4cc066d9",
-      "output": "59e0cb52c4d03fd1",
+      "output": "50a96a662a55c413",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Calendar.tsx": {
       "id": "DTM-01",
@@ -12410,7 +12392,7 @@
       "output": "0786160134c1bc58",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/calendarParts.tsx": {
       "id": "DTM-01",
@@ -12419,7 +12401,7 @@
       "output": "7e247110f8e79188",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Card.css": {
       "id": "DAT-06",
@@ -12443,10 +12425,10 @@
       "id": "MED-03",
       "version": "0.1.0",
       "inputs": "917462f8e3ea867b",
-      "output": "0fd55f8721a45d6c",
+      "output": "5bd563192e717903",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Carousel.tsx": {
       "id": "MED-03",
@@ -12455,7 +12437,7 @@
       "output": "c1e4158eee36dd70",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Center.tsx": {
       "id": "PRI-05",
@@ -12532,8 +12514,8 @@
     "packages/react/src/components/Collapsible.css": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "4eb5b8043371cd6d",
+      "inputs": "86ae7800bae8558e",
+      "output": "64554a6c78a96ead",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -12541,8 +12523,8 @@
     "packages/react/src/components/Collapsible.tsx": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "f6cbabc165202cd8",
+      "inputs": "86ae7800bae8558e",
+      "output": "9ebe332167393cde",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -12568,38 +12550,38 @@
     "packages/react/src/components/Combobox.css": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "ec9184c005f0ee49",
+      "inputs": "7e08447782676389",
+      "output": "92efebff3ee855ec",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Combobox.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "49d98fcabacc2dec",
+      "inputs": "7e08447782676389",
+      "output": "7a605c7f880538bd",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/CommandPalette.css": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "2147ae96a8ae8803",
+      "inputs": "f204c35f8b87c40b",
+      "output": "7c8a20b40ffb598d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/CommandPalette.tsx": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "6f6e65e93721595c",
+      "inputs": "f204c35f8b87c40b",
+      "output": "2c0dd96ea8331b1f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ConfirmButton.css": {
       "id": "ACT-14",
@@ -12658,11 +12640,11 @@
     "packages/react/src/components/CopyButton.tsx": {
       "id": "ACT-10",
       "version": "0.2.0",
-      "inputs": "2724d20ddecb4d52",
-      "output": "7dcc980097626c9c",
+      "inputs": "0ff10091103808f7",
+      "output": "74050eee78094e65",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Countdown.css": {
       "id": "DTM-13",
@@ -12721,20 +12703,20 @@
     "packages/react/src/components/DataGrid.css": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "4ddf8a97e5143a54",
+      "inputs": "54f15446ebf19088",
+      "output": "41b5b287246f4027",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/DataGrid.tsx": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "154f6c17141a7f3c",
+      "inputs": "54f15446ebf19088",
+      "output": "4dfaae43ee64a7e3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/DataTablePage.css": {
       "id": "PAT-07",
@@ -13018,20 +13000,20 @@
     "packages/react/src/components/EmptyState.css": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "9908c621ec1d8138",
+      "inputs": "228930fe93f254f7",
+      "output": "26290c7087cc7e25",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/EmptyState.tsx": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "08736793a8893c51",
+      "inputs": "228930fe93f254f7",
+      "output": "7fa1379ccbcf74a2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ErrorBoundary.css": {
       "id": "SYS-03",
@@ -13054,11 +13036,11 @@
     "packages/react/src/components/ErrorMessage.tsx": {
       "id": "FRM-04",
       "version": "0.2.1",
-      "inputs": "56a2b42d848022f1",
-      "output": "4e014357c954fc71",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "58f33247ef10e009",
+      "output": "54a6b2c55577197f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ErrorPage.css": {
       "id": "PAT-14",
@@ -13081,29 +13063,29 @@
     "packages/react/src/components/ErrorState.tsx": {
       "id": "FBK-12",
       "version": "0.1.0",
-      "inputs": "26bbc67d731d5846",
-      "output": "0a1994a1bc19f4c4",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "d50a41750607d572",
+      "output": "f17ac6fa4f582283",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/FAB.css": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "0d04b0a8d05c15ff",
+      "inputs": "45c6fd13477eff70",
+      "output": "b763f8e50d8a9fba",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/FAB.tsx": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "0782249824fd52df",
+      "inputs": "45c6fd13477eff70",
+      "output": "51115697f3e6704d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/FAQ.css": {
       "id": "MKT-07",
@@ -13126,8 +13108,8 @@
     "packages/react/src/components/FeatureGrid.css": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "772194c84dd5946a",
+      "inputs": "217648b4b6e4cf59",
+      "output": "e942cbc74eaf3495",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -13135,8 +13117,8 @@
     "packages/react/src/components/FeatureGrid.tsx": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "bf6fbf6cec1d3fd2",
+      "inputs": "217648b4b6e4cf59",
+      "output": "e863556418fb530b",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -13198,11 +13180,11 @@
     "packages/react/src/components/FileUpload.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
-      "inputs": "09f7448163c32a2a",
-      "output": "5ee6f2b64d83d9ba",
+      "inputs": "9422b13869e11535",
+      "output": "6965a741acd65a18",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/FilterBar.css": {
       "id": "DAT-24",
@@ -13225,20 +13207,20 @@
     "packages/react/src/components/FilterChip.css": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "8e4b934c5fd035b9",
+      "inputs": "f766b31c19481e7a",
+      "output": "34261104ba4219cf",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/FilterChip.tsx": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "7ef9dbfcb44e6284",
+      "inputs": "f766b31c19481e7a",
+      "output": "068221dcb5846847",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Footer.css": {
       "id": "LAY-08",
@@ -13301,7 +13283,7 @@
       "output": "4ef39376ef54584f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/FullscreenView.tsx": {
       "id": "OVL-14",
@@ -13310,7 +13292,7 @@
       "output": "fb4332600c0c3867",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Grid.css": {
       "id": "PRI-04",
@@ -13333,11 +13315,11 @@
     "packages/react/src/components/gridCells.ts": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "55870b686e02deba",
+      "inputs": "54f15446ebf19088",
+      "output": "29ab4049eef43e61",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Heading.css": {
       "id": "TYP-02",
@@ -13486,20 +13468,20 @@
     "packages/react/src/components/Checkbox.css": {
       "id": "SEL-01",
       "version": "0.3.0",
-      "inputs": "907d4405a4766abb",
-      "output": "ae719d0cb1a12060",
+      "inputs": "93a7b9dd234ce74a",
+      "output": "6082ed9713eaf145",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Checkbox.tsx": {
       "id": "SEL-01",
       "version": "0.3.0",
-      "inputs": "907d4405a4766abb",
-      "output": "52658e1ef7cfba3c",
+      "inputs": "93a7b9dd234ce74a",
+      "output": "3b7a3ebb10240136",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/CheckboxGroup.tsx": {
       "id": "SEL-02",
@@ -13513,47 +13495,47 @@
     "packages/react/src/components/ChoiceCard.css": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "570cf577fb81f39a",
+      "inputs": "06695b408446169e",
+      "output": "f9b558af15451c10",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ChoiceCard.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "8dd71ff081eee891",
+      "inputs": "06695b408446169e",
+      "output": "d9381ce58d0c6921",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Icon.css": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "6e6e8c010cc1079b",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "2ebef29e2e20b0f9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Icon.tsx": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "b6d04751695ddb79",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "49453740b9fdbec0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/IconButton.tsx": {
       "id": "ACT-02",
       "version": "0.2.0",
-      "inputs": "de0de1afb68d4a71",
-      "output": "defa33796a03b39a",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react (D5 platform agent)",
-      "stamped": "2026-12-15"
+      "inputs": "d81a74c07c494352",
+      "output": "5978dc8310ca048f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Illustration.css": {
       "id": "MED-08",
@@ -13612,20 +13594,20 @@
     "packages/react/src/components/ImageUpload.css": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "8700b78c5d6995da",
+      "inputs": "abffc794616e8e61",
+      "output": "b8741195d0994537",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ImageUpload.tsx": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "5ca018fb1c6a1147",
+      "inputs": "abffc794616e8e61",
+      "output": "97f6fbcd7a208b70",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Inline.tsx": {
       "id": "PRI-03",
@@ -13639,38 +13621,38 @@
     "packages/react/src/components/InlineConfirmation.css": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "d7501541a1fc64b6",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "3444a3e32b86b190",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/InlineConfirmation.tsx": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "2e77e3adba18940f",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "cb1689790c89cb1c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/InlineEdit.css": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "128a5c4b39b9d3d4",
+      "inputs": "526211418b179bc2",
+      "output": "a001ec868131538d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/InlineEdit.tsx": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "4fc1291dd3fb1a58",
+      "inputs": "526211418b179bc2",
+      "output": "cb801a9fc787752f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/InputGroup.tsx": {
       "id": "FRM-07",
@@ -13730,10 +13712,10 @@
       "id": "OVL-11",
       "version": "0.1.0",
       "inputs": "27aa7ca793b61a0f",
-      "output": "951a20549629fc76",
+      "output": "1dcbfe0138771842",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Lightbox.tsx": {
       "id": "OVL-11",
@@ -13742,7 +13724,7 @@
       "output": "2d0f1bc2c84ec66e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/LineChart.css": {
       "id": "VIZ-02",
@@ -13765,8 +13747,8 @@
     "packages/react/src/components/Link.css": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "da1aedbc2eb6c101",
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "ebcbe0b7acf0ad95",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -13774,8 +13756,8 @@
     "packages/react/src/components/Link.tsx": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "14c1821fec8ac586",
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "17b8303dccf86d86",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -13783,8 +13765,8 @@
     "packages/react/src/components/LinkButton.css": {
       "id": "ACT-15",
       "version": "0.1.0",
-      "inputs": "559251d3fb274f66",
-      "output": "ad377bc2c86ae34f",
+      "inputs": "d8a91450e114c4f3",
+      "output": "e5184fea4a7ec815",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -13792,8 +13774,8 @@
     "packages/react/src/components/LinkButton.tsx": {
       "id": "ACT-15",
       "version": "0.1.0",
-      "inputs": "559251d3fb274f66",
-      "output": "c26316e46ea3f7d3",
+      "inputs": "d8a91450e114c4f3",
+      "output": "c4f5f280ae7d4c96",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -14017,20 +13999,20 @@
     "packages/react/src/components/Menu.css": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "b223690907372d66",
+      "inputs": "e5b041bfd3700e91",
+      "output": "b69922dcc538b970",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Menu.tsx": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "56381dea2cd3afd3",
+      "inputs": "e5b041bfd3700e91",
+      "output": "1c74e2a153c22373",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/MenuButton.tsx": {
       "id": "ACT-07",
@@ -14063,10 +14045,10 @@
       "id": "DTM-09",
       "version": "0.1.0",
       "inputs": "df37640f12564986",
-      "output": "bc6a1f62ad2f8d54",
+      "output": "2d0669652387f5dc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/MonthPicker.tsx": {
       "id": "DTM-09",
@@ -14075,103 +14057,103 @@
       "output": "c5f0ec93c463a586",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/MultiSelect.css": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "9483d180c460d2bc",
+      "inputs": "b96c678551781654",
+      "output": "55c5644f0c90fcdf",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/MultiSelect.tsx": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "3d50a5dca78e075d",
+      "inputs": "b96c678551781654",
+      "output": "bcf4349cc2d778e5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NativeSelect.css": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "3158dbb4ecd2be85",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "2def1e98aca86efa",
+      "output": "94319574c3655152",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NativeSelect.tsx": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "86779440cf3e00fb",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "2def1e98aca86efa",
+      "output": "17b07f671813be5e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NavigationMenu.css": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "b0caaa66416e7484",
+      "inputs": "9c4cb852c259c28e",
+      "output": "a5460c599cc5ddbe",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NavigationMenu.tsx": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "ce2acb1619284b50",
+      "inputs": "9c4cb852c259c28e",
+      "output": "4312598acdbdddfd",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NavigationRail.css": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "b1118565f17e6592",
+      "inputs": "af6423c016727d22",
+      "output": "fe35542339b5f89a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NavigationRail.tsx": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "6bb06511e3f2e8e1",
+      "inputs": "af6423c016727d22",
+      "output": "b70a908657aeab59",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NavItem.css": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "662b8a2739dc4399",
+      "inputs": "c97d3bfdfd841917",
+      "output": "dae777e3e745834a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NavItem.tsx": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "23ae649a4bd29cfb",
+      "inputs": "c97d3bfdfd841917",
+      "output": "b0513a19f0afae5c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NewsletterSignup.css": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "a91b0dfe42fd3f52",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "00f5b14c423076d1",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -14179,8 +14161,8 @@
     "packages/react/src/components/NewsletterSignup.tsx": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "d2c082a0d0fdeb5a",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "0b4abebcf5a95c42",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -14188,20 +14170,20 @@
     "packages/react/src/components/NumberInput.css": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "611b661f7f5add33",
+      "inputs": "51212e9862f3bc13",
+      "output": "4681075b8aaad50e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/NumberInput.tsx": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "082fcd8027ae17fa",
+      "inputs": "51212e9862f3bc13",
+      "output": "568e2742e2fcaa43",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/OfflineIndicator.tsx": {
       "id": "FBK-16",
@@ -14278,20 +14260,20 @@
     "packages/react/src/components/Pagination.css": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "479d9f36d2baeec4",
+      "inputs": "7c6876964d6902ed",
+      "output": "e29c3a71e51f5f6a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Pagination.tsx": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "c840014117a1dbe7",
+      "inputs": "7c6876964d6902ed",
+      "output": "19af283818742d64",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Paragraph.css": {
       "id": "TYP-03",
@@ -14468,10 +14450,10 @@
       "id": "AIX-01",
       "version": "0.1.1",
       "inputs": "c153f5ecda1e88b8",
-      "output": "d47b3a43cc4c2b95",
+      "output": "b9bddef8e8911245",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/PromptInput.tsx": {
       "id": "AIX-01",
@@ -14480,7 +14462,7 @@
       "output": "3479d73c734f2af7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Prose.css": {
       "id": "TYP-12",
@@ -14558,10 +14540,10 @@
       "id": "DTM-02",
       "version": "0.1.0",
       "inputs": "2396f818b3081d26",
-      "output": "d67c9a564e1e07ed",
+      "output": "b974a6470128d87b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/RangeCalendar.tsx": {
       "id": "DTM-02",
@@ -14570,7 +14552,7 @@
       "output": "21ae036a946f7693",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/RangeSlider.css": {
       "id": "SEL-14",
@@ -14593,20 +14575,20 @@
     "packages/react/src/components/Rating.css": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "f16a62d4a71d31a0",
+      "inputs": "4988d73bdc6545d5",
+      "output": "bbe7920b2d399e6a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Rating.tsx": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "7cdc4a914f8a09cb",
+      "inputs": "4988d73bdc6545d5",
+      "output": "afb0c49810865a4f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/RecordForm.css": {
       "id": "PAT-09",
@@ -14674,38 +14656,38 @@
     "packages/react/src/components/ResponseFeedback.css": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "708d1b92f99bb4b7",
+      "inputs": "02884e557fc5081a",
+      "output": "80ec18305a9bb1e7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ResponseFeedback.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "986a5d3c8912ea1f",
+      "inputs": "02884e557fc5081a",
+      "output": "09cababe839837fa",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ResultPage.css": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "d2348c0e9f14e5ea",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "d6d5094a4d85b3d5",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ResultPage.tsx": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "275b27f972d473b7",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "71326baee123b8b6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ScrollArea.css": {
       "id": "PRI-11",
@@ -14746,11 +14728,11 @@
     "packages/react/src/components/SearchInput.tsx": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "5414220ddbad00f1",
+      "inputs": "80adb80b971fb1d5",
+      "output": "782cd95e3a24b83b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Section.tsx": {
       "id": "LAY-03",
@@ -14791,20 +14773,20 @@
     "packages/react/src/components/Select.css": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "9cba7c6a571e84ef",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "15696a1a3680e9a2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Select.tsx": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "c69d604a2f4d8b15",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "1ab006a99ac621ad",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/SettingsPage.css": {
       "id": "PAT-05",
@@ -14962,20 +14944,20 @@
     "packages/react/src/components/SortableList.css": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "9ec03e7d2979939f",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "4ad79414d109f48a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/SortableList.tsx": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "e5a7e16399135803",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "dc4dc144f9b8444d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Spacer.css": {
       "id": "PRI-06",
@@ -15079,11 +15061,11 @@
     "packages/react/src/components/Stat.tsx": {
       "id": "DAT-09",
       "version": "0.1.0",
-      "inputs": "82d0983036232d16",
-      "output": "82da85af4228bf7b",
+      "inputs": "8d45dc28189e1fd4",
+      "output": "bbd06abb832e9700",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/StatusIndicator.css": {
       "id": "FBK-14",
@@ -15106,20 +15088,20 @@
     "packages/react/src/components/Stepper.css": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "970c2fe69a7befae",
+      "inputs": "e1c97c106962a442",
+      "output": "2c62be00c3cca833",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Stepper.tsx": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "88eb3fb20c493908",
+      "inputs": "e1c97c106962a442",
+      "output": "f7964bfa23381481",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Sticky.css": {
       "id": "LAY-06",
@@ -15268,20 +15250,20 @@
     "packages/react/src/components/Tag.css": {
       "id": "DAT-04",
       "version": "0.1.0",
-      "inputs": "af86062b4bcb4f0a",
-      "output": "5927daed543eeceb",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "a8e8157c0e287a98",
+      "output": "35733e55c62e6ffd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Tag.tsx": {
       "id": "DAT-04",
       "version": "0.1.0",
-      "inputs": "af86062b4bcb4f0a",
-      "output": "325a0d94d8c6885a",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "a8e8157c0e287a98",
+      "output": "381d44abdd623e7d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/TagsInput.css": {
       "id": "FRM-16",
@@ -15358,29 +15340,29 @@
     "packages/react/src/components/textEditing.ts": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "c27ae3bf87fa42a1",
+      "inputs": "de48094f5717e13a",
+      "output": "7ebba02ba0a73126",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/TextField.css": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "df3e5af994850634",
+      "inputs": "de48094f5717e13a",
+      "output": "a3a92a3cc55d8dfb",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/TextField.tsx": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "bd57b5e9abdaeed1",
+      "inputs": "de48094f5717e13a",
+      "output": "4204e192df60e87f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ThemeProvider.tsx": {
       "id": "SYS-01",
@@ -15412,20 +15394,20 @@
     "packages/react/src/components/Timeline.css": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "cbf328f198a47d4b",
+      "inputs": "8dba3731c00059c0",
+      "output": "f5885f17ff5e03cc",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Timeline.tsx": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "1b6d7a25b8767524",
+      "inputs": "8dba3731c00059c0",
+      "output": "55f94b18dd34e963",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/TimePicker.css": {
       "id": "DTM-07",
@@ -15448,20 +15430,20 @@
     "packages/react/src/components/Toast.css": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "a7d7ad22c4798543",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "7bebd81d0978cf6b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Toast.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "1a215ad37871f8a9",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "a711434706380c46",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ToastProvider.css": {
       "id": "SYS-05",
@@ -15484,11 +15466,11 @@
     "packages/react/src/components/ToggleButton.tsx": {
       "id": "ACT-04",
       "version": "0.1.0",
-      "inputs": "0b24d6c94b138cd4",
-      "output": "573f42b0dc581ea4",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "a87c7bc5411c79f0",
+      "output": "f5df865f25b45ead",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ToggleGroup.tsx": {
       "id": "ACT-05",
@@ -15573,21 +15555,21 @@
     },
     "packages/react/src/components/TreeView.css": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "3cc19e9242e3b374",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "9bc74cfaeec96e2b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/TreeView.tsx": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "7f9b262f10d6ed72",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "eca361a75262961a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Truncate.css": {
       "id": "TYP-11",
@@ -15718,8 +15700,8 @@
     "packages/react/src/fixtures/Alert.fixture.tsx": {
       "id": "FBK-01",
       "version": "0.3.0",
-      "inputs": "d04fcdff25c7300d",
-      "output": "249e871c34a8b5e6",
+      "inputs": "f7f8cf716e0ae498",
+      "output": "88f229010a75e7aa",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -15799,11 +15781,11 @@
     "packages/react/src/fixtures/BackButton.fixture.tsx": {
       "id": "NAV-18",
       "version": "0.1.0",
-      "inputs": "bfe76f0f21cca222",
-      "output": "f34bd8c01f6cda79",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "52d57e93ddc36ada",
+      "output": "b408a803c86fbc5c",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Banner.fixture.tsx": {
       "id": "FBK-02",
@@ -15835,11 +15817,11 @@
     "packages/react/src/fixtures/BottomNav.fixture.tsx": {
       "id": "NAV-04",
       "version": "0.1.0",
-      "inputs": "c7326ac6a926127c",
-      "output": "27a688d8eadacdc3",
+      "inputs": "aa0b05d0667ebf0a",
+      "output": "2700bb76bdd85336",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/BottomSheet.fixture.tsx": {
       "id": "OVL-10",
@@ -15853,11 +15835,11 @@
     "packages/react/src/fixtures/Breadcrumbs.fixture.tsx": {
       "id": "NAV-06",
       "version": "0.1.0",
-      "inputs": "1f7629d1fc4e8f55",
-      "output": "372c7121ea0116f2",
+      "inputs": "64c3ff1e2bbf92dc",
+      "output": "6d42e4c7b60c8ba8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ButtonGroup.fixture.tsx": {
       "id": "ACT-03",
@@ -15875,7 +15857,7 @@
       "output": "272396fa3c6ce981",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Card.fixture.tsx": {
       "id": "DAT-06",
@@ -15893,7 +15875,7 @@
       "output": "6f4e4db6371161ed",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Center.fixture.tsx": {
       "id": "PRI-05",
@@ -15934,8 +15916,8 @@
     "packages/react/src/fixtures/Collapsible.fixture.tsx": {
       "id": "DAT-14",
       "version": "0.2.0",
-      "inputs": "0b182d0053d26707",
-      "output": "cd77b1e0d709a015",
+      "inputs": "86ae7800bae8558e",
+      "output": "d9b94f2ae987843f",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -15952,20 +15934,20 @@
     "packages/react/src/fixtures/Combobox.fixture.tsx": {
       "id": "SEL-09",
       "version": "0.2.0",
-      "inputs": "5147874c9fa7065f",
-      "output": "f9e8c175460e8fc6",
+      "inputs": "7e08447782676389",
+      "output": "5d285392ab30d5c9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/CommandPalette.fixture.tsx": {
       "id": "NAV-17",
       "version": "0.1.0",
-      "inputs": "8bea4d1666e35911",
-      "output": "a9cf2992db5e25b5",
+      "inputs": "f204c35f8b87c40b",
+      "output": "2c51affbadd9d821",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ConfirmButton.fixture.tsx": {
       "id": "ACT-14",
@@ -15997,11 +15979,11 @@
     "packages/react/src/fixtures/CopyButton.fixture.tsx": {
       "id": "ACT-10",
       "version": "0.2.0",
-      "inputs": "2724d20ddecb4d52",
-      "output": "7194b63072ad4331",
+      "inputs": "0ff10091103808f7",
+      "output": "fa6eca3f7882e6ac",
       "model": null,
       "via": null,
-      "stamped": "2026-12-16"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/CTASection.fixture.tsx": {
       "id": "MKT-06",
@@ -16024,11 +16006,11 @@
     "packages/react/src/fixtures/DataGrid.fixture.tsx": {
       "id": "DAT-16",
       "version": "0.1.0",
-      "inputs": "63352f3b711dee45",
-      "output": "fd6a8f9c8dadd3a3",
+      "inputs": "54f15446ebf19088",
+      "output": "68fa7630ee489533",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/DataTablePage.fixture.tsx": {
       "id": "PAT-07",
@@ -16159,11 +16141,11 @@
     "packages/react/src/fixtures/EmptyState.fixture.tsx": {
       "id": "FBK-11",
       "version": "0.1.0",
-      "inputs": "888888e27fa9a89c",
-      "output": "fcd537bb005b73d0",
+      "inputs": "228930fe93f254f7",
+      "output": "6975f30f0ea81c44",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ErrorBoundary.fixture.tsx": {
       "id": "SYS-03",
@@ -16177,11 +16159,11 @@
     "packages/react/src/fixtures/ErrorMessage.fixture.tsx": {
       "id": "FRM-04",
       "version": "0.2.1",
-      "inputs": "56a2b42d848022f1",
-      "output": "ac7309a8a11a870b",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "58f33247ef10e009",
+      "output": "faef9316498f4463",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ErrorPage.fixture.tsx": {
       "id": "PAT-14",
@@ -16195,20 +16177,20 @@
     "packages/react/src/fixtures/ErrorState.fixture.tsx": {
       "id": "FBK-12",
       "version": "0.1.0",
-      "inputs": "26bbc67d731d5846",
-      "output": "d9797fcf25762e15",
-      "model": "claude-opus-5-5",
-      "via": "morphical-angular",
-      "stamped": "2026-12-15"
+      "inputs": "d50a41750607d572",
+      "output": "2a5646ca377f105f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/FAB.fixture.tsx": {
       "id": "ACT-08",
       "version": "0.1.0",
-      "inputs": "99d5a99e0b60f0af",
-      "output": "5fd212b5ebe2657b",
+      "inputs": "45c6fd13477eff70",
+      "output": "33e6db39ca47ccc8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/FAQ.fixture.tsx": {
       "id": "MKT-07",
@@ -16222,8 +16204,8 @@
     "packages/react/src/fixtures/FeatureGrid.fixture.tsx": {
       "id": "MKT-02",
       "version": "0.1.0",
-      "inputs": "664c0b462bd2832b",
-      "output": "ccdd89021a3f3636",
+      "inputs": "217648b4b6e4cf59",
+      "output": "c664af4e6393dfb9",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -16258,11 +16240,11 @@
     "packages/react/src/fixtures/FileUpload.fixture.tsx": {
       "id": "FRM-22",
       "version": "0.1.0",
-      "inputs": "09f7448163c32a2a",
-      "output": "5a887d0014b4f1b7",
+      "inputs": "9422b13869e11535",
+      "output": "0506a4672aab4883",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/FilterBar.fixture.tsx": {
       "id": "DAT-24",
@@ -16276,11 +16258,11 @@
     "packages/react/src/fixtures/FilterChip.fixture.tsx": {
       "id": "SEL-11",
       "version": "0.1.0",
-      "inputs": "4a56b2c3985f9205",
-      "output": "2c95004325e966db",
+      "inputs": "f766b31c19481e7a",
+      "output": "1b91e810496520eb",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Footer.fixture.tsx": {
       "id": "LAY-08",
@@ -16313,10 +16295,10 @@
       "id": "OVL-14",
       "version": "0.1.0",
       "inputs": "cee2e26965f59599",
-      "output": "dd92888a13e2809a",
+      "output": "91238b640e7bc50d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Grid.fixture.tsx": {
       "id": "PRI-04",
@@ -16402,29 +16384,29 @@
     "packages/react/src/fixtures/ChoiceCard.fixture.tsx": {
       "id": "SEL-12",
       "version": "0.1.0",
-      "inputs": "2b5ef949ea1e2701",
-      "output": "e4287184799c3fab",
+      "inputs": "06695b408446169e",
+      "output": "80d318748c1800f2",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Icon.fixture.tsx": {
       "id": "PRI-15",
-      "version": "0.3.0",
-      "inputs": "47ba15022b3da8fe",
-      "output": "c66bcbb528145bf1",
+      "version": "0.4.0",
+      "inputs": "8ff35e40626e8ab2",
+      "output": "9f56523b6649f0b4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/IconButton.fixture.tsx": {
       "id": "ACT-02",
       "version": "0.2.0",
-      "inputs": "de0de1afb68d4a71",
-      "output": "dcc78b493c926a47",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react (D5 platform agent)",
-      "stamped": "2026-12-15"
+      "inputs": "d81a74c07c494352",
+      "output": "96513edbc2efb1e3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Illustration.fixture.tsx": {
       "id": "MED-08",
@@ -16456,29 +16438,29 @@
     "packages/react/src/fixtures/ImageUpload.fixture.tsx": {
       "id": "FRM-23",
       "version": "0.1.0",
-      "inputs": "0e09d2089bb61e12",
-      "output": "742ee01b2bbe7030",
+      "inputs": "abffc794616e8e61",
+      "output": "a6b0960326cb45f3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/InlineConfirmation.fixture.tsx": {
       "id": "FBK-17",
       "version": "0.1.0",
-      "inputs": "1092a0fb6a6785e3",
-      "output": "ae9a49e565f92ee7",
+      "inputs": "5bd8e814e7c29d9c",
+      "output": "975c03684692efe4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/InlineEdit.fixture.tsx": {
       "id": "FRM-18",
       "version": "0.1.0",
-      "inputs": "c0104fdb59db5971",
-      "output": "2f42636ae1439093",
+      "inputs": "526211418b179bc2",
+      "output": "6cac61d448cd9198",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/InputGroup.fixture.tsx": {
       "id": "FRM-07",
@@ -16523,7 +16505,7 @@
       "output": "c3547de3631b14f6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/LineChart.fixture.tsx": {
       "id": "VIZ-02",
@@ -16537,8 +16519,8 @@
     "packages/react/src/fixtures/Link.fixture.tsx": {
       "id": "TYP-05",
       "version": "0.3.1",
-      "inputs": "0aa4562d04659965",
-      "output": "b147eaac4e182704",
+      "inputs": "39f5ac53ab3d9d82",
+      "output": "efa5070a840d17ce",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -16663,11 +16645,11 @@
     "packages/react/src/fixtures/Menu.fixture.tsx": {
       "id": "OVL-04",
       "version": "0.1.0",
-      "inputs": "47f767e88f170d05",
-      "output": "3fd9c49bd41294dd",
+      "inputs": "e5b041bfd3700e91",
+      "output": "438356ea079c9c2f",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/MenuButton.fixture.tsx": {
       "id": "ACT-07",
@@ -16685,58 +16667,58 @@
       "output": "296c78f32cbaf925",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/MultiSelect.fixture.tsx": {
       "id": "SEL-07",
       "version": "0.1.0",
-      "inputs": "df6dc6674b32d593",
-      "output": "cfae1377755be5ac",
+      "inputs": "b96c678551781654",
+      "output": "1297de4f9efa567b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/NativeSelect.fixture.tsx": {
       "id": "SEL-06",
       "version": "0.1.0",
-      "inputs": "07848df97ed872c1",
-      "output": "a741ebeebbbccf38",
-      "model": "claude-opus-5-5",
-      "via": "main thread (adapters D13)",
-      "stamped": "2026-12-14"
+      "inputs": "2def1e98aca86efa",
+      "output": "b91669ba35cc5512",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/NavigationMenu.fixture.tsx": {
       "id": "NAV-11",
       "version": "0.1.0",
-      "inputs": "1c9a78977de50618",
-      "output": "a850aa3c794d6cd4",
+      "inputs": "9c4cb852c259c28e",
+      "output": "9cbf0e717935ba04",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/NavigationRail.fixture.tsx": {
       "id": "NAV-03",
       "version": "0.1.0",
-      "inputs": "aefd7778ece1f0ed",
-      "output": "2246027a4b25ca24",
+      "inputs": "af6423c016727d22",
+      "output": "fd21985ebf79e506",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/NavItem.fixture.tsx": {
       "id": "NAV-10",
       "version": "0.1.0",
-      "inputs": "3941bb6b9bde7c8c",
-      "output": "ed7a923d8142da5c",
+      "inputs": "c97d3bfdfd841917",
+      "output": "3cfce297b096482c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/NewsletterSignup.fixture.tsx": {
       "id": "MKT-08",
       "version": "0.1.0",
-      "inputs": "f34328bcbe4e3179",
-      "output": "ba2976847de2b72e",
+      "inputs": "c4bfa2f6aa878066",
+      "output": "8c4531b3e118e611",
       "model": null,
       "via": null,
       "stamped": "2026-12-31"
@@ -16744,11 +16726,11 @@
     "packages/react/src/fixtures/NumberInput.fixture.tsx": {
       "id": "FRM-10",
       "version": "0.2.0",
-      "inputs": "01876804c43a1934",
-      "output": "ae71e992f1eae89d",
+      "inputs": "51212e9862f3bc13",
+      "output": "4c2d2f3f60e55b9c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/OverlayProvider.fixture.tsx": {
       "id": "SYS-06",
@@ -16780,11 +16762,11 @@
     "packages/react/src/fixtures/Pagination.fixture.tsx": {
       "id": "NAV-07",
       "version": "0.1.0",
-      "inputs": "f49495e58d82b69e",
-      "output": "225fa3ad7784c918",
+      "inputs": "7c6876964d6902ed",
+      "output": "78eece28afba34d8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Paragraph.fixture.tsx": {
       "id": "TYP-03",
@@ -16856,7 +16838,7 @@
       "output": "a0f8f8345a40ad9b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Prose.fixture.tsx": {
       "id": "TYP-12",
@@ -16892,7 +16874,7 @@
       "output": "2304f5ab031c2883",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/RangeSlider.fixture.tsx": {
       "id": "SEL-14",
@@ -16906,11 +16888,11 @@
     "packages/react/src/fixtures/Rating.fixture.tsx": {
       "id": "SEL-15",
       "version": "0.1.0",
-      "inputs": "a8985ebef904c853",
-      "output": "75e2eac8321d60f5",
+      "inputs": "4988d73bdc6545d5",
+      "output": "db8bb2028e14059a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/RecordForm.fixture.tsx": {
       "id": "PAT-09",
@@ -16942,20 +16924,20 @@
     "packages/react/src/fixtures/ResponseFeedback.fixture.tsx": {
       "id": "AIX-07",
       "version": "0.1.0",
-      "inputs": "e62d0f66d5accd1a",
-      "output": "487a1ee36fab6822",
+      "inputs": "02884e557fc5081a",
+      "output": "aa3e096f8550a836",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ResultPage.fixture.tsx": {
       "id": "FBK-13",
       "version": "0.1.0",
-      "inputs": "b484bb7201145aea",
-      "output": "1cab7917a75921b3",
+      "inputs": "a366cbc55bc8f87b",
+      "output": "7ed37d1c86ed36de",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ScrollArea.fixture.tsx": {
       "id": "PRI-11",
@@ -16978,11 +16960,11 @@
     "packages/react/src/fixtures/SearchInput.fixture.tsx": {
       "id": "FRM-11",
       "version": "0.1.0",
-      "inputs": "bf45bd238d8283e3",
-      "output": "90fc46ba05b42f62",
+      "inputs": "80adb80b971fb1d5",
+      "output": "35304d337ad25b3d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Section.fixture.tsx": {
       "id": "LAY-03",
@@ -17005,11 +16987,11 @@
     "packages/react/src/fixtures/Select.fixture.tsx": {
       "id": "SEL-05",
       "version": "0.2.0",
-      "inputs": "0f536c26ad749f20",
-      "output": "e5f9e249f6b1fb98",
+      "inputs": "c7d4b6f7658b99df",
+      "output": "69b1dcef108b0eb0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/SettingsPage.fixture.tsx": {
       "id": "PAT-05",
@@ -17104,11 +17086,11 @@
     "packages/react/src/fixtures/SortableList.fixture.tsx": {
       "id": "DAT-21",
       "version": "0.1.0",
-      "inputs": "6938b2061f966aa7",
-      "output": "fd86125aa64e92bd",
+      "inputs": "0508a4c0fbbcb91c",
+      "output": "31bb5d16d9c7675c",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/SplitButton.fixture.tsx": {
       "id": "ACT-06",
@@ -17131,20 +17113,20 @@
     "packages/react/src/fixtures/Stat.fixture.tsx": {
       "id": "DAT-09",
       "version": "0.1.0",
-      "inputs": "82d0983036232d16",
-      "output": "de844bccc24878bf",
+      "inputs": "8d45dc28189e1fd4",
+      "output": "73680b6dc6f7eb7e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Stepper.fixture.tsx": {
       "id": "NAV-08",
       "version": "0.1.0",
-      "inputs": "7c12c247352362fd",
-      "output": "96bd000418ace399",
+      "inputs": "e1c97c106962a442",
+      "output": "70b51330be7879a9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-15"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Sticky.fixture.tsx": {
       "id": "LAY-06",
@@ -17266,11 +17248,11 @@
     "packages/react/src/fixtures/TextField.fixture.tsx": {
       "id": "FRM-06",
       "version": "0.2.0",
-      "inputs": "44eb6895aba8ed78",
-      "output": "bc70510e8863530c",
+      "inputs": "de48094f5717e13a",
+      "output": "2c3a1e7d16387d25",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ThemeProvider.fixture.tsx": {
       "id": "SYS-01",
@@ -17293,11 +17275,11 @@
     "packages/react/src/fixtures/Timeline.fixture.tsx": {
       "id": "DAT-11",
       "version": "0.1.0",
-      "inputs": "7b14cb75b25ae1fa",
-      "output": "ae6c9f4c6dddd2a3",
+      "inputs": "8dba3731c00059c0",
+      "output": "e1d95ed62f01ff44",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/TimePicker.fixture.tsx": {
       "id": "DTM-07",
@@ -17311,11 +17293,11 @@
     "packages/react/src/fixtures/Toast.fixture.tsx": {
       "id": "FBK-03",
       "version": "0.1.0",
-      "inputs": "5c89209642aa9514",
-      "output": "ee254230f96f5472",
+      "inputs": "a9e389a50cc1bd0a",
+      "output": "d2be1fa3baedb536",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ToastProvider.fixture.tsx": {
       "id": "SYS-05",
@@ -17329,11 +17311,11 @@
     "packages/react/src/fixtures/ToggleButton.fixture.tsx": {
       "id": "ACT-04",
       "version": "0.1.0",
-      "inputs": "0b24d6c94b138cd4",
-      "output": "a3cb32939820d436",
-      "model": "claude-opus-5-5",
-      "via": "docs/targets/react.md",
-      "stamped": "2026-12-14"
+      "inputs": "a87c7bc5411c79f0",
+      "output": "43267868b854fd50",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ToggleGroup.fixture.tsx": {
       "id": "ACT-05",
@@ -17382,12 +17364,12 @@
     },
     "packages/react/src/fixtures/TreeView.fixture.tsx": {
       "id": "DAT-12",
-      "version": "0.1.0",
-      "inputs": "df49bdea98ec9a85",
-      "output": "4eb6a8e3dbe69756",
+      "version": "0.2.0",
+      "inputs": "ce2759dc78aec01f",
+      "output": "d946d20d7428be9a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Truncate.fixture.tsx": {
       "id": "TYP-11",
@@ -18067,6 +18049,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "fdf6260"
+    "morphical": "1dd8d63"
   }
 }

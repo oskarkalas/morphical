@@ -11,7 +11,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `core/tokens/recipes.yaml` – recipes deriving tokens from the seed
 - `brand/seed.yaml` – brand input
 - `bin/morphical.mjs` – CLI of the installable package (`npm i -D morphical`, `npx morphical <command>`): project commands, `catalog`, `tokens`, `badge`, `openui`; `files` in `package.json` decides what ships (no reference implementations)
-- `core/icons/lucide.json` – vendored icon data (`npm run icons:vendor`), so an installed Morphical needs no lucide-react
+- `core/icons/` – `catalog.yaml` (icon names, meaning, mirroring, `usedBy`) and `default.json`, the default drawings vendored from lucide (`npm run icons:vendor`); `tools/icon-set.mjs` puts a project's `morphical/icons/*.svg` over them (`docs/icons.md`)
 - `core/illustrations/basic.json` – basic set of Illustration (MED-08), shapes in token colors; the generator checks it and writes `generated/illustrations.ts`
 - `core/data/calling-codes.json` – calling codes and trunk prefixes by country for PhoneInput (`tools/vendor-calling-codes.mjs`)
 - `tools/validate.mjs`, `tools/derive-tokens.mjs` – validator and token derivation
@@ -29,7 +29,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `packages/angular/` – Angular 22 package (own `package-lock.json`, not a workspace: Angular needs TypeScript 6.0): `src/components/`, `src/behaviors/`, `src/fixtures/` (LLM), `src/generated/` (the same token and component CSS as React, contracts), `src/index.ts` and `test/conformance/` (template, gitignored), `src/runtime.ts`, `test/harness.ts` and `test/providers.ts` by hand; `angular.json` runs the tests through `@angular/build:unit-test`
 - `packages/react-native/` – React Native package (own `package-lock.json`, not a workspace): `src/components/`, `src/behaviors/`, `src/fixtures/` (LLM), `src/generated/` and `test/conformance/` (template, gitignored), `src/runtime.ts` and `test/harness.tsx` by hand
 - `build/` – output (gitignored, do not edit)
-- `.github/workflows/check.yml` – CI: `npm run check`, `test:mcp`, `test:qr`, `test:package`, `test:react`, `test:react-native` and `test:angular` on push, pull request and `v*` tags
+- `.github/workflows/check.yml` – CI: `npm run check`, `test:mcp`, `test:qr`, `test:icons`, `test:package`, `test:react`, `test:react-native` and `test:angular` on push, pull request and `v*` tags
 - Versioning and the release checklist are in `CONTRIBUTING.md` (Versioning and releases); releases are git tags `vX.Y.Z` with a GitHub Release, docs pin the install to the latest tag
 - `README.md` (English) and `README.cs.md` (Czech translation) – introduction for visitors (what it is, the flow, status, commands); when
   the status or commands change, update both versions
@@ -41,7 +41,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
   `morphical-react|swiftui|compose|react-native|angular` (based on `docs/targets/<platform>.md`), `morphical-new-target`; update them when the source changes
 - `.claude-plugin/` (Claude Code plugin and marketplace, icon; declares the MCP server through `tools/mcp-launch.mjs`) and `hooks/` (plugin hook: `check` after a change in
   `<project>/morphical/`); check with `claude plugin validate .`. The maintainer's local development hook is separate in `.claude/hooks/`
-- `docs/` – `brand.md` (trademark use and the badge), `mcp.md` (the MCP server), `cli.md` (installing and using the CLI, also published at morphical.io/docs/cli), `guide.md` (guide from input to components in the project, D10), `generation-flow.md` (decisions D1–D10, processes), `component-spec.md` (how to write a spec), `tokens.md`, `targets.md` (shared generator contract, profiles, status) and `targets/<platform>.md` (React, Angular, SwiftUI, Compose, React Native, Figma; source of the platform skills), `review-mvp.md` (findings from generation for review)
+- `docs/` – `brand.md` (trademark use and the badge), `icons.md` (icon catalog, a project's own icons), `mcp.md` (the MCP server), `cli.md` (installing and using the CLI, also published at morphical.io/docs/cli), `guide.md` (guide from input to components in the project, D10), `generation-flow.md` (decisions D1–D10, processes), `component-spec.md` (how to write a spec), `tokens.md`, `targets.md` (shared generator contract, profiles, status) and `targets/<platform>.md` (React, Angular, SwiftUI, Compose, React Native, Figma; source of the platform skills), `review-mvp.md` (findings from generation for review)
 
 ## Commands
 
@@ -53,6 +53,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `npm run project -- export --to <project> [ID…]` / `check <project>` / `generate <project> --into <folder>` / `stamp <project>` / `verify <project>` / `upgrade <project>` – manifests in the project (D9): transfer, check with guardrails (D11), generation (`--target react|swiftui|compose`), hash and lockfile, verification (D12), core upgrade proposals (D13)
 - `npm run test:mcp` – tests of the MCP server (in-memory client on a temporary exported project, `node --test`; also in CI)
 - `npm run test:qr` – tests of the QR encoder behind QRCode (`src/behaviors/qr.ts`, the same code in all three packages)
+- `npm run test:icons` – tests of the icon set: catalog, reader of a project's SVG files, a project with its own icons
 - `npm run test:package` – packs Morphical, installs it into an empty project and runs its commands on every platform
 - `npm run openui [-- ID…] [--out <file>]` – OpenUI spec file from the core manifests into `build/openui/openui.yaml` (`npx morphical openui` in a project)
 - `npm run badge` – badge SVGs, `badges.json` with every snippet and `preview.html` into `build/badge/` (contrast check)

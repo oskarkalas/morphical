@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-09 Combobox 0.2.0 inputs:5147874c9fa7065f output:3753cd35adb94e3f */
+/* @morphical-generated SEL-09 Combobox 0.2.0 inputs:7e08447782676389 output:13505e36f7df1151 */
 /* The toggle is a bare button at the end of the field (not a tab stop); the spinner sits centered in the panel. */
 @layer mf-reset {
   .mf-Combobox .mf-Combobox__toggle {

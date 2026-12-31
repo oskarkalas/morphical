@@ -10,6 +10,7 @@ import {
   CTX, loadSpecs, getSpec, inputHash, tokenIndex, cssVar, kebab, camel, pascal,
   rootClass, partClass, dataAttr, writeFile, writeDataModules, GENERATED_HEADER,
   getPlatform, semantic, buildScenario, emptyStats, readyForDone, adaptersTs, payloadType } from './lib.mjs';
+import { iconsTs } from './icons.mjs';
 
 // Translation of abstract roles and states to WAI-ARIA is in the profile core/platforms/react.yaml (D8).
 const PLATFORM = () => getPlatform('react');
@@ -525,7 +526,7 @@ export function llmFiles() {
 }
 
 export function generateReact() {
-  const written = [];
+  const written = [writeFile(`${PKG}/src/generated/icons.ts`, iconsTs('props'))];
   const impl = implementations();
   const report = { ok: [], stale: [], missing: [] };
   const stats = emptyStats();

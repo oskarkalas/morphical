@@ -12,7 +12,7 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 |---|---|
 | `tokens.js` | variable collections Primitives, Theme (Light, Dark, High contrast) and Dimension, text styles and effect styles |
 | `cover.js` | the library's cover: the "Cover" page, first in the file (see Cover below); independent of the other scripts |
-| `1-zaklad.js` | icons (lucide, `Icon/<name>`), `_Slot`, PRI-15, FBK-08, PRI-07, PRI-10, TYP-04, FRM-03, FRM-04, OVL-06 |
+| `1-zaklad.js` | icons (the icon set, `Icon/<name>`), `_Slot`, PRI-15, FBK-08, PRI-07, PRI-10, TYP-04, FRM-03, FRM-04, OVL-06 |
 | `2-akce.js` | ACT-01, ACT-02, ACT-09, TYP-05 |
 | `3-formulare.js` | SEL-01, FRM-02, FRM-06, SEL-08, SEL-05 |
 | `4-navigace-data.js` | NAV-05, DAT-06, DAT-14 |
@@ -60,7 +60,7 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `46-prices-calls.js` | ACT-15, MKT-10, MKT-11, MKT-14 |
 | `47-marketing-bands.js` | MKT-01, MKT-02, MKT-06, MKT-08 |
 | `48-customers-questions.js` | MKT-04, MKT-05, MKT-07 |
-| `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
+| `icons.js` | the icons the library does not have yet, and the project's own drawn into the existing ones ([icons.md](../icons.md)); group 1 and every instance of its icons stay. A project gets it from `morphical generate --target figma` |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
 from earlier ones (icons, Label, CloseButton, Option, Button, Checkbox, IconButton, Spinner, Image in Figure; within a group,

@@ -12,6 +12,7 @@ import path from 'node:path';
 import {
   CTX, loadSpecs, inputHash, camel, kebab, partClass, writeFile, writeDataModules, GENERATED_HEADER,
   getPlatform, buildScenario, emptyStats, readyForDone, adaptersTs, payloadType } from './lib.mjs';
+import { iconsTs } from './icons.mjs';
 import { componentCss, visualProps, stepCode, LABEL, HEADER_RE } from './react.mjs';
 import { tokensCss } from './tokens.mjs';
 import { idiomValues } from './idioms.mjs';
@@ -279,7 +280,7 @@ export function llmFiles() {
 }
 
 export function generateAngular() {
-  const written = [writeFile(`${PKG}/src/generated/tokens.css`, tokensCss())];
+  const written = [writeFile(`${PKG}/src/generated/tokens.css`, tokensCss()), writeFile(`${PKG}/src/generated/icons.ts`, iconsTs('dom'))];
   const files = llmFiles();
   const impl = new Map(files.filter((x) => x.dir === 'src/components' && x.ts).map((x) => [x.id, x]));
   const report = { ok: [], stale: [], missing: [] };

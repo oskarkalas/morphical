@@ -112,6 +112,8 @@ you **adopted** unchanged, **modified** or wrote yourself (**own**), and the inp
 It also checks and lists the **stack idioms** of the platform profiles (`idioms` in `morphical/platforms/<target>.yaml`,
 Angular so far): the value in effect for each, and which are still unset. Record your choice as `chosen` in that file
 before generating; the generated contracts follow it.
+The **icons** line says which icons are your own SVG files in `morphical/icons/`, which names you added and which come from
+the default set; a file that cannot be an icon is an error ([icons.md](icons.md)).
 
 For a modified manifest it also checks the **guardrails** against the adopted original: entries marked
 `change: fixed`, invariants, the scenarios that verify them, `mustNot` and accessibility may not be weakened. A
@@ -121,15 +123,19 @@ deliberate departure needs a `deviations` entry with a reason. Run `check` after
 
 ```bash
 npx morphical generate --target <react|angular|react-native> [--into <folder>] [--strict]
+npx morphical generate --target figma
 ```
 
 Runs `check`, derives tokens from your `seed.yaml` and writes the template part into the package folder: platform
-tokens, a contract per component, conformance tests, runtime support and the test harness. The first run also writes
+tokens, icons, a contract per component, conformance tests, runtime support and the test harness. The first run also writes
 the package configuration (Vitest, Angular workspace, Jest), which then belongs to you.
 
 It reports each component as **current**, **stale** (its manifest, or the interface of a dependency, changed) or
 **missing**, and prints the test command. `--into` is remembered, so later runs do not need it. `--strict` fails on stale
 components.
+
+With `--target figma` it only writes `morphical/build/figma/icons.js`, a script that puts your own icons into the project's Figma
+library ([icons.md](icons.md#figma)).
 
 ### stamp
 

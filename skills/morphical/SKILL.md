@@ -99,7 +99,8 @@ Each ⏸ is a confirmation point: show the result, wait for the user's approval,
   manifests in `<morphical>/core/`; a newer core version is adopted only if the user explicitly asks, through
   `upgrade` and a reviewed merge (step 8).
 - Respect the guardrails (D11) in every change: invariants, `mustNot`, `rationale`, change rules. Code the manifest
-  cannot express goes through an adapter (D13) in the project's own folder, never into a generated file. Brand icons,
+  cannot express goes through an adapter (D13) in the project's own folder, never into a generated file. Brand icons as SVG files
+  go into `morphical/icons/<name>.svg` (docs/icons.md), names in the icon catalog; icons that exist only in code,
   the logo and image addresses are the core adapters `iconArtwork` (Icon), `logoArtwork` (Logo) and `imageSource` (Image),
   plugged in once near the app root (`MorphicalAdapters` / `provideMorphicalAdapters`).
 - Never hand-edit generated files (`generated/` folders, contracts, tests). Change the manifest, the seed or the

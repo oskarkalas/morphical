@@ -1,14 +1,20 @@
-/* @morphical-generated PRI-15 Icon 0.3.0 inputs:47ba15022b3da8fe output:6e6e8c010cc1079b
+/* @morphical-generated PRI-15 Icon 0.4.0 inputs:8ff35e40626e8ab2 output:42799612fd4f5264
    Implementation addition (D1): stroke width from the seed (token icon.strokeWidth). */
 @layer mf-base {
   .mf-Icon {
     stroke-width: var(--mf-icon-stroke-width);
   }
+  /* An icon that points along the text (mirror in the icon set). scale, so that a component can still rotate or move it. */
+  .mf-Icon[data-mirror]:dir(rtl) {
+    scale: -1 1;
+  }
   /* Artwork from the iconArtwork adapter fills the icon box. */
   .mf-Icon[data-artwork] {
     display: inline-flex;
   }
-  .mf-Icon[data-artwork] > * {
+  .mf-Icon[data-artwork] > *,
+  .mf-Icon foreignObject > * {
+    display: block;
     inline-size: 100%;
     block-size: 100%;
   }

@@ -1,4 +1,4 @@
-// @morphical-generated SEL-11 FilterChip 0.1.0 inputs:4a56b2c3985f9205 output:7ef9dbfcb44e6284
+// @morphical-generated SEL-11 FilterChip 0.1.0 inputs:f766b31c19481e7a output:068221dcb5846847
 import { useRef, type Ref } from 'react';
 import { mergeProps, useFocusRing, useHover, usePress } from 'react-aria';
 import '../generated/FilterChip.css';

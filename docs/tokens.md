@@ -35,7 +35,7 @@ Schema: [core/schema/seed.schema.json](../core/schema/seed.schema.json). Sample:
 | `density` | `compact` · `comfortable` · `spacious` | `comfortable` |
 | `motion` | `none` · `snappy` · `standard` · `expressive` | `standard` |
 | `elevation` | `flat` · `subtle` · `pronounced` | `subtle` |
-| `icons` | Set and stroke width | `lucide`, 1.75 |
+| `icons` | Icon set (`morphical`, or `project` = only your own drawings, [icons.md](icons.md)) and stroke width | `morphical`, 1.75 |
 | `modes` | Generated modes; light is required. The core generates all three, a project (`project.mjs generate`) only these | `[light, dark]` |
 | `contrast` | `AA` (4.5:1) or `AAA` (7:1) for text; highContrast always 7:1 | `AA` |
 | `overrides` | Direct token override (also for a single mode). An approved import from Figma writes here (D5, `npm run figma:import -- --apply`) | `{}` |

@@ -1,4 +1,4 @@
-/* @morphical-generated NAV-07 Pagination 0.1.0 inputs:f49495e58d82b69e output:47bc7fe4e1c5f4ad */
+/* @morphical-generated NAV-07 Pagination 0.1.0 inputs:7c6876964d6902ed output:35beed6d9c1ae0d4 */
 /* A page item drops Button's horizontal padding so a single digit stays a square of the control height (min width). */
 @layer mf-variants {
   .mf-Pagination .mf-Button.mf-Pagination__page {

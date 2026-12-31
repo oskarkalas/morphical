@@ -1,4 +1,4 @@
-/* @morphical-generated MED-03 Carousel 0.1.0 inputs:917462f8e3ea867b output:c454dd785e3cab1e */
+/* @morphical-generated MED-03 Carousel 0.1.0 inputs:917462f8e3ea867b output:0a756364b72ffce1 */
 /* The slides stand in one row that moves by whole slides; the window onto them is clipped, never scrolled. The target of an
    indicator is larger than its dot, targets do not overlap. Chevrons follow the text direction. */
 @layer mf-reset {
@@ -49,9 +49,6 @@
   }
   .mf-Carousel .mf-Carousel__counter {
     font-variant-numeric: tabular-nums;
-  }
-  .mf-Carousel :is(.mf-Carousel__previous, .mf-Carousel__next) .mf-Icon:dir(rtl) {
-    transform: scaleX(-1);
   }
 }
 @layer mf-states {
