@@ -1,0 +1,285 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: ACT-15
+name: LinkButton
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A link that looks like a button, for a call to action that leads to another page or place.
+description: >
+  For "Start free trial", "See pricing" and "Read the docs" on marketing pages, and for the main way on in an app when it is
+  navigation. It has the look and the sizes of Button (ACT-01) and the behavior of Link (TYP-05): it has an address, opens in a new
+  tab when the person asks for it, and is announced as a link. An action that changes something (save, send, add to cart) is a
+  Button; a link inside running text is a Link.
+rationale: >
+  A button that navigates cannot be opened in a new tab, copied or found by a search engine, and a screen reader promises an action
+  where there is a page. The look and the meaning are two decisions, so the look of a button gets a component that stays a link.
+
+dependsOn:
+  - TYP-05   # Link – address, activation, external
+  - ACT-01   # Button – the look and the sizes
+  - PRI-15   # Icon
+  - PRI-14   # VisuallyHidden – external hint
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: control
+    composes: TYP-05
+    description: The link, styled as a Button.
+    change: fixed
+    rationale: The element is a real link with an address.
+  leadingIcon:
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { leadingIcon: { not: null } }
+  label:
+    role: text
+  trailingIcon:
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { trailingIcon: { not: null }, external: false }
+  externalIcon:
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { external: true }
+    description: Icon externalLink, in place of the trailing icon.
+  externalHint:
+    role: text
+    composes: PRI-14
+    presentWhen: { external: true }
+    description: "(opens in a new window), as in Link."
+
+props:
+  label:
+    type: string
+    required: true
+    description: Where the link leads, readable out of context ("See pricing", not "Click here").
+    change: fixed
+    rationale: The visible text is the accessible name.
+  href:
+    type: string
+    required: true
+    description: Link target (URL or a path in the app).
+    change: fixed
+    rationale: Without an address it is not a link.
+  external:
+    type: boolean
+    default: false
+    description: Open in a new window / outside the app. Announces this to screen readers.
+  intent:
+    type: enum
+    values: [neutral, primary]
+    default: neutral
+    description: No danger, a link destroys nothing.
+  emphasis:
+    type: enum
+    values: [solid, soft, outline, ghost]
+    default: solid
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  fullWidth:
+    type: boolean
+    default: false
+    description: Stretches the link to the width of its parent.
+  leadingIcon:
+    type: icon
+    default: null
+  trailingIcon:
+    type: icon
+    default: null
+
+events:
+  onPress:
+    description: The link was activated. Navigation to href happens as with Link, also without a listener.
+    payload: { pointerType: pointerType }
+    change: fixed
+
+variants:
+  axes: [intent, emphasis, size]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+
+visual:
+  base:
+    root:
+      background: "{color.intent.$intent.$emphasis.bg}"
+      foreground: "{color.intent.$intent.$emphasis.fg}"
+      borderColor: "{color.intent.$intent.$emphasis.border}"
+      borderWidth: "{border.width.control}"
+      radius: "{radius.control.$size}"
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      gap: "{space.control.$size.gap}"
+      typography: "{typography.label.$size}"
+      textDecoration: none
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      justify: center
+      width: hug
+    leadingIcon:
+      iconSize: "{size.icon.$size}"
+    trailingIcon:
+      iconSize: "{size.icon.$size}"
+    externalIcon:
+      iconSize: "{size.icon.$size}"
+  variants:
+    - when: { fullWidth: true }
+      parts:
+        root:
+          width: fill
+  states:
+    hover:
+      root:
+        background: "{color.intent.$intent.$emphasis.bgHover}"
+    pressed:
+      root:
+        background: "{color.intent.$intent.$emphasis.bgPressed}"
+    focusVisible:
+      root:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: link
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter]
+      action: Follows the link (onPress). Space does not activate a link.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    Announced as a link. The missing underline is allowed because the shape of a button sets it apart from text, not only a color. An
+    external one ends with "(opens in a new window)".
+
+invariants:
+  - id: always-a-link
+    rule: The role is link and the accessible name is the label, whatever the look.
+  - id: enter-only
+    rule: Enter activates the link, Space does not.
+  - id: button-look
+    rule: The colors, the height, the padding and the radius are those of a Button of the same intent, emphasis and size.
+  - id: external-announced
+    rule: An external link announces the new window and shows the icon externalLink in place of the trailing icon.
+  - id: never-disabled
+    rule: It has no disabled and no loading state; a place that is not available has no link.
+    verifiedBy: review
+
+mustNot:
+  - Give it the role button or run an action that changes data.
+  - Add disabled or loading; leave the link out, or say why the place is not available.
+  - Wrap a Button in a link or a link in a Button.
+  - Navigate from code only, without an address on the element.
+
+platforms:
+  react:
+    element: a
+    implementation:
+      - { library: react-aria, api: useLink }
+    notes: Shares the styles of Button through the same tokens; external as in Link (target and rel).
+  angular:
+    notes: On a native a element, so the router directive and the context menu of the browser work.
+  react-native:
+    notes: Pressable with the role link; opens href as Link does.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Link(destination:) with MorphicalButtonStyle" }
+  compose:
+    implementation:
+      - { library: Morphical, api: "Link (TYP-05) with the look of Button" }
+  figma:
+    componentSetName: LinkButton
+    stateAxis: [hover, pressed, focusVisible]
+    booleanProps: [fullWidth, external]
+    textProps: [label]
+    instanceSwapProps: [leadingIcon, trailingIcon]
+    unsupportedProps: [href]
+
+conformance:
+  - id: role-and-name
+    title: It is a link named by its label.
+    covers: [always-a-link]
+    given: { label: See pricing, href: /pricing, intent: primary }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: link }
+      - { expect: accessibleName, value: See pricing }
+
+  - id: enter-not-space
+    title: Enter activates the link, Space does not.
+    covers: [enter-only]
+    given: { label: See pricing, href: /pricing }
+    platforms: { exclude: [figma, swiftui], reason: On iOS Space also activates a link from the keyboard (system behavior). }
+    steps:
+      - { do: render }
+      - { do: focus }
+      - { do: keyDown, key: Space }
+      - { expect: event, name: onPress, times: 0 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onPress, times: 1 }
+
+  - id: press
+    title: A press follows the link once.
+    covers: [always-a-link]
+    given: { label: See pricing, href: /pricing }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press }
+      - { expect: event, name: onPress, times: 1 }
+
+  - id: external
+    title: An external link announces the new window.
+    covers: [external-announced]
+    given: { label: Read the docs, href: "https://example.com", external: true, trailingIcon: chevronRight }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: Read the docs (opens in a new window) }
+      - { expect: present, target: externalIcon, value: true }
+      - { expect: present, target: trailingIcon, value: false }
+
+  - id: focus-ring
+    title: Keyboard focus shows the focus ring.
+    given: { label: See pricing, href: /pricing }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: state, name: focusVisible, active: true }
+      - { expect: style, property: focusRing, value: "{focus.ring.default}" }
+
+  - id: tokens
+    title: The look is that of a Button (applies to Figma too).
+    covers: [button-look]
+    given: { label: See pricing, href: /pricing, intent: primary, emphasis: solid, size: lg }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, property: height, value: "{size.control.lg.height}" }
+      - { expect: style, property: radius, value: "{radius.control.lg}" }

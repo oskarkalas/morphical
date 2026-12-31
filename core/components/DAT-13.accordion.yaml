@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DAT-13
 name: Accordion
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: Stack of collapsible sections under headings, one or several open at a time, with arrow keys between the headers.
@@ -74,6 +74,10 @@ props:
     type: boolean
     default: true
     description: In type single, the open section can be closed so that none is open. Without it one section stays open.
+  keepMounted:
+    type: boolean
+    default: false
+    description: Keep the content of closed sections in the tree (hidden), as in Collapsible, so a search in the page finds it.
   headingLevel:
     type: integer
     default: 3
@@ -156,6 +160,7 @@ fixture:
     triggerReturns: Trigger of Returns.
     triggerWarranty: Trigger of Warranty, disabled.
     triggerContact: Trigger of Contact.
+    contentShipping: The paragraph of Shipping.
 
 platforms:
   react:
@@ -178,6 +183,18 @@ platforms:
     notes: A composed set of Collapsible instances with separators.
 
 conformance:
+  - id: keep-mounted
+    title: With keepMounted a closed section is in the tree but hidden.
+    given: { children: items, keepMounted: true }
+    platforms: { exclude: [figma, swiftui], reason: DisclosureGroup removes a closed section. }
+    steps:
+      - { do: render }
+      - { expect: present, target: contentShipping, value: true }
+      - { expect: visible, target: contentShipping, value: false }
+      - { do: press, target: triggerShipping }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: contentShipping, value: true }
+
   - id: structure
     title: Triggers are collapsed buttons inside headings of the given level.
     covers: [headings-and-buttons]

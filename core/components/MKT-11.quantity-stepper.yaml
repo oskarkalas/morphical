@@ -1,0 +1,288 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-11
+name: QuantityStepper
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A small quantity with a button to take one away and one to add one, without typing.
+description: >
+  For pieces of a product, guests or rooms, when the number is small and people change it by one or two. A minus and a plus button
+  with the quantity between them. The quantity is text, not a field. When people need to type it (24 pieces, 2.5 kg) use NumberInput
+  (FRM-10). Taking the item out of a cart is a separate, named button of the cart (CartItem, MKT-12), not the minus at one.
+rationale: >
+  A field between two buttons opens a keyboard on a phone although nearly everybody presses plus once. Two real buttons are easy to hit,
+  and say what they change.
+
+dependsOn:
+  - ACT-02   # IconButton – both buttons
+  - TYP-13   # FormattedNumber – the quantity
+  - BHV-02   # ControllableState – value
+  - BHV-12   # LiveAnnouncer – the new quantity
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+
+anatomy:
+  root:
+    role: container
+    description: Row of the two buttons with the quantity between them.
+  decrement:
+    role: control
+    composes: ACT-02
+    description: IconButton (outline) with the icon minus, disabled when a step down would go below min.
+  quantity:
+    role: text
+    composes: TYP-13
+    description: The quantity, centered in a width that does not change with one or two digits.
+  increment:
+    role: control
+    composes: ACT-02
+    description: IconButton (outline) with the icon plus, disabled when a step up would go over max.
+
+props:
+  label:
+    type: string
+    required: true
+    description: What is counted ("Quantity, Blue mug"). Not visible; a visible label stands next to it when needed.
+    change: fixed
+    rationale: In a cart with ten items ten "plus" buttons would sound the same.
+  value:
+    type: number
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: number
+    default: 1
+  min:
+    type: number
+    default: 1
+  max:
+    type: number
+    default: null
+    description: How many there can be (stock, a limit per order).
+  step:
+    type: number
+    default: 1
+    description: Pieces in a pack.
+  decrementLabel:
+    type: string
+    default: Decrease {label}
+    description: Name of the minus button, localized by the app.
+  incrementLabel:
+    type: string
+    default: Increase {label}
+    description: Name of the plus button.
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+events:
+  onChange:
+    payload: { value: number }
+    description: The new quantity, always within min and max.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange.
+  - id: BHV-12
+    description: The new quantity is announced politely; quick presses announce only the last one.
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+      width: hug
+    quantity:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+      textAlign: center
+      minWidth: "{size.control.$size.height}"
+  states:
+    disabled:
+      quantity:
+        foreground: "{color.fg.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves between the two buttons; a disabled one is skipped.
+    - keys: [Enter, Space]
+      action: Changes the quantity by one step.
+  attributes:
+    - name: disabled
+      value: true
+      target: decrement
+      when: { disabled: true }
+    - name: disabled
+      value: true
+      target: increment
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A group named by label with two buttons that carry the label in their names, because not every platform announces the group. The new
+    quantity is announced politely after a press, the focus stays on the button. When the button reaches its limit, the focus moves to the other one.
+
+invariants:
+  - id: named-buttons
+    rule: The group is named by label and both buttons say what they change.
+  - id: one-step
+    rule: A press changes the quantity by one step, reports it once and announces it.
+  - id: within-limits
+    rule: The quantity never leaves min and max; a button whose step would leave them is disabled.
+  - id: focus-kept
+    rule: The focus stays on the pressed button, or moves to the other one when the pressed one became disabled.
+  - id: controlled-from-outside
+    rule: A controlled quantity changes only when value changes from outside.
+  - id: disabled-inert
+    rule: When disabled, both buttons are disabled and nothing changes.
+  - id: steady-width
+    rule: The buttons do not move when the number changes between one and two digits.
+    verifiedBy: review
+
+mustNot:
+  - Remove the item when the quantity would fall below min.
+  - Turn the quantity into a text field; that is NumberInput.
+  - Swallow quick presses while the app saves; the app waits and saves the last quantity.
+  - Name the buttons only plus and minus.
+
+fixture:
+  description: The stepper and a focusable element after it.
+  parts:
+    after: Focusable element after the stepper.
+
+platforms:
+  react:
+    element: div
+    notes: role group; IconButtons with showTooltip false.
+  angular:
+    notes: The host is the group.
+  react-native:
+    notes: Two Pressables; the group is not one adjustable element, so both buttons can be reached.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Two buttons in an HStack; Stepper only where its look fits" }
+  compose:
+    implementation:
+      - { library: Morphical, api: "Row with two IconButtons, liveRegion on the quantity" }
+  figma:
+    componentSetName: QuantityStepper
+    stateAxis: [disabled]
+    unsupportedProps: [label, value, defaultValue, min, max, step, decrementLabel, incrementLabel, locale]
+
+conformance:
+  - id: semantics
+    title: A named group whose buttons say what they change.
+    covers: [named-buttons, within-limits]
+    given: { label: Blue mug }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Blue mug }
+      - { expect: accessibleName, target: increment, value: Increase Blue mug }
+      - { expect: accessibleName, target: decrement, value: Decrease Blue mug }
+      - { expect: accessibleName, target: quantity, value: "1" }
+      - { expect: attribute, target: decrement, name: disabled, value: true }
+
+  - id: step
+    title: A press changes the quantity by one, reports and announces it.
+    covers: [one-step, focus-kept]
+    given: { label: Blue mug, defaultValue: 2, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: increment }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 1, with: { value: 3 } }
+      - { expect: accessibleName, target: quantity, value: "3" }
+      - { expect: focused, target: increment }
+      - { do: wait, ms: 1000 }
+      - { expect: announced, text: "3", politeness: polite }
+
+  - id: limit
+    title: At max the plus button is disabled and the focus moves to the minus.
+    covers: [within-limits, focus-kept]
+    given: { label: Blue mug, defaultValue: 2, max: 3 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: increment }
+      - { do: keyDown, key: Enter }
+      - { expect: attribute, target: increment, name: disabled, value: true }
+      - { expect: focused, target: decrement }
+      - { do: press, target: increment }
+      - { expect: event, name: onChange, times: 1 }
+
+  - id: packs
+    title: A pack that would go over max is not offered.
+    covers: [within-limits]
+    given: { label: Eggs, defaultValue: 6, min: 6, max: 20, step: 6 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: increment }
+      - { do: press, target: increment }
+      - { expect: event, name: onChange, times: 2, with: { value: 18 } }
+      - { expect: attribute, target: increment, name: disabled, value: true }
+
+  - id: controlled
+    title: A controlled quantity waits for the app.
+    covers: [controlled-from-outside]
+    given: { label: Blue mug, value: 2 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: increment }
+      - { expect: event, name: onChange, times: 1, with: { value: 3 } }
+      - { expect: accessibleName, target: quantity, value: "2" }
+      - { do: setProps, props: { value: 3 } }
+      - { expect: accessibleName, target: quantity, value: "3" }
+
+  - id: disabled
+    title: A disabled stepper is skipped and does not change.
+    covers: [disabled-inert]
+    given: { label: Blue mug, defaultValue: 2, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: increment }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The quantity is as wide as a button at least (applies to Figma too).
+    given: { label: Blue mug, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.inline.sm}" }
+      - { expect: style, target: quantity, property: minWidth, value: "{size.control.md.height}" }
+      - { expect: style, target: quantity, property: typography, value: "{typography.label.md}" }

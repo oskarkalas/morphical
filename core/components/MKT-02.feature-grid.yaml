@@ -1,0 +1,221 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-02
+name: FeatureGrid
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Features of a product in a grid, each with an icon, a short title, a sentence and an optional link.
+description: >
+  For the part of a marketing page that answers "what can it do". The items come as data: a key, a title, a description and
+  optionally an icon and a link. The number of columns follows from the width of the grid, up to columns, so a phone shows one below the
+  other. The grid has no title of its own; Section (LAY-03) or a Heading above it names the part. Things people choose from are
+  ChoiceCard (SEL-14), things people open are Card (DAT-06) in a Grid (PRI-04), pictures are ImageGallery (MED-04).
+rationale: >
+  Feature grids are read by skimming the titles. Titles that are headings, icons that are silent and one order in every width let people
+  skim with the eyes and with a screen reader alike.
+
+dependsOn:
+  - PRI-04   # Grid – equal columns
+  - PRI-15   # Icon
+  - TYP-02   # Heading – item titles
+  - TYP-01   # Text – descriptions
+  - TYP-05   # Link – more about the feature
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.featureGrid.*
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-04
+    description: The list, a grid of equal columns.
+  item:
+    role: container
+    repeat: true
+    description: One feature (list item).
+  icon:
+    parent: item
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+    description: On a soft tile, when the item has an icon.
+  title:
+    parent: item
+    role: text
+    composes: TYP-02
+    repeat: true
+    change: fixed
+    rationale: Titles as headings let screen reader users skim the features.
+  description:
+    parent: item
+    role: text
+    composes: TYP-01
+    repeat: true
+  link:
+    parent: item
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: When the item has a linkLabel and an href. Names the feature it is about ("More about reports").
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The features in order: key, title, description and optionally icon, linkLabel and href."
+  columns:
+    type: integer
+    default: 3
+    description: The most columns (2 to 4). Fewer when a column would be narrower than size.featureGrid.minWidth.
+  headingLevel:
+    type: integer
+    default: 3
+    description: Level of the titles by their place in the page outline.
+    change: fixed
+
+visual:
+  base:
+    root:
+      gap: "{space.8}"
+      width: fill
+    item:
+      direction: vertical
+      align: start
+      gap: "{space.2}"
+      minWidth: "{size.featureGrid.minWidth}"
+      width: fill
+    icon:
+      iconSize: "{size.icon.lg}"
+      foreground: "{color.intent.primary.soft.fg}"
+      background: "{color.intent.primary.soft.bg}"
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+      radius: "{radius.md}"
+    title:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: list
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  attributes:
+    - name: level
+      value: $headingLevel
+      target: title
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A list of features, so screen readers say how many there are; the titles are headings. The icons are decoration. An item is
+    not pressable as a whole, its link is.
+
+invariants:
+  - id: list-of-headings
+    rule: The features are items of a list and every title is a heading of headingLevel.
+  - id: silent-icons
+    rule: The icons are hidden from assistive technologies.
+  - id: columns-from-width
+    rule: All columns are equally wide, their number follows from the width of the grid, at most columns and at least one.
+  - id: reading-order
+    rule: The order of the items is the order of the data, row by row.
+  - id: link-only
+    rule: Only the link of an item is a control, and it exists only with linkLabel and href.
+
+mustNot:
+  - Make the whole item pressable.
+  - Give every icon a color of its own; they share the primary intent.
+  - Cut descriptions to even the rows.
+  - Use generic link texts ("Learn more") that sound the same in every item.
+
+fixture:
+  description: >
+    Three features, "Reports" (key reports, icon trendingUp, "See where the money goes.", the link "More about reports" to /reports), "Reminders"
+    (reminders, icon clock, "Nobody forgets to pay.") and "Search" (search, icon search, "Find any invoice.").
+  parts:
+    features: The three features.
+    itemReports: The item Reports.
+    itemReminders: The item Reminders.
+    itemSearch: The item Search.
+    titleReports: The title Reports.
+    iconReports: The icon of Reports.
+    linkReports: The link More about reports.
+
+platforms:
+  react:
+    element: ul
+    notes: grid-template-columns with repeat(auto-fit) and a minimum that also caps the number of columns.
+  angular:
+    notes: The features are an input with data, not projected content.
+  react-native:
+    notes: The number of columns from onLayout of the grid; the role list and listitem.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "LazyVGrid with adaptive columns" }
+  compose:
+    implementation:
+      - { library: Compose, api: "FlowRow with equal weights in BoxWithConstraints" }
+  figma:
+    componentSetName: FeatureGrid
+    unsupportedProps: [children, columns, headingLevel]
+    notes: Three sample features in three columns, texts are edited in the instance.
+
+conformance:
+  - id: semantics
+    title: A list with headings, the icons are silent.
+    covers: [list-of-headings, silent-icons, link-only]
+    given: { children: features }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: list }
+      - { expect: role, target: itemReports, value: listItem }
+      - { expect: role, target: titleReports, value: heading }
+      - { expect: attribute, target: titleReports, name: level, value: 3 }
+      - { expect: attribute, target: iconReports, name: hidden, value: true }
+      - { expect: role, target: linkReports, value: link }
+      - { expect: accessibleName, target: linkReports, value: More about reports }
+
+  - id: columns
+    title: Beside each other on a wide window, one below the other on a narrow one.
+    covers: [columns-from-width, reading-order]
+    given: { children: features }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: itemReminders, relation: after, of: itemReports }
+      - { expect: geometry, target: itemSearch, relation: after, of: itemReminders }
+      - { expect: geometry, target: itemSearch, relation: sameWidth, of: itemReports }
+      - { do: resize, width: narrow }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: itemReminders, relation: below, of: itemReports }
+
+  - id: capped
+    title: There are never more columns than asked for.
+    covers: [columns-from-width]
+    given: { children: features, columns: 2 }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: itemReminders, relation: after, of: itemReports }
+      - { expect: geometry, target: itemSearch, relation: below, of: itemReports }
+
+  - id: tokens
+    title: The gap and the colors come from the tokens (applies to Figma too).
+    given: { children: features }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.8}" }
+      - { expect: style, target: title, property: typography, value: "{typography.heading.sm}" }
+      - { expect: style, target: icon, property: background, value: "{color.intent.primary.soft.bg}" }

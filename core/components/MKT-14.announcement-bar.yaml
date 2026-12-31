@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-14
+name: AnnouncementBar
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One short announcement in brand colors at the top of a website, with an optional link and a button to close it.
+description: >
+  For a sale, a new version or an event on a marketing page or in a shop: one sentence and one link, centered above the header. It is a promotion,
+  so it is quiet: no status icon, nothing announced by itself. The state of the service (an outage, planned maintenance, an unpaid
+  invoice) is Banner (FBK-02), whose colors mean something. The app remembers that somebody closed the bar.
+rationale: >
+  When a promotion looks like a warning, people stop reading warnings. Two components keep the colors of the statuses for the statuses.
+
+dependsOn:
+  - ACT-09   # CloseButton
+  - TYP-05   # Link – the action
+  - TYP-01   # Text – the message
+  - FBK-02   # Banner – place in the flow and moving the focus after closing
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: The bar over the full width; the message is in the middle, the close button at the end.
+  message:
+    role: container
+    description: The text and the link in one line that wraps.
+  text:
+    parent: message
+    role: text
+    composes: TYP-01
+  action:
+    parent: message
+    role: slot
+    presentWhen: { action: { not: null } }
+    description: One Link with tone inherit.
+  close:
+    role: control
+    composes: ACT-09
+    presentWhen: { dismissible: true }
+
+props:
+  children:
+    type: string
+    required: true
+    description: One sentence, best under 80 characters.
+  action:
+    type: node
+    default: null
+    description: One Link (tone inherit), readable out of context ("See the new plans").
+  label:
+    type: string
+    default: Announcement
+    description: Accessible name of the region, localized by the app.
+  tone:
+    type: enum
+    values: [primary, neutral]
+    default: primary
+    description: primary = soft tint of the brand color; neutral = the muted background of the page.
+  dismissible:
+    type: boolean
+    default: false
+
+events:
+  onDismiss:
+    description: The close button was pressed. The app removes the bar and remembers it, so it does not come back on the next page.
+    payload: {}
+    change: fixed
+
+variants:
+  axes: [tone]
+
+visual:
+  base:
+    root:
+      background: "{color.intent.primary.soft.bg}"
+      foreground: "{color.intent.primary.soft.fg}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.sm}"
+      gap: "{space.inline.md}"
+      direction: horizontal
+      align: center
+      justify: center
+      width: fill
+    message:
+      direction: horizontal
+      align: center
+      justify: center
+      wrap: wrap
+      textAlign: center
+      gap: "{space.inline.md}"
+      width: fill
+    text:
+      typography: "{typography.label.md}"
+  variants:
+    - when: { tone: neutral }
+      parts:
+        root:
+          background: "{color.bg.muted}"
+          foreground: "{color.fg.default}"
+
+a11y:
+  role: region
+  accessibleName:
+    required: false   # label defaults to "Announcement"
+    sources: [label]
+  focus:
+    focusable: false
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A region named by label at the start of the page, so it can be skipped or found again. It is not a live region. After closing the focus moves to
+    the next element, as in Banner.
+
+invariants:
+  - id: named-region
+    rule: The root is a region named by label.
+  - id: quiet
+    rule: The bar is never announced by itself and has no status icon and no color of a status.
+  - id: dismiss-delegates
+    rule: The close button calls onDismiss once; the app removes the bar.
+  - id: focus-after-closing
+    rule: When the bar is removed while the focus is in it, the focus moves to the next focusable element after it.
+  - id: one-message
+    rule: There is one announcement at a time, in the flow of the page, and it does not cover anything.
+    verifiedBy: review
+
+mustNot:
+  - Rotate several announcements.
+  - Use it for the state of the service; that is Banner.
+  - Stick it over the content or show it again after it was closed.
+  - Add a second action or a Button.
+
+fixture:
+  description: The Link "See the new plans" and a focusable element after the bar. The parent removes the bar after onDismiss.
+  parts:
+    plans: The Link.
+    after: Focusable element after the bar.
+
+platforms:
+  react:
+    element: section
+    notes: aria-label. It stands before the header, outside of it.
+  angular:
+    notes: The host is the region.
+  react-native:
+    notes: The role region; above the safe area it takes its color.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: HStack with a background }
+  compose:
+    implementation:
+      - { library: Compose, api: Row with a background }
+  figma:
+    componentSetName: AnnouncementBar
+    textProps: [children]
+    booleanProps: [dismissible]
+    unsupportedProps: [action, label]
+
+conformance:
+  - id: semantics
+    title: A named region that is not announced.
+    covers: [named-region, quiet]
+    given: { children: Our new plans are here., action: plans }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Announcement }
+      - { expect: visible, target: plans, value: true }
+      - { expect: present, target: close, value: false }
+      - { do: wait, ms: 1000 }
+      - { expect: announced, text: Our new plans are here., value: false }
+
+  - id: dismiss
+    title: Closing reports once and the focus moves on.
+    covers: [dismiss-delegates, focus-after-closing]
+    given: { children: Our new plans are here., dismissible: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: close }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onDismiss, times: 1 }
+      - { do: wait, ms: 500 }
+      - { expect: present, target: root, value: false }
+      - { expect: focused, target: after }
+
+  - id: neutral
+    title: The neutral tone has the muted background (applies to Figma too).
+    given: { children: Our new plans are here., tone: neutral }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.muted}" }
+      - { expect: style, property: foreground, value: "{color.fg.default}" }
+
+  - id: tokens
+    title: The bar has the soft tint of the brand color (applies to Figma too).
+    covers: [quiet]
+    given: { children: Our new plans are here. }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.intent.primary.soft.bg}" }
+      - { expect: style, property: paddingY, value: "{space.inset.sm}" }
+      - { expect: style, target: text, property: typography, value: "{typography.label.md}" }

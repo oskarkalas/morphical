@@ -123,6 +123,10 @@ rules:
       space.stack.sm: "{space.2}"
       space.stack.md: "{space.4}"
       space.stack.lg: "{space.8}"
+      # Space above and below a band of a marketing page (Hero, CTASection)
+      space.band.sm: "{space.8}"
+      space.band.md: "{space.16}"
+      space.band.lg: "{space.24}"
       space.inline.sm: "{space.1}"
       space.inline.md: "{space.2}"
       space.inline.lg: "{space.3}"
@@ -460,6 +464,20 @@ rules:
       size.deviceFrame.tablet: { fn: grid, units: 160 }
       size.deviceFrame.browser: { fn: grid, units: 256 }
       size.coachmark.maxWidth: { fn: grid, units: 80 }
+
+  # FeatureGrid (MKT-02): the smallest width of a column. LogoCloud (MKT-05): the box every logo fits into. Independent of density.
+  - type: dimension
+    set:
+      size.featureGrid.minWidth: { fn: grid, units: 60 }
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.logoCloud.$size.width:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 24, md: 32, lg: 44 } }
+      size.logoCloud.$size.height:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 8, md: 10, lg: 14 } }
 
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension

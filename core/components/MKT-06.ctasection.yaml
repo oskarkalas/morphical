@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-06
+name: CTASection
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A band on a marketing page that repeats one call to action, with a heading, a sentence and one or two buttons.
+description: >
+  For the end of a page or between its parts, when the reader has seen enough to decide. The band has a soft background, so it stands out
+  from the content around it. The actions are a slot for one main LinkButton (ACT-15) or Button and at most one quieter one. The
+  opening of a page is Hero (MKT-01), a sign-up for emails is NewsletterSignup (MKT-08), which can stand in the slot as well.
+rationale: >
+  One band has one question. The background is a soft tint and not the full brand color, because buttons, links and focus rings
+  are made for light surfaces and stay readable on it without a second set.
+
+dependsOn:
+  - TYP-02   # Heading
+  - TYP-01   # Text – description
+  - ACT-01   # Button – actions
+  - ACT-15   # LinkButton – actions that navigate
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing – space.band.*
+  - FND-12   # Layout grid
+
+anatomy:
+  root:
+    role: container
+    description: The band over the full width of its container.
+  content:
+    role: container
+    description: Heading, description and actions in a centered column of a readable width.
+  title:
+    parent: content
+    role: text
+    composes: TYP-02
+    change: fixed
+    rationale: The heading names the region.
+  description:
+    parent: content
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null } }
+  actions:
+    parent: content
+    role: slot
+    description: One main action and at most one quieter one, in a row that wraps.
+
+props:
+  title:
+    type: string
+    required: true
+    change: fixed
+  headingLevel:
+    type: integer
+    default: 2
+  description:
+    type: string
+    default: null
+    description: One sentence, what happens next or what it costs ("No card needed").
+  actions:
+    type: node
+    required: true
+    description: The call to action. Without it this is a Section.
+  tone:
+    type: enum
+    values: [primary, neutral]
+    default: primary
+    description: primary = soft tint of the brand color; neutral = the subtle background of the page.
+  contained:
+    type: boolean
+    default: false
+    description: Rounded corners for a band inside the content column. Without it the band reaches from edge to edge.
+
+variants:
+  axes: [tone]
+
+visual:
+  base:
+    root:
+      background: "{color.intent.primary.soft.bg}"
+      foreground: "{color.intent.primary.soft.fg}"
+      radius: "{radius.none}"
+      paddingX: "{space.inset.lg}"
+      paddingY: "{space.band.md}"
+      direction: vertical
+      align: center
+      width: fill
+    content:
+      direction: vertical
+      align: center
+      textAlign: center
+      gap: "{space.stack.md}"
+      maxWidth: "{size.measure.prose}"
+      width: fill
+    title:
+      typography: "{typography.heading.xl}"
+      foreground: "{color.intent.primary.soft.fg}"
+    description:
+      typography: "{typography.body.lg}"
+      foreground: "{color.intent.primary.soft.fg}"
+    actions:
+      direction: horizontal
+      align: center
+      justify: center
+      wrap: wrap
+      gap: "{space.inline.lg}"
+  variants:
+    - when: { tone: neutral }
+      parts:
+        root:
+          background: "{color.bg.subtle}"
+          foreground: "{color.fg.default}"
+        title:
+          foreground: "{color.fg.default}"
+        description:
+          foreground: "{color.fg.muted}"
+    - when: { contained: true }
+      parts:
+        root:
+          radius: "{radius.xl}"
+
+a11y:
+  role: region
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  attributes:
+    - name: level
+      value: $headingLevel
+      target: title
+  notes: A region named by its heading. The actions follow the text in reading and focus order.
+
+invariants:
+  - id: named-region
+    rule: The root is a region named by the title, which is a heading of headingLevel.
+  - id: action-present
+    rule: The action follows the text and is always there.
+  - id: readable-tones
+    rule: Both tones use a soft background with its own text color, never the solid brand color.
+  - id: one-question
+    rule: The band has one primary solid action and at most one other.
+    verifiedBy: review
+
+mustNot:
+  - Use the solid brand color or a picture as the background.
+  - Repeat the band with different calls to action on one page.
+  - Press people with invented urgency (countdowns that start again, "only today").
+
+fixture:
+  description: The primary LinkButton "Start free trial".
+  parts:
+    trial: The LinkButton.
+
+platforms:
+  react:
+    element: section
+    notes: aria-labelledby to the heading.
+  angular:
+    notes: The host is the region; actions are projected.
+  react-native:
+    notes: The role region.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: VStack with a background }
+  compose:
+    implementation:
+      - { library: Compose, api: Column with a background }
+  figma:
+    componentSetName: CTASection
+    textProps: [title, description]
+    booleanProps: [contained]
+    unsupportedProps: [headingLevel, actions]
+
+conformance:
+  - id: semantics
+    title: A region named by the heading with the action below the text.
+    covers: [named-region, action-present]
+    given: { title: Ready to start?, description: No card needed., actions: trial }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Ready to start? }
+      - { expect: attribute, target: title, name: level, value: 2 }
+      - { expect: geometry, target: trial, relation: below, of: description }
+
+  - id: contained
+    title: Inside the content column the band has rounded corners.
+    given: { title: Ready to start?, actions: trial, contained: true }
+    steps:
+      - { do: render }
+      - { expect: style, property: radius, value: "{radius.xl}" }
+
+  - id: neutral
+    title: The neutral tone has the subtle background (applies to Figma too).
+    covers: [readable-tones]
+    given: { title: Ready to start?, description: No card needed., actions: trial, tone: neutral }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.bg.subtle}" }
+      - { expect: style, target: description, property: foreground, value: "{color.fg.muted}" }
+
+  - id: tokens
+    title: The band has the soft tint of the brand color (applies to Figma too).
+    covers: [readable-tones]
+    given: { title: Ready to start?, description: No card needed., actions: trial }
+    steps:
+      - { do: render }
+      - { expect: style, property: background, value: "{color.intent.primary.soft.bg}" }
+      - { expect: style, target: title, property: foreground, value: "{color.intent.primary.soft.fg}" }
+      - { expect: style, property: paddingY, value: "{space.band.md}" }

@@ -98,7 +98,7 @@ Functions:
 
 ## What is produced
 
-Overview of groups (seed `default`, 467 tokens in each mode):
+Overview of groups (seed `default`, 548 tokens in each mode):
 
 | Group | Tokens |
 |---|---|
@@ -144,6 +144,9 @@ Overview of groups (seed `default`, 467 tokens in each mode):
 | `size.masonry.sm / md / lg` | smallest width of a column in Masonry (160 / 240 / 320 px); the number of columns follows |
 | `size.deviceFrame.bar / phone / tablet / browser` | bar of a browser window (32 px) and the largest width of a DeviceFrame (320 / 640 / 1024 px) |
 | `size.coachmark.maxWidth` | largest width of a Coachmark (320 px) |
+| `space.band.sm / md / lg` | space above and below a band of a marketing page (32 / 64 / 96 px), Hero and CTASection |
+| `size.featureGrid.minWidth` | smallest width of a column in FeatureGrid (240 px); the number of columns follows |
+| `size.logoCloud.sm / md / lg .width / .height` | box every logo of a LogoCloud fits into (96 × 32, 128 × 40, 176 × 56 px) |
 | `motion.distance.sm` | slide distance in a transition (8 px) |
 | `gesture.slop`, `gesture.swipe.distance / velocity` | gesture thresholds (BHV-24) where the platform has no recognizer of its own: movement before a pan starts (8 px), minimum swipe travel (32 px) and speed (0.3 px/ms); native targets use the system values; independent of the seed and of density |
 | `motion.hold.short / normal / long` | how long a transient confirmation holds before it resets (1000, 2000, 4000 ms), the copied state of Clipboard (BHV-22); independent of the seed `motion` and of reduced motion |

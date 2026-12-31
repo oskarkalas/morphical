@@ -1,0 +1,297 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-01
+name: Hero
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The opening of a marketing page with a headline, a short text, one or two calls to action and an optional picture.
+description: >
+  Says what the product is and what to do next, before anything else on the page. The headline is the page's level 1 heading. The
+  actions are a slot for one main LinkButton (ACT-15) or Button and at most one quieter one beside it. The picture (Image,
+  DeviceFrame, Illustration, a video of the app) stands under the text, or beside it with layout split on a wide window. The text never
+  lies over the picture. A page inside an app starts with PageHeader (NAV-20); a call to action further down is CTASection (MKT-06).
+rationale: >
+  Text over a photograph is readable only until somebody changes the photograph, and a moving background competes with the only
+  sentence that matters. Text and picture side by side work with any picture, in every mode and at any width.
+
+dependsOn:
+  - TYP-02   # Heading – headline
+  - TYP-01   # Text – eyebrow, description
+  - ACT-01   # Button – actions
+  - ACT-15   # LinkButton – actions that navigate
+  - PRI-16   # Image – the usual media
+  - BHV-23   # MediaQuery – beside or below
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing – space.band.*
+  - FND-12   # Layout grid – layout.container.*
+
+anatomy:
+  root:
+    role: container
+    description: The band over the full width, named by the headline.
+  inner:
+    role: container
+    description: The text and the media, limited to the container width and centered.
+  content:
+    parent: inner
+    role: container
+    description: Eyebrow, headline, description and actions in a column.
+  eyebrow:
+    parent: content
+    role: text
+    composes: TYP-01
+    presentWhen: { eyebrow: { not: null } }
+    description: A short line above the headline (the product name, "New in 2.0"). Not part of the heading.
+  title:
+    parent: content
+    role: text
+    composes: TYP-02
+    change: fixed
+    rationale: The headline is the heading of the page and the name of the region.
+  description:
+    parent: content
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null } }
+  actions:
+    parent: content
+    role: slot
+    presentWhen: { actions: { not: null } }
+    description: One main action and at most one quieter one, in a row that wraps.
+  media:
+    parent: inner
+    role: slot
+    presentWhen: { media: { not: null } }
+    description: The picture, after the text in reading order in both layouts.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What people get, in one sentence.
+    change: fixed
+    rationale: The region and the page are named by it.
+  headingLevel:
+    type: integer
+    default: 1
+    description: 1 on the page's opening. 2 only when the page already has its level 1 heading.
+  eyebrow:
+    type: string
+    default: null
+  description:
+    type: string
+    default: null
+    description: One or two sentences.
+  actions:
+    type: node
+    default: null
+  media:
+    type: node
+    default: null
+    description: An Image with its own alt (or an empty one for a decoration) and lazy false, because it is visible at once.
+  layout:
+    type: enum
+    values: [centered, split]
+    default: centered
+    description: centered = centered text with the media below; split = text at the start and the media beside it, from the window size class expanded up.
+
+variants:
+  axes: [layout]
+
+states:
+  stacked:
+    from: BHV-23
+    priority: 5
+    description: The window is narrower than the size class expanded; the media is below the text in both layouts.
+
+behaviors:
+  - id: BHV-23
+    description: Tells whether the text and the media fit side by side.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      paddingX: "{layout.compact.margin}"
+      paddingY: "{space.band.lg}"
+      align: center
+      direction: vertical
+      width: fill
+    inner:
+      direction: vertical
+      align: center
+      gap: "{space.12}"
+      maxWidth: "{layout.container.lg}"
+      width: fill
+    content:
+      direction: vertical
+      align: center
+      textAlign: center
+      gap: "{space.stack.md}"
+      maxWidth: "{size.measure.prose}"
+      width: fill
+    eyebrow:
+      typography: "{typography.label.md}"
+      foreground: "{color.intent.primary.ghost.fg}"
+    title:
+      typography: "{typography.heading.xxl}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.lg}"
+      foreground: "{color.fg.muted}"
+    actions:
+      direction: horizontal
+      align: center
+      justify: center
+      wrap: wrap
+      gap: "{space.inline.lg}"
+    media:
+      direction: vertical
+      align: center
+      width: fill
+  variants:
+    - when: { layout: split }
+      parts:
+        inner:
+          direction: horizontal
+        content:
+          align: start
+          textAlign: start
+        actions:
+          justify: start
+  states:
+    stacked:
+      root:
+        paddingY: "{space.band.md}"
+      inner:
+        direction: vertical
+      title:
+        typography: "{typography.heading.xl}"
+
+a11y:
+  role: region
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  attributes:
+    - name: level
+      value: $headingLevel
+      target: title
+  notes: >
+    A region named by the headline. Read in order: eyebrow, headline, description, actions, media; the split layout does not change the
+    order. The eyebrow is plain text, not a heading. A video in the media has no sound, stops on request and does not start with reduced
+    motion.
+
+invariants:
+  - id: named-by-headline
+    rule: The root is a region named by the title, which is a heading of headingLevel, 1 by default.
+  - id: text-first
+    rule: The text comes before the media in the tree, in reading and in focus order, in both layouts.
+  - id: beside-when-it-fits
+    rule: With layout split the text and the media have the same width side by side from the size class expanded up; on a narrower window the media is below the text.
+  - id: never-over-picture
+    rule: The text never overlaps the media.
+  - id: one-main-action
+    rule: There is one primary solid action and at most one other.
+    verifiedBy: review
+
+mustNot:
+  - Put the text over the picture or a picture behind the text.
+  - Rotate several headlines like a carousel.
+  - Fill the whole window height, so that nothing shows there is more below.
+  - Reorder the media before the text in the tree.
+  - Make the eyebrow a heading.
+
+fixture:
+  description: The LinkButton "Start free trial", the outline LinkButton "See how it works" and an Image of test-image-ok named "The dashboard".
+  parts:
+    calls: The two LinkButtons.
+    trial: The LinkButton Start free trial.
+    picture: The Image.
+
+platforms:
+  react:
+    element: section
+    notes: aria-labelledby to the headline. In split both columns share the width equally.
+  angular:
+    notes: actions and media are templates or projected content; the host is the region.
+  react-native:
+    notes: The role region; the size class from useWindowDimensions through the MediaQuery behavior.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "ViewThatFits or horizontalSizeClass with AnyLayout" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column or Row by the window size class" }
+  figma:
+    componentSetName: Hero
+    stateAxis: [stacked]
+    textProps: [title, eyebrow, description]
+    unsupportedProps: [headingLevel, actions, media]
+    notes: The actions and the media are placeholders the designer replaces.
+
+conformance:
+  - id: semantics
+    title: The hero is a region named by the level 1 headline.
+    covers: [named-by-headline]
+    given: { title: Invoices that send themselves, description: Set them up once., actions: calls }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Invoices that send themselves }
+      - { expect: role, target: title, value: heading }
+      - { expect: attribute, target: title, name: level, value: 1 }
+      - { expect: geometry, target: trial, relation: below, of: description }
+
+  - id: centered
+    title: The media is below the text.
+    covers: [never-over-picture, text-first]
+    given: { title: Invoices that send themselves, actions: calls, media: picture }
+    platforms: { exclude: [figma], reason: Slot content. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: media, relation: below, of: content }
+
+  - id: split
+    title: Side by side on a wide window, below each other on a narrow one.
+    covers: [beside-when-it-fits, never-over-picture, text-first]
+    given: { title: Invoices that send themselves, actions: calls, media: picture, layout: split }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: media, relation: after, of: content }
+      - { expect: geometry, target: media, relation: sameWidth, of: content }
+      - { do: resize, width: narrow }
+      - { do: wait, ms: 500 }
+      - { expect: state, name: stacked, active: true }
+      - { expect: geometry, target: media, relation: below, of: content }
+
+  - id: title-only
+    title: Without the other props there is only the headline.
+    given: { title: Invoices that send themselves }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: eyebrow, value: false }
+      - { expect: present, target: actions, value: false }
+      - { expect: present, target: media, value: false }
+
+  - id: tokens
+    title: The headline has the largest heading size and the text the muted color (applies to Figma too).
+    given: { title: Invoices that send themselves, description: Set them up once. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: style, target: title, property: typography, value: "{typography.heading.xxl}" }
+      - { expect: style, target: description, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, property: paddingY, value: "{space.band.lg}" }

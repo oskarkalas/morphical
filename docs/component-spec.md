@@ -123,7 +123,7 @@ The value is a token or a layout keyword (`fill`, `hug`, `none`).
 | `justify` | `start`, `center`, `end`, `between` | distribution on the main axis |
 | `wrap` | `wrap`, `nowrap` | Inline |
 | `textAlign` | `start`, `center`, `end` | lines of text in a part (EmptyState); start and end follow the text direction |
-| `textDecoration` | `underline`, `none` | Link |
+| `textDecoration` | `underline`, `line-through`, `none` | Link; the original amount in Price (always also said in words) |
 
 The value can also be `$prop` (e.g. `align: $align`): the value of the enum prop is used. The validator checks that all prop values are allowed words for the property. The `style` assertion in a scenario also accepts these words (`expect: style, property: direction, value: horizontal`).
 

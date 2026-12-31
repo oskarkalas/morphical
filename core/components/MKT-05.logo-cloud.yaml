@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-05
+name: LogoCloud
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Logos of clients or partners in a wrapping, centered row, all in boxes of the same size, under a short caption.
+description: >
+  For "Trusted by" on a marketing page. The logos come as data: a key, the name of the company, the artwork and optionally an address. The
+  component gives every logo the same box and fits the artwork into it, so a wide wordmark and a square symbol look equally
+  important. All logos are visible at once, they do not scroll by. The brand's own logo is Logo (MED-12).
+rationale: >
+  Logos come in every shape and color, and a row of them is messy unless one place decides their size. A moving strip hides most of them
+  most of the time and has to be stopped to be read.
+
+dependsOn:
+  - PRI-03   # Inline – wrapping row
+  - TYP-01   # Text – caption
+  - TYP-05   # Link – a logo with an address
+  - PRI-16   # Image – the usual artwork
+  - MED-12   # Logo – the brand's own logo among them
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.logoCloud.*
+
+anatomy:
+  root:
+    role: container
+    description: The caption above the logos.
+  caption:
+    role: text
+    composes: TYP-01
+    presentWhen: { captionHidden: false }
+    description: The label as visible text. It names the list.
+  list:
+    role: container
+    composes: PRI-03
+    description: Wrapping, centered row.
+  item:
+    parent: list
+    role: container
+    repeat: true
+    description: One company (list item).
+  link:
+    parent: item
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: Around the box when the company has an address, named by its name.
+  box:
+    parent: item
+    role: container
+    repeat: true
+    description: The box of the same size for every logo; the artwork fits inside whole.
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The companies in order: key, name, logo (artwork, a node) and optionally href."
+  label:
+    type: string
+    required: true
+    description: Caption and the name of the list ("Trusted by teams at").
+    change: fixed
+    rationale: A row of logos says nothing without the relation to them.
+  captionHidden:
+    type: boolean
+    default: false
+    description: Hides the caption when a heading next to the logos already says it. The list keeps its name.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+variants:
+  axes: [size]
+
+states:
+  focusVisible:
+    from: PRI-12
+    priority: 15
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: center
+      gap: "{space.stack.md}"
+      width: fill
+    caption:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.muted}"
+      textAlign: center
+    list:
+      direction: horizontal
+      align: center
+      justify: center
+      wrap: wrap
+      gap: "{space.8}"
+      width: fill
+    link:
+      radius: "{radius.sm}"
+    box:
+      width: "{size.logoCloud.$size.width}"
+      height: "{size.logoCloud.$size.height}"
+      align: center
+      justify: center
+      foreground: "{color.fg.muted}"
+  states:
+    focusVisible:
+      link:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves between the logos that are links.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The list is named by label, each item by the name of the company. The artwork itself is hidden, so nothing is read twice. Single-color
+    artwork that takes the current color follows the light and the dark mode by itself; for a picture the app supplies one that is visible
+    in both.
+
+invariants:
+  - id: named-list
+    rule: The logos are a list named by label, also when the caption is hidden.
+  - id: named-logos
+    rule: Every item says the name of its company once; the artwork is hidden from assistive technologies.
+  - id: same-box
+    rule: Every logo has a box of the same size and the artwork fits inside whole, without cropping or distortion.
+  - id: all-visible
+    rule: All logos are visible at once and wrap to further rows; nothing moves.
+  - id: links-optional
+    rule: Only a company with an address is a link, named by its name.
+
+mustNot:
+  - Scroll or animate the logos.
+  - Crop, stretch or recolor somebody's logo; a single-color version is supplied by the app.
+  - Show logos of companies that did not agree to it.
+  - Put a tooltip on a logo instead of its name.
+
+fixture:
+  description: >
+    Four companies, "Acme" (key acme, /customers/acme), "Globex" (globex), "Initech" (initech) and "Umbrella" (umbrella), with test-image-ok as the
+    artwork (the one of Globex very wide).
+  parts:
+    companies: The four companies.
+    itemAcme: The item Acme.
+    itemGlobex: The item Globex.
+    itemInitech: The item Initech.
+    itemUmbrella: The item Umbrella.
+    boxAcme: The box of Acme.
+    boxGlobex: The box of Globex.
+    linkAcme: The link Acme.
+    logoGlobex: The artwork of Globex.
+
+platforms:
+  react:
+    element: div
+    notes: The list is a ul with aria-labelledby (or aria-label with captionHidden); the name of an item is visually hidden text.
+  angular:
+    notes: The artwork is a template of the item.
+  react-native:
+    notes: An item without a link is one accessible element with the role image and the name of the company.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "A wrapping Layout, items with .accessibilityLabel" }
+  compose:
+    implementation:
+      - { library: Compose, api: "FlowRow, items with contentDescription" }
+  figma:
+    componentSetName: LogoCloud
+    textProps: [label]
+    booleanProps: [captionHidden]
+    unsupportedProps: [children]
+    notes: Placeholders in place of the logos.
+
+conformance:
+  - id: semantics
+    title: A list named by the caption with a name for every logo.
+    covers: [named-list, named-logos, links-optional]
+    given: { children: companies, label: Trusted by }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: list, value: list }
+      - { expect: accessibleName, target: list, value: Trusted by }
+      - { expect: role, target: linkAcme, value: link }
+      - { expect: accessibleName, target: linkAcme, value: Acme }
+      - { expect: attribute, target: logoGlobex, name: hidden, value: true }
+
+  - id: hidden-caption
+    title: Without the caption the list keeps its name.
+    covers: [named-list]
+    given: { children: companies, label: Trusted by, captionHidden: true }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: present, target: caption, value: false }
+      - { expect: accessibleName, target: list, value: Trusted by }
+
+  - id: same-box
+    title: A wide logo gets the same box as the others.
+    covers: [same-box]
+    given: { children: companies, label: Trusted by }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: boxGlobex, relation: sameWidth, of: boxAcme }
+      - { expect: geometry, target: logoGlobex, relation: inside, of: boxGlobex }
+
+  - id: wraps
+    title: On a narrow window the logos wrap and all stay visible.
+    covers: [all-visible]
+    given: { children: companies, label: Trusted by, size: lg }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: itemUmbrella, relation: below, of: itemAcme }
+      - { expect: geometry, target: itemUmbrella, relation: inside, of: viewport }
+      - { expect: visible, target: itemUmbrella, value: true }
+
+  - id: tokens
+    title: The box has the size of the tokens (applies to Figma too).
+    given: { children: companies, label: Trusted by, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: box, property: height, value: "{size.logoCloud.md.height}" }
+      - { expect: style, target: list, property: gap, value: "{space.8}" }
+      - { expect: style, target: caption, property: foreground, value: "{color.fg.muted}" }

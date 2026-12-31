@@ -1,0 +1,329 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-08
+name: NewsletterSignup
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One email field and a button to sign up for news, with a place for what people agree to and a confirmation in the same spot.
+description: >
+  For a footer, the end of an article or a CTASection (MKT-06). It asks for the email and nothing else. The field is an InputGroup (FRM-07) with
+  the mail icon, the button stands beside it and moves below it when there is no room. Under them is a note about what will come, how often and
+  where the privacy policy is. The component checks the format, reports the email and shows what the app says: a failure at the field, or a confirmation
+  that takes the place of the form. An account is SignUp (PAT-02).
+rationale: >
+  Every further field costs sign-ups, and every hidden condition costs trust. One field, an honest note and a confirmation that says "check your
+  email" are enough and also what the law asks for.
+
+dependsOn:
+  - FRM-01   # Form – validation, busy
+  - FRM-07   # InputGroup – the email
+  - ACT-01   # Button – submit
+  - TYP-02   # Heading – title
+  - TYP-01   # Text – description, note, confirmation
+  - PRI-15   # Icon – confirmation
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+
+anatomy:
+  root:
+    role: container
+    description: The title, the description, the form and the note, or the confirmation.
+  title:
+    role: text
+    composes: TYP-02
+    description: Names the group.
+  description:
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null }, subscribed: false }
+  form:
+    role: container
+    composes: FRM-01
+    presentWhen: { subscribed: false }
+  row:
+    parent: form
+    role: container
+    description: The field and the button. The button is beside the input, or below the field when they do not fit.
+  email:
+    parent: row
+    role: control
+    composes: FRM-07
+    description: InputGroup of the type email with the icon mail, required.
+  submit:
+    parent: row
+    role: control
+    composes: ACT-01
+    description: Primary solid Button.
+  note:
+    role: slot
+    presentWhen: { note: { not: null }, subscribed: false }
+    description: What people agree to, with a link to the privacy policy.
+  confirmation:
+    role: container
+    presentWhen: { subscribed: true }
+    description: The icon checkCircle and the text in place of the form.
+  confirmationIcon:
+    parent: confirmation
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  confirmationText:
+    parent: confirmation
+    role: text
+    composes: TYP-01
+
+props:
+  title:
+    type: string
+    required: true
+    description: What people get ("A letter about accounting, once a month").
+    change: fixed
+  headingLevel:
+    type: integer
+    default: 2
+  description:
+    type: string
+    default: null
+  emailLabel:
+    type: string
+    default: Email
+  submitLabel:
+    type: string
+    default: Subscribe
+  note:
+    type: node
+    default: null
+    description: How often it comes, that it can be cancelled any time, and a Link to the privacy policy.
+  submitting:
+    type: boolean
+    default: false
+    description: The app is sending the email to the server.
+  errorMessage:
+    type: string
+    default: null
+    description: Why the server did not accept it. Shown at the field. The app clears it on every submit.
+  subscribed:
+    type: boolean
+    default: false
+    description: The server accepted the email; the confirmation replaces the form.
+  confirmationMessage:
+    type: string
+    default: Almost done. Check your email and confirm the address.
+    description: The same for an address that is already subscribed, so it does not reveal who is.
+    change: overridable
+
+events:
+  onSubmit:
+    payload: { email: string }
+    description: The email has the right format. Without white space around it.
+    suppressedWhen: { submitting: true }
+    change: fixed
+
+states:
+  submitting:
+    when: { submitting: true }
+    priority: 10
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      maxWidth: "{size.dialog.md}"
+      width: fill
+    title:
+      typography: "{typography.heading.md}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+    row:
+      direction: horizontal
+      align: end
+      wrap: wrap
+      gap: "{space.inline.md}"
+      width: fill
+    note:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    confirmation:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+      foreground: "{color.fg.default}"
+    confirmationIcon:
+      iconSize: "{size.icon.md}"
+      foreground: "{color.intent.success.ghost.fg}"
+    confirmationText:
+      typography: "{typography.body.md}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: In the field submits the form.
+  attributes:
+    - name: level
+      value: $headingLevel
+      target: title
+    - name: busy
+      value: true
+      target: form
+      when: { submitting: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A group named by the title. A wrong format and a failure of the server show at the field, which takes the focus. After a success the focus moves
+    to the confirmation, because the button it was on is gone; the focus reads it, it is not announced a second time. When the page loads with
+    subscribed, the focus does not move. The field has the autofill purpose email.
+
+invariants:
+  - id: named-group
+    rule: The root is a group named by the title, which is a heading of headingLevel.
+  - id: reports-email
+    rule: A submit with a valid email calls onSubmit once with the email without white space around it.
+  - id: gate
+    rule: An empty or malformed email is not submitted; its error shows at the field, which takes the focus.
+  - id: server-failure
+    rule: When errorMessage appears, it shows at the field, the field takes the focus and the email stays.
+  - id: busy
+    rule: While submitting, the button is loading and nothing is submitted again.
+  - id: confirmed
+    rule: When subscribed becomes true, the confirmation replaces the form and takes the focus.
+  - id: email-only
+    rule: There is no field besides the email.
+    verifiedBy: review
+  - id: no-leak
+    rule: The default texts never say whether the address was subscribed before.
+    verifiedBy: review
+
+mustNot:
+  - Ask for a name or anything else besides the email.
+  - Tick a consent for people in advance.
+  - Hide the field label behind a placeholder.
+  - Open it in a dialog by itself.
+  - Say that an address is already subscribed.
+
+fixture:
+  description: The text "Once a month. Unsubscribe any time." as the note.
+  parts:
+    conditions: The note.
+    emailInput: The input Email.
+
+platforms:
+  react:
+    element: section
+    notes: role group; type email, autocomplete email, name email.
+  angular:
+    notes: The host is the group.
+  react-native:
+    notes: autoComplete email, keyboardType email-address, submit from the keyboard; the focus on the confirmation through AccessibilityInfo.
+  swiftui:
+    notes: textContentType(.emailAddress), .onSubmit, AccessibilityFocusState on the confirmation.
+  compose:
+    notes: contentType EmailAddress, FocusRequester on the confirmation.
+  figma:
+    componentSetName: NewsletterSignup
+    textProps: [title, description, submitLabel, confirmationMessage]
+    booleanProps: [subscribed]
+    unsupportedProps: [headingLevel, emailLabel, note, submitting, errorMessage]
+
+conformance:
+  - id: semantics
+    title: A named group with one labeled field.
+    covers: [named-group]
+    given: { title: News once a month, note: conditions }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: News once a month }
+      - { expect: attribute, target: title, name: level, value: 2 }
+      - { expect: accessibleName, target: emailInput, value: Email }
+      - { expect: geometry, target: note, relation: below, of: form }
+
+  - id: submit
+    title: Enter reports the email without the white space around it.
+    covers: [reports-email]
+    given: { title: News once a month }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: emailInput }
+      - { do: type, text: " eva@example.com " }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 1, with: { email: eva@example.com } }
+
+  - id: malformed
+    title: A malformed email is not submitted and the field takes the focus.
+    covers: [gate]
+    given: { title: News once a month }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: emailInput }
+      - { do: type, text: eva }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 0 }
+      - { expect: attribute, target: emailInput, name: invalid, value: true }
+      - { expect: focused, target: emailInput }
+
+  - id: server-failure
+    title: A failure of the server shows at the field.
+    covers: [server-failure]
+    given: { title: News once a month }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: emailInput }
+      - { do: type, text: eva@example.com }
+      - { do: press, target: submit }
+      - { do: setProps, props: { errorMessage: We could not save the address. Try again. } }
+      - { expect: attribute, target: emailInput, name: invalid, value: true }
+      - { expect: focused, target: emailInput }
+
+  - id: busy
+    title: While submitting, nothing is submitted again.
+    covers: [busy]
+    given: { title: News once a month, submitting: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: form, name: busy, value: true }
+      - { expect: attribute, target: submit, name: busy, value: true }
+      - { do: press, target: submit }
+      - { expect: event, name: onSubmit, times: 0 }
+
+  - id: confirmed
+    title: The confirmation replaces the form and takes the focus.
+    covers: [confirmed]
+    given: { title: News once a month, note: conditions }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: emailInput }
+      - { do: type, text: eva@example.com }
+      - { do: press, target: submit }
+      - { do: setProps, props: { subscribed: true } }
+      - { expect: present, target: form, value: false }
+      - { expect: present, target: note, value: false }
+      - { expect: visible, target: confirmation, value: true }
+      - { expect: focused, target: confirmation }
+
+  - id: tokens
+    title: The texts have the colors of the tokens (applies to Figma too).
+    given: { title: News once a month, description: What is new in accounting. }
+    steps:
+      - { do: render }
+      - { expect: style, target: title, property: typography, value: "{typography.heading.md}" }
+      - { expect: style, target: description, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, property: gap, value: "{space.stack.md}" }

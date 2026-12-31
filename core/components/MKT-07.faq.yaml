@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-07
+name: FAQ
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Frequently asked questions under one heading, the answers open on demand and are found by a search in the page.
+description: >
+  For the part of a page that answers what people ask before they decide. The questions come as data: a key, the question and the answer.
+  They are an Accordion (DAT-13) in which several answers can be open at once, and the closed ones stay in the page, so a search in the browser and
+  search engines find them. Below them is a place for a way to ask something else. Long help pages with their own addresses are a
+  list of links; settings in sections are an Accordion directly.
+rationale: >
+  People come with one question and often with the browser's search. An answer that is not in the page until it is opened cannot be
+  found, and an answer that closes when another one opens cannot be compared.
+
+dependsOn:
+  - DAT-13   # Accordion – questions and answers (0.2, keepMounted)
+  - TYP-02   # Heading – title
+  - TYP-01   # Text – description
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: The heading, the questions and the footer in a column of a readable width.
+  header:
+    role: container
+    description: The title and the description.
+  title:
+    parent: header
+    role: text
+    composes: TYP-02
+    change: fixed
+    rationale: The heading names the region.
+  description:
+    parent: header
+    role: text
+    composes: TYP-01
+    presentWhen: { description: { not: null } }
+  questions:
+    role: container
+    composes: DAT-13
+    description: Accordion of the type multiple with keepMounted; the headings are one level below the title.
+    change: fixed
+  footer:
+    role: slot
+    presentWhen: { footer: { not: null } }
+    description: Where to ask something else ("Still have a question? Write to us.").
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The questions in order: key, question (a string) and answer (a node, usually a Paragraph with links)."
+  title:
+    type: string
+    default: Frequently asked questions
+    change: fixed
+  headingLevel:
+    type: integer
+    default: 2
+    description: Level of the title; the questions are one level below it.
+  description:
+    type: string
+    default: null
+  defaultOpen:
+    type: list
+    items: string
+    description: Keys of the answers open at the start. Without it all are closed.
+  footer:
+    type: node
+    default: null
+
+events:
+  onOpenChange:
+    description: The set of open answers changed (to learn what people ask).
+    payload: { keys: value }
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.lg}"
+      maxWidth: "{layout.container.md}"
+      width: fill
+    header:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+    title:
+      typography: "{typography.heading.lg}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+    questions:
+      width: fill
+    footer:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: region
+  accessibleName:
+    required: false   # title defaults to "Frequently asked questions"
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: Opens or closes the answer of the focused question.
+    - keys: [ArrowDown, ArrowUp]
+      action: Next / previous question (Accordion).
+  attributes:
+    - name: level
+      value: $headingLevel
+      target: title
+  notes: >
+    A region named by the title. Every question is a button in a heading (Accordion). A closed answer is hidden from screen readers and
+    skipped by Tab.
+
+invariants:
+  - id: named-region
+    rule: The root is a region named by the title, a heading of headingLevel; the questions are headings one level below.
+  - id: independent-answers
+    rule: Opening an answer leaves the others as they are.
+  - id: answers-in-page
+    rule: A closed answer is in the tree, but neither visible nor reachable.
+  - id: reports-open
+    rule: Every change reports the keys of the open answers.
+  - id: plain-questions
+    rule: The questions are written the way customers ask them, and the answer starts with the answer.
+    verifiedBy: review
+
+mustNot:
+  - Close an answer because another one was opened.
+  - Load the answers only when they are opened.
+  - Hide conditions people must know before buying only in an answer.
+  - Add structured data for search engines by itself; the app does it when it wants to.
+
+fixture:
+  description: >
+    Three questions, "Can I cancel any time?" (key cancel, "Yes, in the settings."), "Do you offer refunds?" (refunds, "Within 30 days.") and "Which cards do
+    you accept?" (cards, "All common ones."), and the link "Write to us" as the footer. The transition waits 1000 ms.
+  parts:
+    items: The three questions.
+    questionCancel: The button of Can I cancel any time?
+    questionRefunds: The button of Do you offer refunds?
+    headingCancel: The heading around the first question.
+    answerCancel: The answer to the first question.
+    answerRefunds: The answer to the second question.
+    contact: The link Write to us.
+
+platforms:
+  react:
+    element: section
+    notes: Closed answers with hidden="until-found" (Collapsible), so find in page opens them.
+  angular:
+    notes: The answer is a template of the question; the same hidden="until-found".
+  react-native:
+    notes: The role region; there is no search in the page, the answers are mounted all the same.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: DisclosureGroup for each question }
+  compose:
+    implementation:
+      - { library: Morphical, api: Accordion (DAT-13) }
+  figma:
+    componentSetName: FAQ
+    textProps: [title, description]
+    unsupportedProps: [children, headingLevel, defaultOpen, footer]
+
+conformance:
+  - id: semantics
+    title: A region with a heading and the questions one level below it.
+    covers: [named-region]
+    given: { children: items, footer: contact }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Frequently asked questions }
+      - { expect: attribute, target: title, name: level, value: 2 }
+      - { expect: attribute, target: headingCancel, name: level, value: 3 }
+      - { expect: role, target: questionCancel, value: button }
+      - { expect: attribute, target: questionCancel, name: expanded, value: false }
+      - { expect: geometry, target: contact, relation: below, of: questions }
+
+  - id: independent
+    title: Several answers can be open at once.
+    covers: [independent-answers, reports-open]
+    given: { children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: questionCancel }
+      - { expect: event, name: onOpenChange, times: 1, with: { keys: [cancel] } }
+      - { do: press, target: questionRefunds }
+      - { expect: event, name: onOpenChange, times: 2, with: { keys: [cancel, refunds] } }
+      - { do: wait, ms: 1000 }
+      - { expect: visible, target: answerCancel, value: true }
+      - { expect: visible, target: answerRefunds, value: true }
+
+  - id: in-page
+    title: A closed answer is in the tree but not visible.
+    covers: [answers-in-page]
+    given: { children: items, defaultOpen: [refunds] }
+    platforms: { exclude: [figma, swiftui], reason: DisclosureGroup removes a closed answer. }
+    steps:
+      - { do: render }
+      - { expect: present, target: answerCancel, value: true }
+      - { expect: visible, target: answerCancel, value: false }
+      - { expect: visible, target: answerRefunds, value: true }
+
+  - id: tokens
+    title: The column has the readable width and the spacing of the tokens (applies to Figma too).
+    given: { children: items }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.stack.lg}" }
+      - { expect: style, property: maxWidth, value: "{layout.container.md}" }
+      - { expect: style, target: title, property: typography, value: "{typography.heading.lg}" }

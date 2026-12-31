@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-04
+name: Testimonial
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: What a customer said, with the name, the role and a picture of the person.
+description: >
+  One quotation of a real customer on a marketing page. The words are a Blockquote (TYP-08) without its own attribution; below it stands
+  the person with an Avatar (DAT-01), the name and the role or the company, and optionally the logo of the company. Several of them stand
+  in a Grid (PRI-04) or a Masonry (LAY-07). A quotation in an article is Blockquote, a review with a rating belongs to the product
+  it is about, a person as such is UserCard (COM-08).
+rationale: >
+  A testimonial is worth as much as the person behind it. The name is therefore required and always next to the words, for the eye
+  and for a screen reader.
+
+dependsOn:
+  - TYP-08   # Blockquote – the words
+  - DAT-01   # Avatar
+  - TYP-01   # Text – name, role
+  - PRI-10   # Surface – card
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-10
+    description: The words and below them the person, on a flat surface.
+  quote:
+    role: container
+    composes: TYP-08
+    change: fixed
+    rationale: The words are a quotation, not a paragraph of the page.
+    description: Blockquote without author and source.
+  person:
+    role: container
+    description: The avatar, the name with the role and the logo in a row.
+  avatar:
+    parent: person
+    role: container
+    composes: DAT-01
+    a11yHidden: true
+    description: Decorative, the name is beside it. Initials without a picture.
+  identity:
+    parent: person
+    role: container
+    description: The name above the role.
+  name:
+    parent: identity
+    role: text
+    composes: TYP-01
+  subtitle:
+    parent: identity
+    role: text
+    composes: TYP-01
+    presentWhen: { subtitle: { not: null } }
+  logo:
+    parent: person
+    role: slot
+    presentWhen: { logo: { not: null } }
+    description: Logo of the company at the end of the row.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The words as they were said, without quotation marks.
+    change: fixed
+  name:
+    type: string
+    required: true
+    description: Who said it. A real person or organization that agreed to it.
+    change: fixed
+    rationale: Words without a source are no testimonial.
+  subtitle:
+    type: string
+    default: null
+    description: Role and company ("Head of finance, Acme").
+  src:
+    type: string
+    default: null
+    description: The picture. Without it the avatar shows initials.
+  logo:
+    type: node
+    default: null
+    description: An Image or a Logo with the name of the company as its text alternative, empty when subtitle already says it.
+  size:
+    type: enum
+    values: [md, lg]
+    default: md
+    description: lg for a single testimonial over the width of the page.
+
+variants:
+  axes: [size]
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.lg}"
+      direction: vertical
+      align: stretch
+      justify: between
+      gap: "{space.stack.md}"
+      paddingX: "{space.inset.lg}"
+      paddingY: "{space.inset.lg}"
+      width: fill
+    person:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.lg}"
+      width: fill
+    identity:
+      direction: vertical
+      align: stretch
+      width: fill
+    name:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    subtitle:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    logo:
+      direction: horizontal
+      align: center
+
+a11y:
+  role: article
+  accessibleName:
+    required: true
+    sources: [name]
+  focus:
+    focusable: false
+  notes: >
+    An article named by the person, so a list of testimonials can be passed one by one. The words are read first, then the name and the role.
+    The name is text, not a heading.
+
+invariants:
+  - id: named-by-person
+    rule: The root is an article named by name.
+  - id: words-are-a-quote
+    rule: The words are a Blockquote read exactly as given; the name and the role follow outside of it.
+  - id: decorative-avatar
+    rule: The avatar is hidden from assistive technologies.
+  - id: person-below
+    rule: The person is below the words, at the bottom of the surface also when it is stretched beside a taller one.
+    verifiedBy: review
+  - id: real-people
+    rule: The words, the name and the picture belong to somebody who agreed to be quoted; nothing is made up or generated.
+    verifiedBy: review
+    rationale: Made-up testimonials mislead people and are against the law in many countries.
+
+mustNot:
+  - Show a testimonial without a name.
+  - Add quotation marks as text that screen readers read.
+  - Fill a page with invented people, also as a sample left in production.
+  - Rotate testimonials by themselves.
+
+fixture:
+  description: The words "We close the month in a day.".
+  parts:
+    words: The words.
+
+platforms:
+  react:
+    element: article
+    notes: figure is not used, screen readers treat it unevenly; the Blockquote holds the quotation element.
+  angular:
+    notes: The words are projected content; the host is the article.
+  react-native:
+    notes: The root is not one accessible element, so the words and the person are read one after the other.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "VStack with .accessibilityElement(children: .contain)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Surface with a Column" }
+  figma:
+    componentSetName: Testimonial
+    textProps: [name, subtitle]
+    unsupportedProps: [children, src, logo]
+    notes: The words are a text layer in the instance of Blockquote.
+
+conformance:
+  - id: semantics
+    title: An article named by the person, the avatar is silent.
+    covers: [named-by-person, decorative-avatar]
+    given: { children: words, name: Eva Novak, subtitle: "Head of finance, Acme" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: article }
+      - { expect: accessibleName, value: Eva Novak }
+      - { expect: attribute, target: avatar, name: hidden, value: true }
+
+  - id: quote
+    title: The words are read as given, the person follows.
+    covers: [words-are-a-quote]
+    given: { children: words, name: Eva Novak }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: words, value: We close the month in a day. }
+      - { expect: geometry, target: person, relation: below, of: quote }
+      - { expect: present, target: subtitle, value: false }
+      - { expect: present, target: logo, value: false }
+
+  - id: tokens
+    title: The surface and the texts have their tokens (applies to Figma too).
+    given: { children: words, name: Eva Novak, subtitle: "Head of finance, Acme" }
+    steps:
+      - { do: render }
+      - { expect: style, property: radius, value: "{radius.lg}" }
+      - { expect: style, property: paddingY, value: "{space.inset.lg}" }
+      - { expect: style, target: subtitle, property: foreground, value: "{color.fg.muted}" }

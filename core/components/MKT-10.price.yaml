@@ -1,0 +1,308 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-10
+name: Price
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A price in its currency, optionally with the original price crossed out, how much less it is, what it is for and a note.
+description: >
+  For products, plans, carts and invoices. The amount is a FormattedNumber (TYP-13) of the format currency. originalValue adds the price
+  before the discount, crossed out and also said in words; showDiscount adds a Badge with the difference in percent. unit says what
+  the price is for ("/ month", "per 100 g"), prefix that it is the lowest one ("From"), note what must be known next to it ("incl. VAT"). Any
+  other amount of money in text is a FormattedNumber; plans to choose from are PricingTable (MKT-03).
+rationale: >
+  A crossed-out number is only a look: many screen readers read two prices one after the other and nobody knows which one applies. The
+  component says it in words and never overstates the discount.
+
+dependsOn:
+  - TYP-13   # FormattedNumber – amounts, percentage
+  - TYP-01   # Text – prefix, unit, note
+  - PRI-14   # VisuallyHidden – the original price in words
+  - DAT-03   # Badge – discount
+  - BHV-14   # LocaleFormatting
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    description: The row with the price and the note below it.
+  row:
+    role: container
+    description: Prefix, amount, unit, original price and discount on one baseline; the row wraps.
+  prefix:
+    parent: row
+    role: text
+    composes: TYP-01
+    presentWhen: { prefix: { not: null } }
+  amount:
+    parent: row
+    role: text
+    composes: TYP-13
+    description: The price people pay.
+  unit:
+    parent: row
+    role: text
+    composes: TYP-01
+    presentWhen: { unit: { not: null } }
+  originalLabel:
+    parent: row
+    role: text
+    composes: PRI-14
+    presentWhen: { $state: discounted }
+    description: The words "Original price", only for assistive technologies.
+  original:
+    parent: row
+    role: text
+    composes: TYP-13
+    presentWhen: { $state: discounted }
+    description: The price before the discount, crossed out, after the price people pay.
+    change: fixed
+    rationale: The price that applies is heard first.
+  discount:
+    parent: row
+    role: container
+    composes: DAT-03
+    presentWhen: { $state: discounted, showDiscount: true }
+    description: Badge (soft, success) with discountLabel.
+  note:
+    role: text
+    composes: TYP-01
+    presentWhen: { note: { not: null } }
+
+props:
+  value:
+    type: number
+    required: true
+    description: The price people pay, in units of the currency (12.5, not cents).
+  currency:
+    type: string
+    required: true
+    description: ISO 4217 code (CZK, EUR, USD).
+    change: fixed
+    rationale: A price without a currency means something else in every country.
+  originalValue:
+    type: number
+    default: null
+    description: The price before the discount. Shown only when it is higher than value.
+  originalLabel:
+    type: string
+    default: Original price
+    description: What the crossed-out price is, for assistive technologies.
+  showDiscount:
+    type: boolean
+    default: false
+  discountLabel:
+    type: string
+    default: "{percent} off"
+    description: Text of the Badge, localized by the app. {percent} is the difference rounded down to a whole percentage.
+  prefix:
+    type: string
+    default: null
+    description: Before the amount ("From").
+  unit:
+    type: string
+    default: null
+    description: What the price is for, as the app writes it ("/ month", "per person").
+  note:
+    type: string
+    default: null
+    description: Below the price ("incl. VAT", "Lowest price in the last 30 days $90").
+  hideZeroCents:
+    type: boolean
+    default: false
+    description: Leaves out the decimals when every amount shown is whole ($20 instead of $20.00). Use it the same way for all prices of a page.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: sm in a row of a list or a cart, md on a product card, lg on a product page or a plan.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+
+variants:
+  axes: [size]
+
+states:
+  discounted:
+    from: MKT-10
+    priority: 10
+    description: originalValue is set and higher than value.
+
+behaviors:
+  - id: BHV-14
+    description: Amounts and the percentage in the resolved locale (through FormattedNumber).
+    config: { locale: $locale }
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: start
+      gap: "{space.1}"
+      width: hug
+    row:
+      direction: horizontal
+      align: baseline
+      wrap: wrap
+      gap: "{space.inline.md}"
+    prefix:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    amount:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    unit:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    original:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+      textDecoration: line-through
+    note:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+  variants:
+    - when: { size: sm }
+      parts:
+        amount:
+          typography: "{typography.label.md}"
+        original:
+          typography: "{typography.body.sm}"
+    - when: { size: lg }
+      parts:
+        amount:
+          typography: "{typography.heading.xl}"
+        original:
+          typography: "{typography.body.lg}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  notes: >
+    Plain text read in order: "From", the price, "/ month", "Original price", the crossed-out price, the discount, the note. The color of the
+    price does not change with a discount, so nothing depends on it.
+
+invariants:
+  - id: formatted-money
+    rule: Amounts are written by the locale with the symbol and the decimals of the currency; hideZeroCents leaves the decimals out only when all amounts shown are whole.
+  - id: current-first
+    rule: The price people pay comes before the original one, which is crossed out and introduced in words.
+  - id: discount-only-when-lower
+    rule: Without a higher originalValue there is no crossed-out price and no discount.
+  - id: never-overstated
+    rule: The percentage is rounded down to a whole one; below one percent the Badge is not shown.
+  - id: price-tokens
+    rule: The amount has the typography of its size, the original price is muted.
+  - id: honest-original
+    rule: originalValue is a price that was really asked before, as the law of the market defines it.
+    verifiedBy: review
+    rationale: In the EU it is the lowest price of the last 30 days. The component cannot know it, the app must.
+
+mustNot:
+  - Convert between currencies or add a tax.
+  - Say the discount only by a color or by crossing out.
+  - Write the currency by hand next to a number.
+  - Round the price itself.
+  - Animate the price or count it down.
+
+platforms:
+  react:
+    element: div
+    notes: The original price is an s element. The percentage is computed as (original - value) / original × 100 and cleaned of the floating-point error before it is rounded down (80 of 100 is 20, not 19).
+  angular:
+    notes: As React.
+  react-native:
+    notes: The row is one accessible element whose label joins the texts in reading order.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Text with .strikethrough(), .accessibilityElement(children: .combine)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Text with TextDecoration.LineThrough, semantics(mergeDescendants)" }
+  figma:
+    componentSetName: Price
+    textProps: [prefix, unit, note]
+    booleanProps: [showDiscount]
+    stateAxis: [discounted]
+    unsupportedProps: [value, currency, originalValue, originalLabel, discountLabel, hideZeroCents, locale]
+    notes: The amounts are sample text layers.
+
+conformance:
+  - id: plain
+    title: A price in its currency without a discount.
+    covers: [formatted-money, discount-only-when-lower]
+    given: { value: 1234.5, currency: USD, locale: en-US, unit: / month }
+    platforms: { exclude: [figma], reason: Runtime formatting. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: amount, value: "$1,234.50" }
+      - { expect: accessibleName, target: unit, value: / month }
+      - { expect: present, target: original, value: false }
+      - { expect: present, target: originalLabel, value: false }
+
+  - id: discounted
+    title: The original price follows, crossed out and in words, with the difference.
+    covers: [current-first, never-overstated]
+    given: { value: 80, currency: USD, originalValue: 100, showDiscount: true, locale: en-US }
+    platforms: { exclude: [figma], reason: The amounts are not Figma properties. }
+    steps:
+      - { do: render }
+      - { expect: state, name: discounted, active: true }
+      - { expect: accessibleName, target: originalLabel, value: Original price }
+      - { expect: accessibleName, target: original, value: "$100.00" }
+      - { expect: style, target: original, property: textDecoration, value: line-through }
+      - { expect: geometry, target: original, relation: after, of: amount }
+      - { expect: accessibleName, target: discount, value: 20% off }
+
+  - id: rounded-down
+    title: The difference is rounded down, a tiny one is not shown.
+    covers: [never-overstated]
+    given: { value: 80.1, currency: USD, originalValue: 100, showDiscount: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: discount, value: 19% off }
+      - { do: setProps, props: { value: 99.5 } }
+      - { expect: present, target: discount, value: false }
+      - { expect: present, target: original, value: true }
+
+  - id: not-lower
+    title: An original price that is not higher is not shown.
+    covers: [discount-only-when-lower]
+    given: { value: 100, currency: USD, originalValue: 100, showDiscount: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: state, name: discounted, active: false }
+      - { expect: present, target: original, value: false }
+      - { expect: present, target: discount, value: false }
+
+  - id: whole-amounts
+    title: Decimals are left out only when all amounts are whole.
+    covers: [formatted-money]
+    given: { value: 80, currency: USD, originalValue: 100, hideZeroCents: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime formatting. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: amount, value: $80 }
+      - { do: setProps, props: { originalValue: 99.9 } }
+      - { expect: accessibleName, target: amount, value: $80.00 }
+      - { expect: accessibleName, target: original, value: $99.90 }
+
+  - id: tokens
+    title: The amount has the typography of its size (applies to Figma too).
+    covers: [price-tokens]
+    given: { value: 80, currency: USD, size: lg, locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: amount, property: typography, value: "{typography.heading.xl}" }
+      - { expect: style, target: row, property: gap, value: "{space.inline.md}" }

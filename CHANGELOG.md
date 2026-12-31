@@ -18,6 +18,11 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   TypingIndicator (COM-04), Coachmark (OVL-13) and FullscreenView (OVL-14).
 - Adapters `shareSheet`, `embedView` and `animationPlayer`; tokens `size.qrCode`, `size.masonry`, `size.deviceFrame` and
   `size.coachmark`.
+- Specs of ten marketing items (F2): Hero (MKT-01), FeatureGrid (MKT-02), Testimonial (MKT-04), LogoCloud (MKT-05), CTASection (MKT-06), FAQ
+  (MKT-07), NewsletterSignup (MKT-08), Price (MKT-10), QuantityStepper (MKT-11) and AnnouncementBar (MKT-14), and of a new catalog
+  item they need, LinkButton (ACT-15), a link with the look of a button.
+- Tokens `space.band`, `size.featureGrid` and `size.logoCloud`; the visual keyword `textDecoration: line-through` (Price).
+- Accordion (DAT-13) 0.2.0 spec: `keepMounted` keeps closed sections in the tree, so a search in the page finds them (FAQ).
 - The thirteen items of F1 on React, Angular and React Native, eleven of them in the Figma library (groups 43 to 45; Countdown and
   Masonry have no look of their own).
 - Icons `share`, `link`, `mail`, `wifiOff` and `maximize`.

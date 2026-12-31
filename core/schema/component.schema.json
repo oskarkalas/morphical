@@ -468,8 +468,8 @@
           "anyOf": [{ "enum": ["start", "center", "end"] }, { "$ref": "#/$defs/propKeyword" }]
         },
         "textDecoration": {
-          "description": "Text decoration (links).",
-          "anyOf": [{ "enum": ["underline", "none"] }, { "$ref": "#/$defs/propKeyword" }]
+          "description": "Text decoration (underline of links, line-through of a price that no longer applies).",
+          "anyOf": [{ "enum": ["underline", "line-through", "none"] }, { "$ref": "#/$defs/propKeyword" }]
         },
         "direction": {
           "description": "Direction in which children are laid out.",
@@ -897,7 +897,7 @@
             "property": { "type": "string" },
             "value": {
               "description": "Token, fill/hug/none, or a property keyword (direction, align, justify, wrap, textAlign, textDecoration).",
-              "anyOf": [{ "$ref": "#/$defs/styleValue" }, { "type": "string", "pattern": "^[a-z]+$" }]
+              "anyOf": [{ "$ref": "#/$defs/styleValue" }, { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" }]
             }
           },
           "required": ["property", "value"]
