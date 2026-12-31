@@ -29,6 +29,10 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - QR encoder without a dependency (`src/behaviors/qr.ts` in the three packages) and its tests, `npm run test:qr`, also in CI.
 - The ten marketing items of F2, LinkButton and Accordion 0.2.0 on React, Angular and React Native, all of them in the Figma library
   (groups 46 to 48).
+- Specs of nine items (F3): TreeSelect (SEL-16), Cascader (SEL-17), TransferList (SEL-18), TimeZoneSelect (DTM-11), PricingTable (MKT-03), ProductCard
+  (MKT-09), CartItem (MKT-12), CookieConsent (MKT-13) and MiniCart (MKT-15), split off from CartItem as an item of its own.
+- TreeView (DAT-12) 0.2.0 spec: `selectableItems: leaves` lets only the last items be selected (TreeSelect).
+- Tokens `size.cascader`, `size.transferList`, `size.pricingTable` and `size.cartItem`.
 
 ### Changed
 

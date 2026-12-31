@@ -1,0 +1,474 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-18
+name: TransferList
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Two lists side by side, the available items and the chosen ones, with buttons that move marked items between them.
+description: >
+  For choosing many items out of many when people need to see what is chosen and what is left: members of a team, columns of an export, permissions of
+  a role. Items are marked in a list and moved with a button; the value is the list of keys on the chosen side. Below the smallest width of two
+  lists they stand one below the other. A few items are a CheckboxGroup (SEL-02), up to about 30 a MultiSelect (SEL-07). Chosen items keep
+  the order of the data; an order set by people is a SortableList (DAT-21). Search in the lists comes as a minor version.
+rationale: >
+  Transfer lists usually rely on dragging or a double click, which leaves out keyboards, touch and screen readers. Marking and a named button work
+  for everyone, and the focus stays where people go on choosing.
+
+dependsOn:
+  - FRM-05   # Fieldset – legend, description, error
+  - SEL-08   # Listbox – both lists
+  - ACT-01   # Button – moving
+  - TYP-01   # Text – headings of the lists, empty text
+  - BHV-02   # ControllableState – selectedKeys
+  - BHV-12   # LiveAnnouncer – what was moved
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.transferList.*
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-05
+  layout:
+    role: container
+    description: The available list, the buttons and the chosen list in this order; below each other when stacked.
+  availablePane:
+    parent: layout
+    role: container
+  availableHeader:
+    parent: availablePane
+    role: text
+    composes: TYP-01
+    description: availableLabel with the number of items ("Available, 12"). Names the list.
+  availableFrame:
+    parent: availablePane
+    role: container
+    description: Bordered area of a fixed height in which the list scrolls.
+  availableList:
+    parent: availableFrame
+    role: container
+    composes: SEL-08
+    description: Listbox with selectionMode multiple; its selection are the marked items.
+  availableEmpty:
+    parent: availableFrame
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: availableNone }
+    description: emptyLabel.
+  buttons:
+    parent: layout
+    role: container
+  add:
+    parent: buttons
+    role: control
+    composes: ACT-01
+    description: Moves the marked available items to the chosen ones. Outline, disabled while nothing is marked.
+    change: fixed
+  remove:
+    parent: buttons
+    role: control
+    composes: ACT-01
+    description: Moves the marked chosen items back.
+    change: fixed
+  addAll:
+    parent: buttons
+    role: control
+    composes: ACT-01
+    presentWhen: { showMoveAll: true }
+  removeAll:
+    parent: buttons
+    role: control
+    composes: ACT-01
+    presentWhen: { showMoveAll: true }
+  chosenPane:
+    parent: layout
+    role: container
+  chosenHeader:
+    parent: chosenPane
+    role: text
+    composes: TYP-01
+  chosenFrame:
+    parent: chosenPane
+    role: container
+  chosenList:
+    parent: chosenFrame
+    role: container
+    composes: SEL-08
+  chosenEmpty:
+    parent: chosenFrame
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: chosenNone }
+
+props:
+  label:
+    type: string
+    required: true
+    description: Legend of the group ("Team members").
+    change: fixed
+  children:
+    type: node
+    required: true
+    description: All items (key, text, optionally disabled) in the order in which both lists show them. A disabled item stays where it is.
+  selectedKeys:
+    type: list
+    items: string
+    description: Keys of the chosen items.
+    controllable: { defaultProp: defaultSelectedKeys, changeEvent: onSelectionChange }
+  defaultSelectedKeys:
+    type: list
+    items: string
+    default: []
+  availableLabel:
+    type: string
+    default: Available
+  chosenLabel:
+    type: string
+    default: Chosen
+  addLabel:
+    type: string
+    default: Add
+  removeLabel:
+    type: string
+    default: Remove
+  showMoveAll:
+    type: boolean
+    default: false
+    description: Adds buttons that move everything at once.
+  addAllLabel:
+    type: string
+    default: Add all
+  removeAllLabel:
+    type: string
+    default: Remove all
+  emptyLabel:
+    type: string
+    default: No items
+    description: In place of an empty list.
+  movedLabel:
+    type: string
+    default: "{count} moved to {list}"
+    description: Announced after a move, localized by the app.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onSelectionChange:
+    payload: { keys: value }
+    description: All chosen keys after a move, in the order of the data.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  stacked:
+    from: SEL-18
+    priority: 5
+    description: The component is narrower than two lists of size.transferList.minWidth and the buttons; measured on the component.
+  availableNone:
+    from: SEL-18
+    priority: 6
+    description: No item is available.
+  chosenNone:
+    from: SEL-18
+    priority: 7
+    description: No item is chosen.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+behaviors:
+  - id: BHV-02
+    description: selectedKeys / defaultSelectedKeys / onSelectionChange. The marks are internal.
+  - id: BHV-12
+    description: movedLabel, politely.
+
+visual:
+  base:
+    layout:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.md}"
+      width: fill
+    availablePane:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      minWidth: "{size.transferList.minWidth}"
+      width: fill
+    chosenPane:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      minWidth: "{size.transferList.minWidth}"
+      width: fill
+    availableHeader:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.muted}"
+    chosenHeader:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.muted}"
+    availableFrame:
+      height: "{size.transferList.height}"
+      radius: "{radius.md}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      direction: vertical
+      align: stretch
+    chosenFrame:
+      height: "{size.transferList.height}"
+      radius: "{radius.md}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      direction: vertical
+      align: stretch
+    availableEmpty:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.control.$size.paddingX}"
+      paddingY: "{space.2}"
+    chosenEmpty:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.control.$size.paddingX}"
+      paddingY: "{space.2}"
+    buttons:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+  states:
+    stacked:
+      layout:
+        direction: vertical
+        align: stretch
+      buttons:
+        direction: horizontal
+        justify: center
+    invalid:
+      chosenFrame:
+        borderColor: "{color.intent.danger.solid.bg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: The available list, the enabled buttons, the chosen list. Each list is one tab stop.
+    - keys: [ArrowDown, ArrowUp, Home, End, Space, Enter]
+      action: In a list as in Listbox; Space and Enter mark an item.
+    - keys: [Enter, Space]
+      action: On a button moves the items.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A group named by the label with two listBoxes with multiple selection, named by their headings with the number of items. A selected option means marked, not chosen; what is
+    chosen is said by the list it is in. The buttons have visible texts, the arrow icons in them are silent and point the way the items go (down and
+    up when stacked).
+
+invariants:
+  - id: two-named-lists
+    rule: The group is named by the label and holds two multiSelectable listBoxes named by availableLabel and chosenLabel with the number of items.
+  - id: mark-then-move
+    rule: Marking an item reports nothing; the button moves all marked items at once and reports all chosen keys once.
+  - id: data-order
+    rule: Both lists and the reported keys keep the order of the data.
+  - id: buttons-follow-marks
+    rule: Add and Remove are disabled while nothing is marked in their list.
+  - id: focus-goes-on
+    rule: After a move focus goes to the list the items left, to the first enabled item after the first moved one, otherwise the last before it; when none is left, to the first moved item in the other list. Marks are cleared.
+    rationale: The button has just become disabled, and people usually go on choosing.
+  - id: move-announced
+    rule: A move is announced politely with the number of items and the name of the list.
+  - id: disabled-items-stay
+    rule: A disabled item cannot be marked and stays in its list, also with Add all and Remove all.
+  - id: stacked-when-narrow
+    rule: The lists are side by side where both fit, otherwise the chosen list is below the available one with the buttons between them.
+  - id: controlled-from-outside
+    rule: With controlled selectedKeys items change lists only from outside.
+  - id: disabled-inert
+    rule: Disabled, nothing can be marked or moved.
+  - id: frames
+    rule: Both lists have the same height and a border.
+
+mustNot:
+  - Offer moving only by dragging or a double click.
+  - Use icon-only buttons.
+  - Move an item as soon as it is pressed.
+  - Reimplement the lists; they are Listboxes (SEL-08).
+
+fixture:
+  description: "Items Apple (apple), Banana (banana, disabled), Lemon (lemon) and Date (date). A focusable element before the component."
+  parts:
+    items: The four items.
+    optApple: Item Apple, in whichever list it is.
+    optBanana: Item Banana, disabled.
+    optLemon: Item Lemon.
+    optDate: Item Date.
+    before: Focusable element before the component.
+
+platforms:
+  react:
+    notes: The width is measured with a ResizeObserver or a container query on the root.
+  angular:
+    notes: As React.
+  react-native:
+    notes: The width from onLayout; each list in its own nested ScrollView.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Two Lists with Set selection in ViewThatFits" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Two LazyColumns with toggleable rows in BoxWithConstraints" }
+  figma:
+    componentSetName: TransferList
+    stateAxis: [stacked, invalid]
+    textProps: [label, availableLabel, chosenLabel, description, errorMessage]
+    booleanProps: [showMoveAll]
+    unsupportedProps: [children, selectedKeys, defaultSelectedKeys, addLabel, removeLabel, addAllLabel, removeAllLabel, emptyLabel, movedLabel, required, disabled]
+
+conformance:
+  - id: semantics
+    title: A named group with two named lists.
+    covers: [two-named-lists]
+    given: { label: Fruit, children: items, defaultSelectedKeys: [date] }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Fruit }
+      - { expect: role, target: availableList, value: listBox }
+      - { expect: accessibleName, target: availableList, value: "Available, 3" }
+      - { expect: accessibleName, target: chosenList, value: "Chosen, 1" }
+      - { expect: attribute, target: availableList, name: multiSelectable, value: true }
+
+  - id: add
+    title: Marked items move together, in the order of the data, and focus goes on.
+    covers: [mark-then-move, data-order, buttons-follow-marks, focus-goes-on, move-announced]
+    given: { label: Fruit, children: items }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: attribute, target: add, name: disabled, value: true }
+      - { expect: present, target: chosenEmpty, value: true }
+      - { do: press, target: optDate }
+      - { do: press, target: optApple }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: attribute, target: add, name: disabled, value: false }
+      - { do: press, target: add }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [apple, date] } }
+      - { expect: geometry, target: optApple, relation: inside, of: chosenFrame }
+      - { expect: geometry, target: optDate, relation: below, of: optApple }
+      - { expect: focused, target: optLemon }
+      - { expect: announced, text: 2 moved to Chosen, politeness: polite }
+      - { expect: attribute, target: add, name: disabled, value: true }
+
+  - id: remove-last
+    title: When the list is left empty, focus follows the item.
+    covers: [focus-goes-on]
+    given: { label: Fruit, children: items, defaultSelectedKeys: [lemon] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: optLemon }
+      - { do: press, target: remove }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [] } }
+      - { expect: present, target: chosenEmpty, value: true }
+      - { expect: focused, target: optLemon }
+
+  - id: move-all
+    title: Moving everything leaves disabled items where they are.
+    covers: [disabled-items-stay]
+    given: { label: Fruit, children: items, showMoveAll: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: optBanana }
+      - { expect: attribute, target: add, name: disabled, value: true }
+      - { do: press, target: addAll }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [apple, lemon, date] } }
+      - { do: press, target: removeAll }
+      - { expect: event, name: onSelectionChange, times: 2, with: { keys: [] } }
+
+  - id: stacked
+    title: Side by side on a wide window, below each other on a narrow one.
+    covers: [stacked-when-narrow]
+    given: { label: Fruit, children: items }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: chosenPane, relation: after, of: availablePane }
+      - { do: resize, width: narrow }
+      - { do: wait, ms: 500 }
+      - { expect: state, name: stacked, active: true }
+      - { expect: geometry, target: chosenPane, relation: below, of: availablePane }
+
+  - id: controlled
+    title: Controlled items move only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Fruit, children: items, selectedKeys: [] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: optApple }
+      - { do: press, target: add }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [apple] } }
+      - { expect: present, target: chosenEmpty, value: true }
+      - { do: setProps, props: { selectedKeys: [apple] } }
+      - { expect: present, target: chosenEmpty, value: false }
+
+  - id: disabled
+    title: Disabled, nothing can be marked or moved.
+    covers: [disabled-inert]
+    given: { label: Fruit, children: items, disabled: true, showMoveAll: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: optApple }
+      - { expect: attribute, target: add, name: disabled, value: true }
+      - { do: press, target: addAll }
+      - { expect: event, name: onSelectionChange, times: 0 }
+
+  - id: tokens
+    title: The lists are bordered and equally high (applies to Figma too).
+    covers: [frames]
+    given: { label: Fruit, children: items }
+    steps:
+      - { do: render }
+      - { expect: style, target: availableFrame, property: height, value: "{size.transferList.height}" }
+      - { expect: style, target: chosenFrame, property: height, value: "{size.transferList.height}" }
+      - { expect: style, target: chosenFrame, property: borderColor, value: "{color.border.default}" }

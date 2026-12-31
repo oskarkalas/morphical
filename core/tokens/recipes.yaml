@@ -479,6 +479,21 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 8, md: 10, lg: 14 } }
 
+  # Cascader (SEL-17): width of a column. TransferList (SEL-18): height of a list and the smallest width of one before they stack.
+  # PricingTable (MKT-03): the smallest width of a plan. CartItem (MKT-12): side of the picture. Independent of density.
+  - type: dimension
+    set:
+      size.cascader.column: { fn: grid, units: 48 }
+      size.transferList.height: { fn: grid, units: 60 }
+      size.transferList.minWidth: { fn: grid, units: 50 }
+      size.pricingTable.minWidth: { fn: grid, units: 60 }
+  - type: dimension
+    each: { size: [sm, md] }
+    set:
+      size.cartItem.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 16, md: 24 } }
+
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension
     each: { r: [sm, md, lg, xl] }

@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DAT-12
 name: TreeView
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "2"
 status: draft
 summary: Hierarchy of items that open and close, with arrow keys, optional selection and children loaded on demand.
@@ -101,6 +101,11 @@ props:
     default: single
     description: none = rows are actions (onAction).
     change: fixed
+  selectableItems:
+    type: enum
+    values: [all, leaves]
+    default: all
+    description: leaves = a branch cannot be selected, a press on its row opens or closes it (TreeSelect, SEL-16).
   selectedKeys:
     type: list
     items: string
@@ -311,6 +316,8 @@ invariants:
     rule: A press on the chevron opens or closes the branch and never selects.
   - id: row-press
     rule: A press on a row selects it; with selectionMode none it opens or closes a branch and fires onAction for a leaf.
+  - id: leaves-only
+    rule: With selectableItems leaves a press on the row of a branch, or Enter on it, opens or closes the branch and never selects; a branch does not expose selected.
   - id: focus-kept
     rule: Closing a branch that contains the focused row moves focus to the branch.
   - id: lazy
@@ -366,7 +373,7 @@ platforms:
   figma:
     componentSetName: TreeView Item
     stateAxis: [hover, pressed, focused, expanded, loading, selected, disabled]
-    unsupportedProps: [children, label, selectionMode, selectedKeys, expandedKeys, loadingKeys, levelLabel, expandLabel, collapseLabel]
+    unsupportedProps: [children, label, selectionMode, selectableItems, selectedKeys, expandedKeys, loadingKeys, levelLabel, expandLabel, collapseLabel]
     notes: The row is a component by size and state; TreeView is a composed column with indents.
 
 conformance:
@@ -409,6 +416,20 @@ conformance:
       - { expect: event, name: onExpandedChange, times: 1, with: { keys: [src] } }
       - { expect: event, name: onSelectionChange, times: 0 }
       - { expect: present, target: rowApp, value: true }
+
+  - id: leaves-only
+    title: With leaves only, the row of a branch just opens it.
+    covers: [leaves-only]
+    given: { children: files, label: Project files, selectableItems: leaves }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: rowSrc }
+      - { expect: event, name: onExpandedChange, times: 1, with: { keys: [src] } }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: attribute, target: rowSrc, name: selected, value: null }
+      - { do: press, target: rowApp }
+      - { expect: event, name: onSelectionChange, times: 1, with: { keys: [app] } }
 
   - id: select
     title: A press on a row selects it alone.

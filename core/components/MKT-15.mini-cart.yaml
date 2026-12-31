@@ -1,0 +1,346 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-15
+name: MiniCart
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The cart in a panel from the side, with its items, the subtotal and the way to the checkout.
+description: >
+  For a look into the cart without leaving the page, opened by the cart button of the TopBar (NAV-01) or after a product was added. It is a
+  modal Drawer (OVL-09) with a list of CartItems (MKT-12) and a footer that stays in view. The items are data; every change is only reported and
+  the app sends new ones back. An empty cart shows an EmptyState. The page of the cart is composed of the same CartItems.
+rationale: >
+  After removing an item the button people have just pressed is gone. Where the focus goes and what is said then is the hardest part of a cart, so it is
+  solved here and not in each shop.
+
+dependsOn:
+  - OVL-09   # Drawer
+  - MKT-12   # CartItem
+  - FBK-11   # EmptyState
+  - ACT-01   # Button – checkout
+  - TYP-13   # FormattedNumber – subtotal
+  - TYP-01   # Text
+  - BHV-12   # LiveAnnouncer – removed item
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: OVL-09
+    description: Modal Drawer at the end edge.
+  list:
+    role: container
+    presentWhen: { $state: filled }
+    description: The list of items in the scrolling body.
+  item:
+    parent: list
+    role: container
+    composes: MKT-12
+    repeat: true
+    description: CartItem in the size sm, inside a list item.
+  empty:
+    role: container
+    composes: FBK-11
+    presentWhen: { $state: vacant }
+    description: EmptyState (sm, icon cart) with emptyTitle and emptyDescription.
+  footer:
+    role: container
+    presentWhen: { $state: filled }
+    description: The footer of the Drawer.
+  subtotalRow:
+    parent: footer
+    role: container
+  subtotalLabel:
+    parent: subtotalRow
+    role: text
+    composes: TYP-01
+  subtotal:
+    parent: subtotalRow
+    role: text
+    composes: TYP-13
+  note:
+    parent: footer
+    role: text
+    composes: TYP-01
+    presentWhen: { note: { not: null } }
+  checkout:
+    parent: footer
+    role: control
+    composes: ACT-01
+    description: Button (primary, solid, full width).
+  extraAction:
+    parent: footer
+    role: slot
+    presentWhen: { extraAction: { not: null } }
+
+props:
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: false
+  title:
+    type: string
+    required: true
+  children:
+    type: node
+    required: true
+    description: >
+      The items in order: key and the props of CartItem (title, value, quantity and optionally href, variant, imageSrc, originalValue, total, min, max,
+      step, busy, errorMessage). May be empty.
+  currency:
+    type: string
+    required: true
+    description: One for the whole cart.
+    change: fixed
+  subtotal:
+    type: number
+    required: true
+    description: Computed by the app.
+  subtotalLabel:
+    type: string
+    default: Subtotal
+  note:
+    type: string
+    default: null
+    description: What the subtotal does not contain yet ("Shipping is added at checkout").
+  checkoutLabel:
+    type: string
+    default: Checkout
+  checkoutLoading:
+    type: boolean
+    default: false
+  extraAction:
+    type: node
+    default: null
+    description: One more way, usually a LinkButton to the page of the cart.
+  emptyTitle:
+    type: string
+    default: Your cart is empty
+  emptyDescription:
+    type: string
+    default: null
+  removedLabel:
+    type: string
+    default: "{title} removed"
+    description: Announced after an item is gone, localized by the app.
+  locale:
+    type: string
+    default: null
+
+events:
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+  onQuantityChange:
+    payload: { key: key, value: number }
+    change: fixed
+  onRemove:
+    payload: { key: key }
+    change: fixed
+  onCheckout:
+    description: The checkout button was pressed. The panel stays open, the app navigates.
+    suppressedWhen: { checkoutLoading: true }
+    change: fixed
+
+states:
+  filled:
+    from: MKT-15
+    priority: 5
+    description: There is at least one item.
+  vacant:
+    from: MKT-15
+    priority: 6
+    description: There is no item.
+
+behaviors:
+  - id: BHV-12
+    description: removedLabel, politely.
+
+visual:
+  base:
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.lg}"
+      width: fill
+    footer:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+    subtotalRow:
+      direction: horizontal
+      align: baseline
+      justify: between
+      gap: "{space.inline.md}"
+    subtotalLabel:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    subtotal:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    note:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Escape]
+      action: Closes the panel, focus returns to the element that opened it.
+    - keys: [Tab]
+      action: Stays in the panel.
+  attributes:
+    - name: modal
+      value: true
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A modal dialog named by the title with a list of items, so screen readers say how many there are. The number on the cart button of the page belongs to
+    the name of that button.
+
+invariants:
+  - id: named-dialog
+    rule: The open panel is a modal dialog named by its title with the items in a list.
+  - id: reports-with-key
+    rule: Every change of an item reports its key, and items change only from outside.
+  - id: focus-after-remove
+    rule: When an item with the focus is gone, the focus goes to the button Remove of the next item, otherwise the previous one, otherwise the close button.
+  - id: removal-announced
+    rule: An item that is gone after its button Remove was pressed is announced politely by removedLabel.
+  - id: empty-cart
+    rule: Without items there is the empty state and no subtotal and no checkout.
+  - id: given-subtotal
+    rule: The subtotal is shown exactly as given.
+  - id: checkout-reports
+    rule: Checkout reports onCheckout, and nothing while checkoutLoading.
+
+mustNot:
+  - Open itself when an item is added; the app decides.
+  - Add up prices.
+  - Close after an item is removed, not even the last one.
+  - Hide the footer below the items; the list scrolls, the footer stays.
+
+fixture:
+  description: >
+    A button of the page that opens the panel. Items Blue mug (mug, 12, once) and Tea (tea, 5, twice); teaOnly is the cart without the mug, nothing the
+    empty one. Closing waits 1000 ms.
+  parts:
+    opener: The button Cart on the page.
+    cart: Both items.
+    teaOnly: Only Tea.
+    nothing: No item.
+    itemMug: The list item Blue mug.
+    removeMug: The button Remove Blue mug.
+    removeTea: The button Remove Tea.
+    increaseTea: The plus button of Tea.
+    close: The close button of the panel.
+
+platforms:
+  react:
+    notes: Drawer with footer; the focus is moved in a layout effect after the data without the item arrive.
+  angular:
+    notes: As React, the items are an input with data.
+  react-native:
+    notes: As React; the focus after removing is the accessibility focus.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".sheet with a List and .safeAreaInset(edge: .bottom)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Drawer with a LazyColumn and a bottom bar" }
+  figma:
+    componentSetName: MiniCart
+    stateAxis: [vacant]
+    textProps: [title, subtotalLabel, note, checkoutLabel, emptyTitle, emptyDescription]
+    unsupportedProps: [open, defaultOpen, children, currency, subtotal, checkoutLoading, extraAction, removedLabel, locale]
+
+conformance:
+  - id: semantics
+    title: A modal dialog with a list of items and the subtotal.
+    covers: [named-dialog, given-subtotal]
+    given: { title: Cart, open: true, children: cart, currency: USD, subtotal: 21, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: dialog }
+      - { expect: accessibleName, value: Cart }
+      - { expect: attribute, name: modal, value: true }
+      - { expect: role, target: list, value: list }
+      - { expect: role, target: itemMug, value: listItem }
+      - { expect: accessibleName, target: subtotal, value: $21.00 }
+      - { expect: present, target: empty, value: false }
+
+  - id: quantity
+    title: A change reports the key of the item.
+    covers: [reports-with-key]
+    given: { title: Cart, open: true, children: cart, currency: USD, subtotal: 22, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: increaseTea }
+      - { expect: event, name: onQuantityChange, times: 1, with: { key: tea, value: 3 } }
+
+  - id: remove
+    title: After an item is gone the focus goes to the next one and the removal is announced.
+    covers: [reports-with-key, focus-after-remove, removal-announced]
+    given: { title: Cart, open: true, children: cart, currency: USD, subtotal: 22, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: removeMug }
+      - { do: press, target: removeMug }
+      - { expect: event, name: onRemove, times: 1, with: { key: mug } }
+      - { expect: present, target: itemMug, value: true }
+      - { do: setProps, props: { children: teaOnly, subtotal: 10 } }
+      - { expect: present, target: itemMug, value: false }
+      - { expect: focused, target: removeTea }
+      - { expect: announced, text: Blue mug removed, politeness: polite }
+
+  - id: remove-last
+    title: After the last item the panel stays open with the empty state.
+    covers: [empty-cart, focus-after-remove]
+    given: { title: Cart, open: true, children: teaOnly, currency: USD, subtotal: 10, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: removeTea }
+      - { do: press, target: removeTea }
+      - { do: setProps, props: { children: nothing, subtotal: 0 } }
+      - { expect: present, target: empty, value: true }
+      - { expect: present, target: checkout, value: false }
+      - { expect: present, target: subtotal, value: false }
+      - { expect: focused, target: close }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: checkout
+    title: Checkout reports once and waits while loading.
+    covers: [checkout-reports]
+    given: { title: Cart, open: true, children: cart, currency: USD, subtotal: 22, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: checkout }
+      - { expect: event, name: onCheckout, times: 1 }
+      - { do: setProps, props: { checkoutLoading: true } }
+      - { do: press, target: checkout }
+      - { expect: event, name: onCheckout, times: 1 }
+
+  - id: tokens
+    title: The gap of the items and the subtotal come from the tokens (applies to Figma too).
+    given: { title: Cart, open: true, children: cart, currency: USD, subtotal: 22, locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: list, property: gap, value: "{space.stack.lg}" }
+      - { expect: style, target: subtotal, property: typography, value: "{typography.heading.sm}" }

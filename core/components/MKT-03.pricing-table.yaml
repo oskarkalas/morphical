@@ -1,0 +1,478 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-03
+name: PricingTable
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Two to four pricing plans side by side with a price, a button and what they include, optionally with a monthly and yearly switch.
+description: >
+  For a pricing page and for changing the plan inside an app. The plans come as data. With yearly prices a switch above them changes all
+  prices at once. One plan can be featured, the plan people already have is marked with currentKey and has no button. A plan without a public price
+  says so in words ("Contact us"). The plans stand in the order of the data on every width, on a phone below each other. A detailed
+  comparison feature by feature is a Table (DAT-15) under it; one product with a price is a ProductCard (MKT-09).
+rationale: >
+  People compare prices across columns, so prices, buttons and lists have to stand in the same place in every plan, and what is not included has to be said, not only
+  greyed out.
+
+dependsOn:
+  - PRI-10   # Surface – the plan
+  - PRI-04   # Grid – equal columns
+  - SEL-10   # SegmentedControl – billing period
+  - MKT-10   # Price
+  - TYP-02   # Heading – name of a plan
+  - TYP-01   # Text
+  - ACT-01   # Button – choose a plan
+  - ACT-15   # LinkButton – a plan that leads to a page
+  - DAT-03   # Badge – featured, saving
+  - PRI-15   # Icon – included, not included
+  - PRI-14   # VisuallyHidden – "Not included"
+  - BHV-02   # ControllableState – period
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.pricingTable.*
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The switch and the plans.
+  periodRow:
+    role: container
+    presentWhen: { $state: switchable }
+    description: The switch with the saving beside it, centered.
+  period:
+    parent: periodRow
+    role: control
+    composes: SEL-10
+    description: SegmentedControl named by periodLabel with monthlyLabel and yearlyLabel.
+  saving:
+    parent: periodRow
+    role: container
+    composes: DAT-03
+    presentWhen: { savingLabel: { not: null } }
+    description: Badge (soft, success), visible in both periods.
+  plans:
+    role: container
+    composes: PRI-04
+    description: The list of plans, a grid of equally wide and high columns.
+  plan:
+    parent: plans
+    role: container
+    composes: PRI-10
+    repeat: true
+    description: One plan (list item).
+  nameRow:
+    parent: plan
+    role: container
+    repeat: true
+  name:
+    parent: nameRow
+    role: text
+    composes: TYP-02
+    repeat: true
+  featuredBadge:
+    parent: nameRow
+    role: container
+    composes: DAT-03
+    repeat: true
+    description: The plan's featuredLabel ("Most popular"), only in the featured plan.
+  description:
+    parent: plan
+    role: text
+    composes: TYP-01
+    repeat: true
+  price:
+    parent: plan
+    role: container
+    composes: MKT-10
+    repeat: true
+    description: Price in the size lg with the unit of the period, or the plan's priceText in the same typography.
+  action:
+    parent: plan
+    role: control
+    composes: ACT-01
+    repeat: true
+    description: Full width below the price. A LinkButton (ACT-15) when the plan has an href. Primary solid in the featured plan, otherwise neutral outline. The current plan has the text currentLabel instead.
+  currentText:
+    parent: plan
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: currentLabel, as high as the button.
+  features:
+    parent: plan
+    role: container
+    repeat: true
+    description: The list of what the plan includes.
+  feature:
+    parent: features
+    role: container
+    repeat: true
+  featureIcon:
+    parent: feature
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    description: check, for a feature that is not included x.
+  featureText:
+    parent: feature
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The text; a feature that is not included starts with the hidden notIncludedLabel.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Two to four plans: key, name, actionLabel and either monthlyPrice (with an optional yearlyPrice) or priceText; optionally description, note,
+      yearlyNote, href, featuredLabel and features (text, included).
+  currency:
+    type: string
+    required: true
+    description: ISO 4217 code, one for all plans.
+    change: fixed
+  period:
+    type: enum
+    values: [monthly, yearly]
+    controllable: { defaultProp: defaultPeriod, changeEvent: onPeriodChange }
+  defaultPeriod:
+    type: enum
+    values: [monthly, yearly]
+    default: monthly
+  featuredKey:
+    type: string
+    default: null
+    description: The plan the seller recommends.
+  currentKey:
+    type: string
+    default: null
+    description: The plan people already have.
+  currentLabel:
+    type: string
+    default: Current plan
+  periodLabel:
+    type: string
+    default: Billing period
+    description: Accessible name of the switch.
+  monthlyLabel:
+    type: string
+    default: Monthly
+  yearlyLabel:
+    type: string
+    default: Yearly
+  monthlyUnit:
+    type: string
+    default: / month
+  yearlyUnit:
+    type: string
+    default: / year
+  savingLabel:
+    type: string
+    default: null
+    description: What the yearly payment saves ("2 months free"), next to the switch.
+  notIncludedLabel:
+    type: string
+    default: Not included
+    description: Said before a feature that is not included, for assistive technologies.
+  headingLevel:
+    type: integer
+    default: 3
+    change: fixed
+  hideZeroCents:
+    type: boolean
+    default: true
+    description: As in Price, decided over all plans and both periods together.
+  locale:
+    type: string
+    default: null
+
+events:
+  onPeriodChange:
+    payload: { period: string }
+    change: fixed
+  onAction:
+    payload: { key: key, period: string }
+    description: The button of a plan was pressed. With an href the navigation happens as with LinkButton.
+    change: fixed
+
+states:
+  switchable:
+    from: MKT-03
+    priority: 5
+    description: At least one plan has a yearlyPrice.
+  featured:
+    from: MKT-03
+    priority: 10
+    description: The plan's key is featuredKey.
+  current:
+    from: MKT-03
+    priority: 15
+    description: The plan's key is currentKey.
+  excluded:
+    from: MKT-03
+    priority: 20
+    description: The feature is not included.
+
+behaviors:
+  - id: BHV-02
+    description: period / defaultPeriod / onPeriodChange.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.8}"
+      width: fill
+    periodRow:
+      direction: horizontal
+      align: center
+      justify: center
+      wrap: wrap
+      gap: "{space.inline.md}"
+    plans:
+      gap: "{space.6}"
+      width: fill
+    plan:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      minWidth: "{size.pricingTable.minWidth}"
+      paddingX: "{space.inset.lg}"
+      paddingY: "{space.inset.lg}"
+      radius: "{radius.lg}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      width: fill
+    nameRow:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+    name:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    currentText:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.muted}"
+      height: "{size.control.md.height}"
+      textAlign: center
+    features:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+    feature:
+      direction: horizontal
+      align: start
+      gap: "{space.2}"
+    featureIcon:
+      iconSize: "{size.icon.md}"
+      foreground: "{color.intent.primary.ghost.fg}"
+    featureText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.default}"
+  states:
+    featured:
+      plan:
+        borderColor: "{color.intent.primary.solid.bg}"
+        borderWidth: "{border.width.thick}"
+    excluded:
+      featureIcon:
+        foreground: "{color.fg.muted}"
+      featureText:
+        foreground: "{color.fg.muted}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: The switch, then the button of each plan in the order of the data.
+  attributes:
+    - name: level
+      value: $headingLevel
+      target: name
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The plans are a list, their names headings, the features a list inside. The switch says its own state; the changed prices are not announced, they are read
+    where people go for them.
+
+invariants:
+  - id: list-of-plans
+    rule: The plans are items of a list and the name of every plan is a heading of headingLevel.
+  - id: data-order
+    rule: The plans keep the order of the data on every width; the featured plan is not moved forward.
+  - id: columns-from-width
+    rule: All plans have the same width and stand side by side where each has at least size.pricingTable.minWidth, otherwise fewer in a row, on a phone one.
+  - id: one-switch
+    rule: The switch exists only when a plan has a yearlyPrice and changes the prices and units of all plans at once; a plan without one keeps its monthly price and unit.
+  - id: words-instead-of-price
+    rule: A plan with priceText shows it in place of the price, without an amount.
+  - id: excluded-in-words
+    rule: A feature that is not included differs by its icon and is introduced by notIncludedLabel for assistive technologies.
+  - id: featured-in-words
+    rule: The featured plan has a primary border, the only primary button and its featuredLabel as text.
+  - id: current-has-no-button
+    rule: The plan with currentKey shows currentLabel and no button.
+  - id: action-reports
+    rule: A button reports the key of its plan and the period shown.
+  - id: honest-yearly
+    rule: yearlyPrice is the amount really charged for the year; a price recalculated to a month belongs to yearlyNote.
+    verifiedBy: review
+
+mustNot:
+  - Compute the yearly price or the saving.
+  - Preselect the yearly period without the app saying so.
+  - Scale the featured plan up or move it out of the row.
+  - Convert or mix currencies.
+  - Give all buttons the same text ("Get started"); it names the plan ("Choose Pro").
+
+fixture:
+  description: >
+    Three plans: Free (free, monthly 0, "Start for free", features "1 project" and "Support" not included), Pro (pro, monthly 20, yearly 200, "Choose Pro", featuredLabel
+    "Most popular", features "10 projects" and "Support") and Enterprise (enterprise, priceText "Custom price", "Contact sales").
+  parts:
+    offer: The three plans.
+    planFree: The plan Free.
+    planPro: The plan Pro.
+    planEnterprise: The plan Enterprise.
+    namePro: The name Pro.
+    pricePro: The amount of Pro.
+    unitPro: The unit of the price of Pro.
+    unitFree: The unit of the price of Free.
+    priceEnterprise: The text Custom price.
+    actionPro: The button Choose Pro.
+    noSupport: The text of the feature Support in Free.
+    segmentYearly: The segment Yearly.
+
+platforms:
+  react:
+    element: div
+    notes: ul with a grid of auto-fit columns; equal height by stretch, the features fill the rest.
+  angular:
+    notes: The plans are an input with data.
+  react-native:
+    notes: The number of columns from onLayout.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "LazyVGrid with adaptive columns" }
+  compose:
+    implementation:
+      - { library: Compose, api: "FlowRow with equal weights and IntrinsicSize.Max" }
+  figma:
+    componentSetName: PricingTable Plan
+    stateAxis: [featured, current]
+    unsupportedProps: [children, currency, period, defaultPeriod, featuredKey, currentKey, currentLabel, periodLabel, monthlyLabel, yearlyLabel, monthlyUnit, yearlyUnit, savingLabel, notIncludedLabel, headingLevel, hideZeroCents, locale]
+    notes: The set is one plan; PricingTable is a composed row of three with the switch.
+
+conformance:
+  - id: semantics
+    title: A list of plans with headings, prices and words where there is no price.
+    covers: [list-of-plans, words-instead-of-price, excluded-in-words]
+    given: { children: offer, currency: USD, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: plans, value: list }
+      - { expect: role, target: planPro, value: listItem }
+      - { expect: role, target: namePro, value: heading }
+      - { expect: attribute, target: namePro, name: level, value: 3 }
+      - { expect: accessibleName, target: pricePro, value: $20 }
+      - { expect: accessibleName, target: priceEnterprise, value: Custom price }
+      - { expect: accessibleName, target: noSupport, value: Not included Support }
+
+  - id: period
+    title: The switch changes all prices that have a yearly one.
+    covers: [one-switch]
+    given: { children: offer, currency: USD, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: period, value: Billing period }
+      - { do: press, target: segmentYearly }
+      - { expect: event, name: onPeriodChange, times: 1, with: { period: yearly } }
+      - { expect: accessibleName, target: pricePro, value: $200 }
+      - { expect: accessibleName, target: unitPro, value: / year }
+      - { expect: accessibleName, target: unitFree, value: / month }
+
+  - id: controlled-period
+    title: A controlled period changes only from outside.
+    covers: [one-switch]
+    given: { children: offer, currency: USD, locale: en-US, period: monthly }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: segmentYearly }
+      - { expect: event, name: onPeriodChange, times: 1 }
+      - { expect: accessibleName, target: pricePro, value: $20 }
+
+  - id: action
+    title: A button reports its plan and the period.
+    covers: [action-reports]
+    given: { children: offer, currency: USD, locale: en-US, defaultPeriod: yearly }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: actionPro }
+      - { expect: event, name: onAction, times: 1, with: { key: pro, period: yearly } }
+
+  - id: current
+    title: The current plan has a text in place of its button.
+    covers: [current-has-no-button]
+    given: { children: offer, currency: USD, locale: en-US, currentKey: pro }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: actionPro, value: false }
+      - { expect: state, target: planPro, name: current, active: true }
+
+  - id: layout
+    title: Side by side in the order of the data, below each other on a phone.
+    covers: [data-order, columns-from-width]
+    given: { children: offer, currency: USD, locale: en-US, featuredKey: pro }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: planPro, relation: after, of: planFree }
+      - { expect: geometry, target: planEnterprise, relation: after, of: planPro }
+      - { expect: geometry, target: planPro, relation: sameWidth, of: planFree }
+      - { do: resize, width: narrow }
+      - { do: wait, ms: 500 }
+      - { expect: geometry, target: planPro, relation: below, of: planFree }
+      - { expect: geometry, target: planEnterprise, relation: below, of: planPro }
+
+  - id: tokens
+    title: The featured plan has a primary border and its label (applies to Figma too).
+    covers: [featured-in-words]
+    given: { children: offer, currency: USD, locale: en-US, featuredKey: pro }
+    platforms: { exclude: [figma], reason: The featured plan is chosen by data. }
+    steps:
+      - { do: render }
+      - { expect: state, target: planPro, name: featured, active: true }
+      - { expect: style, target: planPro, property: borderColor, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, target: planFree, property: borderColor, value: "{color.border.default}" }
+      - { expect: present, target: featuredBadge, value: true }
+
+  - id: plan-tokens
+    title: A plan has a border and its own padding (applies to Figma too).
+    given: { children: offer, currency: USD, locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: plan, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: plan, property: paddingX, value: "{space.inset.lg}" }

@@ -1,0 +1,383 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-12
+name: CartItem
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One product in a cart with its picture, variant, price, quantity and a button to remove it; read-only in a summary of an order.
+description: >
+  For the page of a cart, the panel MiniCart (MKT-15) and, with readOnly, the summary of an order. The quantity is a QuantityStepper
+  (MKT-11), removing is a button of its own. The component computes no money: the total of the row comes from the app, which knows discounts and rounding.
+  busy marks a row whose change the server has not confirmed yet. Items stand in a list the app or MiniCart provides. A product people can put
+  in the cart is a ProductCard (MKT-09).
+rationale: >
+  A minus that removes the item at one deletes things by accident, and a total multiplied on the screen differs from the invoice by a cent. Both are
+  decided here once.
+
+dependsOn:
+  - PRI-16   # Image
+  - PRI-15   # Icon – in place of a missing picture
+  - TYP-01   # Text
+  - TYP-05   # Link – title
+  - MKT-10   # Price – price of one piece
+  - MKT-11   # QuantityStepper
+  - TYP-13   # FormattedNumber – total
+  - ACT-02   # IconButton – remove
+  - FRM-04   # ErrorMessage
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.cartItem.*
+  - FND-05   # Radius
+  - FND-08   # Opacity
+
+anatomy:
+  root:
+    role: container
+    description: The picture and the content in a row.
+  image:
+    role: container
+    composes: PRI-16
+    description: A square of size.cartItem, decorative; without a source an icon on a muted background.
+  content:
+    role: container
+  header:
+    parent: content
+    role: container
+    description: The texts at the start, the total at the end.
+  texts:
+    parent: header
+    role: container
+  title:
+    parent: texts
+    role: text
+    description: A Link (TYP-05) with href, otherwise a Text (TYP-01). Wraps, is never truncated.
+  variant:
+    parent: texts
+    role: text
+    composes: TYP-01
+    presentWhen: { variant: { not: null } }
+  price:
+    parent: texts
+    role: container
+    composes: MKT-10
+    description: Price of one piece in the size sm.
+  total:
+    parent: header
+    role: text
+    composes: TYP-13
+    presentWhen: { total: { not: null } }
+    description: Total of the row in the format currency.
+  controls:
+    parent: content
+    role: container
+  quantity:
+    parent: controls
+    role: control
+    composes: MKT-11
+    presentWhen: { readOnly: false }
+    description: QuantityStepper in the size sm.
+  quantityText:
+    parent: controls
+    role: text
+    composes: TYP-01
+    presentWhen: { readOnly: true }
+    description: quantityLabel and the number ("Quantity 2").
+  remove:
+    parent: controls
+    role: control
+    composes: ACT-02
+    presentWhen: { readOnly: false }
+    description: IconButton trash (ghost, neutral, sm) named by removeLabel, at the end of the row.
+    change: fixed
+    rationale: Removing is said by its own button, never by the minus at one.
+  error:
+    parent: content
+    role: text
+    composes: FRM-04
+    presentWhen: { errorMessage: { not: null } }
+
+props:
+  title:
+    type: string
+    required: true
+  href:
+    type: string
+    default: null
+  variant:
+    type: string
+    default: null
+    description: What tells it from other pieces of the product ("Blue, 300 ml").
+  imageSrc:
+    type: string
+    default: null
+  value:
+    type: number
+    required: true
+    description: Price of one piece.
+  originalValue:
+    type: number
+    default: null
+  currency:
+    type: string
+    required: true
+  total:
+    type: number
+    default: null
+    description: Total of the row, computed by the app. null = not shown.
+  quantity:
+    type: number
+    required: true
+    description: Set by the app; changes only from outside.
+  min:
+    type: number
+    default: 1
+  max:
+    type: number
+    default: null
+    description: Stock or a limit per order.
+  step:
+    type: number
+    default: 1
+  quantityLabel:
+    type: string
+    default: Quantity
+  removeLabel:
+    type: string
+    default: Remove {title}
+    description: Accessible name of the button, localized by the app.
+  readOnly:
+    type: boolean
+    default: false
+    description: A summary of an order, nothing can be changed.
+  busy:
+    type: boolean
+    default: false
+    description: A change is being saved. The total is muted, the controls keep working.
+  errorMessage:
+    type: string
+    default: null
+    description: What is wrong with the item ("Only 2 left in stock").
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+    description: sm in a panel, md on the page of the cart.
+  locale:
+    type: string
+    default: null
+
+events:
+  onQuantityChange:
+    payload: { value: number }
+    description: Another quantity was asked for.
+    suppressedWhen: { readOnly: true }
+    change: fixed
+  onRemove:
+    description: The button Remove was pressed.
+    suppressedWhen: { readOnly: true }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  busy:
+    when: { busy: true }
+    priority: 10
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: start
+      gap: "{space.inline.md}"
+      width: fill
+    image:
+      width: "{size.cartItem.$size}"
+      height: "{size.cartItem.$size}"
+      radius: "{radius.md}"
+      background: "{color.bg.subtle}"
+    content:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      width: fill
+    header:
+      direction: horizontal
+      align: start
+      justify: between
+      gap: "{space.inline.md}"
+    texts:
+      direction: vertical
+      align: start
+      gap: "{space.1}"
+    title:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    variant:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    total:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    controls:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+    quantityText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+  states:
+    busy:
+      total:
+        foreground: "{color.fg.muted}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: The title when it is a link, minus, plus, Remove.
+  attributes:
+    - name: busy
+      value: true
+      when: { busy: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A group named by the title. The stepper is named by quantityLabel and the title ("Quantity, Blue mug"), Remove carries the title too, so the
+    buttons of ten rows sound different. The error is announced when it appears.
+
+invariants:
+  - id: named-controls
+    rule: The item is a group named by its title, and the stepper and the button Remove carry the title in their names.
+  - id: remove-is-separate
+    rule: Remove reports onRemove; the minus stops at min and never removes.
+  - id: controlled
+    rule: A press on plus or minus reports the wanted quantity, the one shown changes only from outside.
+  - id: no-computed-money
+    rule: The total is shown exactly as given, never multiplied by the component; without it nothing is shown.
+  - id: busy-usable
+    rule: While busy the item says so and its controls keep working and keep the focus.
+  - id: read-only
+    rule: Read-only, the quantity is a text and there are no controls.
+  - id: look
+    rule: The picture is a square of size.cartItem and the total has the typography of a label.
+
+mustNot:
+  - Remove the item from the list itself or ask for a confirmation; the app offers an undo (Snackbar, FBK-04).
+  - Disable the controls while busy.
+  - Multiply the price by the quantity.
+  - Shorten the title.
+
+fixture:
+  description: "\"Blue mug\" for 12 USD, twice."
+  parts:
+    decrement: The minus button of the stepper.
+    increment: The plus button of the stepper.
+    quantityValue: The quantity between them.
+
+platforms:
+  react:
+    element: div
+    notes: role group with aria-labelledby on the title; aria-busy.
+  angular:
+    notes: As React.
+  react-native:
+    notes: The root is not one accessible element, its children are read one by one.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack with .accessibilityElement(children: .contain); swipe to delete in a List calls onRemove" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Row with semantics { isTraversalGroup = true }" }
+  figma:
+    componentSetName: CartItem
+    textProps: [title, variant, errorMessage]
+    booleanProps: [readOnly]
+    unsupportedProps: [href, imageSrc, value, originalValue, currency, total, quantity, min, max, step, quantityLabel, removeLabel, busy, locale]
+    notes: The amounts and the quantity are sample texts.
+
+conformance:
+  - id: semantics
+    title: The names of the controls carry the product, the total is as given.
+    covers: [named-controls, no-computed-money]
+    given: { title: Blue mug, value: 12, currency: USD, quantity: 2, total: 23.5, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Blue mug }
+      - { expect: accessibleName, target: remove, value: Remove Blue mug }
+      - { expect: accessibleName, target: increment, value: "Increase Quantity, Blue mug" }
+      - { expect: accessibleName, target: total, value: $23.50 }
+      - { do: setProps, props: { total: null } }
+      - { expect: present, target: total, value: false }
+
+  - id: quantity
+    title: Plus reports the wanted quantity, the item waits for the app.
+    covers: [controlled]
+    given: { title: Blue mug, value: 12, currency: USD, quantity: 2, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: increment }
+      - { expect: event, name: onQuantityChange, times: 1, with: { value: 3 } }
+      - { expect: accessibleName, target: quantityValue, value: "2" }
+      - { do: setProps, props: { quantity: 3 } }
+      - { expect: accessibleName, target: quantityValue, value: "3" }
+
+  - id: remove
+    title: The minus stops at one, removing is its own button.
+    covers: [remove-is-separate]
+    given: { title: Blue mug, value: 12, currency: USD, quantity: 1, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: decrement, name: disabled, value: true }
+      - { do: press, target: remove }
+      - { expect: event, name: onRemove, times: 1 }
+      - { expect: event, name: onQuantityChange, times: 0 }
+
+  - id: busy
+    title: While a change is being saved the controls keep working.
+    covers: [busy-usable]
+    given: { title: Blue mug, value: 12, currency: USD, quantity: 2, total: 24, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: increment }
+      - { do: setProps, props: { busy: true } }
+      - { expect: attribute, name: busy, value: true }
+      - { expect: focused, target: increment }
+      - { expect: style, target: total, property: foreground, value: "{color.fg.muted}" }
+      - { do: press, target: increment }
+      - { expect: event, name: onQuantityChange, times: 1, with: { value: 3 } }
+
+  - id: read-only
+    title: Read-only there is only text.
+    covers: [read-only]
+    given: { title: Blue mug, value: 12, currency: USD, quantity: 2, readOnly: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: quantityText, value: Quantity 2 }
+      - { expect: present, target: quantity, value: false }
+      - { expect: present, target: remove, value: false }
+
+  - id: tokens
+    title: The picture and the gap come from the tokens (applies to Figma too).
+    covers: [look]
+    given: { title: Blue mug, value: 12, currency: USD, quantity: 2, total: 24, size: md, locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, target: image, property: width, value: "{size.cartItem.md}" }
+      - { expect: style, target: total, property: typography, value: "{typography.label.md}" }
+      - { expect: style, property: gap, value: "{space.inline.md}" }

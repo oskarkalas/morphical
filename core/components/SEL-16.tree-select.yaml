@@ -1,0 +1,435 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-16
+name: TreeSelect
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Selection of one item from a hierarchy that opens as a tree below the field.
+description: >
+  For a category, a folder or a department, when people know the hierarchy or want to look around in it. The field looks and works like a
+  Select (SEL-05), its panel holds a TreeView (DAT-12). Any item can be chosen, or with selectableItems leaves only the last ones; branches
+  then just open. showPath writes the whole way into the field ("Electronics / Phones"). When every level is a question of its own (country,
+  region, city) use Cascader (SEL-17), which takes the same data. A flat list is a Select, a long one to type in a Combobox (SEL-09). Choosing
+  several items comes with a tree whose choices spread to children.
+rationale: >
+  A hierarchy flattened into a Select with spaces in front of the texts loses its levels for everyone who does not see them, and cannot be closed
+  by parts. A tree keeps both.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - SEL-05   # Select – the look and keyboard of the trigger
+  - PRI-12   # Pressable – the trigger
+  - PRI-15   # Icon – chevron
+  - OVL-01   # Popover – the panel
+  - DAT-12   # TreeView – the hierarchy
+  - BHV-02   # ControllableState – selectedKey
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+  trigger:
+    role: control
+    composes: PRI-12
+    description: The field with the chosen text and the chevron. Opens the panel.
+    change: fixed
+    rationale: The trigger carries the comboBox role, the name and the expanded state.
+  valueText:
+    parent: trigger
+    role: text
+    description: The text of the chosen item, with showPath the texts from the first level, or the placeholder. On one line, truncated.
+  chevron:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+    description: Panel with the tree, at least as wide as the field; the tree scrolls when it does not fit.
+  tree:
+    parent: popover
+    role: container
+    composes: DAT-12
+    description: TreeView with single selection, named by the label.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  children:
+    type: node
+    required: true
+    description: "The items of the first level as in TreeView: key, text, optionally icon, disabled, hasChildren and nested items. Keys are unique in the whole tree."
+  selectedKey:
+    type: string
+    nullable: true
+    description: Key of the chosen item, null = none.
+    controllable: { defaultProp: defaultSelectedKey, changeEvent: onSelectionChange }
+  defaultSelectedKey:
+    type: string
+  selectableItems:
+    type: enum
+    values: [all, leaves]
+    default: all
+    description: leaves = a branch cannot be chosen, a press on it opens or closes it.
+  showPath:
+    type: boolean
+    default: false
+    description: The field shows the texts of all levels. For trees in which the same text repeats ("Other").
+  pathSeparator:
+    type: string
+    default: " / "
+  defaultExpandedKeys:
+    type: list
+    items: string
+    default: []
+    description: Branches open at the first opening of the panel, besides those that lead to the chosen item.
+  loadingKeys:
+    type: list
+    items: string
+    default: []
+    description: Branches whose children are being loaded.
+  placeholder:
+    type: string
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Size of the field. The tree is sm in the size sm, otherwise md.
+
+events:
+  onSelectionChange:
+    payload: { key: key }
+    description: Another item was chosen.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onLoad:
+    payload: { key: key }
+    description: A branch with hasChildren and no children yet was opened.
+  onOpenChange:
+    payload: { open: boolean }
+
+variants:
+  axes: [size]
+
+states:
+  filled:
+    from: SEL-16
+    priority: 5
+    description: An item is chosen.
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  open:
+    from: SEL-16
+    priority: 18
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focusVisible]
+
+behaviors:
+  - id: BHV-02
+    description: selectedKey / defaultSelectedKey / onSelectionChange.
+
+visual:
+  base:
+    trigger:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      gap: "{space.control.$size.gap}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      justify: between
+      width: fill
+    valueText:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.subtle}"
+    chevron:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+    popover:
+      paddingX: "{space.1}"
+      paddingY: "{space.1}"
+  states:
+    filled:
+      valueText:
+        foreground: "{color.fg.default}"
+    hover:
+      trigger:
+        borderColor: "{color.border.strong}"
+    focusVisible:
+      trigger:
+        focusRing: "{focus.ring.default}"
+    invalid:
+      trigger:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      trigger:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: comboBox
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space, ArrowDown, ArrowUp]
+      action: On the trigger opens the panel with focus on the chosen row, otherwise the first enabled one.
+    - keys: [ArrowDown, ArrowUp, ArrowRight, ArrowLeft, Home, End]
+      action: In the tree as in TreeView.
+    - keys: [Enter, Space]
+      action: In the tree chooses the row and closes the panel; on a branch that cannot be chosen opens or closes it.
+    - keys: [Escape]
+      action: Closes the panel without a change and returns focus to the trigger.
+    - keys: [Tab]
+      action: Closes the panel and moves on.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+    - name: invalid
+      value: true
+      target: trigger
+      when: { invalid: true }
+    - name: required
+      value: true
+      target: trigger
+      when: { required: true }
+    - name: disabled
+      value: true
+      target: trigger
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The trigger is a comboBox named by the label that opens a tree; its value is the text in the field, so with showPath the whole path is read. The
+    tree has the same name as the field.
+
+invariants:
+  - id: trigger-named
+    rule: The trigger has the comboBox role, the label as its name and an expanded state that matches the panel, which holds a tree.
+  - id: choose-closes
+    rule: Choosing an item reports its key once, writes its text into the field, closes the panel and returns focus to the trigger.
+  - id: opens-at-choice
+    rule: The panel opens with every branch above the chosen item open and focus on that item.
+  - id: leaves-only
+    rule: With selectableItems leaves a press on a branch only opens or closes it, never chooses and never closes the panel.
+  - id: path
+    rule: With showPath the field shows the texts from the first level to the chosen item joined by pathSeparator.
+  - id: escape-keeps
+    rule: Escape and a press outside close the panel without changing the choice.
+  - id: controlled-from-outside
+    rule: A controlled choice changes only from outside.
+  - id: disabled-inert
+    rule: A disabled field does not open and is skipped in the focus order.
+  - id: field-look
+    rule: The field looks like a Select of the same size.
+
+mustNot:
+  - Draw levels with spaces or dashes in the texts.
+  - Reimplement the tree; it is a TreeView (DAT-12) in a Popover (OVL-01).
+  - Choose on focus movement.
+  - Fetch children itself.
+
+fixture:
+  description: >
+    Items: branch Electronics (electronics) with the leaves Phones (phones) and Laptops (laptops, disabled); the leaf Books (books). A focusable
+    element after the field. Closing waits 1000 ms.
+  parts:
+    categories: The items.
+    rowElectronics: Row Electronics.
+    chevronElectronics: Chevron of the row Electronics.
+    rowPhones: Row Phones.
+    rowLaptops: Row Laptops, disabled.
+    rowBooks: Row Books.
+    after: Focusable element after the field.
+
+platforms:
+  react:
+    notes: aria-haspopup tree on the trigger; the TreeView is controlled with selectedKeys of one key.
+  angular:
+    notes: The items are an input array of nested objects as in TreeView.
+  react-native:
+    notes: The panel opens as in Select, the TreeView inside a ScrollView.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Button + .popover or .sheet with List(children:)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "ModalBottomSheet or Popup with the TreeView" }
+  figma:
+    componentSetName: TreeSelect
+    stateAxis: [filled, hover, focusVisible, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [children, selectedKey, defaultSelectedKey, selectableItems, showPath, pathSeparator, defaultExpandedKeys, loadingKeys, required]
+
+conformance:
+  - id: semantics
+    title: The trigger is a collapsed comboBox that opens a tree.
+    covers: [trigger-named]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: trigger, value: comboBox }
+      - { expect: accessibleName, target: trigger, value: Category }
+      - { expect: attribute, target: trigger, name: expanded, value: false }
+      - { do: press, target: trigger }
+      - { expect: attribute, target: trigger, name: expanded, value: true }
+      - { expect: role, target: tree, value: tree }
+      - { expect: accessibleName, target: tree, value: Category }
+      - { expect: present, target: rowPhones, value: false }
+
+  - id: choose
+    title: Opening a branch keeps the panel, choosing an item reports it and closes.
+    covers: [choose-closes]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: chevronElectronics }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { do: press, target: rowPhones }
+      - { expect: event, name: onSelectionChange, times: 1, with: { key: phones } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: tree, value: false }
+      - { expect: focused, target: trigger }
+      - { expect: state, name: filled, active: true }
+
+  - id: branch-chosen
+    title: A branch can be chosen too.
+    covers: [choose-closes]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: rowElectronics }
+      - { expect: event, name: onSelectionChange, times: 1, with: { key: electronics } }
+
+  - id: leaves
+    title: With leaves only, a branch just opens.
+    covers: [leaves-only]
+    given: { label: Category, children: categories, selectableItems: leaves }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: rowElectronics }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: present, target: rowPhones, value: true }
+      - { do: press, target: rowPhones }
+      - { expect: event, name: onSelectionChange, times: 1, with: { key: phones } }
+
+  - id: opens-at-choice
+    title: The panel opens at the chosen item and the field shows the path.
+    covers: [opens-at-choice, path]
+    given: { label: Category, children: categories, defaultSelectedKey: phones, showPath: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: valueText, value: Electronics / Phones }
+      - { do: focus, target: trigger }
+      - { do: keyDown, key: Enter }
+      - { expect: attribute, target: rowElectronics, name: expanded, value: true }
+      - { expect: attribute, target: rowPhones, name: selected, value: true }
+      - { expect: focused, target: rowPhones }
+
+  - id: escape
+    title: Escape closes without a change.
+    covers: [escape-keeps]
+    given: { label: Category, children: categories, defaultSelectedKey: books }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: trigger }
+      - { do: keyDown, key: Enter }
+      - { do: keyDown, key: ArrowUp }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: present, target: tree, value: false }
+      - { expect: focused, target: trigger }
+
+  - id: controlled
+    title: A controlled choice changes only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Category, children: categories, selectedKey: books }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: rowElectronics }
+      - { expect: event, name: onSelectionChange, times: 1, with: { key: electronics } }
+      - { expect: accessibleName, target: valueText, value: Books }
+      - { do: setProps, props: { selectedKey: electronics } }
+      - { expect: accessibleName, target: valueText, value: Electronics }
+
+  - id: disabled
+    title: A disabled field does not open.
+    covers: [disabled-inert]
+    given: { label: Category, children: categories, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The field looks like a Select (applies to Figma too).
+    covers: [field-look]
+    given: { label: Category, children: categories, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: trigger, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: trigger, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: chevron, property: iconSize, value: "{size.icon.md}" }

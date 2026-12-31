@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DTM-11
+name: TimeZoneSelect
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Selection of a time zone by city, name or offset; the value is an IANA identifier (Europe/Prague).
+description: >
+  For the profile of a user, the place of an event or a report, wherever a time is planned for another place. It is a Combobox (SEL-09)
+  with the time zones of the world: every item is a city with its offset ("Prague (GMT+1)"), and typing also finds the name of the zone ("Central European"), the
+  offset ("+5:30") and the identifier. The zone of the device is first. The offset is the one valid on referenceDate, because it changes with
+  daylight saving time. The value is always the identifier, never an offset. It does not convert times; FormattedDate (TYP-14) and
+  DateTimePicker (DTM-08) do with its value.
+rationale: >
+  An offset is not a time zone: a meeting saved as GMT+1 is an hour off in summer. People know their city, so the list speaks in cities
+  and stores the identifier.
+
+dependsOn:
+  - SEL-09   # Combobox
+  - BHV-14   # LocaleFormatting – names of zones, offsets, search
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: SEL-09
+    description: The Combobox with the zones, filtered by this component.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: string
+    nullable: true
+    description: IANA identifier (Europe/Prague), null = none.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+  timeZones:
+    type: list
+    items: string
+    default: null
+    description: Identifiers to offer. null = all zones of the shared list.
+  localTimeZone:
+    type: string
+    default: null
+    description: The zone offered first. null = the zone of the device.
+  localLabel:
+    type: string
+    default: "{zone}, your time zone"
+    description: Text of the first item, localized by the app.
+  referenceDate:
+    type: string
+    default: null
+    description: ISO 8601 date for which the offsets are shown (the day of the event). null = today.
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider.
+  placeholder:
+    type: string
+  noResultsLabel:
+    type: string
+    default: No time zone found
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { value: string }
+    description: Another zone was chosen, its IANA identifier.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+behaviors:
+  - id: BHV-14
+    description: Names of the zones, offsets and the comparison of typed text in the resolved locale.
+    config: { locale: $locale }
+
+visual:
+  base:
+    root:
+      width: fill
+
+a11y:
+  role: none
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  notes: As Combobox, which is the control. The offset is a part of the text of an item, so it is read with it.
+
+invariants:
+  - id: identifier-value
+    rule: The value and the event carry the IANA identifier, never an offset or a name.
+  - id: city-and-offset
+    rule: An item is the city of the zone with its offset from GMT on referenceDate.
+  - id: search
+    rule: Typing finds a zone by its city, its name in the locale, its offset and its identifier, ignoring case and diacritics.
+  - id: own-first
+    rule: localTimeZone is the first item, marked by localLabel, and is not repeated below; the others go from the west to the east and within one offset by the alphabet.
+  - id: nothing-preselected
+    rule: Without a value the field is empty; the zone of the device is offered, not chosen.
+    rationale: The app knows whether the zone of the device is a good default, then it passes it as defaultValue.
+  - id: old-names
+    rule: A value under an older name of an offered zone (Europe/Kiev, Europe/Kyiv) shows that zone, and does not report a change.
+  - id: only-offered
+    rule: With timeZones only those are offered; a value outside them is shown in the field but not in the list.
+  - id: disabled-inert
+    rule: Disabled, it cannot be opened or changed.
+
+mustNot:
+  - Store or report an offset.
+  - Ask for the location of the device.
+  - Show abbreviations (CST, IST), which mean several zones.
+  - Keep a list of zones of its own on a platform; the list is core/data/time-zones.json, offsets and names come from the system.
+
+fixture:
+  description: >
+    The scenarios offer New York, London, Prague and Tokyo and fix the date and the locale. opt* are the items, input the field of the Combobox.
+  parts:
+    input: The input of the Combobox.
+    toggle: The button that opens the list.
+    optNewYork: Item America/New_York.
+    optLondon: Item Europe/London.
+    optPrague: Item Europe/Prague.
+    optTokyo: Item Asia/Tokyo.
+
+platforms:
+  react:
+    notes: Intl.DateTimeFormat with timeZoneName shortOffset and longGeneric; the city is the last segment of the identifier with spaces. Combobox with filter none.
+  angular:
+    notes: As React.
+  react-native:
+    notes: As React where the engine has the time zone data; a zone the engine does not know is left out.
+  swiftui:
+    implementation:
+      - { library: Foundation, api: "TimeZone.secondsFromGMT(for:), localizedName(for: .generic)" }
+  compose:
+    implementation:
+      - { library: java.time, api: "ZoneId.getRules().getOffset, getDisplayName(TextStyle.FULL_STANDALONE)" }
+  figma:
+    unsupportedProps: [label, value, defaultValue, timeZones, localTimeZone, localLabel, referenceDate, locale, placeholder, noResultsLabel, description, errorMessage, invalid, required]
+    notes: Not a component of its own, use Combobox.
+
+conformance:
+  - id: items
+    title: Cities with offsets of the winter, from the west, the own zone first.
+    covers: [city-and-offset, own-first, nothing-preselected]
+    given: { label: Time zone, timeZones: [Asia/Tokyo, Europe/Prague, Europe/London, America/New_York], localTimeZone: Europe/Prague, referenceDate: "2027-01-15", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: input, value: Time zone }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: press, target: toggle }
+      - { expect: accessibleName, target: optPrague, value: "Prague (GMT+1), your time zone" }
+      - { expect: accessibleName, target: optNewYork, value: New York (GMT-5) }
+      - { expect: geometry, target: optNewYork, relation: below, of: optPrague }
+      - { expect: geometry, target: optLondon, relation: below, of: optNewYork }
+      - { expect: geometry, target: optTokyo, relation: below, of: optLondon }
+
+  - id: summer
+    title: The offset follows the date.
+    covers: [city-and-offset]
+    given: { label: Time zone, timeZones: [Europe/Prague, America/New_York], localTimeZone: Asia/Tokyo, referenceDate: "2027-07-15", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: toggle }
+      - { expect: accessibleName, target: optNewYork, value: New York (GMT-4) }
+      - { expect: accessibleName, target: optPrague, value: Prague (GMT+2) }
+
+  - id: search-name
+    title: The name of the zone finds its city, the identifier is reported.
+    covers: [search, identifier-value]
+    given: { label: Time zone, timeZones: [Asia/Tokyo, Europe/Prague, America/New_York], localTimeZone: Europe/Prague, referenceDate: "2027-01-15", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: japan }
+      - { expect: present, target: optTokyo, value: true }
+      - { expect: present, target: optPrague, value: false }
+      - { do: press, target: optTokyo }
+      - { expect: event, name: onChange, times: 1, with: { value: Asia/Tokyo } }
+
+  - id: search-offset
+    title: The offset finds the zone.
+    covers: [search]
+    given: { label: Time zone, timeZones: [Asia/Tokyo, Europe/Prague, America/New_York], localTimeZone: Europe/Prague, referenceDate: "2027-01-15", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "-5" }
+      - { expect: present, target: optNewYork, value: true }
+      - { expect: present, target: optTokyo, value: false }
+
+  - id: old-name
+    title: An older name shows the zone and reports nothing.
+    covers: [old-names]
+    given: { label: Time zone, timeZones: [America/New_York, Europe/Prague], defaultValue: US/Eastern, localTimeZone: Europe/Prague, referenceDate: "2027-01-15", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: toggle }
+      - { expect: attribute, target: optNewYork, name: selected, value: true }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: only-offered
+    title: Only the given zones are offered.
+    covers: [only-offered]
+    given: { label: Time zone, timeZones: [Europe/Prague], localTimeZone: Asia/Tokyo, referenceDate: "2027-01-15", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: toggle }
+      - { expect: present, target: optPrague, value: true }
+      - { expect: present, target: optTokyo, value: false }
+
+  - id: disabled
+    title: Disabled, it does not open.
+    covers: [disabled-inert]
+    given: { label: Time zone, timeZones: [Europe/Prague], disabled: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: toggle }
+      - { expect: present, target: optPrague, value: false }
+      - { expect: attribute, target: input, name: disabled, value: true }

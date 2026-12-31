@@ -1,0 +1,434 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-13
+name: CookieConsent
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A bar that asks for consent with cookies, refusing as easy as accepting, with a settings dialog by category.
+description: >
+  For websites that store more than what is necessary. The bar stands at the bottom of the window until people decide; the page stays usable. They
+  accept all, refuse all, or open the settings, where every optional category is a Switch that starts off. The component only reports the
+  categories people agreed to: storing the choice, showing the bar again and running scripts belong to the app. A link "Cookie settings" in the Footer (LAY-08)
+  opens the settings again through settingsOpen. Native apps without web content usually need a permission of the system instead, not this bar.
+rationale: >
+  The law in the EU asks for a free choice: refusing on the same level as accepting, nothing ticked in advance, and taking the consent back as easily as giving it. These are the
+  parts that get changed first when somebody wants more consents, so they are fixed.
+
+dependsOn:
+  - PRI-10   # Surface – the bar
+  - ACT-01   # Button
+  - OVL-07   # Dialog – settings
+  - SEL-04   # Switch – categories
+  - TYP-02   # Heading – titles
+  - TYP-01   # Text
+  - BHV-02   # ControllableState – open, settingsOpen, acceptedKeys
+  - BHV-10   # Presence – the bar slides away
+  - BHV-23   # MediaQuery – buttons on a phone
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-06   # Border
+  - FND-07   # Elevation
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-10
+    description: The bar over the full width at the bottom of the window. Present while open is true.
+  content:
+    role: container
+    description: Texts and buttons, at most as wide as the content of the page.
+  texts:
+    parent: content
+    role: container
+  title:
+    parent: texts
+    role: text
+    composes: TYP-02
+  message:
+    parent: texts
+    role: slot
+    description: What is stored and why, with a link to the policy.
+  actions:
+    parent: content
+    role: container
+  settingsButton:
+    parent: actions
+    role: control
+    composes: ACT-01
+    description: Button (neutral, ghost) that opens the settings.
+  reject:
+    parent: actions
+    role: control
+    composes: ACT-01
+    description: Button (neutral, solid).
+    change: fixed
+    rationale: Refusing looks exactly like accepting.
+  accept:
+    parent: actions
+    role: control
+    composes: ACT-01
+    description: Button (neutral, solid).
+    change: fixed
+  settings:
+    parent: none
+    role: container
+    composes: OVL-07
+    description: Dialog with settingsTitle, the categories and in its footer Reject all, Accept all and Save choices.
+  category:
+    parent: settings
+    role: container
+    repeat: true
+    description: Title with the Switch and the description below. A necessary category has the text alwaysOnLabel in place of the Switch.
+  categorySwitch:
+    parent: category
+    role: control
+    composes: SEL-04
+    repeat: true
+  categoryDescription:
+    parent: category
+    role: text
+    composes: TYP-01
+    repeat: true
+  alwaysOn:
+    parent: category
+    role: text
+    composes: TYP-01
+    repeat: true
+  save:
+    parent: settings
+    role: control
+    composes: ACT-01
+    description: Button (neutral, outline) that reports the switches as they are.
+  settingsReject:
+    parent: settings
+    role: control
+    composes: ACT-01
+  settingsAccept:
+    parent: settings
+    role: control
+    composes: ACT-01
+
+props:
+  open:
+    type: boolean
+    description: The bar is shown. The app shows it until a choice is stored.
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: true
+  settingsOpen:
+    type: boolean
+    controllable: { defaultProp: defaultSettingsOpen, changeEvent: onSettingsOpenChange }
+  defaultSettingsOpen:
+    type: boolean
+    default: false
+  title:
+    type: string
+    required: true
+    description: What it is about ("Cookies on this site").
+  message:
+    type: node
+    required: true
+    description: One or two sentences and a Link to the policy.
+  children:
+    type: node
+    required: true
+    description: "The categories: key, title, description and optionally necessary. At least one is optional."
+  acceptedKeys:
+    type: list
+    items: string
+    default: []
+    description: The categories agreed to earlier, from which the switches start. Empty at the first visit.
+  acceptLabel:
+    type: string
+    default: Accept all
+  rejectLabel:
+    type: string
+    default: Reject all
+  settingsLabel:
+    type: string
+    default: Settings
+  settingsTitle:
+    type: string
+    default: Cookie settings
+  saveLabel:
+    type: string
+    default: Save choices
+  alwaysOnLabel:
+    type: string
+    default: Always on
+  headingLevel:
+    type: integer
+    default: 2
+    change: fixed
+
+events:
+  onConsent:
+    payload: { keys: value }
+    description: People decided. The keys of all categories they agreed to, the necessary ones always included, in the order of the data.
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+  onSettingsOpenChange:
+    payload: { open: boolean }
+    change: fixed
+
+states:
+  open:
+    from: MKT-13
+    priority: 5
+  compact:
+    from: BHV-23
+    priority: 10
+    description: The window is compact, the buttons are below the text over the full width.
+
+behaviors:
+  - id: BHV-02
+    description: open and settingsOpen, each on its own.
+  - id: BHV-10
+    description: The bar appears and leaves with a transition.
+  - id: BHV-23
+    description: One row or below each other.
+
+visual:
+  base:
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      shadow: "{shadow.lg}"
+      paddingX: "{space.inset.lg}"
+      paddingY: "{space.inset.md}"
+      direction: vertical
+      align: center
+      width: fill
+      transition: "{motion.transition.normal}"
+    content:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.6}"
+      maxWidth: "{layout.container.xl}"
+      width: fill
+    texts:
+      direction: vertical
+      align: start
+      gap: "{space.1}"
+      width: fill
+    title:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    message:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    actions:
+      direction: horizontal
+      align: center
+      gap: "{space.2}"
+    category:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+    categoryDescription:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    alwaysOn:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+  states:
+    compact:
+      content:
+        direction: vertical
+        align: stretch
+        gap: "{space.stack.md}"
+      actions:
+        direction: vertical
+        align: stretch
+
+a11y:
+  role: region
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: The link in the message, Settings, Reject all, Accept all, then the page.
+    - keys: [Escape]
+      action: Closes the settings without a choice; the bar stays.
+  attributes:
+    - name: level
+      value: $headingLevel
+      target: title
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A region named by its title, not a dialog: it does not take the focus and does not hide the page. The app puts it first in the page, so it is read and reached
+    before the content although it is drawn at the bottom. On the web the page keeps room for the bar, so a focused element is not hidden behind it.
+
+invariants:
+  - id: equal-choice
+    rule: Reject all and Accept all are both in the bar, with the same intent, emphasis and size. No prop changes them.
+    rationale: Regulators in the EU treat a hidden or weaker refusal as an invalid consent.
+  - id: nothing-in-advance
+    rule: Without acceptedKeys every optional switch is off; a necessary category has no switch.
+  - id: page-usable
+    rule: The bar does not take the focus, does not lock the page and is not modal.
+  - id: consent-reported
+    rule: Accept all reports every category, Reject all only the necessary ones, Save choices the necessary ones and the switches that are on; each closes the settings and the bar.
+  - id: closing-is-not-consent
+    rule: Escape or the close button of the settings reports no consent and the bar stays.
+  - id: draft-discarded
+    rule: Switches changed without saving are back at acceptedKeys when the settings open again.
+  - id: reopened-settings
+    rule: The settings open also without the bar, and start from acceptedKeys.
+  - id: room-for-the-bar
+    rule: On the web an element focused by the keyboard is not hidden behind the bar.
+    verifiedBy: review
+  - id: bar-look
+    rule: The bar has the default background and a border.
+
+mustNot:
+  - Set or read a cookie, or store the choice.
+  - Make Accept all stronger, bigger or first in color, or move Reject all into the settings.
+  - Add a close button to the bar, or take scrolling or staying on the page for a consent.
+  - Block the page until people decide.
+  - Close the bar by itself after some time.
+
+fixture:
+  description: >
+    Categories Necessary (necessary, always on), Statistics (statistics) and Marketing (marketing). notice is the message, pageButton a button of the page
+    after the bar. Transitions wait 1000 ms.
+  parts:
+    categories: The three categories.
+    notice: The message with the link Cookie policy.
+    switchStatistics: The Switch Statistics.
+    switchMarketing: The Switch Marketing.
+    pageButton: A button of the page.
+
+platforms:
+  react:
+    element: section
+    notes: position fixed in the place of the tree, no portal; scroll-padding-bottom of the document has the height of the bar while it is shown.
+  angular:
+    notes: As React.
+  react-native:
+    notes: At the bottom above the safe area. For apps with web content; tracking on iOS needs the permission of the system.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".safeAreaInset(edge: .bottom), settings in a .sheet" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Surface in the bottomBar of Scaffold, settings in a Dialog" }
+  figma:
+    componentSetName: CookieConsent
+    textProps: [title, acceptLabel, rejectLabel, settingsLabel]
+    stateAxis: [compact]
+    unsupportedProps: [open, defaultOpen, settingsOpen, defaultSettingsOpen, message, children, acceptedKeys, settingsTitle, saveLabel, alwaysOnLabel, headingLevel]
+
+conformance:
+  - id: semantics
+    title: A named region that leaves the page usable.
+    covers: [page-usable]
+    given: { title: Cookies on this site, message: notice, children: categories }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: focus, target: pageButton }
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: role, value: region }
+      - { expect: accessibleName, value: Cookies on this site }
+      - { expect: focused, target: pageButton }
+      - { expect: present, target: settings, value: false }
+
+  - id: accept
+    title: Accept all reports every category and closes the bar.
+    covers: [consent-reported]
+    given: { title: Cookies on this site, message: notice, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: accept }
+      - { expect: event, name: onConsent, times: 1, with: { keys: [necessary, statistics, marketing] } }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: title, value: false }
+
+  - id: reject
+    title: Reject all takes one press too and reports only what is necessary.
+    covers: [consent-reported]
+    given: { title: Cookies on this site, message: notice, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: reject }
+      - { expect: event, name: onConsent, times: 1, with: { keys: [necessary] } }
+
+  - id: settings
+    title: In the settings everything optional is off, saving reports the switches.
+    covers: [nothing-in-advance, consent-reported]
+    given: { title: Cookies on this site, message: notice, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: settingsButton }
+      - { expect: role, target: settings, value: dialog }
+      - { expect: attribute, target: switchStatistics, name: checked, value: false }
+      - { expect: attribute, target: switchMarketing, name: checked, value: false }
+      - { do: press, target: switchStatistics }
+      - { expect: event, name: onConsent, times: 0 }
+      - { do: press, target: save }
+      - { expect: event, name: onConsent, times: 1, with: { keys: [necessary, statistics] } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: settings, value: false }
+      - { expect: present, target: title, value: false }
+
+  - id: escape
+    title: Closing the settings is not a consent and forgets the switches.
+    covers: [closing-is-not-consent, draft-discarded]
+    given: { title: Cookies on this site, message: notice, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: settingsButton }
+      - { do: press, target: switchMarketing }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onConsent, times: 0 }
+      - { expect: present, target: settings, value: false }
+      - { expect: present, target: title, value: true }
+      - { do: press, target: settingsButton }
+      - { expect: attribute, target: switchMarketing, name: checked, value: false }
+
+  - id: reopened
+    title: The settings open without the bar and show the earlier choice.
+    covers: [reopened-settings]
+    given: { title: Cookies on this site, message: notice, children: categories, open: false, settingsOpen: true, acceptedKeys: [necessary, statistics] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: title, value: false }
+      - { expect: attribute, target: switchStatistics, name: checked, value: true }
+      - { expect: attribute, target: switchMarketing, name: checked, value: false }
+      - { do: press, target: settingsReject }
+      - { expect: event, name: onConsent, times: 1, with: { keys: [necessary] } }
+      - { expect: event, name: onSettingsOpenChange, times: 1, with: { open: false } }
+
+  - id: equal-buttons
+    title: Both buttons look the same (applies to Figma too).
+    covers: [equal-choice, bar-look]
+    given: { title: Cookies on this site, message: notice, children: categories }
+    steps:
+      - { do: render }
+      - { expect: present, target: reject, value: true }
+      - { expect: present, target: accept, value: true }
+      - { expect: style, target: accept, property: background, value: "{color.intent.neutral.solid.bg}" }
+      - { expect: style, target: reject, property: background, value: "{color.intent.neutral.solid.bg}" }
+      - { expect: style, property: background, value: "{color.bg.default}" }

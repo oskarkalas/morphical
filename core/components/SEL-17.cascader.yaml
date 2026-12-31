@@ -1,0 +1,591 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-17
+name: Cascader
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Step-by-step selection across levels, each level in a column of its own next to the previous one, on a phone one level at a time.
+description: >
+  For choices made level by level: country, region and city; make, model and year. A press on an item with children opens the next level, a press on
+  an item without them chooses it and closes the panel. The field shows the whole path. Only items of the last level can be chosen. Where the
+  panel has no room for columns (a compact window) it shows one level with a row that leads back. The data are the same as in TreeSelect (SEL-16), which suits a
+  hierarchy people look around in, or in which a whole branch can be chosen. Up to three short lists that are useful on their own are better as
+  separate Selects (SEL-05).
+rationale: >
+  Menus that open the next level on hover close when the pointer takes a shortcut, and do not work on touch. Here every level opens by a press, stays
+  open, and the same steps work with a finger, a mouse and a keyboard.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - SEL-05   # Select – the look and keyboard of the trigger
+  - PRI-12   # Pressable – trigger, back row
+  - PRI-15   # Icon – chevrons, check
+  - OVL-01   # Popover – the panel
+  - SEL-08   # Listbox – the look and semantics of a column
+  - FBK-08   # Spinner – loading a level
+  - TYP-01   # Text
+  - BHV-01   # Interactions – options
+  - BHV-02   # ControllableState – selectedKey
+  - BHV-07   # RovingFocus – inside a column
+  - BHV-08   # Typeahead – inside a column
+  - BHV-23   # MediaQuery – columns or one level
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.cascader.*
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+  trigger:
+    role: control
+    composes: PRI-12
+    description: The field with the path and the chevron. Opens the panel.
+    change: fixed
+    rationale: The trigger carries the comboBox role, the name and the expanded state.
+  valueText:
+    parent: trigger
+    role: text
+    description: The texts from the first level to the chosen item, or the placeholder. On one line, truncated.
+  chevron:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+  back:
+    parent: popover
+    role: control
+    composes: PRI-12
+    presentWhen: { $state: nested }
+    description: In a compact window above a deeper level, chevronLeft and the text of the open item. Returns one level up.
+  columns:
+    parent: popover
+    role: container
+    description: The open levels side by side, the first level at the start. Scrolls sideways when they do not fit.
+  column:
+    parent: columns
+    role: container
+    repeat: true
+    description: The list of one level, scrolls on its own.
+  option:
+    parent: column
+    role: control
+    repeat: true
+  optionLabel:
+    parent: option
+    role: text
+    composes: TYP-01
+    repeat: true
+  optionIcon:
+    parent: option
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    description: chevronRight on an item with children, check on the chosen one.
+  spinner:
+    parent: option
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+    repeat: true
+    description: In place of the chevron while the next level loads.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  children:
+    type: node
+    required: true
+    description: "The items of the first level: key, text, optionally disabled, hasChildren and nested items. Keys are unique across all levels."
+  selectedKey:
+    type: string
+    nullable: true
+    description: Key of the chosen item of the last level, null = none.
+    controllable: { defaultProp: defaultSelectedKey, changeEvent: onSelectionChange }
+  defaultSelectedKey:
+    type: string
+  loadingKeys:
+    type: list
+    items: string
+    default: []
+    description: Items whose next level is being loaded.
+  pathSeparator:
+    type: string
+    default: " / "
+  backLabel:
+    type: string
+    default: Back to {parent}
+    description: Accessible name of the back row, localized by the app. {parent} is the text of the level above, on the second level the label.
+  placeholder:
+    type: string
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onSelectionChange:
+    payload: { key: key }
+    description: Another item of the last level was chosen.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onLoad:
+    payload: { key: key }
+    description: An item with hasChildren and no children yet was opened.
+  onOpenChange:
+    payload: { open: boolean }
+
+variants:
+  axes: [size]
+
+states:
+  filled:
+    from: SEL-17
+    priority: 5
+    description: An item is chosen.
+  compact:
+    from: BHV-23
+    priority: 6
+    description: The window is compact, one level is shown at a time.
+  nested:
+    from: SEL-17
+    priority: 7
+    description: The window is compact and a deeper level than the first is shown.
+  hover:
+    from: BHV-01
+    priority: 10
+  pressed:
+    from: BHV-01
+    priority: 12
+  focusVisible:
+    from: BHV-01
+    priority: 15
+  open:
+    from: SEL-17
+    priority: 18
+  expanded:
+    from: SEL-17
+    priority: 20
+    description: The next level of this item is shown.
+  selected:
+    from: SEL-17
+    priority: 25
+    description: The item is chosen or lies on the way to the chosen one.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    from: BHV-01
+    priority: 40
+    description: The field, or this item, is disabled.
+    suppresses: [hover, pressed, focusVisible]
+
+behaviors:
+  - id: BHV-02
+    description: selectedKey / defaultSelectedKey / onSelectionChange.
+  - id: BHV-07
+    config: { orientation: vertical, loop: false }
+    description: Inside each column.
+  - id: BHV-08
+    description: Inside the column with focus.
+  - id: BHV-23
+    description: Columns from the size class medium up, one level below it.
+
+visual:
+  base:
+    trigger:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      gap: "{space.control.$size.gap}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      justify: between
+      width: fill
+    valueText:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.subtle}"
+    chevron:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+    popover:
+      paddingX: "{space.1}"
+      paddingY: "{space.1}"
+    back:
+      direction: horizontal
+      align: center
+      gap: "{space.control.$size.gap}"
+      height: "{size.control.$size.height}"
+      paddingX: "{space.2}"
+      radius: "{radius.sm}"
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+      width: fill
+    columns:
+      direction: horizontal
+      align: stretch
+      gap: "{space.1}"
+    column:
+      direction: vertical
+      align: stretch
+      width: "{size.cascader.column}"
+    option:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.control.$size.gap}"
+      height: "{size.control.$size.height}"
+      paddingX: "{space.2}"
+      radius: "{radius.sm}"
+      foreground: "{color.fg.default}"
+      width: fill
+    optionLabel:
+      typography: "{typography.body.$size}"
+    optionIcon:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+  states:
+    filled:
+      valueText:
+        foreground: "{color.fg.default}"
+    compact:
+      column:
+        width: fill
+    hover:
+      trigger:
+        borderColor: "{color.border.strong}"
+      option:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    pressed:
+      option:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focusVisible:
+      trigger:
+        focusRing: "{focus.ring.default}"
+      option:
+        focusRing: "{focus.ring.default}"
+    expanded:
+      option:
+        background: "{color.bg.subtle}"
+    selected:
+      option:
+        foreground: "{color.intent.primary.ghost.fg}"
+      optionIcon:
+        foreground: "{color.intent.primary.ghost.fg}"
+    invalid:
+      trigger:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      trigger:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+      option:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: comboBox
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space, ArrowDown, ArrowUp]
+      action: On the trigger opens the panel with focus on the chosen item, otherwise the first enabled one.
+    - keys: [ArrowDown, ArrowUp, Home, End]
+      action: Move inside the column.
+    - keys: [ArrowRight, Enter, Space]
+      action: On an item with children opens the next level and moves focus to its first enabled item.
+    - keys: [Enter, Space]
+      action: On an item without children chooses it and closes the panel.
+    - keys: [ArrowLeft]
+      action: Closes the level and returns to the item that opened it.
+    - keys: [Escape]
+      action: Closes the panel without a change and returns focus to the trigger.
+    - keys: ["letter"]
+      action: Typeahead inside the column.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+    - name: expanded
+      value: true
+      target: option
+      when: { $state: expanded }
+    - name: selected
+      value: true
+      target: option
+      when: { $state: selected }
+    - name: disabled
+      value: true
+      target: option
+      when: { $state: disabled }
+    - name: invalid
+      value: true
+      target: trigger
+      when: { invalid: true }
+    - name: required
+      value: true
+      target: trigger
+      when: { required: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The trigger is a comboBox whose value is the path. Every column is a listBox: the first one is named by the label, the others by the text of
+    the item that opened them, so entering a level says where one is. An item with children carries expanded, the others do not. In
+    right-to-left text the columns and the left and right arrows mirror.
+
+invariants:
+  - id: levels-named
+    rule: Every level is a listBox of options, the first named by the label and each next one by the item that opened it; only items with children expose expanded.
+  - id: press-opens-level
+    rule: A press on an item with children shows its level after its own and replaces any deeper ones; it never chooses and never closes the panel.
+  - id: last-level-chosen
+    rule: Only an item without children can be chosen; choosing reports its key once, closes the panel and returns focus to the trigger.
+  - id: path-shown
+    rule: The field shows the texts from the first level to the chosen item joined by pathSeparator.
+  - id: opens-at-choice
+    rule: The panel opens with all levels that lead to the chosen item and focus on it.
+  - id: arrows-between-levels
+    rule: Right opens and enters a level, left closes it and returns to the item that opened it; moving up and down opens nothing.
+  - id: one-level-when-compact
+    rule: In a compact window one level is shown; a deeper one replaces it, moves focus to its first item and has a back row that returns to the item that opened it.
+  - id: never-hover
+    rule: Levels never open on hover.
+  - id: escape-keeps
+    rule: Escape closes the whole panel without changing the choice.
+  - id: disabled-inert
+    rule: A disabled item neither opens nor can be chosen, a disabled field does not open.
+  - id: field-look
+    rule: The field looks like a Select of the same size.
+
+mustNot:
+  - Open or close a level on hover or on focus movement.
+  - Offer choosing an item that has children; that is TreeSelect (SEL-16).
+  - Report the path or the keys of the levels above as the choice.
+  - Decide between columns and one level by the kind of device.
+  - Fetch a level itself.
+
+fixture:
+  description: >
+    Items: Electronics (electronics) with Phones (phones) and Laptops (laptops), Phones with Android (android) and iOS (ios); Books (books) without
+    children; Garden (garden, disabled) with Tools (tools). A focusable element after the field. Closing waits 1000 ms.
+  parts:
+    categories: The items.
+    optElectronics: Item Electronics.
+    optPhones: Item Phones.
+    optLaptops: Item Laptops.
+    optAndroid: Item Android.
+    optIos: Item iOS.
+    optBooks: Item Books.
+    optGarden: Item Garden, disabled.
+    levelTwo: The list opened by Electronics.
+    after: Focusable element after the field.
+
+platforms:
+  react:
+    notes: aria-haspopup listbox on the trigger. Each column is a listbox with its own roving focus; options with children carry aria-expanded and aria-owns is not used.
+  angular:
+    notes: The items are an input array of nested objects.
+  react-native:
+    notes: On a phone always one level in the panel of Select; Android back returns one level up, on the first level it closes the panel.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "NavigationStack in a .sheet or .popover, List per level" }
+  compose:
+    implementation:
+      - { library: Compose, api: "ModalBottomSheet with AnimatedContent per level, LazyColumns in a Row on wide windows" }
+  figma:
+    componentSetName: Cascader
+    stateAxis: [filled, hover, focusVisible, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [children, selectedKey, defaultSelectedKey, loadingKeys, pathSeparator, backLabel, required]
+    notes: The set is the field; the panel is a composed sample with three columns.
+
+conformance:
+  - id: semantics
+    title: Levels are named lists, only items with children expand.
+    covers: [levels-named, press-opens-level]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: role, target: trigger, value: comboBox }
+      - { expect: accessibleName, target: trigger, value: Category }
+      - { do: press, target: trigger }
+      - { expect: role, target: optElectronics, value: option }
+      - { expect: attribute, target: optElectronics, name: expanded, value: false }
+      - { expect: attribute, target: optBooks, name: expanded, value: null }
+      - { do: press, target: optElectronics }
+      - { expect: attribute, target: optElectronics, name: expanded, value: true }
+      - { expect: role, target: levelTwo, value: listBox }
+      - { expect: accessibleName, target: levelTwo, value: Electronics }
+      - { expect: geometry, target: optPhones, relation: after, of: optElectronics }
+      - { expect: event, name: onSelectionChange, times: 0 }
+
+  - id: choose
+    title: An item of the last level is chosen, the field shows the path.
+    covers: [last-level-chosen, path-shown]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: optElectronics }
+      - { do: press, target: optPhones }
+      - { do: press, target: optIos }
+      - { expect: event, name: onSelectionChange, times: 1, with: { key: ios } }
+      - { expect: accessibleName, target: valueText, value: Electronics / Phones / iOS }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: optElectronics, value: false }
+      - { expect: focused, target: trigger }
+
+  - id: keyboard
+    title: Right enters a level, left returns, up and down open nothing.
+    covers: [arrows-between-levels]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: focus, target: trigger }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: optElectronics }
+      - { expect: present, target: optPhones, value: false }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: optPhones }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: optLaptops }
+      - { expect: present, target: optAndroid, value: false }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: focused, target: optElectronics }
+      - { expect: present, target: optPhones, value: false }
+
+  - id: opens-at-choice
+    title: The panel opens with the levels of the choice.
+    covers: [opens-at-choice, path-shown]
+    given: { label: Category, children: categories, defaultSelectedKey: android }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: accessibleName, target: valueText, value: Electronics / Phones / Android }
+      - { do: focus, target: trigger }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: optAndroid }
+      - { expect: attribute, target: optAndroid, name: selected, value: true }
+      - { expect: attribute, target: optPhones, name: expanded, value: true }
+
+  - id: compact
+    title: A compact window shows one level with a way back.
+    covers: [one-level-when-compact]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: present, target: back, value: false }
+      - { do: press, target: optElectronics }
+      - { expect: present, target: optElectronics, value: false }
+      - { expect: focused, target: optPhones }
+      - { expect: accessibleName, target: back, value: Back to Category }
+      - { do: press, target: back }
+      - { expect: present, target: optPhones, value: false }
+      - { expect: focused, target: optElectronics }
+
+  - id: hover
+    title: Hover opens nothing.
+    covers: [never-hover]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: hover, target: optElectronics }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: optPhones, value: false }
+
+  - id: escape
+    title: Escape in a deeper level closes the whole panel.
+    covers: [escape-keeps]
+    given: { label: Category, children: categories, defaultSelectedKey: books }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: optElectronics }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: optElectronics, value: false }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { expect: accessibleName, target: valueText, value: Books }
+
+  - id: disabled
+    title: A disabled item does not open, nor does a disabled field.
+    covers: [disabled-inert]
+    given: { label: Category, children: categories }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: optGarden }
+      - { expect: attribute, target: optGarden, name: disabled, value: true }
+      - { expect: attribute, target: optGarden, name: expanded, value: false }
+      - { do: press, target: optBooks }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { do: setProps, props: { disabled: true } }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 2 }
+
+  - id: tokens
+    title: The field looks like a Select (applies to Figma too).
+    covers: [field-look]
+    given: { label: Category, children: categories, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: trigger, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: trigger, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: chevron, property: iconSize, value: "{size.icon.md}" }

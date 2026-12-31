@@ -1,0 +1,329 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MKT-09
+name: ProductCard
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A product in a list of a shop, with a picture, name, price, rating and an optional action; the whole card opens the product.
+description: >
+  For a category, search results or related products, usually several in a Grid (PRI-04) or a Carousel (MED-03). It is an interactive Card (DAT-06):
+  a press anywhere opens the product, only the name is the link, and the action ("Add to cart") works on its own. All pictures have the same
+  ratio, so names and prices line up. A product that cannot be bought says so on its picture. The product in a cart is a CartItem (MKT-12), a plan
+  of a service PricingTable (MKT-03).
+rationale: >
+  A shop shows dozens of these at once. One link per product instead of three (picture, name, button) makes the list three times shorter for a keyboard
+  and a screen reader.
+
+dependsOn:
+  - DAT-06   # Card – interactive, title is the link
+  - PRI-16   # Image
+  - PRI-15   # Icon – in place of a missing picture
+  - MKT-10   # Price
+  - SEL-15   # Rating – read-only
+  - DAT-03   # Badge
+  - TYP-01   # Text
+  - TYP-13   # FormattedNumber – number of reviews
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-08   # Opacity
+
+anatomy:
+  root:
+    role: container
+    composes: DAT-06
+    description: The interactive Card with the link in its title.
+  media:
+    role: container
+    description: The picture with the badge in its top start corner, first in the card.
+  image:
+    parent: media
+    role: container
+    composes: PRI-16
+    description: Cropped to imageRatio, contained with imageFit contain; without a source the icon inbox on a muted background.
+  badge:
+    parent: media
+    role: container
+    composes: DAT-03
+    presentWhen: { $state: badged }
+    description: soldOutLabel (neutral, solid) for a sold-out product, otherwise badge (primary, solid).
+  title:
+    role: text
+    description: Title of the Card, the only link.
+    change: fixed
+  description:
+    role: text
+    presentWhen: { description: { not: null } }
+    description: Description of the Card, one line about the product (brand, variant).
+  ratingRow:
+    role: container
+    presentWhen: { rating: { not: null } }
+  rating:
+    parent: ratingRow
+    role: container
+    composes: SEL-15
+    description: Read-only Rating in the size sm.
+  reviews:
+    parent: ratingRow
+    role: text
+    composes: TYP-01
+    presentWhen: { reviewCount: { not: null } }
+  price:
+    role: container
+    composes: MKT-10
+  action:
+    role: slot
+    presentWhen: { action: { not: null } }
+    description: The footer of the Card.
+
+props:
+  title:
+    type: string
+    required: true
+  href:
+    type: string
+    description: Page of the product. Without it the title is a button with onPress.
+  value:
+    type: number
+    required: true
+    description: The price, as in Price.
+  currency:
+    type: string
+    required: true
+  originalValue:
+    type: number
+    default: null
+  showDiscount:
+    type: boolean
+    default: false
+  pricePrefix:
+    type: string
+    default: null
+    description: "\"From\" when variants differ in price."
+  priceNote:
+    type: string
+    default: null
+  description:
+    type: string
+    default: null
+  imageSrc:
+    type: string
+    default: null
+  imageAlt:
+    type: string
+    default: ""
+    description: What the picture shows beyond the title (a color, a detail). Empty = the title says it all.
+  imageRatio:
+    type: number
+    default: 1
+    description: Width divided by height, the same for all cards of a list.
+  imageFit:
+    type: enum
+    values: [cover, contain]
+    default: cover
+  badge:
+    type: string
+    default: null
+    description: One short word ("New"). A discount is said by the price.
+  soldOut:
+    type: boolean
+    default: false
+  soldOutLabel:
+    type: string
+    default: Sold out
+  rating:
+    type: number
+    default: null
+    description: Average out of five. null = nobody has rated yet, nothing is shown.
+  ratingLabel:
+    type: string
+    default: Rating
+    description: Accessible name of the stars.
+  reviewCount:
+    type: integer
+    default: null
+  reviewsLabel:
+    type: string
+    default: "{count} reviews"
+    description: Localized by the app, including the plural.
+  action:
+    type: node
+    default: null
+    description: One Button, usually "Add to cart". Its accessible name should contain the product.
+  headingLevel:
+    type: integer
+    default: 3
+    change: fixed
+  locale:
+    type: string
+    default: null
+
+events:
+  onPress:
+    payload: { pointerType: pointerType }
+    description: The card was activated. With an href the navigation happens as with Card.
+    change: fixed
+
+states:
+  hover:
+    from: DAT-06
+    priority: 10
+  focusVisible:
+    from: DAT-06
+    priority: 15
+  badged:
+    from: MKT-09
+    priority: 5
+    description: badge is set or the product is sold out.
+  soldOut:
+    when: { soldOut: true }
+    priority: 30
+
+visual:
+  base:
+    root:
+      gap: "{space.stack.sm}"
+      width: fill
+    media:
+      radius: "{radius.md}"
+      background: "{color.bg.subtle}"
+      width: fill
+    ratingRow:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+    reviews:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+  states:
+    soldOut:
+      image:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: article
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter]
+      action: On the title opens the product.
+    - keys: [Tab]
+      action: The title, then the action.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    As the interactive Card: an article named by the title, which is a heading with the link. The title comes first in the reading order, then the badge, the description, the rating as one
+    image, the price and the action, although the picture is drawn above the title.
+
+invariants:
+  - id: one-link
+    rule: The title is the only link of the card, the picture is not one; a press anywhere outside the action fires onPress once.
+  - id: action-separate
+    rule: A press on the action never opens the product.
+  - id: same-ratio
+    rule: The picture has the ratio imageRatio also before it loads, when it fails and when it is missing.
+  - id: rating-only-when-rated
+    rule: The rating is read-only and shown only when rating is set.
+  - id: sold-out-in-words
+    rule: A sold-out product says soldOutLabel in place of the badge, its price stays and the card still opens.
+  - id: price-tokens
+    rule: The price is a Price in the size md.
+
+mustNot:
+  - Add the product to a cart itself or remove the action of a sold-out product; the app decides ("Notify me").
+  - Show empty stars for a product nobody rated.
+  - Show the action only on hover.
+  - Put more than one badge on the picture.
+  - Change pictures on hover without the app asking for it.
+
+fixture:
+  description: The action is a button "Add Blue mug to cart". Pictures as in Image (test-image-ok, test-image-missing).
+  parts:
+    addToCart: The button Add Blue mug to cart.
+
+platforms:
+  react:
+    notes: Card with interactive, the picture in its media slot, rating and price as its body, the action in its footer.
+  angular:
+    notes: As React.
+  react-native:
+    notes: The composed Card activates from the surface; the Rating is one accessible element.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Card with NavigationLink, .accessibilityElement(children: .contain)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Card(onClick) with a separate Button" }
+  figma:
+    componentSetName: ProductCard
+    textProps: [title, description]
+    stateAxis: [hover, focusVisible, soldOut]
+    unsupportedProps: [href, value, currency, originalValue, showDiscount, pricePrefix, priceNote, imageSrc, imageAlt, imageRatio, imageFit, badge, soldOutLabel, rating, ratingLabel, reviewCount, reviewsLabel, action, headingLevel, locale]
+
+conformance:
+  - id: semantics
+    title: An article with one link, a rating as an image and a price.
+    covers: [one-link, rating-only-when-rated]
+    given: { title: Blue mug, href: /mug, value: 12, currency: USD, rating: 4.5, reviewCount: 128, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: article }
+      - { expect: accessibleName, value: Blue mug }
+      - { expect: accessibleName, target: reviews, value: 128 reviews }
+      - { expect: present, target: badge, value: false }
+      - { do: setProps, props: { rating: null } }
+      - { expect: present, target: ratingRow, value: false }
+
+  - id: press
+    title: A press on the picture opens the product, a press on the action does not.
+    covers: [one-link, action-separate]
+    given: { title: Blue mug, value: 12, currency: USD, action: addToCart, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: media }
+      - { expect: event, name: onPress, times: 1 }
+      - { do: press, target: addToCart }
+      - { expect: event, name: onPress, times: 1 }
+
+  - id: sold-out
+    title: A sold-out product says so and still opens.
+    covers: [sold-out-in-words]
+    given: { title: Blue mug, value: 12, currency: USD, badge: New, soldOut: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: badge, value: Sold out }
+      - { expect: present, target: price, value: true }
+      - { do: press, target: media }
+      - { expect: event, name: onPress, times: 1 }
+
+  - id: missing-image
+    title: A missing picture keeps the place of a loaded one.
+    covers: [same-ratio]
+    given: { title: Blue mug, value: 12, currency: USD, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { expect: geometry, target: image, relation: sameWidth, of: media }
+      - { expect: geometry, target: price, relation: below, of: media }
+      - { do: setProps, props: { imageSrc: test-image-ok } }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: price, relation: below, of: media }
+
+  - id: tokens
+    title: The gap and the background of the picture come from the tokens (applies to Figma too).
+    covers: [price-tokens]
+    given: { title: Blue mug, value: 12, currency: USD, locale: en-US }
+    steps:
+      - { do: render }
+      - { expect: style, property: gap, value: "{space.stack.sm}" }
+      - { expect: style, target: media, property: background, value: "{color.bg.subtle}" }
+      - { expect: present, target: price, value: true }

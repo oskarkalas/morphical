@@ -175,9 +175,9 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | SEL-13 | Slider | Value selection with a slider | BHV-01, BHV-02, TYP-04 | 1 | ☑ |
 | SEL-14 | RangeSlider | Range selection with two thumbs | SEL-13 | 2 | ☑ |
 | SEL-15 | Rating | Star rating, read-only with halves | PRI-15, BHV-07 | 2 | ☑ |
-| SEL-16 | TreeSelect | Selection from a hierarchy | SEL-05, DAT-12 | 3 | ☐ |
-| SEL-17 | Cascader | Step-by-step selection across levels | OVL-01, SEL-08 | 3 | ☐ |
-| SEL-18 | TransferList | Moving items between two lists | SEL-08, ACT-01 | 3 | ☐ |
+| SEL-16 | TreeSelect | Selection from a hierarchy | FRM-02, SEL-05, PRI-12, PRI-15, OVL-01, DAT-12, BHV-02 | 3 | ◐ |
+| SEL-17 | Cascader | Step-by-step selection across levels | FRM-02, SEL-05, PRI-12, PRI-15, OVL-01, SEL-08, FBK-08, TYP-01, BHV-01, BHV-02, BHV-07, BHV-08, BHV-23 | 3 | ◐ |
+| SEL-18 | TransferList | Moving items between two lists | FRM-05, SEL-08, ACT-01, TYP-01, BHV-02, BHV-12 | 3 | ◐ |
 | SEL-19 | ColorSwatch | One color of a set of named swatches | PRI-12 | 2 | ☑ |
 | SEL-20 | ColorPicker | Color picker (area, hue, alpha, format) | SEL-13, FRM-06, SEL-19, OVL-01 | 3 | ☐ |
 | SEL-21 | EmojiPicker | Emoji picker with search and categories | OVL-01, FRM-11, NAV-05 | 3 | ☐ |
@@ -197,7 +197,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | DTM-08 | DateTimePicker | Combined date and time | DTM-05, DTM-07 | 2 | ☑ |
 | DTM-09 | MonthPicker / YearPicker | Month or year selection | DTM-01 | 2 | ☑ |
 | DTM-10 | DurationInput | Duration entry (h/m/s) | FRM-02, BHV-14 | 3 | ☑ |
-| DTM-11 | TimeZoneSelect | Time zone selection | SEL-09 | 3 | ☐ |
+| DTM-11 | TimeZoneSelect | Time zone selection | SEL-09, BHV-14 | 3 | ◐ |
 | DTM-12 | Scheduler / EventCalendar | Day/week/month with events, DnD | DTM-01, BHV-16, OVL-01 | 3 | ☐ |
 | DTM-13 | Countdown | Countdown to a date/time | TYP-13 | 3 | ☑ |
 
@@ -382,18 +382,19 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 |---|---|---|---|---|---|
 | MKT-01 | Hero | Hero section: headline, text, CTA, media | TYP-02, TYP-01, ACT-01, ACT-15, PRI-16, BHV-23 | 3 | ☑ |
 | MKT-02 | FeatureGrid | Feature grid with icons | PRI-04, PRI-15, TYP-02, TYP-01, TYP-05 | 3 | ☑ |
-| MKT-03 | PricingTable | Pricing plans, billing period switch, highlighting | DAT-06, SEL-10, TYP-13 | 3 | ☐ |
+| MKT-03 | PricingTable | Pricing plans, billing period switch, highlighting | PRI-10, PRI-04, SEL-10, MKT-10, TYP-02, TYP-01, ACT-01, ACT-15, DAT-03, PRI-15, PRI-14, BHV-02 | 3 | ◐ |
 | MKT-04 | Testimonial | Customer testimonial | TYP-08, DAT-01, TYP-01, PRI-10 | 3 | ☑ |
 | MKT-05 | LogoCloud | Client/partner logos | PRI-03, MED-12, TYP-01, TYP-05, PRI-16 | 3 | ☑ |
 | MKT-06 | CTASection | Call to action | TYP-02, TYP-01, ACT-01, ACT-15 | 3 | ☑ |
 | MKT-07 | FAQ | Frequently asked questions | DAT-13, TYP-02, TYP-01 | 3 | ☑ |
 | MKT-08 | NewsletterSignup | Newsletter signup | FRM-01, FRM-07, ACT-01, TYP-02, TYP-01, PRI-15 | 3 | ☑ |
-| MKT-09 | ProductCard | Product card: image, price, rating, actions | DAT-06, TYP-13, SEL-15 | 3 | ☐ |
+| MKT-09 | ProductCard | Product card: image, price, rating, actions | DAT-06, PRI-16, PRI-15, MKT-10, SEL-15, DAT-03, TYP-01, TYP-13 | 3 | ◐ |
 | MKT-10 | Price | Price with discount, currency, unit | TYP-13, TYP-01, PRI-14, DAT-03, BHV-14 | 3 | ☑ |
 | MKT-11 | QuantityStepper | Quantity selection | ACT-02, TYP-13, BHV-02, BHV-12 | 3 | ☑ |
-| MKT-12 | CartItem / MiniCart | Cart item and cart preview | DAT-07, MKT-10, MKT-11 | 3 | ☐ |
-| MKT-13 | CookieConsent | Cookie consent and settings | FBK-02, OVL-07, SEL-04 | 3 | ☐ |
+| MKT-12 | CartItem | Item of a cart: picture, price, quantity, removing | PRI-16, PRI-15, TYP-01, TYP-05, MKT-10, MKT-11, TYP-13, ACT-02, FRM-04 | 3 | ◐ |
+| MKT-13 | CookieConsent | Cookie consent and settings | PRI-10, ACT-01, OVL-07, SEL-04, TYP-02, TYP-01, BHV-02, BHV-10, BHV-23 | 3 | ◐ |
 | MKT-14 | AnnouncementBar | Short announcement at the top of the page | FBK-02, ACT-09, TYP-05, TYP-01 | 3 | ☑ |
+| MKT-15 | MiniCart | Cart preview in a side panel | OVL-09, MKT-12, FBK-11, ACT-01, TYP-13, TYP-01, BHV-12 | 3 | ◐ |
 
 ## 18. Infrastructure / providers (SYS)
 
@@ -458,10 +459,10 @@ of Icon (PRI-15), with the adapters for the whole app in one place (`MorphicalAd
 | App layout | LAY | 10 | 0 |
 | Communication | COM | 9 | 0 |
 | AI interfaces | AIX | 9 | 0 |
-| Marketing and commerce | MKT | 14 | 0 |
+| Marketing and commerce | MKT | 15 | 0 |
 | Infrastructure | SYS | 8 | 1 |
 | Patterns and templates | PAT | 20 | 0 |
-| **Total** | | **323** | **57** |
+| **Total** | | **324** | **57** |
 
 ## Next steps
 
