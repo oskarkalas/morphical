@@ -1,0 +1,47 @@
+/* @morphical-generated MKT-05 LogoCloud 0.1.0 inputs:f9ef5a7b411e8677 output:b769f4aee73a47a7 */
+/* The artwork takes the box as its frame and fits into it whole, whatever it is: an img, an svg, an Image or a Logo with its
+   own height. A link smaller than size.target.min is pressable around its box. */
+@layer mf-reset {
+  .mf-LogoCloud .mf-LogoCloud__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+@layer mf-base {
+  .mf-LogoCloud .mf-LogoCloud__item,
+  .mf-LogoCloud .mf-LogoCloud__link {
+    display: flex;
+    position: relative;
+  }
+  .mf-LogoCloud .mf-LogoCloud__link::after {
+    content: '';
+    position: absolute;
+    inset-block: min(0px, calc((100% - var(--mf-size-target-min)) / 2));
+    inset-inline: min(0px, calc((100% - var(--mf-size-target-min)) / 2));
+  }
+}
+@layer mf-variants {
+  .mf-LogoCloud .mf-LogoCloud__box > :is(.mf-Image, picture) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: auto;
+    background-color: transparent;
+  }
+  .mf-LogoCloud .mf-LogoCloud__box :is(img, svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+  .mf-LogoCloud .mf-LogoCloud__box > .mf-Logo {
+    max-inline-size: 100%;
+    block-size: 100%;
+  }
+}
+@layer mf-states {
+  .mf-LogoCloud .mf-LogoCloud__link {
+    text-decoration-line: none;
+  }
+}

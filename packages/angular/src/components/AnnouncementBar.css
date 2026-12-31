@@ -1,0 +1,27 @@
+/* @morphical-generated MKT-14 AnnouncementBar 0.1.0 inputs:889c7bdf51e287d8 output:32b4a206fe87b333 */
+/* With the close button the bar has three columns: the two outer ones are equally wide, so the message is in the middle of the
+   whole bar. A long message takes the empty first column, it never reaches under the button. */
+@layer mf-base {
+  .mf-AnnouncementBar .mf-AnnouncementBar__message {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-AnnouncementBar .mf-AnnouncementBar__action {
+    font: var(--mf-typography-label-md-font-weight) var(--mf-typography-label-md-font-size) / var(--mf-typography-label-md-line-height)
+      var(--mf-typography-label-md-font-family);
+    letter-spacing: var(--mf-typography-label-md-letter-spacing);
+  }
+}
+@layer mf-variants {
+  .mf-AnnouncementBar:has(.mf-AnnouncementBar__close) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(min-content, 1fr);
+  }
+  .mf-AnnouncementBar:has(.mf-AnnouncementBar__close) .mf-AnnouncementBar__message {
+    grid-column: 2;
+  }
+  .mf-AnnouncementBar .mf-AnnouncementBar__close {
+    grid-column: 3;
+    justify-self: end;
+  }
+}

@@ -478,6 +478,19 @@ the logic. It is LLM output with a header and hash.
   - Masonry is one grid row with a computed column and top margin for every item, so items added at the end do not move the earlier ones.
   - Built-in English sentences sit in `<bdi dir="ltr">`, otherwise a right-to-left page reorders them.
   - QRCode draws one path of `src/behaviors/qr.ts`, an encoder of our own without a dependency.
+- **Marketing (F2):**
+  - Item elements: `FeatureGridItem` (`id`, `title`, `description`, `icon`, `linkLabel`, `href`), `LogoCloudItem` (`id`, `name`, `logo`,
+    `href`) and `FAQItem` (`id`, `question`, the answer as children). Other attributes go to the list item, for FAQ to the question's button.
+  - FeatureGrid's columns are CSS only: `auto-fill` with a minimum of the larger of `size.featureGrid.minWidth` and the share of the most columns.
+  - NewsletterSignup: the row is padded by the height of the label and the field pulled up by it, so the button sits beside the input also
+    with an error below it. A label that wraps to two lines breaks this.
+  - `useFocusAfterRemoval` (`src/behaviors/focusScope.ts`): Alert, Banner and AnnouncementBar give the focus to the next focusable element
+    when they are removed with it inside, or to the last one before them.
+  - QuantityStepper remembers which button had the focus, Chromium drops it when the button gets disabled. Announcements wait, so quick
+    presses say only the last quantity.
+  - React writes `hidden="until-found"` as a plain `hidden`: Transition sets the attribute on the element in a layout effect, otherwise the
+    search in the page does not reach content kept by `keepMounted`.
+  - `foreground: none` in a spec generates no CSS: `Link.css` makes `tone="inherit"` inherit. Text rendered as `p` has no margin of its own.
 
 ## Conformance tests
 

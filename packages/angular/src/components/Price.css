@@ -1,0 +1,16 @@
+/* @morphical-generated MKT-10 Price 0.1.0 inputs:f2b881be4a5601a1 output:725f9f3d20b350e4 */
+/* The line through the original price is drawn by its own part, in its color and size. The hidden words are positioned
+   against the row. */
+@layer mf-reset {
+  .mf-Price .mf-Price-original {
+    text-decoration: none;
+  }
+}
+@layer mf-base {
+  .mf-Price {
+    max-inline-size: 100%;
+  }
+  .mf-Price .mf-Price__row {
+    position: relative;
+  }
+}

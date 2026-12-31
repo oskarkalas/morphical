@@ -1,0 +1,37 @@
+/* @morphical-generated MKT-01 Hero 0.1.0 inputs:2f8ed572df4b0c83 output:768598d2f187a983 */
+/* Side by side both columns take the same share whatever they hold. The media shrinks to its column as a whole, it is never cut or
+   wider than the page. Stacked, the text of the split layout starts at the same edge as the media. */
+@layer mf-base {
+  .mf-Hero .mf-Hero__content {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+  .mf-Hero .mf-Hero__title {
+    max-inline-size: 100%;
+    text-wrap: balance;
+  }
+  .mf-Hero .mf-Hero__eyebrow,
+  .mf-Hero .mf-Hero__description,
+  .mf-Hero .mf-Hero__actions {
+    max-inline-size: 100%;
+  }
+  .mf-Hero .mf-Hero__media {
+    min-inline-size: 0;
+  }
+  .mf-Hero .mf-Hero__media > * {
+    max-inline-size: 100%;
+  }
+  .mf-Hero .mf-Hero__media > :is(img, video, picture > img) {
+    block-size: auto;
+  }
+}
+@layer mf-variants {
+  .mf-Hero[data-layout="split"]:not([data-state~="stacked"]) :is(.mf-Hero__content, .mf-Hero__media) {
+    flex: 1 1 0;
+  }
+}
+@layer mf-states {
+  .mf-Hero[data-layout="split"][data-state~="stacked"] .mf-Hero__inner {
+    align-items: flex-start;
+  }
+}

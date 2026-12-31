@@ -1,0 +1,11 @@
+/* @morphical-generated MKT-11 QuantityStepper 0.1.0 inputs:7bfb7cd2957b965c output:6c72d49757619bb0 */
+/* Digits of the same width, so the buttons stand still while the number changes. */
+@layer mf-base {
+  .mf-QuantityStepper .mf-QuantityStepper__quantity {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mf-QuantityStepper :is(.mf-QuantityStepper__decrement, .mf-QuantityStepper__increment) {
+    flex-shrink: 0;
+  }
+}

@@ -156,7 +156,7 @@ invariants:
   - id: one-step
     rule: A press changes the quantity by one step, reports it once and announces it.
   - id: within-limits
-    rule: The quantity never leaves min and max; a button whose step would leave them is disabled.
+    rule: The quantity never leaves min and max; a button whose step would leave them is disabled. A quantity that is outside (the stock fell) returns inside by the smallest number of whole steps, or to the nearest limit when no whole step lands inside, and only the button leading back is enabled.
   - id: focus-kept
     rule: The focus stays on the pressed button, or moves to the other one when the pressed one became disabled.
   - id: controlled-from-outside
@@ -252,6 +252,18 @@ conformance:
       - { do: press, target: increment }
       - { expect: event, name: onChange, times: 2, with: { value: 18 } }
       - { expect: attribute, target: increment, name: disabled, value: true }
+
+  - id: outside
+    title: A quantity over the limit comes back inside in whole packs.
+    covers: [within-limits]
+    given: { label: Eggs, defaultValue: 30, min: 6, max: 20, step: 6 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: increment, name: disabled, value: true }
+      - { expect: attribute, target: decrement, name: disabled, value: false }
+      - { do: press, target: decrement }
+      - { expect: event, name: onChange, times: 1, with: { value: 18 } }
 
   - id: controlled
     title: A controlled quantity waits for the app.

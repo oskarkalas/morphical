@@ -1,0 +1,25 @@
+/* @morphical-generated MKT-04 Testimonial 0.1.0 inputs:3cb45b1a01edf955 output:28ec9265fe4ad8c1 */
+/* The avatar and the logo keep their size, the name and the role take the rest of the row and long words break. A paragraph in
+   the words has no margin at the ends of the quotation. */
+@layer mf-base {
+  .mf-Testimonial :is(.mf-Testimonial__quote, .mf-Testimonial__identity) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-Testimonial .mf-Testimonial__avatar {
+    flex: none;
+  }
+  .mf-Testimonial .mf-Testimonial__logo {
+    flex: none;
+    max-inline-size: 40%;
+  }
+  :where(.mf-Testimonial__logo) :where(img, svg) {
+    max-inline-size: 100%;
+  }
+  .mf-Testimonial .mf-Blockquote__quote > :first-child {
+    margin-block-start: 0;
+  }
+  .mf-Testimonial .mf-Blockquote__quote > :last-child {
+    margin-block-end: 0;
+  }
+}

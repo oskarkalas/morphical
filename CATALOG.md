@@ -124,7 +124,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | ACT-12 | ActionBar | Contextual action bar (e.g. during bulk selection) | ACT-11 | 2 | ☑ |
 | ACT-13 | ShareButton | Sharing (native share sheet / fallback menu) | ACT-01, OVL-04 | 3 | ☑ |
 | ACT-14 | ConfirmButton | Action with confirmation (inline or dialog) | ACT-01, OVL-08 | 2 | ☑ |
-| ACT-15 | LinkButton | Link with the look of a button (calls to action that navigate) | TYP-05, ACT-01, PRI-15, PRI-14 | 3 | ◐ |
+| ACT-15 | LinkButton | Link with the look of a button (calls to action that navigate) | TYP-05, ACT-01, PRI-15, PRI-14 | 3 | ☑ |
 
 ## 5. Forms: structure and text inputs (FRM)
 
@@ -380,20 +380,20 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| MKT-01 | Hero | Hero section: headline, text, CTA, media | TYP-02, TYP-01, ACT-01, ACT-15, PRI-16, BHV-23 | 3 | ◐ |
-| MKT-02 | FeatureGrid | Feature grid with icons | PRI-04, PRI-15, TYP-02, TYP-01, TYP-05 | 3 | ◐ |
+| MKT-01 | Hero | Hero section: headline, text, CTA, media | TYP-02, TYP-01, ACT-01, ACT-15, PRI-16, BHV-23 | 3 | ☑ |
+| MKT-02 | FeatureGrid | Feature grid with icons | PRI-04, PRI-15, TYP-02, TYP-01, TYP-05 | 3 | ☑ |
 | MKT-03 | PricingTable | Pricing plans, billing period switch, highlighting | DAT-06, SEL-10, TYP-13 | 3 | ☐ |
-| MKT-04 | Testimonial | Customer testimonial | TYP-08, DAT-01, TYP-01, PRI-10 | 3 | ◐ |
-| MKT-05 | LogoCloud | Client/partner logos | PRI-03, MED-12, TYP-01, TYP-05, PRI-16 | 3 | ◐ |
-| MKT-06 | CTASection | Call to action | TYP-02, TYP-01, ACT-01, ACT-15 | 3 | ◐ |
-| MKT-07 | FAQ | Frequently asked questions | DAT-13, TYP-02, TYP-01 | 3 | ◐ |
-| MKT-08 | NewsletterSignup | Newsletter signup | FRM-01, FRM-07, ACT-01, TYP-02, TYP-01, PRI-15 | 3 | ◐ |
+| MKT-04 | Testimonial | Customer testimonial | TYP-08, DAT-01, TYP-01, PRI-10 | 3 | ☑ |
+| MKT-05 | LogoCloud | Client/partner logos | PRI-03, MED-12, TYP-01, TYP-05, PRI-16 | 3 | ☑ |
+| MKT-06 | CTASection | Call to action | TYP-02, TYP-01, ACT-01, ACT-15 | 3 | ☑ |
+| MKT-07 | FAQ | Frequently asked questions | DAT-13, TYP-02, TYP-01 | 3 | ☑ |
+| MKT-08 | NewsletterSignup | Newsletter signup | FRM-01, FRM-07, ACT-01, TYP-02, TYP-01, PRI-15 | 3 | ☑ |
 | MKT-09 | ProductCard | Product card: image, price, rating, actions | DAT-06, TYP-13, SEL-15 | 3 | ☐ |
-| MKT-10 | Price | Price with discount, currency, unit | TYP-13, TYP-01, PRI-14, DAT-03, BHV-14 | 3 | ◐ |
-| MKT-11 | QuantityStepper | Quantity selection | ACT-02, TYP-13, BHV-02, BHV-12 | 3 | ◐ |
+| MKT-10 | Price | Price with discount, currency, unit | TYP-13, TYP-01, PRI-14, DAT-03, BHV-14 | 3 | ☑ |
+| MKT-11 | QuantityStepper | Quantity selection | ACT-02, TYP-13, BHV-02, BHV-12 | 3 | ☑ |
 | MKT-12 | CartItem / MiniCart | Cart item and cart preview | DAT-07, MKT-10, MKT-11 | 3 | ☐ |
 | MKT-13 | CookieConsent | Cookie consent and settings | FBK-02, OVL-07, SEL-04 | 3 | ☐ |
-| MKT-14 | AnnouncementBar | Short announcement at the top of the page | FBK-02, ACT-09, TYP-05, TYP-01 | 3 | ◐ |
+| MKT-14 | AnnouncementBar | Short announcement at the top of the page | FBK-02, ACT-09, TYP-05, TYP-01 | 3 | ☑ |
 
 ## 18. Infrastructure / providers (SYS)
 

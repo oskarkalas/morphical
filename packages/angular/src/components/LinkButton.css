@@ -1,0 +1,28 @@
+/* @morphical-generated ACT-15 LinkButton 0.1.0 inputs:559251d3fb274f66 output:ad3a5cc577822d39 */
+/* A label that does not fit on one line breaks into balanced lines and the height grows; with one line the height is that of a
+   Button. In a row the link wraps to the next line instead of shrinking. The hidden hint is positioned against the link. */
+@layer mf-base {
+  .mf-LinkButton {
+    position: relative;
+    flex-shrink: 0;
+    max-inline-size: 100%;
+    padding-block: var(--mf-space-1);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .mf-LinkButton .mf-LinkButton__label {
+    overflow-wrap: anywhere;
+  }
+  .mf-LinkButton[data-size="sm"] {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-LinkButton[data-size="md"] {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-md-height);
+  }
+  .mf-LinkButton[data-size="lg"] {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-lg-height);
+  }
+}

@@ -1,0 +1,7 @@
+/* @morphical-generated MKT-07 FAQ 0.1.0 inputs:dd30e903a08750d1 output:3eae382abaeed3b2 */
+/* Native paragraph margin off. */
+@layer mf-reset {
+  .mf-FAQ .mf-FAQ__description {
+    margin: 0;
+  }
+}

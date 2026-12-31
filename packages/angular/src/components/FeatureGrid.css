@@ -1,0 +1,42 @@
+/* @morphical-generated MKT-02 FeatureGrid 0.1.0 inputs:664c0b462bd2832b output:4a5a3d17274de9df */
+/* As many equal columns as fit: a column is at least size.featureGrid.minWidth wide and at least one share of the most columns,
+   so there are never more of them. auto-fill keeps the empty columns, a few features do not get wider. In a grid narrower
+   than minWidth the one column is as wide as the grid. */
+@layer mf-reset {
+  .mf-FeatureGrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-FeatureGrid .mf-FeatureGrid__description {
+    margin: 0;
+  }
+}
+@layer mf-variants {
+  .mf-FeatureGrid {
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        max(
+          min(100%, var(--mf-size-feature-grid-min-width)),
+          (100% - (var(--mf-feature-grid-columns) - 1) * var(--mf-space-8)) / var(--mf-feature-grid-columns)
+        ),
+        1fr
+      )
+    );
+  }
+  .mf-FeatureGrid .mf-FeatureGrid__item {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-FeatureGrid .mf-FeatureGrid__icon {
+    box-sizing: content-box;
+  }
+  .mf-FeatureGrid .mf-FeatureGrid__link {
+    font: var(--mf-typography-body-md-font-weight) var(--mf-typography-body-md-font-size) / var(--mf-typography-body-md-line-height)
+      var(--mf-typography-body-md-font-family);
+    letter-spacing: var(--mf-typography-body-md-letter-spacing);
+  }
+}

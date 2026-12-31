@@ -1,0 +1,45 @@
+/* @morphical-generated MKT-05 LogoCloud 0.1.0 inputs:f9ef5a7b411e8677 output:d56b7209df61fff7 */
+/* The artwork takes the whole box and is drawn whole in it (contain): a plain img or svg, an Image, a Logo with the brand's
+   artwork. The link looks like the logo, only its hit area grows to size.target.min. */
+@layer mf-reset {
+  .mf-LogoCloud .mf-LogoCloud__caption {
+    margin: 0;
+  }
+  .mf-LogoCloud .mf-LogoCloud__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+@layer mf-variants {
+  .mf-LogoCloud .mf-LogoCloud__item {
+    display: flex;
+    position: relative;
+  }
+  .mf-LogoCloud .mf-LogoCloud__box > * {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+  }
+  .mf-LogoCloud .mf-LogoCloud__box :is(img, svg, video, picture, .mf-Image, .mf-Logo:has(img, svg), .mf-Logo:has(img, svg) .mf-Logo__artwork) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+  .mf-LogoCloud .mf-LogoCloud__box .mf-Image .mf-Image__picture {
+    object-fit: contain;
+  }
+}
+@layer mf-states {
+  .mf-LogoCloud .mf-LogoCloud__link {
+    position: relative;
+    text-decoration-line: none;
+  }
+  .mf-LogoCloud .mf-LogoCloud__link::after {
+    content: '';
+    position: absolute;
+    inset-block: min(0px, calc((100% - var(--mf-size-target-min)) / 2));
+    inset-inline: min(0px, calc((100% - var(--mf-size-target-min)) / 2));
+  }
+}

@@ -1,0 +1,34 @@
+/* @morphical-generated MKT-01 Hero 0.1.0 inputs:2f8ed572df4b0c83 output:0608dd0cefb1a658 */
+/* Split starts at the start edge also when it is stacked. Side by side the text and the media are two equal columns. The media never gets wider than its column, whatever is put
+   into it (zero specificity, a component's own CSS wins). */
+@layer mf-reset {
+  .mf-Hero :is(.mf-Hero__eyebrow, .mf-Hero__description) {
+    margin: 0;
+  }
+  :where(.mf-Hero__media) :where(img, video, svg, canvas, iframe) {
+    max-inline-size: 100%;
+  }
+  :where(.mf-Hero__media) :where(img, video) {
+    block-size: auto;
+  }
+}
+@layer mf-base {
+  .mf-Hero .mf-Hero__content {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-Hero .mf-Hero__actions {
+    max-inline-size: 100%;
+  }
+  .mf-Hero .mf-Hero__media {
+    min-inline-size: 0;
+  }
+}
+@layer mf-variants {
+  .mf-Hero[data-layout="split"]:not([data-state~="stacked"]) :is(.mf-Hero__content, .mf-Hero__media) {
+    flex: 1 1 0;
+  }
+  .mf-Hero[data-layout="split"][data-state~="stacked"] :is(.mf-Hero__inner, .mf-Hero__media) {
+    align-items: flex-start;
+  }
+}

@@ -76,6 +76,12 @@ props:
     values: [sm, md, lg]
     default: md
 
+events:
+  onNavigate:
+    description: The link of an item was activated. Navigation to its href happens as with Link, also without a listener.
+    payload: { key: key }
+    change: fixed
+
 variants:
   axes: [size]
 
@@ -140,7 +146,7 @@ invariants:
   - id: all-visible
     rule: All logos are visible at once and wrap to further rows; nothing moves.
   - id: links-optional
-    rule: Only a company with an address is a link, named by its name.
+    rule: Only a company with an address is a link, named by its name. Activating it fires onNavigate with the key of the company.
 
 mustNot:
   - Scroll or animate the logos.
@@ -151,7 +157,7 @@ mustNot:
 fixture:
   description: >
     Four companies, "Acme" (key acme, /customers/acme), "Globex" (globex), "Initech" (initech) and "Umbrella" (umbrella), with test-image-ok as the
-    artwork (the one of Globex very wide).
+    artwork (the one of Globex really wide, about 900 × 40, so it has to be fitted). Links do not leave the test page.
   parts:
     companies: The four companies.
     itemAcme: The item Acme.
@@ -231,6 +237,16 @@ conformance:
       - { expect: geometry, target: itemUmbrella, relation: below, of: itemAcme }
       - { expect: geometry, target: itemUmbrella, relation: inside, of: viewport }
       - { expect: visible, target: itemUmbrella, value: true }
+
+  - id: navigate
+    title: The link reports the key of its company.
+    covers: [links-optional]
+    given: { children: companies, label: Trusted by }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: linkAcme }
+      - { expect: event, name: onNavigate, times: 1, with: { key: acme } }
 
   - id: tokens
     title: The box has the size of the tokens (applies to Figma too).

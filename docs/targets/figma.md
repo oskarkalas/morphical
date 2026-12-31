@@ -57,6 +57,9 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `43-embeds-frames.js` | MED-05, MED-06, MED-09, LAY-10 |
 | `44-short-forms-sharing.js` | TYP-16, ACT-13, DTM-10 |
 | `45-hints-presence.js` | COM-04, FBK-16, OVL-13, OVL-14 |
+| `46-prices-calls.js` | ACT-15, MKT-10, MKT-11, MKT-14 |
+| `47-marketing-bands.js` | MKT-01, MKT-02, MKT-06, MKT-08 |
+| `48-customers-questions.js` | MKT-04, MKT-05, MKT-07 |
 | `icons.js` | only the icons the library does not have yet (an icon added to the brand set later); group 1 and every instance of its icons stay |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -296,3 +299,6 @@ diff marks it, a set without differences is only listed as "built from an older 
   its own variant, because only one state of the axis is active. The builder reads `h.state` instead.
 - A set that grew in place can reach into the next section: widen the section and move the sections to its right, or the
   first section to the left.
+- A text layer has no minimum width (`setBoundVariable` throws): the part is a frame around the text (QuantityStepper's `quantity`).
+- A hugging frame spread to its ends (`justify: between`) drops its gap: such a builder aligns the frame to the start (Testimonial).
+- A frame that hugs its width cannot wrap, so Price's row is `NO_WRAP`.

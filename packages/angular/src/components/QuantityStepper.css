@@ -1,0 +1,8 @@
+/* @morphical-generated MKT-11 QuantityStepper 0.1.0 inputs:7bfb7cd2957b965c output:83e4ecfe9f1c7d34 */
+/* Digits of one width, so the buttons do not move between two numbers of the same length. */
+@layer mf-base {
+  .mf-QuantityStepper .mf-QuantityStepper__quantity {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}

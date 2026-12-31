@@ -1,5 +1,10 @@
-/* @morphical-generated TYP-01 Text 0.2.0 inputs:669ff68e9116c2d0 output:45731fc181db26b4 */
-/* Truncation to one line: the spec describes it as behavior (truncate), not as a visual property. */
+/* @morphical-generated TYP-01 Text 0.2.0 inputs:669ff68e9116c2d0 output:a1540a429d509b0b */
+/* With as p there are no browser margins, spacing comes from the layout. Truncation to one line: the spec describes it as behavior (truncate), not as a visual property. */
+@layer mf-reset {
+  .mf-Text {
+    margin: 0;
+  }
+}
 @layer mf-variants {
   .mf-Text[data-truncate="true"] {
     display: block;

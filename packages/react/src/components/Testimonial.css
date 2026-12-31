@@ -1,0 +1,29 @@
+/* @morphical-generated MKT-04 Testimonial 0.1.0 inputs:3cb45b1a01edf955 output:88385fe264fe94bc */
+/* The border of the spec over the one of Surface. The name and the role take the rest of the row and break; the logo keeps at most
+   a half of it and shrinks as a whole. */
+@layer mf-base {
+  .mf-Testimonial .mf-Testimonial__identity {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-Testimonial :is(.mf-Testimonial__name, .mf-Testimonial__subtitle) {
+    max-inline-size: 100%;
+  }
+  .mf-Testimonial .mf-Testimonial__avatar {
+    flex-shrink: 0;
+  }
+  .mf-Testimonial .mf-Testimonial__logo {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 50%;
+  }
+  .mf-Testimonial .mf-Testimonial__logo > * {
+    max-inline-size: 100%;
+  }
+}
+@layer mf-variants {
+  .mf-Testimonial.mf-Surface {
+    border-color: var(--mf-color-border-default);
+  }
+}

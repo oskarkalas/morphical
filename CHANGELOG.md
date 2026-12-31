@@ -27,16 +27,27 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   Masonry have no look of their own).
 - Icons `share`, `link`, `mail`, `wifiOff` and `maximize`.
 - QR encoder without a dependency (`src/behaviors/qr.ts` in the three packages) and its tests, `npm run test:qr`, also in CI.
+- The ten marketing items of F2, LinkButton and Accordion 0.2.0 on React, Angular and React Native, all of them in the Figma library
+  (groups 46 to 48).
 
 ### Changed
 
 - Exported projects get the small page the Embed tests load (`test/embed-ok.html`, React and Angular).
 - PromptInput (AIX-01) 0.1.1: the send icon is mirrored in right-to-left text.
 - Figma builders honor `variants.exclude` of a spec.
+- F2 specs clarified during implementation: FeatureGrid and LogoCloud report the link that was activated (`onNavigate`), QuantityStepper brings a
+  quantity outside its limits back in whole steps, editing the email of NewsletterSignup hides the error of the server.
+- Text (TYP-01) rendered as a paragraph on the web has no margin of its own, so the description of Section takes less space (React).
 
 ### Fixed
 
 - Figma library: arrows of Tooltip and Popover touch their panel, there was a small gap.
+- Alert (FBK-01) and Banner (FBK-02) on the web: when they are removed with the focus inside, the focus moves to the next element.
+- Link (TYP-05) with `tone="inherit"` on the web has the color of the text around it.
+- React: the search in the page opens sections kept by `keepMounted` (PRI-17 Transition, DAT-14 Collapsible).
+- Angular: a space typed at the start of an email field no longer moves the caret (FRM-06 TextField, FRM-07 InputGroup).
+- React Native: a vertical Divider (PRI-07) in a row is visible and does not take the width of the row; Blockquote (TYP-08), SideNav (NAV-02),
+  NavigationRail (NAV-03) and the separators of Toolbar (ACT-11) keep their width.
 
 ## [0.8.0] - 2026-12-30
 

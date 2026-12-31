@@ -1,0 +1,13 @@
+/* @morphical-generated MKT-10 Price 0.1.0 inputs:f2b881be4a5601a1 output:859b245a1339a923 */
+/* An amount is never broken between its digits and the currency. The hidden words belong to the row, so they do not reach out of it. */
+@layer mf-base {
+  .mf-Price {
+    max-inline-size: 100%;
+  }
+  .mf-Price .mf-Price__row {
+    position: relative;
+  }
+  .mf-Price :is(.mf-Price__amount, .mf-Price__original, .mf-Price__discount) {
+    white-space: nowrap;
+  }
+}

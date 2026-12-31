@@ -1,0 +1,20 @@
+/* @morphical-generated MKT-06 CTASection 0.1.0 inputs:2ec0b5b305d4c579 output:08114ff6594d00f0 */
+/* The heading has the text color of the band in both tones (Heading's own tone would win by the order of the stylesheets). */
+@layer mf-reset {
+  .mf-CTASection .mf-CTASection__description {
+    margin: 0;
+  }
+}
+@layer mf-base {
+  .mf-CTASection .mf-CTASection__content {
+    overflow-wrap: anywhere;
+  }
+  .mf-CTASection .mf-CTASection__actions {
+    max-inline-size: 100%;
+  }
+}
+@layer mf-variants {
+  .mf-CTASection .mf-CTASection__title {
+    color: inherit;
+  }
+}

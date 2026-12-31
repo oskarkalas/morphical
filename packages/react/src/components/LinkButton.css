@@ -1,0 +1,24 @@
+/* @morphical-generated ACT-15 LinkButton 0.1.0 inputs:559251d3fb274f66 output:ad377bc2c86ae34f */
+/* A label that does not fit into the width of the parent breaks into balanced lines and the button grows, instead of the text
+   leaving it; with one line the height is that of a Button. In a row the button wraps or keeps its width, it does not shrink. */
+@layer mf-base {
+  .mf-LinkButton {
+    flex-shrink: 0;
+    max-inline-size: 100%;
+    text-align: center;
+    text-wrap: balance;
+    padding-block: var(--mf-space-1);
+  }
+  .mf-LinkButton[data-size="sm"] {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-LinkButton[data-size="md"] {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-md-height);
+  }
+  .mf-LinkButton[data-size="lg"] {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-lg-height);
+  }
+}

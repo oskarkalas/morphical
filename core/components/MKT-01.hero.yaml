@@ -96,7 +96,7 @@ props:
     type: enum
     values: [centered, split]
     default: centered
-    description: centered = centered text with the media below; split = text at the start and the media beside it, from the window size class expanded up.
+    description: centered = centered text with the media below; split = text at the start and the media beside it, from the window size class expanded up. When stacked, both begin at the start edge.
 
 variants:
   axes: [layout]

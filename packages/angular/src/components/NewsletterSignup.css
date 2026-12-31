@@ -1,0 +1,34 @@
+/* @morphical-generated MKT-08 NewsletterSignup 0.1.0 inputs:f34328bcbe4e3179 output:a7d5cb75d161b6f3 */
+/* The field takes the rest of the line. When less than size.featureGrid.minWidth is left beside the button, the button
+   wraps under the field and takes the whole line. Beside it, it starts where the input does, not at the label and not at the
+   error. The confirmation takes the focus only by program, without a ring. */
+@layer mf-reset {
+  .mf-NewsletterSignup .mf-NewsletterSignup__description {
+    margin: 0;
+  }
+}
+@layer mf-base {
+  .mf-NewsletterSignup {
+    overflow-wrap: anywhere;
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__confirmation {
+    outline: none;
+  }
+}
+@layer mf-variants {
+  .mf-NewsletterSignup .mf-NewsletterSignup__row {
+    align-items: flex-start;
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__email {
+    flex: 1 1 var(--mf-size-feature-grid-min-width);
+    min-inline-size: 0;
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__submit {
+    flex: 0 0 auto;
+    max-inline-size: 100%;
+    margin-block-start: var(--mf-newsletter-button-offset, 0px);
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__row[data-stacked] .mf-NewsletterSignup__submit {
+    flex-grow: 1;
+  }
+}

@@ -50,10 +50,10 @@
       "id": "BHV-06",
       "version": "0.2.0",
       "inputs": "11b98f73e579df33",
-      "output": "be2c52e387f60e94",
+      "output": "af1e04c1a9a85973",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/behaviors/formValidation.ts": {
       "id": "BHV-13",
@@ -264,21 +264,21 @@
     },
     "packages/angular/src/components/Accordion.css": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "0bbe75853a8ee56c",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "0c50fdfb37c3886e",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Accordion.ts": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "a7ce7e749fc8dba8",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "89ce66f1e05b7db9",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ActionBar.css": {
       "id": "ACT-12",
@@ -305,16 +305,16 @@
       "output": "770d5d98f0d050af",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Alert.ts": {
       "id": "FBK-01",
       "version": "0.3.0",
       "inputs": "d04fcdff25c7300d",
-      "output": "a69e72ab20dfa30a",
+      "output": "db3985bfd91ceb9b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/AlertDialog.ts": {
       "id": "OVL-08",
@@ -342,6 +342,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/AnnouncementBar.css": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "32b4a206fe87b333",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/AnnouncementBar.ts": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "1d911b238faee78e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/AppShell.css": {
       "id": "LAY-01",
@@ -464,10 +482,10 @@
       "id": "FBK-02",
       "version": "0.1.0",
       "inputs": "d24c9f623ce36aa6",
-      "output": "cf5330940ba231a5",
+      "output": "17dcad39cc60b2bf",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/BarChart.css": {
       "id": "VIZ-04",
@@ -846,6 +864,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/CTASection.css": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "08114ff6594d00f0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/CTASection.ts": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "4d73ec95e233a634",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/CurrencyInput.css": {
       "id": "FRM-15",
@@ -1234,6 +1270,42 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/components/FAQ.css": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "9cc2493ea5fa3280",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/FAQ.ts": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "70428027a762d7bc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/FeatureGrid.css": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "4a5a3d17274de9df",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/FeatureGrid.ts": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "60322d258958c99d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/Feed.css": {
       "id": "DAT-10",
       "version": "0.1.0",
@@ -1449,6 +1521,24 @@
       "model": "claude-sonnet-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/Hero.css": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "0608dd0cefb1a658",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/Hero.ts": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "ecb4d8511499c386",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/HoverCard.css": {
       "id": "OVL-03",
@@ -1718,16 +1808,16 @@
       "output": "ad5aa69f266390f7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/InputGroup.ts": {
       "id": "FRM-07",
       "version": "0.1.0",
       "inputs": "97fef5dc88849a8b",
-      "output": "d080c192f24c88c4",
+      "output": "f246a309c9e60626",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ItemList.css": {
       "id": "DAT-07",
@@ -1801,14 +1891,41 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/angular/src/components/Link.css": {
+      "id": "TYP-05",
+      "version": "0.3.1",
+      "inputs": "0aa4562d04659965",
+      "output": "611472edfaaf3eb7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/Link.ts": {
       "id": "TYP-05",
       "version": "0.3.1",
       "inputs": "0aa4562d04659965",
-      "output": "660e7f93eb1c89ba",
+      "output": "37acb4c558a6c672",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/LinkButton.css": {
+      "id": "ACT-15",
+      "version": "0.1.0",
+      "inputs": "559251d3fb274f66",
+      "output": "ad3a5cc577822d39",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/LinkButton.ts": {
+      "id": "ACT-15",
+      "version": "0.1.0",
+      "inputs": "559251d3fb274f66",
+      "output": "47ccf31ac929baaf",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/LinkList.css": {
       "id": "NAV-19",
@@ -1917,6 +2034,24 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/components/LogoCloud.css": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "d56b7209df61fff7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/LogoCloud.ts": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "ff24a17ed03bbaf9",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Mark.css": {
       "id": "TYP-10",
@@ -2152,6 +2287,24 @@
       "via": null,
       "stamped": "2026-12-15"
     },
+    "packages/angular/src/components/NewsletterSignup.css": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "a7d5cb75d161b6f3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/NewsletterSignup.ts": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "2995aa8f9fec4b04",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/NumberInput.ts": {
       "id": "FRM-10",
       "version": "0.2.0",
@@ -2350,6 +2503,24 @@
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
     },
+    "packages/angular/src/components/Price.css": {
+      "id": "MKT-10",
+      "version": "0.1.0",
+      "inputs": "f2b881be4a5601a1",
+      "output": "725f9f3d20b350e4",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/Price.ts": {
+      "id": "MKT-10",
+      "version": "0.1.0",
+      "inputs": "f2b881be4a5601a1",
+      "output": "d484c5652878ec74",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/ProgressBar.css": {
       "id": "FBK-05",
       "version": "0.1.0",
@@ -2439,6 +2610,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/angular/src/components/QuantityStepper.css": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "83e4ecfe9f1c7d34",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/QuantityStepper.ts": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "bc694794113980aa",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/RadioGroup.css": {
       "id": "SEL-03",
@@ -3214,14 +3403,32 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/components/Testimonial.css": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "28ec9265fe4ad8c1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/components/Testimonial.ts": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "5ab6a0c0dfeed722",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/components/Text.css": {
       "id": "TYP-01",
       "version": "0.2.0",
       "inputs": "669ff68e9116c2d0",
-      "output": "45731fc181db26b4",
+      "output": "a1540a429d509b0b",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/Text.ts": {
       "id": "TYP-01",
@@ -3230,7 +3437,7 @@
       "output": "df93fb023145a211",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/TextArea.css": {
       "id": "FRM-08",
@@ -3257,16 +3464,16 @@
       "output": "df3e5af994850634",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/TextField.ts": {
       "id": "FRM-06",
       "version": "0.2.0",
       "inputs": "44eb6895aba8ed78",
-      "output": "c8365f6f83e36d22",
+      "output": "614ee1aa0544f2a0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/components/ThemeProvider.ts": {
       "id": "SYS-01",
@@ -3576,12 +3783,12 @@
     },
     "packages/angular/src/fixtures/Accordion.fixture.ts": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "5e05be0d5980b982",
-      "model": "claude-opus-5-5",
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "b9f4149706bf27c3",
+      "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ActionBar.fixture.ts": {
       "id": "ACT-12",
@@ -3599,7 +3806,7 @@
       "output": "21e1f104e91fe254",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/AlertDialog.fixture.ts": {
       "id": "OVL-08",
@@ -3618,6 +3825,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/AnnouncementBar.fixture.ts": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "24fb9dd880f45eca",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/AppShell.fixture.ts": {
       "id": "LAY-01",
@@ -3680,7 +3896,7 @@
       "output": "351dc2037be0e925",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/BarChart.fixture.ts": {
       "id": "VIZ-04",
@@ -3870,6 +4086,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/angular/src/fixtures/CTASection.fixture.ts": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "98e397265edc374e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/CurrencyInput.fixture.ts": {
       "id": "FRM-15",
@@ -4069,6 +4294,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/fixtures/FAQ.fixture.ts": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "1c5e7ae3df7f27bd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/angular/src/fixtures/FeatureGrid.fixture.ts": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "d6756b3bb97df656",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/fixtures/Feed.fixture.ts": {
       "id": "DAT-10",
       "version": "0.1.0",
@@ -4185,6 +4428,15 @@
       "model": "claude-sonnet-5-5",
       "via": "docs/targets/angular.md",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/Hero.fixture.ts": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "177959c78a6d7996",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/HoverCard.fixture.ts": {
       "id": "OVL-03",
@@ -4319,7 +4571,7 @@
       "output": "702c9e4fbdb02115",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ItemList.fixture.ts": {
       "id": "DAT-07",
@@ -4373,7 +4625,7 @@
       "output": "5f503de4339c1997",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/LinkList.fixture.ts": {
       "id": "NAV-19",
@@ -4437,6 +4689,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/angular/src/fixtures/LogoCloud.fixture.ts": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "2dc9c6e2478cfb82",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/Mark.fixture.ts": {
       "id": "TYP-10",
@@ -4554,6 +4815,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-15"
+    },
+    "packages/angular/src/fixtures/NewsletterSignup.fixture.ts": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "fc249cbfb42563d1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/NumberInput.fixture.ts": {
       "id": "FRM-10",
@@ -4680,6 +4950,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/angular/src/fixtures/QuantityStepper.fixture.ts": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "5e56c4ab824dc19f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/RadioGroup.fixture.ts": {
       "id": "SEL-03",
@@ -5032,6 +5311,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/angular/src/fixtures/Testimonial.fixture.ts": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "36bad220b8637fde",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/angular/src/fixtures/Text.fixture.ts": {
       "id": "TYP-01",
       "version": "0.2.0",
@@ -5039,7 +5327,7 @@
       "output": "911aa897f9c360f3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/TextArea.fixture.ts": {
       "id": "FRM-08",
@@ -5057,7 +5345,7 @@
       "output": "bfb8dd6125743efb",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/angular/src/fixtures/ThemeProvider.fixture.ts": {
       "id": "SYS-01",
@@ -5862,12 +6150,12 @@
     },
     "packages/figma/components/Accordion.js": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "d7ab564eb7e53200",
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "0346673763f47740",
       "model": null,
       "via": null,
-      "stamped": "2026-12-20"
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/ActionBar.js": {
       "id": "ACT-12",
@@ -5904,6 +6192,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/figma/components/AnnouncementBar.js": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "a6d5baf4737d9bab",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/AppShell.js": {
       "id": "LAY-01",
@@ -6157,6 +6454,15 @@
       "via": null,
       "stamped": "2026-12-16"
     },
+    "packages/figma/components/CTASection.js": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "bd6007e23f316366",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/CurrencyInput.js": {
       "id": "FRM-15",
       "version": "0.2.0",
@@ -6346,6 +6652,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/figma/components/FAQ.js": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "b5a980760b315e4a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/figma/components/FeatureGrid.js": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "43a89c5c687a77f7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/Feed.js": {
       "id": "DAT-10",
       "version": "0.1.0",
@@ -6435,6 +6759,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/figma/components/Hero.js": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "34750785922157c6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/HoverCard.js": {
       "id": "OVL-03",
@@ -6634,6 +6967,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/figma/components/LinkButton.js": {
+      "id": "ACT-15",
+      "version": "0.1.0",
+      "inputs": "559251d3fb274f66",
+      "output": "db00349801579ff0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/LinkList.js": {
       "id": "NAV-19",
       "version": "0.1.0",
@@ -6687,6 +7029,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-19"
+    },
+    "packages/figma/components/LogoCloud.js": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "19271e9108be1bea",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/Mark.js": {
       "id": "TYP-10",
@@ -6796,6 +7147,15 @@
       "via": null,
       "stamped": "2026-12-15"
     },
+    "packages/figma/components/NewsletterSignup.js": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "9fd90039832925e1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/NumberInput.js": {
       "id": "FRM-10",
       "version": "0.2.0",
@@ -6895,6 +7255,15 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/figma/components/Price.js": {
+      "id": "MKT-10",
+      "version": "0.1.0",
+      "inputs": "f2b881be4a5601a1",
+      "output": "9970e10662b47e2d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/figma/components/ProgressBar.js": {
       "id": "FBK-05",
       "version": "0.1.0",
@@ -6939,6 +7308,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/figma/components/QuantityStepper.js": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "e2048f1b398860ac",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/RadioGroup.js": {
       "id": "SEL-03",
@@ -7290,6 +7668,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/figma/components/Testimonial.js": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "0db15639587cde20",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/figma/components/TextArea.js": {
       "id": "FRM-08",
@@ -7653,12 +8040,12 @@
     },
     "packages/react-native/src/components/Accordion.tsx": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "a3ccb97c1f7d16e0",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react-native",
-      "stamped": "2026-12-17"
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "86402fe58807e856",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ActionBar.tsx": {
       "id": "ACT-12",
@@ -7695,6 +8082,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/components/AnnouncementBar.tsx": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "04d4afdbd1883ad3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/AppShell.tsx": {
       "id": "LAY-01",
@@ -7781,10 +8177,10 @@
       "id": "TYP-08",
       "version": "0.1.0",
       "inputs": "3de1251d91873c17",
-      "output": "5e0327bddfd5fceb",
+      "output": "1fdaf6fc5bd53947",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/BottomNav.tsx": {
       "id": "NAV-04",
@@ -7993,6 +8389,15 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/react-native/src/components/CTASection.tsx": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "ebda1dc9e9d742cb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/components/CurrencyInput.tsx": {
       "id": "FRM-15",
       "version": "0.2.0",
@@ -8114,10 +8519,10 @@
       "id": "PRI-07",
       "version": "0.2.0",
       "inputs": "a90d3d83f0008e77",
-      "output": "7a4fb68b6eaf8f6c",
+      "output": "af3411ba8e916a69",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Drawer.tsx": {
       "id": "OVL-09",
@@ -8199,6 +8604,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/FAQ.tsx": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "fbb41c229a46b4e6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/components/FeatureGrid.tsx": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "1d838feb014c7f85",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Feed.tsx": {
       "id": "DAT-10",
@@ -8294,10 +8717,10 @@
       "id": "FRM-02",
       "version": "0.3.0",
       "inputs": "18b45670514dd0e1",
-      "output": "b45e6713e4c21cd0",
+      "output": "3cdf27b010b58b37",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/FullscreenView.tsx": {
       "id": "OVL-14",
@@ -8312,10 +8735,10 @@
       "id": "PRI-04",
       "version": "0.1.0",
       "inputs": "3c3c88a9aec38459",
-      "output": "1df514ad11d4ee8e",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D2 platform agents)",
-      "stamped": "2026-12-14"
+      "output": "87ff4bd975cde234",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Heading.tsx": {
       "id": "TYP-02",
@@ -8334,6 +8757,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/Hero.tsx": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "8fc05a0b8c1e5b0b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/HoverCard.tsx": {
       "id": "OVL-03",
@@ -8551,6 +8983,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/components/LinkButton.tsx": {
+      "id": "ACT-15",
+      "version": "0.1.0",
+      "inputs": "559251d3fb274f66",
+      "output": "24ea2760e04c44d6",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/components/LinkList.tsx": {
       "id": "NAV-19",
       "version": "0.1.0",
@@ -8613,6 +9054,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/components/LogoCloud.tsx": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "2b08cba041d153ad",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Mark.tsx": {
       "id": "TYP-10",
@@ -8726,10 +9176,10 @@
       "id": "NAV-03",
       "version": "0.1.0",
       "inputs": "aefd7778ece1f0ed",
-      "output": "34ae18a5bad6579d",
+      "output": "939e0f7fe9a49ef3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/NavItem.tsx": {
       "id": "NAV-10",
@@ -8739,6 +9189,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-15"
+    },
+    "packages/react-native/src/components/NewsletterSignup.tsx": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "0b83a20185bf8355",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/NumberInput.tsx": {
       "id": "FRM-10",
@@ -8866,6 +9325,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/components/Price.tsx": {
+      "id": "MKT-10",
+      "version": "0.1.0",
+      "inputs": "f2b881be4a5601a1",
+      "output": "e60bb38ff416005d",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/components/ProgressBar.tsx": {
       "id": "FBK-05",
       "version": "0.1.0",
@@ -8910,6 +9378,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/components/QuantityStepper.tsx": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "ca7b12a02e6d4177",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/RadioGroup.tsx": {
       "id": "SEL-03",
@@ -9086,10 +9563,10 @@
       "id": "NAV-02",
       "version": "0.1.0",
       "inputs": "4a24a1c3e0fcf3ab",
-      "output": "0ad44bca3c8d906f",
+      "output": "06ebece4be3f03e0",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/SignUp.tsx": {
       "id": "PAT-02",
@@ -9334,6 +9811,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/components/Testimonial.tsx": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "89a2c91c69c6ca67",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/components/Text.tsx": {
       "id": "TYP-01",
       "version": "0.2.0",
@@ -9360,6 +9846,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-28"
+    },
+    "packages/react-native/src/components/textSlot.tsx": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "717151ab2fc742ed",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/ThemeProvider.tsx": {
       "id": "SYS-01",
@@ -9437,10 +9932,10 @@
       "id": "ACT-11",
       "version": "0.1.0",
       "inputs": "32c749e6fd58537b",
-      "output": "64d1846a4cc28530",
+      "output": "457c0be625292cb8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/components/Tooltip.tsx": {
       "id": "OVL-02",
@@ -9543,12 +10038,12 @@
     },
     "packages/react-native/src/fixtures/Accordion.fixture.tsx": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "72e2a03cf4de4fce",
-      "model": "claude-opus-5-5",
-      "via": "morphical-react-native",
-      "stamped": "2026-12-17"
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "35dd638339d52577",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/ActionBar.fixture.tsx": {
       "id": "ACT-12",
@@ -9585,6 +10080,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/AnnouncementBar.fixture.tsx": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "1fb535f3cd945017",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/AppShell.fixture.tsx": {
       "id": "LAY-01",
@@ -9665,7 +10169,7 @@
       "output": "961c27495baa7ef7",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/BottomNav.fixture.tsx": {
       "id": "NAV-04",
@@ -9837,6 +10341,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/react-native/src/fixtures/CTASection.fixture.tsx": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "936e97707a25a1e0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/CurrencyInput.fixture.tsx": {
       "id": "FRM-15",
@@ -10036,6 +10549,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/fixtures/FAQ.fixture.tsx": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "7e414e8fcfac7607",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react-native/src/fixtures/FeatureGrid.fixture.tsx": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "c55afde4d5a27250",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/fixtures/Feed.fixture.tsx": {
       "id": "DAT-10",
       "version": "0.1.0",
@@ -10115,7 +10646,7 @@
       "output": "b38c394151d2bcb3",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/FullscreenView.fixture.tsx": {
       "id": "OVL-14",
@@ -10131,9 +10662,9 @@
       "version": "0.1.0",
       "inputs": "3c3c88a9aec38459",
       "output": "c593af1aed9e6a0d",
-      "model": "claude-sonnet-5-5",
-      "via": "morphical-<target> (D2 platform agents)",
-      "stamped": "2026-12-14"
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Heading.fixture.tsx": {
       "id": "TYP-02",
@@ -10152,6 +10683,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react-native/src/fixtures/Hero.fixture.tsx": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "1201af7225c24c5f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/HoverCard.fixture.tsx": {
       "id": "OVL-03",
@@ -10405,6 +10945,15 @@
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
     },
+    "packages/react-native/src/fixtures/LogoCloud.fixture.tsx": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "0fe55608da0e4888",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/fixtures/Mark.fixture.tsx": {
       "id": "TYP-10",
       "version": "0.1.0",
@@ -10511,7 +11060,7 @@
       "output": "9c2987729e973541",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/NavItem.fixture.tsx": {
       "id": "NAV-10",
@@ -10521,6 +11070,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-15"
+    },
+    "packages/react-native/src/fixtures/NewsletterSignup.fixture.tsx": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "d105dad55e456c44",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/NumberInput.fixture.tsx": {
       "id": "FRM-10",
@@ -10647,6 +11205,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react-native/src/fixtures/QuantityStepper.fixture.tsx": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "2d7bed1e18dae397",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/RadioGroup.fixture.tsx": {
       "id": "SEL-03",
@@ -10817,7 +11384,7 @@
       "output": "58a77d00cd7eefd9",
       "model": null,
       "via": null,
-      "stamped": "2026-12-19"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/SignUp.fixture.tsx": {
       "id": "PAT-02",
@@ -10990,6 +11557,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react-native/src/fixtures/Testimonial.fixture.tsx": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "2c162763153e0004",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react-native/src/fixtures/Text.fixture.tsx": {
       "id": "TYP-01",
       "version": "0.2.0",
@@ -11096,7 +11672,7 @@
       "output": "10726305c09ea7bd",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react-native/src/fixtures/Tooltip.fixture.tsx": {
       "id": "OVL-02",
@@ -11246,10 +11822,10 @@
       "id": "BHV-06",
       "version": "0.2.0",
       "inputs": "11b98f73e579df33",
-      "output": "60b29560a3b99c7c",
+      "output": "d13687a2ec696ef4",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/behaviors/formValidation.tsx": {
       "id": "BHV-13",
@@ -11460,21 +12036,21 @@
     },
     "packages/react/src/components/Accordion.css": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "d941a712cb69db24",
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "624e24e3e6842370",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Accordion.tsx": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "efb6d6ec1d6bacc6",
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "4f9b64bfffc8362e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/accountForm.tsx": {
       "id": "PAT-01",
@@ -11510,16 +12086,16 @@
       "output": "770d5d98f0d050af",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Alert.tsx": {
       "id": "FBK-01",
       "version": "0.3.0",
       "inputs": "d04fcdff25c7300d",
-      "output": "95e2218ba8b84c0a",
+      "output": "af35889096215b7e",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/AlertDialog.tsx": {
       "id": "OVL-08",
@@ -11547,6 +12123,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/AnnouncementBar.css": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "6aa7cfaf2ad0b320",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/AnnouncementBar.tsx": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "ce6ee987c1fca4ea",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/AppShell.css": {
       "id": "LAY-01",
@@ -11942,16 +12536,16 @@
       "output": "4eb5b8043371cd6d",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Collapsible.tsx": {
       "id": "DAT-14",
       "version": "0.2.0",
       "inputs": "0b182d0053d26707",
-      "output": "801b97de60d6909d",
+      "output": "f6cbabc165202cd8",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/ColorSwatch.css": {
       "id": "SEL-19",
@@ -12087,6 +12681,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/CTASection.css": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "0e935ff2734deb2b",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/CTASection.tsx": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "b37e3f5fffd93def",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/CurrencyInput.css": {
       "id": "FRM-15",
@@ -12493,6 +13105,42 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/components/FAQ.css": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "3eae382abaeed3b2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/FAQ.tsx": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "7cdc7298fb60a019",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/FeatureGrid.css": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "772194c84dd5946a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/FeatureGrid.tsx": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "bf6fbf6cec1d3fd2",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/Feed.css": {
       "id": "DAT-10",
       "version": "0.1.0",
@@ -12717,6 +13365,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/Hero.css": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "768598d2f187a983",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/Hero.tsx": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "be885defa8a80f69",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/HoverCard.css": {
       "id": "OVL-03",
@@ -13096,14 +13762,41 @@
       "via": null,
       "stamped": "2026-12-30"
     },
+    "packages/react/src/components/Link.css": {
+      "id": "TYP-05",
+      "version": "0.3.1",
+      "inputs": "0aa4562d04659965",
+      "output": "da1aedbc2eb6c101",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/Link.tsx": {
       "id": "TYP-05",
       "version": "0.3.1",
       "inputs": "0aa4562d04659965",
-      "output": "99c673a0c0613884",
+      "output": "14c1821fec8ac586",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/LinkButton.css": {
+      "id": "ACT-15",
+      "version": "0.1.0",
+      "inputs": "559251d3fb274f66",
+      "output": "ad377bc2c86ae34f",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/LinkButton.tsx": {
+      "id": "ACT-15",
+      "version": "0.1.0",
+      "inputs": "559251d3fb274f66",
+      "output": "c26316e46ea3f7d3",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/LinkList.css": {
       "id": "NAV-19",
@@ -13212,6 +13905,24 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/components/LogoCloud.css": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "b769f4aee73a47a7",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/LogoCloud.tsx": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "2f251f16be5f0678",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Mark.css": {
       "id": "TYP-10",
@@ -13456,6 +14167,24 @@
       "via": null,
       "stamped": "2026-12-15"
     },
+    "packages/react/src/components/NewsletterSignup.css": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "a91b0dfe42fd3f52",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/NewsletterSignup.tsx": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "d2c082a0d0fdeb5a",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/NumberInput.css": {
       "id": "FRM-10",
       "version": "0.2.0",
@@ -13681,6 +14410,24 @@
       "via": null,
       "stamped": "2026-12-14"
     },
+    "packages/react/src/components/Price.css": {
+      "id": "MKT-10",
+      "version": "0.1.0",
+      "inputs": "f2b881be4a5601a1",
+      "output": "859b245a1339a923",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/Price.tsx": {
+      "id": "MKT-10",
+      "version": "0.1.0",
+      "inputs": "f2b881be4a5601a1",
+      "output": "7b10c23aab5e26ad",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/ProgressBar.css": {
       "id": "FBK-05",
       "version": "0.1.0",
@@ -13770,6 +14517,24 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react/src/components/QuantityStepper.css": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "6c72d49757619bb0",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/QuantityStepper.tsx": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "e560c0f0fd324340",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/RadioGroup.css": {
       "id": "SEL-03",
@@ -14536,14 +15301,32 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/components/Testimonial.css": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "88385fe264fe94bc",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/components/Testimonial.tsx": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "24038ef28519d24e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/components/Text.css": {
       "id": "TYP-01",
       "version": "0.2.0",
       "inputs": "669ff68e9116c2d0",
-      "output": "45731fc181db26b4",
+      "output": "1cfe2446ce895375",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Text.tsx": {
       "id": "TYP-01",
@@ -14552,7 +15335,7 @@
       "output": "1dab420be2b6040a",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/TextArea.css": {
       "id": "FRM-08",
@@ -14777,16 +15560,16 @@
       "output": "d6f246291cf7d789",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/Transition.tsx": {
       "id": "PRI-17",
       "version": "0.2.0",
       "inputs": "dac7b610246479a0",
-      "output": "b1dab6486649bda1",
+      "output": "c20c6840b3310145",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/components/TreeView.css": {
       "id": "DAT-12",
@@ -14916,12 +15699,12 @@
     },
     "packages/react/src/fixtures/Accordion.fixture.tsx": {
       "id": "DAT-13",
-      "version": "0.1.0",
-      "inputs": "da3043178e0338c1",
-      "output": "7d6ea985962c4a58",
+      "version": "0.2.0",
+      "inputs": "5b8175dcebe6aaa9",
+      "output": "b92eaaaf1c40c977",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ActionBar.fixture.tsx": {
       "id": "ACT-12",
@@ -14939,7 +15722,7 @@
       "output": "249e871c34a8b5e6",
       "model": null,
       "via": null,
-      "stamped": "2026-12-30"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/AlertDialog.fixture.tsx": {
       "id": "OVL-08",
@@ -14958,6 +15741,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react/src/fixtures/AnnouncementBar.fixture.tsx": {
+      "id": "MKT-14",
+      "version": "0.1.0",
+      "inputs": "889c7bdf51e287d8",
+      "output": "faa58a9f00da40eb",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/AppShell.fixture.tsx": {
       "id": "LAY-01",
@@ -15146,7 +15938,7 @@
       "output": "cd77b1e0d709a015",
       "model": null,
       "via": null,
-      "stamped": "2026-12-17"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/ColorSwatch.fixture.tsx": {
       "id": "SEL-19",
@@ -15210,6 +16002,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-16"
+    },
+    "packages/react/src/fixtures/CTASection.fixture.tsx": {
+      "id": "MKT-06",
+      "version": "0.1.0",
+      "inputs": "2ec0b5b305d4c579",
+      "output": "a59dfab509284829",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/CurrencyInput.fixture.tsx": {
       "id": "FRM-15",
@@ -15409,6 +16210,24 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/fixtures/FAQ.fixture.tsx": {
+      "id": "MKT-07",
+      "version": "0.1.0",
+      "inputs": "dd30e903a08750d1",
+      "output": "4c32dc4c8b2fe057",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
+    "packages/react/src/fixtures/FeatureGrid.fixture.tsx": {
+      "id": "MKT-02",
+      "version": "0.1.0",
+      "inputs": "664c0b462bd2832b",
+      "output": "ccdd89021a3f3636",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/fixtures/Feed.fixture.tsx": {
       "id": "DAT-10",
       "version": "0.1.0",
@@ -15525,6 +16344,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/Hero.fixture.tsx": {
+      "id": "MKT-01",
+      "version": "0.1.0",
+      "inputs": "2f8ed572df4b0c83",
+      "output": "c3eda420868c9763",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/HoverCard.fixture.tsx": {
       "id": "OVL-03",
@@ -15713,7 +16541,7 @@
       "output": "b147eaac4e182704",
       "model": null,
       "via": null,
-      "stamped": "2026-12-29"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/LinkList.fixture.tsx": {
       "id": "NAV-19",
@@ -15777,6 +16605,15 @@
       "model": "claude-opus-5-5",
       "via": "main thread (adapters D13)",
       "stamped": "2026-12-14"
+    },
+    "packages/react/src/fixtures/LogoCloud.fixture.tsx": {
+      "id": "MKT-05",
+      "version": "0.1.0",
+      "inputs": "f9ef5a7b411e8677",
+      "output": "0813c3372f3b2334",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/Mark.fixture.tsx": {
       "id": "TYP-10",
@@ -15894,6 +16731,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-15"
+    },
+    "packages/react/src/fixtures/NewsletterSignup.fixture.tsx": {
+      "id": "MKT-08",
+      "version": "0.1.0",
+      "inputs": "f34328bcbe4e3179",
+      "output": "ba2976847de2b72e",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/NumberInput.fixture.tsx": {
       "id": "FRM-10",
@@ -16020,6 +16866,15 @@
       "model": null,
       "via": null,
       "stamped": "2026-12-30"
+    },
+    "packages/react/src/fixtures/QuantityStepper.fixture.tsx": {
+      "id": "MKT-11",
+      "version": "0.1.0",
+      "inputs": "7bfb7cd2957b965c",
+      "output": "c74e811a4e48c6f1",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/RadioGroup.fixture.tsx": {
       "id": "SEL-03",
@@ -16381,6 +17236,15 @@
       "via": null,
       "stamped": "2026-12-28"
     },
+    "packages/react/src/fixtures/Testimonial.fixture.tsx": {
+      "id": "MKT-04",
+      "version": "0.1.0",
+      "inputs": "3cb45b1a01edf955",
+      "output": "32d213f4bfdf8cfd",
+      "model": null,
+      "via": null,
+      "stamped": "2026-12-31"
+    },
     "packages/react/src/fixtures/Text.fixture.tsx": {
       "id": "TYP-01",
       "version": "0.2.0",
@@ -16388,7 +17252,7 @@
       "output": "4213cfcb59b0b6af",
       "model": null,
       "via": null,
-      "stamped": "2026-12-14"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/TextArea.fixture.tsx": {
       "id": "FRM-08",
@@ -16514,7 +17378,7 @@
       "output": "e995bf3fe9e53257",
       "model": null,
       "via": null,
-      "stamped": "2026-12-28"
+      "stamped": "2026-12-31"
     },
     "packages/react/src/fixtures/TreeView.fixture.tsx": {
       "id": "DAT-12",
@@ -17203,6 +18067,6 @@
   },
   "contractVersion": "0.3.0",
   "generator": {
-    "morphical": "d765c47"
+    "morphical": "fdf6260"
   }
 }

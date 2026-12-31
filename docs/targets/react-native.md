@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 209 components (34 MVP, phases 1 and 2, phase 3 up to session F1), 861 scenarios full, 93 partial, 17 N/A and 492 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 220 components (34 MVP, phases 1 and 2, phase 3 up to session F2), 896 scenarios full, 101 partial, 17 N/A and 509 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -427,6 +427,14 @@ sheet too. Countdown corrects itself from the wall clock on return, the monotoni
 another `Text` its accessible label is not read. React Native has no `inert`, so a hardware keyboard may still reach controls in a
 DeviceFrame with `label`. OfflineIndicator needs `online` from the app.
 
+**F2.** Markers: `FeatureItem`, `LogoItem` and `FAQItem` with the same fields as on React. An absolute address opens by itself only when
+`onNavigate` has no listener, as with Link. LogoCloud: Image, the Image of React Native and Svg are contained by the platform, other artwork
+is measured and only scaled down. Price reads its whole row as one label; a currency that `Intl` refuses renders nothing. NewsletterSignup draws
+its label above the row, so the button stays beside the input whatever the error; an app error does not block the next submit
+(`mfValidation.retry` of FormField). QuantityStepper moves only the focus of the screen reader to the other button at a limit, not that of a hardware
+keyboard. AnnouncementBar fills the top safe area itself: the app gives the tree below it a top inset of 0 while the bar shows, otherwise
+AppShell adds it again. Texts and Links in a slot flow through `src/components/textSlot.tsx`.
+
 ## Fields
 
 React Native has no `<label for>`. A label names a field through `aria-labelledby` (read by Android) pointing at the
@@ -511,3 +519,8 @@ so these scenarios count as passed for ☑ but are not verified. They are the ga
 - In tests, state updates inside one long `act` are applied only at its end: wait in short steps when timers follow each
   other.
 - Numbers in names follow the device locale (a Czech system reads "3,4"): wrap such a test in LocaleProvider.
+- `height: fill` becomes `flexGrow: 1`, which in a row widens the part instead of making it higher: use `alignSelf: 'stretch'` with
+  `flexGrow: 0` (Divider, Blockquote, SideNav and NavigationRail had this fault).
+- Yoga adds growth on top of `minWidth`: equal columns need the same `flexBasis`, not a basis of 0 with a minimum. Round computed widths
+  down to 0.01, otherwise the last cell of a row can wrap.
+- Jest does not see layout faults: bundle the component with react-native-web and look at it in Chromium.

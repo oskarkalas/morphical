@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(209 components after session F1, 1467 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(220 components after session F2, 1527 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -650,6 +650,10 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
     `display: contents`.
   - `mf-menu-part` does not remove the ARIA attributes of a trigger that becomes null, ShareButton clears them when the system sheet is used.
   - A `linkedSignal` with a composite source (the value and the shown units) keeps the segments when the value comes back unchanged.
+- **Marketing (F2):** FeatureGrid takes its items through the input `items`; LogoCloud and FAQ take `ng-template[mfLogoCloudItem]` (key, `name`,
+  `href`) and `ng-template[mfFaqItem]` (key, `question`), with fixed selectors. Accordion and FAQ share the internal `mf-accordion-part`; items
+  declared in the same template get their owner through dependency injection, so a section open from the start does not animate.
+  `focusNextOnRemoval` (`src/behaviors/focusScope.ts`) moves the focus after Alert, Banner and AnnouncementBar are removed.
 
 ## Conformance tests
 
@@ -812,10 +816,15 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
   Combobox's empty text).
 - `linkedSignal` recomputes on every change of what its source reads, also when the result is the same. A source that reads
   `props()` goes through a `computed` string first, otherwise any other prop turns the calendar back to its first month.
-- The harness reads a missing `aria-disabled` as an error when a scenario expects `disabled: false`: day and month cells always
-  state it.
+- The harness reads a missing `aria-disabled` as `disabled: false`, unless the control is natively disabled.
 - A percentage `block-size` is zero in a flex row of automatic height: a rule or line beside a text needs `block-size: auto` and
   stretching. No scenario notices a line of height zero.
+- `[value]` on an email or url input must not write an equal value back: the browser strips white space from the value, so the write moves
+  the caret and scrambles the typed text. Use the directive `mfInputValue` (InputGroup, TextField).
+- A component's own members must not be named like an event (`change`, `navigate`): with the `input-output` idiom the contract declares an
+  output of that name.
+- A fixture can declare `static removedBy = 'onDismiss'`: the harness then destroys the component after that event, as an app would.
+- Navigation to a fragment does not work inside the iframe of Vitest: dispatch `beforematch` to test the search in the page.
 - The harness resolves test image names only in given props. A fixture with projected pictures embeds the data URLs itself.
 
 ## In the project (D9)

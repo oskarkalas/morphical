@@ -424,6 +424,9 @@ export const FIGMA_GROUPS = [
   { file: '43-embeds-frames', section: 'Embeds, codes and frames', ids: ['MED-05', 'MED-06', 'MED-09', 'LAY-10'] },
   { file: '44-short-forms-sharing', section: 'Short forms, sharing and durations', ids: ['TYP-16', 'ACT-13', 'DTM-10'] },
   { file: '45-hints-presence', section: 'Hints, presence and full window', ids: ['COM-04', 'FBK-16', 'OVL-13', 'OVL-14'] },
+  { file: '46-prices-calls', section: 'Link buttons, prices and announcements', ids: ['ACT-15', 'MKT-10', 'MKT-11', 'MKT-14'] },
+  { file: '47-marketing-bands', section: 'Marketing sections', ids: ['MKT-01', 'MKT-02', 'MKT-06', 'MKT-08'] },
+  { file: '48-customers-questions', section: 'Customers and questions', ids: ['MKT-04', 'MKT-05', 'MKT-07'] },
 ];
 
 

@@ -1,0 +1,8 @@
+/* @morphical-generated TYP-05 Link 0.3.1 inputs:0aa4562d04659965 output:da1aedbc2eb6c101 */
+/* tone inherit: the color comes from the text around (foreground none has no rule of its own in the generated CSS). In mf-base, so a composing
+   component still sets its own color. */
+@layer mf-base {
+  .mf-Link[data-tone="inherit"] {
+    color: inherit;
+  }
+}

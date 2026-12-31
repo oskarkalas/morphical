@@ -232,7 +232,7 @@ function mfApply(node, st, inh) {
         }
         break;
       case 'typography': if (node.type === 'TEXT' && mfIsTok(v)) node.textStyleId = MF.text[mfTok(v).split('.').slice(1).join('/')].id; break;
-      case 'textDecoration': if (node.type === 'TEXT') node.textDecoration = v === 'underline' ? 'UNDERLINE' : 'NONE'; break;
+      case 'textDecoration': if (node.type === 'TEXT') node.textDecoration = { underline: 'UNDERLINE', 'line-through': 'STRIKETHROUGH' }[v] || 'NONE'; break;
       case 'textAlign': break; // inherited by the text layers (below)
       case 'foreground': case 'iconSize': case 'transition': case 'distance': break;
       default: throw new Error('Property ' + k + ' has no Figma mapping.');

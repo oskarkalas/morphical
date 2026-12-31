@@ -1,0 +1,27 @@
+/* @morphical-generated MKT-14 AnnouncementBar 0.1.0 inputs:889c7bdf51e287d8 output:6aa7cfaf2ad0b320 */
+/* The message stands in the middle of the whole bar: the free space is shared by both sides of it, and only when the end side has
+   just the room for the close button does the message move to the start. The text takes the color of the bar. */
+@layer mf-base {
+  .mf-AnnouncementBar .mf-AnnouncementBar__message {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-AnnouncementBar .mf-AnnouncementBar__text {
+    color: inherit;
+  }
+}
+@layer mf-variants {
+  .mf-AnnouncementBar[data-dismissible="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+    column-gap: 0;
+  }
+  .mf-AnnouncementBar[data-dismissible="true"] .mf-AnnouncementBar__message {
+    grid-column: 2;
+  }
+  .mf-AnnouncementBar[data-dismissible="true"] .mf-AnnouncementBar__close {
+    grid-column: 3;
+    justify-self: end;
+    margin-inline-start: var(--mf-space-inline-md);
+  }
+}

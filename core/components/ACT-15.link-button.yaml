@@ -182,7 +182,7 @@ invariants:
   - id: enter-only
     rule: Enter activates the link, Space does not.
   - id: button-look
-    rule: The colors, the height, the padding and the radius are those of a Button of the same intent, emphasis and size.
+    rule: The colors, the height, the padding and the radius are those of a Button of the same intent, emphasis and size. A label that does not fit on one line wraps and the height grows.
   - id: external-announced
     rule: An external link announces the new window and shows the icon externalLink in place of the trailing icon.
   - id: never-disabled

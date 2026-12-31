@@ -77,6 +77,12 @@ props:
     description: Level of the titles by their place in the page outline.
     change: fixed
 
+events:
+  onNavigate:
+    description: The link of an item was activated. Navigation to its href happens as with Link, also without a listener.
+    payload: { key: key }
+    change: fixed
+
 visual:
   base:
     root:
@@ -127,7 +133,7 @@ invariants:
   - id: reading-order
     rule: The order of the items is the order of the data, row by row.
   - id: link-only
-    rule: Only the link of an item is a control, and it exists only with linkLabel and href.
+    rule: Only the link of an item is a control, and it exists only with linkLabel and href. Activating it fires onNavigate with the key of the item.
 
 mustNot:
   - Make the whole item pressable.
@@ -137,7 +143,7 @@ mustNot:
 
 fixture:
   description: >
-    Three features, "Reports" (key reports, icon trendingUp, "See where the money goes.", the link "More about reports" to /reports), "Reminders"
+    Three features, "Reports" (key reports, icon trendingUp, "See where the money goes.", the link "More about reports" to /reports; links do not leave the test page), "Reminders"
     (reminders, icon clock, "Nobody forgets to pay.") and "Search" (search, icon search, "Find any invoice.").
   parts:
     features: The three features.
@@ -210,6 +216,16 @@ conformance:
       - { do: wait, ms: 500 }
       - { expect: geometry, target: itemReminders, relation: after, of: itemReports }
       - { expect: geometry, target: itemSearch, relation: below, of: itemReports }
+
+  - id: navigate
+    title: The link reports the key of its feature.
+    covers: [link-only]
+    given: { children: features }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: linkReports }
+      - { expect: event, name: onNavigate, times: 1, with: { key: reports } }
 
   - id: tokens
     title: The gap and the colors come from the tokens (applies to Figma too).

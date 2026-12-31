@@ -41,8 +41,9 @@ interface ComponentUnderTest {
    * Fixture component (src/fixtures): <ng-template mfPart> parts and the scene around <ng-content />. Test implementations
    * of the component's adapters are its static adapters property. A component whose children are data (its template has no
    * wildcard ng-content) takes them through its input items; the fixture has the named data in its static values property.
+   * static removedBy names the spec event after which the app removes the component (onDismiss), as a parent with @if does.
    */
-  fixture?: Type<unknown> & { adapters?: AdapterImplementations; values?: Record<string, readonly unknown[]> };
+  fixture?: Type<unknown> & { adapters?: AdapterImplementations; values?: Record<string, readonly unknown[]>; removedBy?: string };
 }
 
 // Test clipboard (BHV-22): the headless test page has no clipboard permission, so writeText goes to a page-local buffer.
@@ -219,6 +220,14 @@ export async function mount(
   // deferred: the scenario has steps before render (resize, focus on a scene element); the scene is rendered without the
   // component and the render step creates it.
   let created = false;
+  let componentDestroyed = false;
+  const destroyComponent = () => {
+    if (componentDestroyed || !created) return;
+    componentDestroyed = true;
+    subscriptions.forEach((s) => s.unsubscribe());
+    ref.destroy();
+    views.forEach((v) => v.destroy());
+  };
   const create = async () => {
     created = true;
     const projectableNodes = selectors.map((s) => {
@@ -236,7 +245,11 @@ export async function mount(
       const instance = ref.instance as Record<string, OutputRef<unknown>>;
       const out = instance[c.outputs[e]] ?? (key ? instance[c.outputs[e].replace(/Change$/, '')] : undefined);
       if (!out?.subscribe) throw new Error(`Output ${c.outputs[e]} (event ${e}) is missing on the component.`);
-      return out.subscribe((payload) => events[e](key ? { [key]: payload } : payload));
+      return out.subscribe((payload) => {
+        events[e](key ? { [key]: payload } : payload);
+        // After the handlers of the event that caused it, like the app's next render.
+        if (c.fixture?.removedBy === e) setTimeout(destroyComponent);
+      });
     });
     anchor.parentNode!.insertBefore(ref.location.nativeElement, anchor);
     appRef.attachView(ref.hostView);
@@ -303,7 +316,6 @@ export async function mount(
     }
     return undefined;
   };
-  let componentDestroyed = false;
   // After an action: change detection (zoneless schedules it from events and signal writes) and a short pause.
   const stable = async () => {
     await appRef.whenStable();
@@ -632,6 +644,12 @@ export async function mount(
         await expect.poll(on, { message: `attribute ${name}` }).toBe(expected === 'true');
         return;
       }
+      // An enabled control need not state aria-disabled: missing means false, unless it is natively disabled.
+      if (name === 'aria-disabled' && expected === 'false') {
+        const off = () => (el(t).getAttribute(name) ?? 'false') === 'false' && !el(t).matches(':disabled');
+        await expect.poll(off, { message: `attribute ${name}` }).toBe(true);
+        return;
+      }
       await expect.poll(() => el(t).getAttribute(name), { message: `attribute ${name}` }).toBe(expected);
     },
     async expectPresent(t: Target, value: boolean) {
@@ -776,11 +794,7 @@ export async function mount(
       await settle();
     },
     async unmountComponent() {
-      if (componentDestroyed || !created) return;
-      componentDestroyed = true;
-      subscriptions.forEach((s) => s.unsubscribe());
-      ref.destroy();
-      views.forEach((v) => v.destroy());
+      destroyComponent();
       await stable();
     },
     async unmount() {
@@ -788,11 +802,7 @@ export async function mount(
       await page.viewport(1280, 800);
       window.scrollTo(0, 0);
       nav.removeEventListener('navigate', blockNavigation);
-      if (!componentDestroyed && created) {
-        subscriptions.forEach((s) => s.unsubscribe());
-        ref.destroy();
-        views.forEach((v) => v.destroy());
-      }
+      destroyComponent();
       fixtureRef?.destroy();
       sceneFixture.destroy();
       anchor.remove();

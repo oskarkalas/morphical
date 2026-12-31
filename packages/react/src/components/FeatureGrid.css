@@ -1,0 +1,24 @@
+/* @morphical-generated MKT-02 FeatureGrid 0.1.0 inputs:664c0b462bd2832b output:772194c84dd5946a */
+/* As many equal columns as fit: a column is at least size.featureGrid.minWidth and at least the share of the most columns, so there are
+   never more of them; auto-fill keeps the width of a column also when there are fewer features. A container narrower than the
+   minimum has one column as wide as itself. Outside of the layers, as the template of Grid it replaces. */
+.mf-Grid.mf-FeatureGrid {
+  --mf-feature-share: calc((100% - (var(--mf-grid-columns) - 1) * var(--mf-space-8)) / var(--mf-grid-columns));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mf-size-feature-grid-min-width), var(--mf-feature-share))), 1fr));
+  gap: var(--mf-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@layer mf-base {
+  .mf-FeatureGrid .mf-FeatureGrid__item {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+  .mf-FeatureGrid .mf-FeatureGrid__icon {
+    box-sizing: content-box;
+  }
+  .mf-FeatureGrid :is(.mf-FeatureGrid__title, .mf-FeatureGrid__description, .mf-FeatureGrid__link) {
+    max-inline-size: 100%;
+  }
+}

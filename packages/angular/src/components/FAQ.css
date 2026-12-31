@@ -1,0 +1,24 @@
+/* @morphical-generated MKT-07 FAQ 0.1.0 inputs:dd30e903a08750d1 output:9cc2493ea5fa3280 */
+/* The questions and the answers have the body text of the page. Paragraphs of an answer have no margin at its ends. */
+@layer mf-reset {
+  .mf-FAQ .mf-FAQ__description {
+    margin: 0;
+  }
+  .mf-FAQ .mf-FAQ__questions {
+    font: var(--mf-typography-body-md-font-weight) var(--mf-typography-body-md-font-size) / var(--mf-typography-body-md-line-height)
+      var(--mf-typography-body-md-font-family);
+    letter-spacing: var(--mf-typography-body-md-letter-spacing);
+    color: var(--mf-color-fg-default);
+  }
+}
+@layer mf-base {
+  .mf-FAQ {
+    overflow-wrap: anywhere;
+  }
+  .mf-FAQ .mf-FAQ-answer > :first-child {
+    margin-block-start: 0;
+  }
+  .mf-FAQ .mf-FAQ-answer > :last-child {
+    margin-block-end: 0;
+  }
+}

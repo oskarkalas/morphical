@@ -1,0 +1,31 @@
+/* @morphical-generated MKT-08 NewsletterSignup 0.1.0 inputs:f34328bcbe4e3179 output:a91b0dfe42fd3f52 */
+/* Beside each other the button stands next to the input: the row starts under the label, which reaches above it, so neither the
+   label nor an error moves the button. The field takes nearly all the free space; when it would get narrower than its minimum, the button
+   goes below the field with its error and grows to the whole width. */
+@layer mf-reset {
+  .mf-NewsletterSignup .mf-NewsletterSignup__confirmation {
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-NewsletterSignup {
+    --mf-newsletter-label: calc(var(--mf-typography-label-md-font-size) * var(--mf-typography-label-md-line-height) + var(--mf-space-2));
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__title {
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__row {
+    align-items: flex-start;
+    padding-block-start: var(--mf-newsletter-label);
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__email {
+    flex: 999 1 var(--mf-size-feature-grid-min-width);
+    min-inline-size: 0;
+    margin-block-start: calc(-1 * var(--mf-newsletter-label));
+  }
+  .mf-NewsletterSignup .mf-NewsletterSignup__submit {
+    flex: 1 1 auto;
+    max-inline-size: 100%;
+  }
+}

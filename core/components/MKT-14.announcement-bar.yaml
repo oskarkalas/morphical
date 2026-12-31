@@ -124,7 +124,7 @@ invariants:
   - id: dismiss-delegates
     rule: The close button calls onDismiss once; the app removes the bar.
   - id: focus-after-closing
-    rule: When the bar is removed while the focus is in it, the focus moves to the next focusable element after it.
+    rule: When the bar is removed while the focus is in it, the focus moves to the next focusable element after it, or to the last one before it when nothing follows.
   - id: one-message
     rule: There is one announcement at a time, in the flow of the page, and it does not cover anything.
     verifiedBy: review

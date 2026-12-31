@@ -88,7 +88,7 @@ props:
   logo:
     type: node
     default: null
-    description: An Image or a Logo with the name of the company as its text alternative, empty when subtitle already says it.
+    description: An Image or a Logo with the name of the company as its text alternative, empty when subtitle already says it. The app gives it a size.
   size:
     type: enum
     values: [md, lg]

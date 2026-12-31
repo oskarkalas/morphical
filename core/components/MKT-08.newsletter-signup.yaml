@@ -47,7 +47,7 @@ anatomy:
   row:
     parent: form
     role: container
-    description: The field and the button. The button is beside the input, or below the field when they do not fit.
+    description: The field and the button. The button is beside the input, or below the field over the full width when the field would get narrower than size.featureGrid.minWidth.
   email:
     parent: row
     role: control
@@ -105,7 +105,7 @@ props:
   errorMessage:
     type: string
     default: null
-    description: Why the server did not accept it. Shown at the field. The app clears it on every submit.
+    description: Why the server did not accept it. Shown at the field until the email is edited; it does not hold back another submit of the same email. The app clears it on every submit.
   subscribed:
     type: boolean
     default: false
@@ -194,11 +194,11 @@ invariants:
   - id: gate
     rule: An empty or malformed email is not submitted; its error shows at the field, which takes the focus.
   - id: server-failure
-    rule: When errorMessage appears, it shows at the field, the field takes the focus and the email stays.
+    rule: When errorMessage appears, it shows at the field, the field takes the focus and the email stays. Editing the email hides it.
   - id: busy
     rule: While submitting, the button is loading and nothing is submitted again.
   - id: confirmed
-    rule: When subscribed becomes true, the confirmation replaces the form and takes the focus.
+    rule: When subscribed becomes true, the confirmation replaces the form and takes the focus. On a page that loads with subscribed the focus does not move.
   - id: email-only
     rule: There is no field besides the email.
     verifiedBy: review
@@ -290,6 +290,8 @@ conformance:
       - { do: setProps, props: { errorMessage: We could not save the address. Try again. } }
       - { expect: attribute, target: emailInput, name: invalid, value: true }
       - { expect: focused, target: emailInput }
+      - { do: type, text: x }
+      - { expect: attribute, target: emailInput, name: invalid, value: false }
 
   - id: busy
     title: While submitting, nothing is submitted again.
@@ -318,6 +320,17 @@ conformance:
       - { expect: present, target: note, value: false }
       - { expect: visible, target: confirmation, value: true }
       - { expect: focused, target: confirmation }
+
+  - id: already-subscribed
+    title: A page that loads with the confirmation leaves the focus alone.
+    covers: [confirmed]
+    given: { title: News once a month, subscribed: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: form, value: false }
+      - { expect: visible, target: confirmation, value: true }
+      - { expect: focused, target: confirmation, value: false }
 
   - id: tokens
     title: The texts have the colors of the tokens (applies to Figma too).
