@@ -71,7 +71,7 @@ anatomy:
     role: container
     composes: DAT-03
     repeat: true
-    description: The thing's badge ("Recommended"), a text from the app.
+    description: The thing's badge ("Recommended"), a text from the app, below the name, so the pictures and names stand on one line.
   groupHeader:
     parent: table
     role: text
@@ -86,7 +86,7 @@ anatomy:
     parent: table
     role: text
     repeat: true
-    description: The value of one thing.
+    description: The value of one thing. Its border is only the line below the row.
   valueIcon:
     parent: cell
     role: icon
@@ -278,7 +278,7 @@ platforms:
   angular:
     notes: The items and groups are an input with data, media and extra are templates.
   react-native:
-    notes: Rows of Views; the header row stays by stickyHeaderIndices.
+    notes: Rows of Views; the header row stays by stickyHeaderIndices, which needs a component with a bounded height.
   swiftui:
     implementation:
       - { library: SwiftUI, api: "Grid in a ScrollView with pinnedViews" }

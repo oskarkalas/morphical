@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 236 components (34 MVP, phases 1 and 2, phase 3 up to session F4), 969 scenarios full, 111 partial, 18 N/A and 569 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 245 components (34 MVP, phases 1 and 2, phase 3 up to session F5), 1011 scenarios full, 123 partial, 18 N/A and 591 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -453,6 +453,19 @@ child of the screen beside the scrolling content, and the app leaves room for it
 - `typography.lineHeight` of a part style is a multiplier, points are in `style.lineHeight`. `width: fill` is `alignSelf: stretch`, so a child of a
   fixed height in a row sits at its top without `alignSelf: 'center'`.
 - In Jest `fireEvent` skips elements whose `onStartShouldSetResponder` returns false: call the handlers of a PanResponder directly with a `touchHistory`.
+
+**F5.**
+
+- Menu 0.2.0: with a pointer a submenu opens after it rests for 200 ms, on a narrow window it replaces the items of its parent, with a back row. Shortcuts are neither
+  shown nor run. Menubar is one Modal whose hit areas lie over its entries.
+- TourTarget measures its child. Inside `StickyScrollView` Tour scrolls to it itself, a scroller of the app needs `onShow`. The spotlight moves without
+  an animation.
+- DiffViewer renders every line that is not folded. OrgChart starts scrolled to the current card and every card is a focus stop. ComparisonTable needs a
+  bounded height to keep its header in place.
+- A ref of an `Animated.View` is attached after the layout effects of its children: measure in `useEffect`. `place()` knows only the direction of the system. In
+  react-native-web `start` needs a View with `dir`.
+- A field in a PropertyPanel row reads `FieldRowContext` from FormField. Props starting with `mf` (`mfPanelRef`, `mfOver`, `mfHandle`, `mfInspect`…) are for composing
+  components only, not for apps.
 
 ## Fields
 

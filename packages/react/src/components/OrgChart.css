@@ -1,0 +1,90 @@
+/* @morphical-generated DAT-25 OrgChart 0.1.0 inputs:d76c386ab6929ed0 output:02ac19c934fa8811 */
+/* The cards of the chart stand at computed places (x from the start of the text); its padding keeps the focus ring and the numbers on the last
+   cards from being cut. */
+@layer mf-base {
+  .mf-OrgChart .mf-OrgChart__tree {
+    padding: var(--mf-space-2);
+    padding-block-end: var(--mf-space-5);
+  }
+  .mf-OrgChart .mf-OrgChart__tree:not([data-measured]) {
+    opacity: 0;
+  }
+  .mf-OrgChart .mf-OrgChart__canvas {
+    position: relative;
+  }
+  .mf-OrgChart .mf-OrgChart__item {
+    cursor: pointer;
+    outline: none;
+    scroll-margin: var(--mf-space-5);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-OrgChart .mf-OrgChart__itemBody {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-OrgChart .mf-OrgChart__avatar {
+    flex: none;
+  }
+  .mf-OrgChart .mf-OrgChart__toggle {
+    position: relative;
+    flex: none;
+    min-block-size: var(--mf-space-6);
+  }
+  .mf-OrgChart .mf-OrgChart__chevron {
+    transition: rotate var(--mf-motion-transition-fast-duration) var(--mf-motion-transition-fast-timing-function);
+  }
+  .mf-OrgChart .mf-OrgChart__item[data-state~='expanded'] .mf-OrgChart__chevron {
+    rotate: 180deg;
+  }
+  .mf-OrgChart [data-layout='chart'] .mf-OrgChart__canvas {
+    margin-inline: auto;
+  }
+  .mf-OrgChart [data-layout='chart'] .mf-OrgChart__item {
+    position: absolute;
+  }
+  /* Half over the bottom edge, in the way of the line to the children. */
+  .mf-OrgChart [data-layout='chart'] .mf-OrgChart__toggle {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+  }
+  .mf-OrgChart [data-layout='chart'] .mf-OrgChart__toggle:dir(rtl) {
+    translate: 50% -50%;
+  }
+  .mf-OrgChart .mf-OrgChart__lines {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .mf-OrgChart .mf-OrgChart__lines:dir(rtl) {
+    scale: -1 1;
+  }
+  .mf-OrgChart .mf-OrgChart__connector {
+    fill: none;
+    stroke: var(--mf-color-border-strong);
+    stroke-width: var(--mf-border-width-thin);
+    shape-rendering: crispedges;
+  }
+  .mf-OrgChart [data-layout='list'] .mf-OrgChart__canvas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-2);
+  }
+}
+@layer mf-states {
+  .mf-OrgChart [data-layout='list'] .mf-OrgChart__item {
+    --mf-org-chart-indent: calc(min(var(--mf-org-chart-level), 6) * var(--mf-space-4));
+    inline-size: calc(100% - var(--mf-org-chart-indent));
+    margin-inline-start: var(--mf-org-chart-indent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-OrgChart .mf-OrgChart__chevron {
+    transition: none;
+  }
+}

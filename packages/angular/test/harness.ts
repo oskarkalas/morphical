@@ -43,7 +43,7 @@ interface ComponentUnderTest {
    * wildcard ng-content) takes them through its input items; the fixture has the named data in its static values property.
    * static removedBy names the spec event after which the app removes the component (onDismiss), as a parent with @if does.
    */
-  fixture?: Type<unknown> & { adapters?: AdapterImplementations; values?: Record<string, readonly unknown[]>; removedBy?: string };
+  fixture?: Type<unknown> & { adapters?: AdapterImplementations; values?: Record<string, unknown>; removedBy?: string };
 }
 
 // Test clipboard (BHV-22): the headless test page has no clipboard permission, so writeText goes to a page-local buffer.
@@ -662,7 +662,8 @@ export async function mount(
         const e = find(t);
         if (!e || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
         let r = e.getBoundingClientRect();
-        let { left, top, right, bottom } = r;
+        // The window clips as well: a header that scrolled away with the page is not visible.
+        let left = Math.max(r.left, 0), top = Math.max(r.top, 0), right = Math.min(r.right, window.innerWidth), bottom = Math.min(r.bottom, window.innerHeight);
         for (let a: HTMLElement | null = e; a && a !== document.body; a = a.parentElement) {
           const s = getComputedStyle(a);
           const clips = s.overflowX !== 'visible' || s.overflowY !== 'visible' || s.clipPath !== 'none' || s.clip !== 'auto';

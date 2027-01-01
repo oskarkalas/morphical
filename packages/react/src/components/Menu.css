@@ -1,6 +1,7 @@
-/* @morphical-generated OVL-04 Menu 0.1.0 inputs:e5b041bfd3700e91 output:b69922dcc538b970 */
+/* @morphical-generated OVL-04 Menu 0.2.0 inputs:45d5a111519f37c0 output:95cc77a31e0777b3 */
 /* Items stack in the panel's content; an item draws focus with the focused state (native outline removed). In a selection
-   mode an unchecked item keeps the space of the check mark, so the texts stay aligned. */
+   mode, or with a toggle among the items, an unchecked item keeps the space of the check mark, so the texts stay aligned. A
+   submenu is a panel of its own with the look of the menu, lifted by its edge so that its first item is level with its item. */
 @layer mf-base {
   .mf-Menu > .mf-Popover__content {
     display: flex;
@@ -27,5 +28,26 @@
   }
   .mf-Menu[data-size="lg"] .mf-Menu__checkSpace {
     inline-size: var(--mf-size-icon-lg);
+  }
+  .mf-Menu .mf-Menu__itemShortcut {
+    flex-shrink: 0;
+    margin-inline-start: var(--mf-space-4);
+    white-space: nowrap;
+  }
+  .mf-Menu .mf-Menu__back {
+    flex-shrink: 0;
+    cursor: default;
+    outline: none;
+    user-select: none;
+  }
+  .mf-Popover.mf-Menu__submenu {
+    translate: 0 calc(-1 * (var(--mf-space-1) + var(--mf-border-width-thin)));
+  }
+}
+@layer mf-states {
+  .mf-Menu .mf-Menu__back[data-state~="focused"] {
+    background-color: var(--mf-color-intent-neutral-ghost-bg-hover);
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: var(--mf-focus-ring-default-offset);
   }
 }

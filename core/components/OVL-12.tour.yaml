@@ -75,6 +75,7 @@ anatomy:
   actions:
     parent: footer
     role: container
+    description: Buttons of size sm.
   skip:
     parent: actions
     role: control
@@ -157,7 +158,8 @@ behaviors:
     config: { layer: modal }
   - id: BHV-04
     config: { side: bottom, align: center, arrow: true, offset: md }
-    description: The side comes from the step; the anchor is the spotlight.
+    description: >
+      The side comes from the step; the anchor is the spotlight. Without room on that side and the opposite one the panel goes to a side across, and when there is none it lies at the bottom of the window over the target, without the arrow.
   - id: BHV-05
     config: { closeOnEscape: true, closeOnInteractOutside: false, closeOnBlur: false }
   - id: BHV-06

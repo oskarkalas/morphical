@@ -123,7 +123,7 @@ function mfVariants(spec, builder) {
   const states = ['default', ...(builder.states || spec.figma.stateAxis || [])]; // builder.states: states of a repeated part (RatingStar)
   let combos = [{}];
   for (const a of axes) combos = combos.flatMap((c) => (spec.props[a].values || [false, true]).map((v) => ({ ...c, [a]: v }))); // boolean axis: false, true
-  combos = combos.filter((c) => !((spec.variants && spec.variants.exclude) || []).some((x) => mfMatch(x, c, [])));
+  combos = combos.filter((c) => ![...((spec.variants && spec.variants.exclude) || []), ...(builder.exclude || [])].some((x) => mfMatch(x, c, [])));
   const out = [];
   for (const c of combos) for (const state of states) {
     const props = { ...mfDefaults(spec), ...(builder.preview || {}), ...c };
@@ -168,11 +168,12 @@ const MF_TEXT_ALIGN = { start: 'LEFT', center: 'CENTER', end: 'RIGHT' };
 /**
  * Figma draws a spread shadow only around a visible fill. A frame without one (a ghost button, a tab) gets its focus ring
  * as an absolute layer stretched over it: an outside stroke with the ring's variables, so the frame keeps its own border.
+ * A filled frame that does not clip its content loses the spread too: its builder asks for the layer with `force`.
  */
-function mfRing(node, ring) {
+function mfRing(node, ring, force) {
   if (!('layoutMode' in node) || node.layoutMode === 'NONE' || node.type === 'INSTANCE') return null;
   const alpha = (p) => { const v = mfPaintVar([p]); const a = v ? (v.resolveForConsumer(node).value || {}).a : undefined; return typeof a === 'number' ? a : p.opacity ?? 1; };
-  if (node.fills.some((p) => p.visible !== false && alpha(p) > 0)) return null;
+  if (!force && node.fills.some((p) => p.visible !== false && alpha(p) > 0)) return null;
   for (const n of node.children.filter((c) => c.name === 'focusRing')) n.remove();
   node.effects = [];
   for (let p = node; p && 'layoutMode' in p; p = p.parent) p.clipsContent = false; // the ring lies outside the frame
@@ -665,10 +666,10 @@ function mfVerify(spec, builder, set, axes, variants) {
     for (const st of sc.steps) {
       if (st.expect !== 'style' && st.expect !== 'present') continue;
       const target = st.target || 'root';
-      // A set of a repeated part (rootPart) with a composite: root is the composite (SegmentedControl's track), the
+      // A set of a repeated part (rootPart) with a composite: root is the composite (SegmentedControl's track) or its layer root (NotificationCenter beside its bell), the
       // repeated part is the variant; another target missing in the variant (a fixture name such as Calendar's day16)
       // is looked up in the composite.
-      const node = target === 'root' && builder.rootPart && builder.composite && MF.sets[builder.composite.name] ? MF.sets[builder.composite.name]
+      const node = target === 'root' && builder.rootPart && builder.composite && MF.sets[builder.composite.name] ? MF.sets[builder.composite.name].findOne((n) => n.name === 'root') || MF.sets[builder.composite.name]
         : target === 'root' || target === builder.rootPart ? comp
         : comp.findOne((n) => n.name === target) || (builder.rootPart && builder.composite && MF.sets[builder.composite.name] ? MF.sets[builder.composite.name].findOne((n) => n.name === target) : null);
       if (st.expect === 'present') {

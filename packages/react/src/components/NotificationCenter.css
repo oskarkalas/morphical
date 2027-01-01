@@ -1,0 +1,111 @@
+/* @morphical-generated FBK-15 NotificationCenter 0.1.0 inputs:9d7706c1c63b31b1 output:490e2b53a5c7be0c */
+/* The header and the footer stay, the notifications scroll between them within the height of the window. */
+@layer mf-base {
+  .mf-NotificationCenter__trigger {
+    position: relative;
+  }
+  /* The middle of the number lies near the corner of the bell, a longer one grows away from it. */
+  .mf-NotificationCenter__corner {
+    position: absolute;
+    inset-block-end: 55%;
+    inset-inline-start: 50%;
+    display: flex;
+    pointer-events: none;
+  }
+  .mf-NotificationCenter {
+    max-inline-size: var(--mf-available-width, 100vw);
+  }
+  .mf-NotificationCenter .mf-Popover__content {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__header,
+  .mf-NotificationCenter .mf-NotificationCenter__footer {
+    flex: none;
+  }
+  /* As high with the button as without it, so the list does not move when the last one is read. */
+  .mf-NotificationCenter .mf-NotificationCenter__header {
+    min-block-size: calc(var(--mf-size-control-sm-height) + 2 * var(--mf-space-3));
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__markAll {
+    flex: none;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__scroll {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-block-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__scroll:not(:last-child) {
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__list {
+    margin: 0;
+    list-style: none;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__list:empty {
+    display: none;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__item {
+    display: flex;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__action {
+    margin: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__media {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    min-inline-size: var(--mf-size-control-sm-height);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__itemBody {
+    position: relative;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__unreadText {
+    position: absolute;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__line {
+    display: block;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__itemTitle {
+    display: block;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__itemMessage {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  /* In the middle of the first line of the title. */
+  .mf-NotificationCenter .mf-NotificationCenter__unreadDot {
+    flex: none;
+    margin-block-start: calc((var(--mf-typography-label-md-line-height) * var(--mf-typography-label-md-font-size) - var(--mf-size-notification-center-dot)) / 2);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__loading {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--mf-space-4);
+  }
+}
+@layer mf-states {
+  .mf-NotificationCenter .mf-NotificationCenter__empty.mf-Text {
+    box-sizing: border-box;
+    inline-size: 100%;
+    text-align: center;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__action[data-state~='focusVisible'] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

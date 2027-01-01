@@ -1,0 +1,91 @@
+/* @morphical-generated OVL-12 Tour 0.1.0 inputs:4d0eb2db920ab68f output:72e613023a7a61be */
+/* The scrim catches every press. With a place it has no color itself: the dimming is the shadow of the spotlight, whose inside
+   stays bright. The panel without a place is in the middle of the window. */
+@layer mf-base {
+  .mf-Tour__scrim {
+    position: fixed;
+    inset: 0;
+    background-color: var(--mf-color-overlay-scrim);
+  }
+  .mf-Tour__spotlight {
+    position: fixed;
+    box-sizing: border-box;
+    border: var(--mf-border-width-thick) solid var(--mf-color-media-on-scrim);
+    border-radius: var(--mf-radius-md);
+    box-shadow: 0 0 0 200vmax var(--mf-color-overlay-scrim);
+    pointer-events: none;
+  }
+  .mf-Tour__scrim,
+  .mf-Tour__spotlight {
+    transition: opacity var(--mf-motion-transition-normal-duration) var(--mf-motion-easing-enter);
+  }
+  .mf-Tour {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    block-size: fit-content;
+    max-block-size: calc(100% - 2 * var(--mf-space-inset-md));
+    inline-size: calc(100% - 2 * var(--mf-space-inset-sm));
+    outline: none;
+    overflow-wrap: anywhere;
+    transition-property: opacity, scale;
+  }
+  .mf-Tour[data-side] {
+    inset: auto;
+  }
+  .mf-Tour .mf-Tour__title {
+    flex: none;
+    margin: 0;
+  }
+  .mf-Tour .mf-Tour__message {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-Tour .mf-Tour__footer {
+    flex: none;
+  }
+  .mf-Tour .mf-Tour__actions {
+    flex-wrap: wrap;
+    margin-inline-start: auto;
+  }
+  .mf-Tour .mf-Tour__arrow {
+    position: absolute;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .mf-Tour[data-side="top"] .mf-Tour__arrow {
+    top: 100%;
+  }
+  .mf-Tour[data-side="bottom"] .mf-Tour__arrow {
+    bottom: 100%;
+    rotate: 180deg;
+  }
+  .mf-Tour[data-side="left"] .mf-Tour__arrow {
+    left: calc(100% - (var(--mf-size-arrow-md-width) - var(--mf-size-arrow-md-height)) / 2);
+    rotate: -90deg;
+  }
+  .mf-Tour[data-side="right"] .mf-Tour__arrow {
+    right: calc(100% - (var(--mf-size-arrow-md-width) - var(--mf-size-arrow-md-height)) / 2);
+    rotate: 90deg;
+  }
+  .mf-Tour[data-over] .mf-Tour__arrow {
+    visibility: hidden;
+  }
+}
+@layer mf-variants {
+  .mf-Tour__scrim[data-anchored="true"] {
+    background-color: transparent;
+  }
+  :is(.mf-Tour__scrim, .mf-Tour__spotlight, .mf-Tour)[data-shown="false"] {
+    opacity: 0;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-Tour[data-shown="false"] {
+    scale: 0.96;
+  }
+  :is(.mf-Tour__scrim, .mf-Tour__spotlight, .mf-Tour)[data-reduced] {
+    transition: none;
+  }
+}

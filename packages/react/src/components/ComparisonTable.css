@@ -1,0 +1,106 @@
+/* @morphical-generated DAT-26 ComparisonTable 0.1.0 inputs:711f78cc4219efc6 output:812d045d6fca08ce */
+/* Every row is a grid with the same columns as wide as the table: the names of features and equal columns of the things. */
+@layer mf-reset {
+  .mf-ComparisonTable :is(.mf-ComparisonTable__table, thead, tbody) {
+    display: block;
+  }
+  .mf-ComparisonTable :is(th, td) {
+    box-sizing: border-box;
+    padding: 0;
+    text-align: start;
+    font-weight: inherit;
+    overflow-wrap: anywhere;
+  }
+}
+@layer mf-base {
+  .mf-ComparisonTable {
+    --mf-comparison-columns: minmax(var(--mf-size-comparison-table-column), 1fr) repeat(var(--mf-comparison-items), minmax(var(--mf-size-comparison-table-column), 1fr));
+    --mf-comparison-width: calc((var(--mf-comparison-items) + 1) * var(--mf-size-comparison-table-column));
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__differences {
+    align-self: flex-start;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__scroller {
+    min-inline-size: 0;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__table {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: var(--mf-comparison-width);
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__row {
+    display: grid;
+    grid-template-columns: var(--mf-comparison-columns);
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--mf-color-bg-default);
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-default);
+  }
+  /* The buttons of all things stand on one line. */
+  .mf-ComparisonTable .mf-ComparisonTable__itemExtra {
+    margin-block-start: auto;
+    max-inline-size: 100%;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__media {
+    display: flex;
+    max-inline-size: 100%;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__groupHeader {
+    grid-column: 1 / -1;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__groupTitle {
+    position: sticky;
+    inset-inline-start: var(--mf-space-inset-md);
+  }
+  .mf-ComparisonTable :is(.mf-ComparisonTable__cell, .mf-ComparisonTable__featureHeader) {
+    border: 0 solid var(--mf-color-border-subtle);
+    border-block-end-width: var(--mf-border-width-thin);
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__explanation {
+    display: block;
+    font-size: var(--mf-typography-body-sm-font-size);
+    line-height: var(--mf-typography-body-sm-line-height);
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__unknown {
+    color: var(--mf-color-fg-muted);
+  }
+}
+@layer mf-states {
+  .mf-ComparisonTable .mf-ComparisonTable__scroller[data-scrollable] {
+    max-block-size: 100dvh;
+    overflow: auto;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__scroller:focus-visible {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+  /* Compact: the name of the feature over the whole row, the values below it. */
+  .mf-ComparisonTable[data-state~='compact'] {
+    --mf-comparison-columns: repeat(var(--mf-comparison-items), minmax(var(--mf-size-comparison-table-column), 1fr));
+    --mf-comparison-width: calc(var(--mf-comparison-items) * var(--mf-size-comparison-table-column));
+  }
+  .mf-ComparisonTable[data-state~='compact'] .mf-ComparisonTable__corner {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mf-ComparisonTable[data-state~='compact'] .mf-ComparisonTable__featureHeader {
+    grid-column: 1 / -1;
+    border-block-end-width: 0;
+    padding-block-end: 0;
+  }
+  .mf-ComparisonTable[data-state~='compact'] .mf-ComparisonTable__featureHeader > span {
+    position: sticky;
+    inset-inline-start: var(--mf-space-inset-md);
+    inline-size: fit-content;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__same.mf-Text {
+    inline-size: 100%;
+    text-align: center;
+  }
+}

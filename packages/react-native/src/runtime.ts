@@ -308,6 +308,8 @@ export function registerField(id: string, field: { focus(): void } | null) {
   else fields.delete(id);
 }
 export const focusField = (id: string) => fields.get(id)?.focus();
+/** The element registered under the id, for moving the accessibility focus to it without the keyboard. */
+export const fieldElement = (id: string) => fields.get(id) ?? null;
 
 // --- adapters (D13) -------------------------------------------------------------------
 

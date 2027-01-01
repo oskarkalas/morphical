@@ -1,0 +1,13 @@
+/* @morphical-generated NAV-13 Menubar 0.1.0 inputs:0b32b368c74979ad output:782459988d802619 */
+@layer mf-base {
+  .mf-Menubar {
+    flex-wrap: wrap;
+  }
+  .mf-Menubar .mf-Menubar__entry {
+    flex: none;
+    cursor: default;
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,14 @@
+/* @morphical-generated NAV-13 Menubar 0.1.0 inputs:0b32b368c74979ad output:0e07673e00956599 */
+/* Names of the menus stay on one line; a bar wider than its place wraps instead of being cut. */
+@layer mf-base {
+  .mf-Menubar {
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+  }
+  .mf-Menubar .mf-Menubar__entry {
+    flex-shrink: 0;
+    min-block-size: var(--mf-size-target-min);
+    white-space: nowrap;
+    user-select: none;
+  }
+}

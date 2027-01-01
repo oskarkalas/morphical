@@ -66,6 +66,9 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `52-pickers.js` | SEL-20, SEL-21, SEL-22 |
 | `53-mentions-addresses.js` | FRM-17, FRM-25 |
 | `54-signatures-cropping.js` | FRM-24, MED-11 |
+| `55-menus-guides.js` | NAV-13, NAV-12, OVL-12, FBK-15 |
+| `56-code-data.js` | DAT-19, DAT-18 |
+| `57-panels-structures.js` | DAT-23, DAT-25, DAT-26 |
 | `icons.js` | the icons the library does not have yet, and the project's own drawn into the existing ones ([icons.md](../icons.md)); group 1 and every instance of its icons stay. A project gets it from `morphical generate --target figma` |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -80,9 +83,7 @@ groups 1–5 and their instances untouched.
 maintainers can edit it, so the reverse import below stays a review of the maintainers' own changes). Static previews of
 every component set are on the component pages of morphical.io (exported after each rebuild, see `docs/site.md` in
 the website repository). Built from scratch with the scripts above in order (2026-12-19 and 2026-12-20): the Cover page, the Components page with one section per group
-(Foundation, Actions, Forms, Navigation and data, Feedback and overlays, States and layout, Navigation and actions,
-Form inputs, Text and status, Media and toggles, Chips and selection, Groups and text area, Field variants, Search and
-slider, Menus and trails, Overlays and notices, Data and lists, Dates, App bars, App pages, Quotes, meters and figures, Panes and long lists, Split actions and bars, Results and loading, Codes, phones and amounts, Tags, edits and images, Choices, ranges and ratings, Previews, sheets and lightbox, Ranges, times and months, Range and time pickers, Site navigation, Rail, wizard and commands, Prose, code and metrics, People, activity and trees) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
+(their names are in `tools/generate/figma.mjs`) and Figma's default empty page. A fresh file needs no preparation: `tokens.js` creates the collections and
 styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
@@ -170,7 +171,14 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
   number per row.
 - **Colors that are data:** the gradients of ColorPicker, its swatches and the sample picture of ImageCropper are plain paints, not
   variables. The thumb of a composed Slider cannot be moved in an instance, so the sample color has the hue that lies under it.
-- **Combinations without a variant:** `variants.exclude` of the spec leaves them out (DeviceFrame has no landscape browser window).
+- **Combinations without a variant:** `variants.exclude` of the spec leaves them out (DeviceFrame has no landscape browser window). `exclude` of a
+  builder does the same for a value that only the code knows (`layout: auto` of DiffViewer).
+- **Focus ring of a filled frame that does not clip:** Figma drops the spread shadow there. The builder asks for the ring as a layer with
+  `mfRing(node, token, true)` (the card of OrgChart, whose number lies over its edge).
+- **A vector with a translucent color** is filled with `mfFill`, which sets the opacity from the variable; a plain bound paint is opaque (the scrim of
+  Tour).
+- **`root` inside a composite:** when a composite shows more than the component (a menu bar with an open menu, the bell with its panel), its layer
+  `root` is the one the scenarios of `root` read.
 - **No set:** Countdown is a text and Masonry only a layout, so neither has a set in the library.
 - **Fixture names in a composite:** for a set of a repeated part with a composite, a scenario target that is not in
   the variant (Calendar's `day16`) is looked up in the composite, so the composite names its instances after the

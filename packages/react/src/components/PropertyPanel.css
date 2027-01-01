@@ -1,0 +1,70 @@
+/* @morphical-generated DAT-23 PropertyPanel 0.1.0 inputs:157e16a52377522a output:07e36d35efa26768 */
+/* Columns: the name, the field and the place of the reset button, which is there with and without the button. The note is under the field. */
+@layer mf-base {
+  .mf-PropertyPanel .mf-PropertyPanel__section {
+    padding-block: var(--mf-space-1) var(--mf-space-2);
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__row {
+    display: grid;
+    grid-template-columns: var(--mf-size-property-panel-label) minmax(0, 1fr) var(--mf-size-control-sm-height);
+    gap: var(--mf-space-1) var(--mf-space-2);
+    margin: 0;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__cell {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: var(--mf-size-control-sm-height);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__field > * {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  /* A switch or a checkbox is as wide as its own look. */
+  .mf-PropertyPanel .mf-PropertyPanel__field > :is([role='switch'], [role='checkbox']) {
+    flex: none;
+  }
+  /* The name of a slider stands in the row, its value stays at the end. */
+  .mf-PropertyPanel .mf-PropertyPanel__field .mf-Slider__output {
+    margin-inline-start: auto;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__label.mf-PropertyPanel__label {
+    color: inherit;
+    min-inline-size: 0;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__reset {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__below {
+    grid-column: 2;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@layer mf-states {
+  .mf-PropertyPanel .mf-PropertyPanel__row[data-state~='stacked'] {
+    grid-template-columns: minmax(0, 1fr) var(--mf-size-control-sm-height);
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__row[data-state~='stacked'] .mf-PropertyPanel__name {
+    grid-column: 1 / -1;
+    inline-size: auto;
+    min-block-size: 0;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__row[data-state~='stacked'] .mf-PropertyPanel__reset {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__row[data-state~='stacked'] .mf-PropertyPanel__below {
+    grid-column: 1;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__below[data-state~='invalid'] .mf-PropertyPanel__note {
+    color: var(--mf-color-intent-danger-ghost-fg);
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__empty.mf-Text {
+    inline-size: 100%;
+    text-align: center;
+  }
+}

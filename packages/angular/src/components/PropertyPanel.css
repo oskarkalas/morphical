@@ -1,0 +1,63 @@
+/* @morphical-generated DAT-23 PropertyPanel 0.1.0 inputs:157e16a52377522a output:0915a212e858f19f */
+/* A row is a grid: the column of names, the field, a place for the reset button that is kept also without it. The note stands
+   under the field. The label a field of the library draws itself is the one of the row. */
+@layer mf-base {
+  .mf-PropertyPanel {
+    min-inline-size: 0;
+  }
+  .mf-PropertyPanel.mf-PropertyPanel .mf-PropertyPanel__row {
+    display: grid;
+    grid-template-columns: var(--mf-size-property-panel-label) minmax(0, 1fr) var(--mf-size-control-sm-height);
+    column-gap: var(--mf-space-2);
+    row-gap: var(--mf-space-1);
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__name {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--mf-size-control-sm-height);
+    overflow-wrap: anywhere;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__name > * {
+    min-inline-size: 0;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: var(--mf-size-control-sm-height);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__resetBox {
+    display: flex;
+    block-size: var(--mf-size-control-sm-height);
+    inline-size: var(--mf-size-control-sm-height);
+  }
+  .mf-PropertyPanel.mf-PropertyPanel .mf-PropertyPanel__note {
+    grid-column: 2;
+    inline-size: auto;
+    overflow-wrap: anywhere;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__empty {
+    margin: 0;
+  }
+}
+@layer mf-states {
+  .mf-PropertyPanel[data-state~="stacked"] .mf-PropertyPanel__row.mf-PropertyPanel__row {
+    grid-template-columns: minmax(0, 1fr) var(--mf-size-control-sm-height);
+  }
+  .mf-PropertyPanel[data-state~="stacked"] .mf-PropertyPanel__name.mf-PropertyPanel__name {
+    grid-column: 1 / -1;
+    inline-size: 100%;
+    min-block-size: 0;
+  }
+  .mf-PropertyPanel[data-state~="stacked"] .mf-PropertyPanel__note.mf-PropertyPanel__note {
+    grid-column: 1;
+  }
+  .mf-PropertyPanel .mf-PropertyPanel__field .mf-FormField__label.mf-FormField__label,
+  .mf-PropertyPanel .mf-PropertyPanel__field > * > :is(.mf-Switch, .mf-Checkbox) > :is(.mf-Switch__label, .mf-Checkbox__label) {
+    display: none;
+  }
+}

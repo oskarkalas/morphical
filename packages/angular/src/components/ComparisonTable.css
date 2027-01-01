@@ -1,0 +1,110 @@
+/* @morphical-generated DAT-26 ComparisonTable 0.1.0 inputs:711f78cc4219efc6 output:da94a75280ad2470 */
+/* Every row is a grid with the same equal columns, so the cells stand under their headers. The header row sticks as one block. In a compact
+   window the header of a row takes the whole first line and keeps to the edge while the values scroll sideways. */
+@layer mf-reset {
+  .mf-ComparisonTable :is(th, td) {
+    padding: 0;
+    text-align: start;
+    font-weight: inherit;
+  }
+}
+@layer mf-base {
+  .mf-ComparisonTable {
+    min-inline-size: 0;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__differences {
+    align-self: flex-start;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__scroller {
+    min-inline-size: 0;
+    outline: none;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__table {
+    --mf-comparison-table-columns: calc(var(--mf-comparison-table-items) + 1);
+    display: block;
+    inline-size: 100%;
+    min-inline-size: calc(var(--mf-comparison-table-columns) * var(--mf-size-comparison-table-column));
+  }
+  .mf-ComparisonTable :is(.mf-ComparisonTable__head, .mf-ComparisonTable__body) {
+    display: block;
+  }
+  .mf-ComparisonTable tr {
+    display: grid;
+    grid-template-columns: repeat(var(--mf-comparison-table-columns), minmax(0, 1fr));
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--mf-color-bg-default);
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-default);
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__itemHeader {
+    justify-content: flex-end;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-ComparisonTable :is(.mf-ComparisonTable__media, .mf-ComparisonTable__itemExtra) {
+    max-inline-size: 100%;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__groupHeader {
+    grid-column: 1 / -1;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__row {
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-ComparisonTable.mf-ComparisonTable .mf-ComparisonTable__cell {
+    border: 0;
+  }
+  .mf-ComparisonTable :is(.mf-ComparisonTable__cell, .mf-ComparisonTable__featureHeader) {
+    position: relative;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__valueIcon {
+    vertical-align: middle;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__featureDescription {
+    display: block;
+    font-family: var(--mf-typography-body-sm-font-family);
+    font-size: var(--mf-typography-body-sm-font-size);
+    line-height: var(--mf-typography-body-sm-line-height);
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__same {
+    margin: 0;
+  }
+}
+@layer mf-states {
+  .mf-ComparisonTable .mf-ComparisonTable__scroller[data-overflowing] {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .mf-ComparisonTable .mf-ComparisonTable__scroller:focus-visible {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: var(--mf-focus-ring-default-offset);
+  }
+  .mf-ComparisonTable[data-state~="compact"] .mf-ComparisonTable__table {
+    --mf-comparison-table-columns: var(--mf-comparison-table-items);
+  }
+  .mf-ComparisonTable[data-state~="compact"] .mf-ComparisonTable__corner {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mf-ComparisonTable[data-state~="compact"] .mf-ComparisonTable__featureHeader {
+    grid-column: 1 / -1;
+    padding-block-end: 0;
+  }
+  .mf-ComparisonTable[data-state~="compact"] .mf-ComparisonTable__held {
+    display: block;
+    position: sticky;
+    inset-inline-start: 0;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+  .mf-ComparisonTable[data-state~="compact"] .mf-ComparisonTable__cell {
+    padding-block-start: var(--mf-space-1);
+  }
+}

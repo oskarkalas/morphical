@@ -1,0 +1,54 @@
+/* @morphical-generated DAT-19 JSONViewer 0.1.0 inputs:ca3230f3912e4f04 output:882fdf64121367ef */
+/* A row is one line cut at its end; the color of a value repeats what its notation says. The detail wraps everything and its
+   buttons keep to the first line. */
+@layer mf-base {
+  .mf-JSONViewer {
+    min-inline-size: 0;
+  }
+  .mf-JSONViewer .mf-JSONViewer__title {
+    overflow-wrap: anywhere;
+  }
+  .mf-JSONViewer .mf-JSONViewer__error {
+    margin: 0;
+    padding-block: var(--mf-space-1);
+  }
+  .mf-JSONViewer .mf-TreeView__itemLabel {
+    white-space: pre;
+  }
+  .mf-JSONViewer .mf-JSONViewer__colon {
+    font-family: var(--mf-typography-code-sm-font-family);
+    color: var(--mf-color-fg-muted);
+  }
+  .mf-JSONViewer .mf-JSONViewer__value[data-type="number"] {
+    color: var(--mf-color-syntax-number);
+  }
+  .mf-JSONViewer .mf-JSONViewer__value:is([data-type="boolean"], [data-type="null"]) {
+    color: var(--mf-color-syntax-keyword);
+  }
+  .mf-JSONViewer .mf-JSONViewer__detail {
+    border-block-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  .mf-JSONViewer .mf-JSONViewer__detailRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--mf-space-inline-md);
+  }
+  .mf-JSONViewer .mf-JSONViewer__detailRow:first-child {
+    align-items: center;
+  }
+  .mf-JSONViewer .mf-JSONViewer__path {
+    overflow-wrap: anywhere;
+  }
+  .mf-JSONViewer .mf-JSONViewer__fullValue {
+    flex: 1 1 0;
+    padding-block: var(--mf-space-1);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .mf-JSONViewer .mf-CodeBlock {
+    border: none;
+  }
+}

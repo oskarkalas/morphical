@@ -1,0 +1,104 @@
+/* @morphical-generated DAT-18 DiffViewer 0.1.0 inputs:b1477e2351d1b638 output:077bf6d5b58c296d */
+/* A fixed table: the columns of numbers are as wide as their longest number, the lines share the rest and wrap with their spaces.
+   The numbers and the sign stay at the first line of a wrapped one. */
+@layer mf-base {
+  .mf-DiffViewer {
+    min-inline-size: 0;
+    overflow: clip;
+  }
+  .mf-DiffViewer .mf-DiffViewer__name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-DiffViewer .mf-DiffViewer__stats {
+    flex: none;
+    margin-inline-start: auto;
+    position: relative;
+    white-space: nowrap;
+  }
+  .mf-DiffViewer .mf-DiffViewer__table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    inline-size: 100%;
+    table-layout: fixed;
+    font-family: var(--mf-typography-code-sm-font-family);
+    font-size: var(--mf-typography-code-sm-font-size);
+  }
+  .mf-DiffViewer[data-size="md"] .mf-DiffViewer__table {
+    font-family: var(--mf-typography-code-md-font-family);
+    font-size: var(--mf-typography-code-md-font-size);
+  }
+  .mf-DiffViewer col[data-kind="number"] {
+    inline-size: calc(var(--mf-diff-digits) * 1ch + 2 * var(--mf-space-2));
+  }
+  .mf-DiffViewer col[data-kind="sign"] {
+    inline-size: 2ch;
+  }
+  .mf-DiffViewer th {
+    padding-block: var(--mf-space-1);
+    padding-inline: var(--mf-space-inset-sm);
+    font-weight: inherit;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .mf-DiffViewer:not([data-state~="split"]) th {
+    padding: 0;
+    position: relative;
+  }
+  .mf-DiffViewer[data-state~="split"] .mf-DiffViewer__columnHeaders {
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-DiffViewer[data-state~="split"] [data-side="after"] {
+    border-inline-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-DiffViewer td {
+    padding-block: 0;
+    vertical-align: top;
+  }
+  .mf-DiffViewer .mf-DiffViewer__lineNumber {
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-DiffViewer .mf-DiffViewer__sign {
+    padding-inline: 0;
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mf-DiffViewer .mf-DiffViewer__line {
+    /* An empty line is as high as a line of text. */
+    block-size: 1lh;
+    outline: none;
+    overflow-wrap: anywhere;
+    position: relative;
+    tab-size: 4;
+    text-align: start;
+    unicode-bidi: plaintext;
+    white-space: pre-wrap;
+  }
+  .mf-DiffViewer .mf-DiffViewer__nothing {
+    padding: 0;
+    background-color: var(--mf-color-bg-subtle);
+  }
+  .mf-DiffViewer .mf-DiffViewer__foldCell {
+    padding: 0;
+    background-color: var(--mf-color-bg-subtle);
+  }
+  .mf-DiffViewer .mf-DiffViewer__fold {
+    border-radius: 0;
+    min-block-size: var(--mf-size-target-min);
+  }
+  .mf-DiffViewer .mf-DiffViewer__equal {
+    margin: 0;
+  }
+}
+@layer mf-states {
+  .mf-DiffViewer .mf-DiffViewer__fold[data-state~="focusVisible"] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+  .mf-DiffViewer .mf-DiffViewer__line:focus-visible {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

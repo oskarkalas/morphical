@@ -411,7 +411,7 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | FRM-01 Form | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 4/7 (2 partial, 3 untest.) | – (composed in layouts) |
 | FRM-10 NumberInput | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 3/9 (6 untest.) | ✓ 1/1 |
 | FRM-22 FileUpload | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 6/10 (4 N/A) | ✓ 1/1 |
-| OVL-04 Menu | ✓ 15/15 | ✓ 15/15 | deferred (paused) | deferred (paused) | ✓ 9/15 (2 partial, 6 untest.) | ✓ 1/1 (MenuItem + Menu) |
+| OVL-04 Menu | ✓ 20/20 | ✓ 20/20 | deferred (paused) | deferred (paused) | ✓ 11/20 (3 partial, 9 untest.) | ✓ 1/1 (MenuItem + Menu) |
 | ACT-07 MenuButton | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (2 partial, 1 untest.) | ✓ 1/1 |
 | NAV-06 Breadcrumbs | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 6/6 | ✓ 1/1 |
 | OVL-08 AlertDialog | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 5/8 (1 partial, 3 untest.) | ✓ 1/1 |
@@ -489,7 +489,7 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | DAT-09 Stat | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 7/7 (1 partial) | ✓ 1/1 |
 | DAT-10 Feed | ✓ 5/5 | ✓ 5/5 | deferred (paused) | deferred (paused) | ✓ 3/5 (1 partial, 2 untest.) | ✓ 1/1 |
 | DAT-11 Timeline | ✓ 6/6 | ✓ 6/6 | deferred (paused) | deferred (paused) | ✓ 5/6 (1 partial, 1 untest.) | ✓ 1/1 (Timeline Item + Timeline) |
-| DAT-12 TreeView | ✓ 14/14 | ✓ 14/14 | deferred (paused) | deferred (paused) | ✓ 10/14 (3 partial, 4 untest.) | ✓ 1/1 (TreeView Item + TreeView) |
+| DAT-12 TreeView | ✓ 15/15 | ✓ 15/15 | deferred (paused) | deferred (paused) | ✓ 11/15 (3 partial, 4 untest.) | ✓ 1/1 (TreeView Item + TreeView) |
 | DAT-17 CodeBlock | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 8/10 (1 partial, 2 untest.) | ✓ 1/1 |
 | COM-08 UserCard | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 4/7 (1 partial, 3 untest.) | ✓ 1/1 |
 | DAT-16 DataGrid | ✓ 25/25 | ✓ 25/25 | deferred (paused) | deferred (paused) | ✓ 11/25 (2 partial, 14 untest.) | ✓ 1/1 |
@@ -558,11 +558,20 @@ Scenarios run out of those applicable on the target (counts from `build/conforma
 | FRM-24 SignaturePad | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 7/10 (3 untest.) | ✓ 1/1 (SignaturePad + SignaturePad Typed) |
 | FRM-25 AddressInput | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 6/10 (2 partial, 1 N/A, 3 untest.) | ✓ 1/1 |
 | MED-11 ImageCropper | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 3/8 (5 untest.) | ✓ 1/1 |
+| NAV-12 MegaMenu | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 5/8 (3 untest.) | ✓ 1/1 (MegaMenu Link + MegaMenu) |
+| NAV-13 Menubar | ✓ 10/10 | ✓ 10/10 | deferred (paused) | deferred (paused) | ✓ 6/10 (4 untest.) | ✓ 1/1 (Menubar Entry + Menubar) |
+| OVL-12 Tour | ✓ 8/8 | ✓ 8/8 | deferred (paused) | deferred (paused) | ✓ 7/8 (2 partial, 1 untest.) | ✓ 1/1 (Tour + Tour Example) |
+| FBK-15 NotificationCenter | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 7/7 (3 partial) | ✓ 1/1 (NotificationCenter Item + NotificationCenter) |
+| DAT-18 DiffViewer | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 partial, 2 untest.) | ✓ 1/1 |
+| DAT-19 JSONViewer | ✓ 9/9 | ✓ 9/9 | deferred (paused) | deferred (paused) | ✓ 8/9 (1 partial, 1 untest.) | ✓ 1/1 |
+| DAT-23 PropertyPanel | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 partial, 2 untest.) | ✓ 1/1 (PropertyPanel Row + PropertyPanel) |
+| DAT-25 OrgChart | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 3/7 (1 partial, 4 untest.) | ✓ 1/1 (OrgChart Card + OrgChart) |
+| DAT-26 ComparisonTable | ✓ 7/7 | ✓ 7/7 | deferred (paused) | deferred (paused) | ✓ 5/7 (2 untest.) | ✓ 1/1 |
 
 Figma: the library was built from scratch in a new file from the current spec versions (2026-12-19 and 2026-12-20,
-tokens, cover and groups 1 → 20; group 21 and the E1 token variables added 2026-12-21, group 22 and the `grip` icon, groups 23 to 28 with the E3 to E5 variables and the `pencil`, `star` and `starFilled` icons 2026-12-28, groups 29 and 30 with the `clock` icon, groups 31 and 32 with the E7 variables 2026-12-29, groups 33 and 34 with the E8 variables and the `trendingUp` and `trendingDown` icons and groups 35 to 38 with the E9 and E10 variables, the eight chart colors and the `play` and `pause` icons and groups 39 to 42 with the `send`, `stop`, `paperclip`, `thumbsUp`, `thumbsDown` and `refresh` icons and groups 43 to 45 with the F1 variables and the `share`, `link`, `mail`, `wifiOff` and `maximize` icons 2026-12-30, groups 46 to 48 with the F2 variables and groups 49 to 51 with the F3 variables and the `trash` and `cart` icons 2026-12-31, groups 52 to 54 with the F4 variables 2027-01-01): 202 components in component sets (plus composites such as Tabs, Listbox, RadioGroup,
+tokens, cover and groups 1 → 20; group 21 and the E1 token variables added 2026-12-21, group 22 and the `grip` icon, groups 23 to 28 with the E3 to E5 variables and the `pencil`, `star` and `starFilled` icons 2026-12-28, groups 29 and 30 with the `clock` icon, groups 31 and 32 with the E7 variables 2026-12-29, groups 33 and 34 with the E8 variables and the `trendingUp` and `trendingDown` icons and groups 35 to 38 with the E9 and E10 variables, the eight chart colors and the `play` and `pause` icons and groups 39 to 42 with the `send`, `stop`, `paperclip`, `thumbsUp`, `thumbsDown` and `refresh` icons and groups 43 to 45 with the F1 variables and the `share`, `link`, `mail`, `wifiOff` and `maximize` icons 2026-12-30, groups 46 to 48 with the F2 variables and groups 49 to 51 with the F3 variables and the `trash` and `cart` icons 2026-12-31, groups 52 to 54 with the F4 variables and groups 55 to 57 with the F5 variables and the `bell` icon 2027-01-01): 211 components in component sets (plus composites such as Tabs, Listbox, RadioGroup,
 SegmentedControl, Menu, ItemList, SortableList, VirtualList, Calendar, RangeCalendar, MonthPicker the narrow AppShell, Timeline and TreeView, the six drawings of Illustration, 45 icons and `_Slot`), 0 bindings to nonexistent
-variables. Of the 225 scenarios usable in Figma, 222 passed and none failed; the part tree check (`structure`) is empty
+variables. Of the 234 scenarios usable in Figma, 231 passed and none failed; the part tree check (`structure`) is empty
 for all sets. Skipped: PRI-15 `tone` is neither an axis nor a property (an instance color override) and FBK-05
 `value` (the library shows the preview value 40 %) and VIZ-08 `full-width` (`fullWidth` only changes a style, so the
 set has no property for it). Components without a look of their own have no set (Show, Sticky, ScrollSpy, Markdown,

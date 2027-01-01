@@ -245,7 +245,7 @@ a11y:
       action: Copy JSON, the tree, then the buttons of the selected row.
   notes: >
     A row is read as "name: "Eva"", a branch as "address: { 2 keys }" with its expanded state. The type is readable from the notation (quotes, null, true), color only repeats it. The detail is next in the
-    reading order and is not announced.
+    reading order and is not announced. Values, paths and summaries are written from left to right in every language, only the indentation follows the direction of the text.
 
 invariants:
   - id: text-kept
@@ -263,7 +263,7 @@ invariants:
   - id: invalid-shown
     rule: Text that is not valid JSON is shown whole with the message and the place of the error, never an empty component.
   - id: long-arrays
-    rule: An array with more than 100 items is divided into ranges of a hundred that open like branches.
+    rule: An array with more than 100 items is divided into ranges of a hundred that open like branches. A press on a range opens or closes it, it cannot be selected.
     rationale: Thousands of rows at once would freeze the page.
   - id: never-executes
     rule: The text is only parsed by a JSON grammar, never evaluated, and links in it are not pressable.
@@ -382,6 +382,22 @@ conformance:
       - { expect: accessibleName, target: firstRange, value: "0 – 99: [ 100 items ]" }
       - { expect: attribute, target: firstRange, name: expanded, value: false }
       - { expect: attribute, target: firstRange, name: setSize, value: 2 }
+      - { do: press, target: firstRange }
+      - { expect: attribute, target: firstRange, name: expanded, value: true }
+      - { expect: event, name: onSelectionChange, times: 0 }
+
+  - id: close-branch
+    title: The left arrow closes a branch.
+    covers: [tree-of-entries]
+    given: { json: '{"user": {"name": "Eva"}}' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: rowName, value: true }
+      - { do: focus, target: rowUser }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: attribute, target: rowUser, name: expanded, value: false }
+      - { expect: present, target: rowName, value: false }
 
   - id: tokens
     title: Values use the code style (also applies to Figma).

@@ -1,0 +1,81 @@
+/* @morphical-generated DAT-25 OrgChart 0.1.0 inputs:d76c386ab6929ed0 output:c202272df92cf6d7 */
+/* The padding leaves a place for focus rings and for the toggles, which lie half over the bottom edge of their card. The lines are
+   mirrored with the text; the cards are placed from its start. In the list the indent takes from the width of a card. */
+@layer mf-base {
+  .mf-OrgChart {
+    box-sizing: border-box;
+    padding: var(--mf-space-3);
+  }
+  .mf-OrgChart .mf-OrgChart__tree {
+    position: relative;
+    margin-inline: auto;
+  }
+  .mf-OrgChart .mf-OrgChart__lines {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .mf-OrgChart .mf-OrgChart__lines:dir(rtl) {
+    transform: scaleX(-1);
+  }
+  .mf-OrgChart .mf-OrgChart__connector {
+    border: 0;
+    fill: none;
+    stroke: var(--mf-color-border-strong);
+    stroke-width: var(--mf-border-width-thin);
+  }
+  .mf-OrgChart .mf-OrgChart__item {
+    position: absolute;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .mf-OrgChart .mf-OrgChart__avatar {
+    flex: none;
+    display: flex;
+  }
+  .mf-OrgChart .mf-OrgChart__itemBody {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-OrgChart .mf-OrgChart__toggle {
+    position: absolute;
+    justify-content: center;
+    min-block-size: var(--mf-size-target-min);
+    min-inline-size: var(--mf-size-target-min);
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-OrgChart .mf-OrgChart__toggle:dir(rtl) {
+    translate: 50% -50%;
+  }
+  .mf-OrgChart .mf-OrgChart__toggle[data-open] .mf-Icon {
+    rotate: 180deg;
+  }
+}
+@layer mf-states {
+  .mf-OrgChart[data-state~="list"] .mf-OrgChart__tree {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-2);
+  }
+  .mf-OrgChart.mf-OrgChart .mf-OrgChart__item[data-state~="list"] {
+    position: relative;
+    inline-size: calc(100% - var(--mf-org-chart-level) * var(--mf-space-6));
+    margin-inline-start: calc(var(--mf-org-chart-level) * var(--mf-space-6));
+  }
+  .mf-OrgChart .mf-OrgChart__item[data-state~="list"] .mf-OrgChart__toggle.mf-OrgChart__toggle {
+    position: static;
+    flex: none;
+    translate: none;
+  }
+  .mf-OrgChart[data-state~="list"] > .mf-OrgChart__tree {
+    inline-size: auto;
+  }
+}

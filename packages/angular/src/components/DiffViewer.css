@@ -1,0 +1,97 @@
+/* @morphical-generated DAT-18 DiffViewer 0.1.0 inputs:b1477e2351d1b638 output:8a7e60c05d726a64 */
+/* One grid for the whole table, so the columns of numbers are as wide as the longest one; the text wraps with every space and the
+   number and the sign stay at its first line. The colored background reaches over the whole row. */
+@layer mf-base {
+  .mf-DiffViewer {
+    min-inline-size: 0;
+    overflow: clip;
+  }
+  .mf-DiffViewer .mf-DiffViewer__title {
+    overflow-wrap: anywhere;
+  }
+  .mf-DiffViewer .mf-DiffViewer__stats {
+    flex: none;
+    position: relative;
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+  .mf-DiffViewer .mf-DiffViewer__table {
+    display: grid;
+    position: relative;
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+    border-block-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-DiffViewer .mf-DiffViewer__table[data-layout="split"] {
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto minmax(0, 1fr);
+  }
+  .mf-DiffViewer :is(.mf-DiffViewer__row, .mf-DiffViewer__columnHeaders) {
+    display: grid;
+    position: relative;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .mf-DiffViewer .mf-DiffViewer__columnHeaders {
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-DiffViewer .mf-DiffViewer__columnHeaders > * {
+    grid-column: span 3;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-DiffViewer .mf-DiffViewer__columnHeaders > * + * {
+    padding-inline-start: var(--mf-space-2);
+  }
+  .mf-DiffViewer .mf-DiffViewer__lineNumber {
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-DiffViewer .mf-DiffViewer__sign {
+    user-select: none;
+    min-inline-size: 1ch;
+  }
+  .mf-DiffViewer .mf-DiffViewer__line {
+    box-sizing: border-box;
+    position: relative;
+    outline: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 4;
+  }
+  .mf-DiffViewer .mf-DiffViewer__line > .mf-VisuallyHidden {
+    user-select: none;
+  }
+  .mf-DiffViewer .mf-DiffViewer__gap {
+    grid-column: span 3;
+    background-color: var(--mf-color-bg-subtle);
+  }
+  .mf-DiffViewer [data-layout="split"] > .mf-DiffViewer__row > :nth-child(4),
+  .mf-DiffViewer [data-layout="split"] > .mf-DiffViewer__row > .mf-DiffViewer__gap + .mf-DiffViewer__lineNumber {
+    border-inline-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-DiffViewer .mf-DiffViewer__foldCell {
+    grid-column: 1 / -1;
+    background-color: var(--mf-color-bg-subtle);
+  }
+  .mf-DiffViewer .mf-DiffViewer__equal {
+    margin: 0;
+    border-block-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+}
+@layer mf-variants {
+  .mf-DiffViewer .mf-Button.mf-DiffViewer__fold {
+    border-radius: 0;
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: var(--mf-size-control-sm-height);
+    white-space: normal;
+  }
+}
+@layer mf-states {
+  .mf-DiffViewer .mf-DiffViewer__line:focus-visible {
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: calc(var(--mf-focus-ring-default-width) * -1);
+  }
+  .mf-DiffViewer .mf-Button.mf-DiffViewer__fold[data-state~="focusVisible"] {
+    outline-offset: calc(var(--mf-focus-ring-default-width) * -1);
+  }
+}

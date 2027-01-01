@@ -1,0 +1,86 @@
+/* @morphical-generated FBK-15 NotificationCenter 0.1.0 inputs:9d7706c1c63b31b1 output:a79365cb45f54354 */
+/* The badge sits over the corner of the bell with a gap of the page's color around it. The panel never leaves the window; the
+   header and the footer stay, the list between them scrolls. */
+@layer mf-reset {
+  .mf-NotificationCenter .mf-NotificationCenter__list {
+    list-style: none;
+    margin: 0;
+  }
+  .mf-NotificationCenter :is(.mf-NotificationCenter__title, .mf-NotificationCenter__empty) {
+    margin: 0;
+  }
+}
+@layer mf-base {
+  .mf-NotificationCenter__trigger {
+    position: relative;
+    overflow: visible;
+  }
+  .mf-NotificationCenter__countBox {
+    position: absolute;
+    display: flex;
+    inset-block-start: calc(-1 * var(--mf-space-1));
+    inset-inline-start: 50%;
+    border-radius: var(--mf-radius-full);
+    box-shadow: 0 0 0 var(--mf-border-width-thick) var(--mf-color-bg-default);
+    pointer-events: none;
+  }
+  .mf-NotificationCenter.mf-NotificationCenter {
+    padding: 0;
+    inline-size: var(--mf-size-notification-center-width);
+    max-inline-size: var(--mf-available-width, 100vw);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__header {
+    flex: none;
+    border-block-end: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__title {
+    overflow-wrap: anywhere;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__markAll {
+    flex: none;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__scroller {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__action {
+    justify-content: flex-start;
+    cursor: pointer;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__media {
+    flex: none;
+    display: flex;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__itemBody {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__itemTitle {
+    position: relative;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__itemMessage {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__timeBox {
+    display: block;
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__unreadDot {
+    flex: none;
+    margin-block-start: var(--mf-space-2);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__loading {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--mf-space-4);
+  }
+  .mf-NotificationCenter .mf-NotificationCenter__footer {
+    flex: none;
+    border-block-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+  }
+}

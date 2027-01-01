@@ -216,8 +216,8 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | NAV-09 | Wizard | Multi-step form with navigation and step validation | NAV-08, FRM-01, ACT-01, TYP-02, TYP-01, BHV-02, BHV-23 | 2 | ☑ |
 | NAV-10 | NavItem / NavLink | Navigation item with active state, icon, badge | TYP-05, PRI-15, DAT-03 | 1 | ☑ |
 | NAV-11 | NavigationMenu | Horizontal menu with dropdown panels | NAV-10, PRI-10, PRI-12, PRI-15, TYP-05, TYP-01, BHV-02, BHV-03, BHV-04, BHV-05, BHV-06, BHV-10 | 2 | ☑ |
-| NAV-12 | MegaMenu | Website navigation whose panels have several named columns of links | NAV-11, PRI-04, PRI-10, PRI-15, TYP-05, TYP-01, BHV-02, BHV-04, BHV-05, BHV-06, BHV-10 | 3 | ◐ |
-| NAV-13 | Menubar | Desktop menu bar (File, Edit…) with working shortcuts | OVL-04, PRI-12, BHV-02, BHV-07, BHV-08, BHV-15 | 3 | ◐ |
+| NAV-12 | MegaMenu | Website navigation whose panels have several named columns of links | NAV-11, PRI-04, PRI-10, PRI-15, TYP-05, TYP-01, BHV-02, BHV-04, BHV-05, BHV-06, BHV-10 | 3 | ☑ |
+| NAV-13 | Menubar | Desktop menu bar (File, Edit…) with working shortcuts | OVL-04, PRI-12, BHV-02, BHV-07, BHV-08, BHV-15 | 3 | ☑ |
 | NAV-14 | TableOfContents | Page table of contents with active section highlighting | NAV-15, TYP-05, TYP-01 | 2 | ☑ |
 | NAV-15 | ScrollSpy / Anchor | Tracking the active section on scroll | – | 2 | ☑ |
 | NAV-16 | SkipLink | "Skip to content" link | TYP-05, PRI-14 | 1 | ☑ |
@@ -241,7 +241,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | OVL-09 | Drawer / Sheet | Panel sliding in from an edge | OVL-06, PRI-17, BHV-06, BHV-11, ACT-09 | 1 | ☑ |
 | OVL-10 | BottomSheet | Bottom sheet with detents and gestures (mobile) | OVL-09, BHV-24 | 2 | ☑ |
 | OVL-11 | Lightbox | Fullscreen media preview with navigation | OVL-07, PRI-16 | 2 | ☑ |
-| OVL-12 | Tour | Step-by-step guide through a screen with highlighting | OVL-01, OVL-06, ACT-01, TYP-02, TYP-01, BHV-02, BHV-03, BHV-04, BHV-05, BHV-06, BHV-10, BHV-11 | 3 | ◐ |
+| OVL-12 | Tour | Step-by-step guide through a screen with highlighting | OVL-01, OVL-06, ACT-01, TYP-02, TYP-01, BHV-02, BHV-03, BHV-04, BHV-05, BHV-06, BHV-10, BHV-11 | 3 | ☑ |
 | OVL-13 | Coachmark | One-time hint for an element | OVL-01 | 3 | ☑ |
 | OVL-14 | FullscreenView | Fullscreen mode for content | OVL-07 | 3 | ☑ |
 
@@ -263,7 +263,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FBK-12 | ErrorState | Error state with retry | FBK-11 | 1 | ☑ |
 | FBK-13 | ResultPage | Operation result (success/failure/403/404/500) | FBK-11 | 2 | ☑ |
 | FBK-14 | StatusIndicator / Dot | Colored status dot (online, error, running) | FND-01, PRI-14 | 1 | ☑ |
-| FBK-15 | NotificationCenter | Bell with the number of unread notifications and their list | OVL-01, ACT-02, ACT-01, DAT-03, DAT-01, PRI-12, PRI-14, PRI-15, TYP-02, TYP-01, TYP-15, FBK-08, BHV-02 | 3 | ◐ |
+| FBK-15 | NotificationCenter | Bell with the number of unread notifications and their list | OVL-01, ACT-02, ACT-01, DAT-03, DAT-01, PRI-12, PRI-14, PRI-15, TYP-02, TYP-01, TYP-15, FBK-08, BHV-02 | 3 | ☑ |
 | FBK-16 | OfflineIndicator | Connection loss warning | FBK-02 | 3 | ☑ |
 | FBK-17 | InlineConfirmation | Short in-place action confirmation ("Saved ✓") | BHV-12, PRI-17 | 2 | ☑ |
 
@@ -288,15 +288,15 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | DAT-15 | Table | Static table: header, rows, zebra, sticky header | TYP-01 | 1 | ☑ |
 | DAT-16 | DataGrid | Sorting (reported to the app), row selection, column resize, pinned first column, virtual rows, footer for pagination; inline edit and column menu later | BHV-01, BHV-02, BHV-09, BHV-18, BHV-19, SEL-01, PRI-15, FBK-05, TYP-01 | 2 | ☑ |
 | DAT-17 | CodeBlock | Code block with highlighting, line numbers, copying | TYP-01, TYP-06, ACT-10, PRI-11 | 2 | ☑ |
-| DAT-18 | DiffViewer | Two versions of a text compared line by line (split, unified) | DAT-17, ACT-01, TYP-01, PRI-14, BHV-23 | 3 | ◐ |
-| DAT-19 | JSONViewer | JSON data as a tree with the path and value of the selected row | DAT-12, DAT-17, ACT-10, TYP-01, TYP-06 | 3 | ◐ |
+| DAT-18 | DiffViewer | Two versions of a text compared line by line (split, unified) | DAT-17, ACT-01, TYP-01, PRI-14, BHV-23 | 3 | ☑ |
+| DAT-19 | JSONViewer | JSON data as a tree with the path and value of the selected row | DAT-12, DAT-17, ACT-10, TYP-01, TYP-06 | 3 | ☑ |
 | DAT-20 | VirtualList | Virtualized list | DAT-07, BHV-19 | 2 | ☑ |
 | DAT-21 | SortableList | Reorderable list | DAT-07, BHV-17 | 2 | ☑ |
 | DAT-22 | KanbanBoard | Columns with cards, DnD between columns | DAT-06, BHV-17 | 3 | ☐ |
-| DAT-23 | PropertyPanel | Properties of the selected object with their fields, in sections | DAT-08, DAT-13, FRM-02, ACT-02, TYP-04, TYP-01 | 3 | ◐ |
+| DAT-23 | PropertyPanel | Properties of the selected object with their fields, in sections | DAT-08, DAT-13, FRM-02, ACT-02, TYP-04, TYP-01 | 3 | ☑ |
 | DAT-24 | FilterBar | Filter bar (search, toggles, filters with options, clear, number of results); saved filters later | SEL-11, ACT-07, FRM-11, ACT-01, TYP-01, BHV-02, BHV-12 | 2 | ☑ |
-| DAT-25 | OrgChart | Hierarchy of people or units, a chart or an indented list | DAT-06, DAT-01, DAT-12, PRI-11, PRI-15, TYP-01, BHV-01, BHV-02, BHV-07, BHV-08, BHV-23 | 3 | ◐ |
-| DAT-26 | ComparisonTable | Things compared feature by feature in columns | DAT-15, SEL-04, DAT-03, PRI-15, PRI-14, TYP-01, BHV-02, BHV-23 | 3 | ◐ |
+| DAT-25 | OrgChart | Hierarchy of people or units, a chart or an indented list | DAT-06, DAT-01, DAT-12, PRI-11, PRI-15, TYP-01, BHV-01, BHV-02, BHV-07, BHV-08, BHV-23 | 3 | ☑ |
+| DAT-26 | ComparisonTable | Things compared feature by feature in columns | DAT-15, SEL-04, DAT-03, PRI-15, PRI-14, TYP-01, BHV-02, BHV-23 | 3 | ☑ |
 
 ## 12. Data visualization (VIZ)
 

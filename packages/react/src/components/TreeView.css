@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-12 TreeView 0.2.0 inputs:ce2759dc78aec01f output:9bc74cfaeec96e2b */
+/* @morphical-generated DAT-12 TreeView 0.3.0 inputs:7f6e83f6944b950c output:e9a068026c1ecd3b */
 /* A row is one line with a truncated text. The chevron points along the text direction and turns down while the branch is
    open; its pressable area is at least the target size. */
 @layer mf-base {

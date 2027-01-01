@@ -53,7 +53,7 @@ anatomy:
     parent: row
     role: slot
     repeat: true
-    description: The field of the app, which receives the name, the description and the invalid state as in FormField, or the value as text.
+    description: "The field of the app, which receives the name, the description and the invalid state as in FormField, or the value as text. The row draws the label: a label given to the field itself is not drawn again."
   reset:
     parent: row
     role: control
@@ -199,7 +199,7 @@ a11y:
 
 invariants:
   - id: names-connected
-    rule: Every field takes its accessible name from the label of its row, without the app repeating it.
+    rule: Every field takes its accessible name from the label of its row; a field of the library whose label is required gets an empty or the same one and does not draw it.
   - id: sections-open
     rule: Sections open and close independently, all are open at first, and closed ones report the new list.
   - id: reset-only-changed

@@ -437,6 +437,10 @@ export const FIGMA_GROUPS = [
   { file: '52-pickers', section: 'Pickers of colors, emoji and icons', ids: ['SEL-20', 'SEL-21', 'SEL-22'] },
   { file: '53-mentions-addresses', section: 'Mentions and addresses', ids: ['FRM-17', 'FRM-25'] },
   { file: '54-signatures-cropping', section: 'Signatures and cropping', ids: ['FRM-24', 'MED-11'] },
+  // F5 components. Menubar instances MenuItem (group 16), MegaMenu the button of NavigationMenu (group 31); NotificationCenter needs Icon/bell (icons.js).
+  { file: '55-menus-guides', section: 'Menu bars, tours and notifications', ids: ['NAV-13', 'NAV-12', 'OVL-12', 'FBK-15'] },
+  { file: '56-code-data', section: 'Code and data viewers', ids: ['DAT-19', 'DAT-18'] },
+  { file: '57-panels-structures', section: 'Properties, structures and comparison', ids: ['DAT-23', 'DAT-25', 'DAT-26'] },
 ];
 
 

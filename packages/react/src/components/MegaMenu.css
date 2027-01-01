@@ -1,0 +1,39 @@
+/* @morphical-generated NAV-12 MegaMenu 0.1.0 inputs:ed93782a01350c33 output:fccf9235606d65dc */
+/* The panel is exactly as wide as the columns (and the featured item) that fit into the window, so nothing is left empty beside
+   them; the rest wraps below. The row, the position and the entering of the panel are in NavigationMenu.css. */
+@layer mf-base {
+  .mf-MegaMenu .mf-MegaMenu__panel {
+    --mf-mega-step: calc(var(--mf-size-mega-menu-column-width) + var(--mf-space-6));
+    --mf-mega-edge: calc(2 * var(--mf-space-4) + 2 * var(--mf-border-width-thin));
+    align-content: flex-start;
+    max-inline-size: min(
+      var(--mf-available-width, 100vw),
+      max(var(--mf-size-mega-menu-column-width), round(down, var(--mf-available-width, 100vw) - var(--mf-mega-edge) + var(--mf-space-6), var(--mf-mega-step)) - var(--mf-space-6)) +
+        var(--mf-mega-edge)
+    );
+  }
+  .mf-MegaMenu .mf-MegaMenu__columns {
+    flex: none;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    inline-size: calc(var(--mf-mega-menu-columns) * var(--mf-mega-step) - var(--mf-space-6));
+    max-inline-size: 100%;
+  }
+  .mf-MegaMenu .mf-MegaMenu__group,
+  .mf-MegaMenu .mf-MegaMenu__featured {
+    flex: none;
+    max-inline-size: 100%;
+  }
+  .mf-MegaMenu .mf-MegaMenu__groupList > li {
+    position: relative;
+    display: flex;
+  }
+  .mf-MegaMenu .mf-MegaMenu__title,
+  .mf-MegaMenu .mf-MegaMenu__linkText {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-MegaMenu .mf-MegaMenu__title {
+    display: flex;
+  }
+}

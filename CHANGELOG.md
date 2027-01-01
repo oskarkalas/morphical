@@ -55,6 +55,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - TreeView (DAT-12) 0.3.0 spec: `content` draws an item its own way, the text stays its name (JSONViewer).
 - The role `menuBar`, the icon `bell` and the tokens `size.megaMenu`, `size.tour`, `size.notificationCenter`, `size.propertyPanel`, `size.orgChart` and
   `size.comparisonTable`.
+- The nine items of F5, Menu 0.2.0 and TreeView 0.3.0 on React, Angular and React Native and in the Figma library (groups 55 to 57).
+- Figma builders can leave out combinations of a set with `exclude`.
 - Gestures (BHV-24) recognize a pinch with two fingers, on the web also the wheel with Ctrl.
 - Angular: a test of typing into controlled fields (`test/typing.test.ts`).
 
@@ -80,6 +82,11 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   pad; a stroke the system takes away is dropped; the handle of ColorPicker has a light ring in every theme; Escape forgets a code that was not applied;
   the category of EmojiPicker is decided by the opening; a chosen mention may exceed `maxLength`; AddressInput hides the city where the country
   does not use it.
+- F5 specs clarified during implementation: OrgChart has the props `levelLabel`, `expandLabel` and `collapseLabel` for platforms without attributes for them, and its
+  scroll area is not a tab stop; a press on a range of JSONViewer opens it and does not select it; code, values and numbers of lines are written from
+  left to right; the panel of Tour goes across or to the bottom of the window when its side has no room; a field in PropertyPanel does not draw its own label; the
+  badge of ComparisonTable stands below the name.
+- The React and Angular test harness takes an element outside the window for invisible.
 - Combobox (SEL-09): text that the browser fills in while the focus is elsewhere no longer opens the list (React, Angular).
 - React Native: the panel of Combobox stays above the software keyboard.
 

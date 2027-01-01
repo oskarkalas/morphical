@@ -1,0 +1,87 @@
+/* @morphical-generated OVL-12 Tour 0.1.0 inputs:4d0eb2db920ab68f output:abf5164661372357 */
+/* The scrim covers the window and takes every press. Beside a target it is clear and the shadow of the spotlight dims the rest. */
+@layer mf-base {
+  .mf-Tour__spotlight {
+    position: fixed;
+    box-sizing: border-box;
+    border: var(--mf-border-width-thick) solid var(--mf-color-media-on-scrim);
+    border-radius: var(--mf-radius-md);
+    box-shadow: 0 0 0 max(200vw, 200vh) var(--mf-color-overlay-scrim);
+    pointer-events: none;
+    transition: opacity var(--mf-motion-transition-normal-duration) var(--mf-motion-easing-enter);
+  }
+  .mf-Tour {
+    --mf-tour-room: calc(2 * var(--mf-space-inset-sm));
+    position: fixed;
+    max-inline-size: min(var(--mf-size-tour-max-width), 100vw - var(--mf-tour-room));
+    max-block-size: calc(100dvh - var(--mf-tour-room));
+    overflow-wrap: anywhere;
+    transition-property: opacity, scale;
+  }
+  /* The focus stands on the panel itself at every step, the ring would only repeat what the dimming says. */
+  .mf-Tour:focus {
+    outline: none;
+  }
+  .mf-Tour .mf-Tour__text {
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+  .mf-Tour .mf-Tour__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-inline-start: auto;
+  }
+  .mf-Tour .mf-Tour__arrow {
+    position: absolute;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .mf-Tour[data-side='top'] .mf-Tour__arrow {
+    top: 100%;
+  }
+  .mf-Tour[data-side='bottom'] .mf-Tour__arrow {
+    bottom: 100%;
+    rotate: 180deg;
+  }
+  .mf-Tour[data-side='left'] .mf-Tour__arrow {
+    left: calc(100% - (var(--mf-size-arrow-md-width) - var(--mf-size-arrow-md-height)) / 2);
+    rotate: -90deg;
+  }
+  .mf-Tour[data-side='right'] .mf-Tour__arrow {
+    right: calc(100% - (var(--mf-size-arrow-md-width) - var(--mf-size-arrow-md-height)) / 2);
+    rotate: 90deg;
+  }
+}
+@layer mf-variants {
+  .mf-Tour__scrim.mf-Tour__scrim--clear {
+    background-color: transparent;
+  }
+  /* In the middle of the window; over a target that leaves no room beside itself, at the bottom. */
+  .mf-Tour[data-place='middle'] {
+    inset: 0;
+    margin: auto;
+    block-size: fit-content;
+  }
+  .mf-Tour[data-place='over'] {
+    inset-inline: 0;
+    inset-block-end: var(--mf-space-inset-sm);
+    margin-inline: auto;
+  }
+  .mf-Tour[data-place='over'] .mf-Tour__arrow {
+    display: none;
+  }
+  .mf-Tour__spotlight[data-shown='false'],
+  .mf-Tour[data-shown='false'] {
+    opacity: 0;
+  }
+  .mf-Tour[data-shown='true'] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-Tour[data-shown='false'] {
+    scale: 0.96;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-Tour__spotlight[data-reduced],
+  .mf-Tour[data-reduced] {
+    transition: none;
+  }
+}

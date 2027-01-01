@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(236 components after session F4, 1671 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(245 components after session F5, 1747 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -846,6 +846,15 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
 - `hostAttributes` does not exist in every idiom, read `contract().rootAttributes`.
 - `isFocusVisible()` starts to watch on its first call, so call it in the constructor.
 - The CSS of Image is in the layer `mf-variants`: a composing component overrides it there.
+
+**F5.**
+
+- Nested menus are an `ng-template mfSubmenu` in the item. MegaMenu takes `li[mfMegaMenuItem]` with `[mfMegaMenuGroup]`, `li[mfMegaMenuLink]` and
+  `ng-template[mfMegaMenuFeatured]`, Tour marks its targets with `[mfTourTarget]`, PropertyPanel takes `ng-template[mfPropertySection]` with `[mfProperty]`.
+- ComparisonTable, OrgChart and NotificationCenter take their data in `items`.
+- When the focused card of OrgChart disappears with a closed branch, the focus goes to the nearest card above it.
+- Known limits: a long value of JSONViewer loses its beginning in right-to-left text; Tour does not follow a target that moves without a scroll or a resize; the
+  bell of NotificationCenter has no tooltip.
 
 ## In the project (D9)
 

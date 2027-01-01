@@ -1,4 +1,4 @@
-/* @morphical-generated OVL-04 Menu 0.1.0 inputs:e5b041bfd3700e91 output:6a210ed90c8f998f */
+/* @morphical-generated OVL-04 Menu 0.2.0 inputs:45d5a111519f37c0 output:ba6b264d1023078b */
 /* The menu's own padding over the Popover panel's; the check slot keeps the indicator's space in a selection mode. */
 @layer mf-base {
   .mf-Popover.mf-Menu {
@@ -26,5 +26,34 @@
   }
   .mf-Menu[data-size="lg"] .mf-Menu__checkSlot {
     inline-size: var(--mf-size-icon-lg);
+  }  .mf-Menu .mf-Menu__itemShortcut {
+    flex-shrink: 0;
+    padding-inline-start: var(--mf-space-4);
+    white-space: nowrap;
+  }
+  /* No keyboard, no shortcuts. */
+  @media (hover: none) and (pointer: coarse) {
+    .mf-Menu .mf-Menu__itemShortcut {
+      display: none;
+    }
+  }
+  .mf-Menu .mf-Menu__back {
+    cursor: default;
+    outline: none;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .mf-Menu .mf-Menu__back > span {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@layer mf-states {
+  .mf-Menu .mf-Menu__back[data-state~="focused"] {
+    background-color: var(--mf-color-intent-neutral-ghost-bg-hover);
+    outline: var(--mf-focus-ring-default-width) solid var(--mf-focus-ring-default-color);
+    outline-offset: var(--mf-focus-ring-default-offset);
   }
 }

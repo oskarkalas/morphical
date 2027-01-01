@@ -1,11 +1,13 @@
-// @morphical-generated SEL-04 Switch 0.1.0 inputs:23d63710f995a803 output:50860408de59d6c5
+// @morphical-generated SEL-04 Switch 0.1.0 inputs:23d63710f995a803 output:99a8fcad6c68ce4f
 import { useRef, type KeyboardEvent } from 'react';
 import { mergeProps, useFocusRing, useHover, usePress } from 'react-aria';
 import '../generated/Switch.css';
 import './Switch.css';
 import { switchClasses, useSwitchContract, type SwitchProps } from '../generated/Switch.contract';
+import { useFieldRow } from '../behaviors/fieldRow';
 import { useControllableState } from '../behaviors/controllableState';
 import { cx } from '../runtime';
+import { VisuallyHidden } from './VisuallyHidden';
 
 /**
  * Switch (SEL-04): an on/off setting that applies at once. The root carries the switch role and focus, the label is its
@@ -33,6 +35,8 @@ export function Switch(props: SwitchProps & { describedBy?: string }) {
   const { focusProps, isFocusVisible } = useFocusRing();
   const c = useSwitchContract(props, { hover: isHovered, pressed: isPressed, focusVisible: isFocusVisible, checked });
   const p = c.props;
+  // A row of PropertyPanel draws the label.
+  const row = useFieldRow(p.label);
   return (
     <span
       {...mergeProps(pointerPress, keys, hoverProps, focusProps)}
@@ -40,7 +44,7 @@ export function Switch(props: SwitchProps & { describedBy?: string }) {
       role="switch"
       tabIndex={disabled ? undefined : 0}
       aria-checked={checked}
-      aria-describedby={props.describedBy}
+      aria-describedby={[row?.noteId, props.describedBy].filter(Boolean).join(' ') || undefined}
       aria-disabled={disabled || undefined}
       className={cx(switchClasses.root, props.className)}
       {...c.dataAttributes}
@@ -48,7 +52,7 @@ export function Switch(props: SwitchProps & { describedBy?: string }) {
       <span className={switchClasses.track}>
         <span className={switchClasses.thumb} aria-hidden="true" />
       </span>
-      <span className={switchClasses.label}>{p.label}</span>
+      {row ? <VisuallyHidden className={switchClasses.label}>{p.label}</VisuallyHidden> : <span className={switchClasses.label}>{p.label}</span>}
       {p.name && checked ? <input type="hidden" name={p.name} value={p.value ?? 'on'} /> : null}
     </span>
   );

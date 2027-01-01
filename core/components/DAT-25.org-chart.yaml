@@ -113,6 +113,18 @@ props:
     type: boolean
     default: true
     description: false for units and products.
+  levelLabel:
+    type: string
+    default: "Level {level}, {position} of {count}"
+    description: Position of a card in words, where the platform has no attributes for it (localized by the app).
+  expandLabel:
+    type: string
+    default: Expand
+    description: Name of the action that opens a branch, where screen readers offer actions by name (localized by the app).
+  collapseLabel:
+    type: string
+    default: Collapse
+    description: Name of the action that closes it (localized by the app).
 
 events:
   onAction:
@@ -254,7 +266,7 @@ a11y:
   minTargetSize: "{size.target.min}"
   notes: >
     A tree named by label. Cards are treeItems named by the name and the description, with level, positionInSet and setSize, so "Eva Nováková, Head of Sales, level 2, 1 of 3, closed" says what the lines show. Arrows follow what people see:
-    down the chart is deeper, sideways are the siblings. The focused card scrolls into view.
+    down the chart is deeper, sideways are the siblings. The focused card scrolls into view, so the scroll area has no tab stop of its own.
 
 invariants:
   - id: tree-semantics
@@ -303,7 +315,7 @@ platforms:
   angular:
     notes: The items are an input with data.
   react-native:
-    notes: Absolutely placed Views over an SVG, in a ScrollView for each direction.
+    notes: Absolutely placed Views over an SVG, in a ScrollView for each direction. The level is part of the accessibility hint (levelLabel), the actions are named by expandLabel and collapseLabel. The web exposes both as attributes and does not use the three props.
   swiftui:
     implementation:
       - { library: SwiftUI, api: "a custom Layout with anchorPreference lines; OutlineGroup for the list" }
@@ -313,7 +325,7 @@ platforms:
   figma:
     componentSetName: OrgChart Card
     stateAxis: [hover, pressed, focused, current]
-    unsupportedProps: [children, label, layout, expandedKeys, defaultExpandedKeys, currentKey]
+    unsupportedProps: [children, label, layout, expandedKeys, defaultExpandedKeys, currentKey, levelLabel, expandLabel, collapseLabel]
     notes: The card is a set; OrgChart is a composed chart of three levels.
 
 conformance:

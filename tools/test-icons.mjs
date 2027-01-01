@@ -41,9 +41,10 @@ test('usedBy lists every component that draws the icon, or one it is made of', (
 });
 
 test('no component mirrors an icon itself', () => {
+  // Sparkline and OrgChart mirror their own drawing (a line, the connectors), not an icon.
   for (const target of ['react', 'angular', 'react-native']) {
     const dir = path.join(ROOT, 'packages', target, 'src/components');
-    for (const f of fs.readdirSync(dir).filter((f) => !/^(Icon|Sparkline)\./.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(dir, f), 'utf8'), /scaleX\(-1\)|scale: -1 1|scaleX: -1/, `${target}/${f}`);
+    for (const f of fs.readdirSync(dir).filter((f) => !/^(Icon|Sparkline|OrgChart)\./.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(dir, f), 'utf8'), /scaleX\(-1\)|scale: -1 1|scaleX: -1/, `${target}/${f}`);
   }
 });
 

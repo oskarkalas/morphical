@@ -518,6 +518,19 @@ wins at the same specificity.
 - The content of a Popover cuts focus rings and handles at its edge, so a panel with handles takes over the padding.
 - Not checked by a Form: a `required` ColorPicker, IconPicker or drawn signature (the Form reads only inputs and checkboxes).
 
+**F5.**
+
+- Menu 0.2.0: a submenu opens after the pointer rests for 200 ms and the focus stays where it was; on a narrow window it replaces the items of its parent and its
+  back row is named by the label of that item. NavigationMenu and MegaMenu share `components/navigationRow.tsx`.
+- `json.ts`, `diff.ts` and `treeLayout.ts` in `behaviors/` are the same files on all three targets. Change all three copies.
+- A field in a row of PropertyPanel takes its name from `behaviors/fieldRow.ts` and draws no label of its own when its label is empty or equal to the one of the
+  row.
+- TourTarget registers its child through `ref`, so the child must pass it on. When a target disappears, Tour goes on to the next step whose target is there.
+- ComparisonTable is a CSS grid with explicit roles, and its scroll area clips only while the columns do not fit, otherwise the header would not stick to the
+  window.
+- OrgChart places the cards with `inset-inline-start`; in right-to-left text only the SVG of the lines is flipped.
+- Code, paths and shortcuts are written in `dir="ltr"` on an inner `<bdi>`: on the element itself it would also turn its logical margins.
+
 ## Conformance tests
 
 Tests run in Chromium through Vitest browser mode (Playwright), so focus, Tab, hover, computed styles and dimensions
@@ -572,7 +585,7 @@ The component still sees an uncanceled `click` on the link.
 | `event` | call count and payload of the last call (subset) |
 | `role`, `accessibleName` | role translated through `semantics.roles` of the `react` profile (none → `generic`); `dom-accessibility-api` (implicit roles, name computation per the specification); an element without an implicit role (`div`, `span`) has the role `generic`. An element with the role `generic` must not have a name, so the text the screen reader reads from the content is compared instead (without `aria-hidden` and hidden elements) |
 | `focused`, `attribute`, `present` | `document.activeElement`; `getAttribute` of the `aria-*` attribute from `semantics.states` of the `react` profile (`null` = missing; for `current` any token other than `false` means true); existence (also of the root, `present: false` after unmount) |
-| `visible` | `checkVisibility` (display, visibility, opacity) and more than 1×1 px remains after clipping by ancestors (`overflow`, `clip-path`, `clip`), so visually hidden content (VisuallyHidden) is not visible |
+| `visible` | `checkVisibility` (display, visibility, opacity) and more than 1×1 px remains after clipping by ancestors (`overflow`, `clip-path`, `clip`) and by the window, so visually hidden content (VisuallyHidden) is not visible |
 | `state` | `data-state` on the target (boolean state), otherwise `data-<name>` |
 | `style` | declarations from the same mapping as the CSS are set on a helper element next to the target and the computed values are compared (`none` for `gap` = `normal`, the default of a flex container); `hug` has no value of its own, so the target hugs when its size does not change when it is set to hug inline |
 | `geometry` | rectangles with a 1 px tolerance: `inside`, `above`, `below`, `before`, `after` (fully on the given side), `sameWidth`, `centeredOn` (matching centers on the axis where the elements do not overlap). `of` is a part, a fixture part or `viewport` |

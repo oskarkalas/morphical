@@ -259,6 +259,7 @@ a11y:
   notes: >
     The lines are rows of a table, so they can be walked through. A changed line is read as "Added" or "Removed" and its text; an unchanged one only as its text, in the split layout once. Line numbers
     are hidden. The underline under changed words is a visual hint, the two lines read after each other say the same.
+    Lines and the numbers of changes are written from left to right in every language.
 
 invariants:
   - id: whole-difference

@@ -1,0 +1,73 @@
+/* @morphical-generated DAT-19 JSONViewer 0.1.0 inputs:ca3230f3912e4f04 output:6c0d809984d70565 */
+/* A row is one truncated line (TreeView), the color of a value repeats its type. The detail wraps and keeps the line breaks of a
+   string. Each of its lines has the copy button at its end. */
+@layer mf-base {
+  .mf-JSONViewer {
+    min-inline-size: 0;
+  }
+  .mf-JSONViewer .mf-JSONViewer__name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-JSONViewer .mf-JSONViewer__copyAll,
+  .mf-JSONViewer .mf-JSONViewer__copyPath,
+  .mf-JSONViewer .mf-JSONViewer__copyValue {
+    flex: none;
+  }
+  .mf-JSONViewer .mf-JSONViewer__key,
+  .mf-JSONViewer .mf-JSONViewer__value,
+  .mf-JSONViewer .mf-JSONViewer__summary {
+    white-space: pre;
+  }
+  /* The data are always left to right: in right-to-left text a long row would otherwise show its end instead of its key. */
+  .mf-JSONViewer .mf-TreeView__itemLabel:dir(rtl) {
+    direction: ltr;
+    text-align: right;
+  }
+  .mf-JSONViewer .mf-JSONViewer__path {
+    font-size: var(--mf-typography-code-sm-font-size);
+  }
+  .mf-JSONViewer[data-size="md"] .mf-JSONViewer__path {
+    font-size: var(--mf-typography-code-md-font-size);
+  }
+  .mf-JSONViewer .mf-JSONViewer__value[data-type="number"] {
+    color: var(--mf-color-syntax-number);
+  }
+  .mf-JSONViewer .mf-JSONViewer__value[data-type="boolean"],
+  .mf-JSONViewer .mf-JSONViewer__value[data-type="null"] {
+    color: var(--mf-color-syntax-keyword);
+  }
+  .mf-JSONViewer .mf-JSONViewer__detail {
+    border-block-start: var(--mf-border-width-thin) solid var(--mf-color-border-subtle);
+    border-end-start-radius: calc(var(--mf-radius-md) - var(--mf-border-width-thin));
+    border-end-end-radius: calc(var(--mf-radius-md) - var(--mf-border-width-thin));
+  }
+  .mf-JSONViewer .mf-JSONViewer__line {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--mf-space-inline-md);
+    min-inline-size: 0;
+  }
+  .mf-JSONViewer .mf-JSONViewer__cell,
+  .mf-JSONViewer .mf-JSONViewer__fullValue {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    /* Level with the copy button beside it. */
+    padding-block: calc((var(--mf-size-control-sm-height) - 1lh) / 2);
+    text-align: start;
+  }
+  .mf-JSONViewer .mf-JSONViewer__fullValue {
+    white-space: pre-wrap;
+  }
+  .mf-JSONViewer .mf-JSONViewer__error {
+    margin: 0;
+    padding-block: var(--mf-space-1);
+  }
+  .mf-JSONViewer .mf-JSONViewer__raw {
+    border-width: var(--mf-border-width-thin) 0 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+}

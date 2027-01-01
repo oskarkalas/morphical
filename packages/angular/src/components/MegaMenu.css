@@ -1,0 +1,71 @@
+/* @morphical-generated NAV-12 MegaMenu 0.1.0 inputs:ed93782a01350c33 output:8efe38c62b176bb5 */
+/* The row is NavigationMenu's. The panel is as wide as the whole columns that fit: the number of columns it needs, or as many
+   as the window takes, so no empty column stays at its end. */
+@layer mf-reset {
+  .mf-MegaMenu .mf-MegaMenu__groupList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-MegaMenu .mf-MegaMenu__panelLink {
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-MegaMenu .mf-MegaMenu__panel {
+    --mf-mega-menu-step: calc(var(--mf-size-mega-menu-column-width) + var(--mf-space-6));
+    --mf-mega-menu-edges: calc(2 * var(--mf-space-4) + 2 * var(--mf-border-width-thin));
+    position: fixed;
+    z-index: var(--mf-layer-dropdown);
+    max-inline-size: var(--mf-available-width, none);
+    max-block-size: var(--mf-available-height, none);
+    overflow: auto;
+    overscroll-behavior: contain;
+    transition-property: opacity;
+  }
+  @supports (width: round(down, 10px, 3px)) {
+    .mf-MegaMenu.mf-MegaMenu .mf-MegaMenu__panel {
+      inline-size: calc(
+        clamp(
+            var(--mf-mega-menu-step),
+            round(
+              down,
+              var(--mf-available-width, 100vw) - var(--mf-mega-menu-edges) + var(--mf-space-6),
+              var(--mf-mega-menu-step)
+            ),
+            var(--mf-mega-menu-units) * var(--mf-mega-menu-step)
+          ) -
+          var(--mf-space-6) + var(--mf-mega-menu-edges)
+      );
+    }
+  }
+  .mf-MegaMenu.mf-MegaMenu .mf-MegaMenu__columns {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    max-inline-size: min(100%, 4 * var(--mf-mega-menu-step) - var(--mf-space-6));
+  }
+  .mf-MegaMenu :is(.mf-MegaMenu__group, .mf-MegaMenu__featured) {
+    flex: none;
+    max-inline-size: 100%;
+  }
+  .mf-MegaMenu .mf-MegaMenu__groupList > li {
+    display: flex;
+  }
+  .mf-MegaMenu .mf-MegaMenu__linkText {
+    overflow-wrap: anywhere;
+  }
+}
+@layer mf-variants {
+  .mf-MegaMenu .mf-MegaMenu__panel[data-shown="true"] {
+    transition-timing-function: var(--mf-motion-easing-enter);
+  }
+  .mf-MegaMenu .mf-MegaMenu__panel[data-shown="false"] {
+    opacity: 0;
+    transition-timing-function: var(--mf-motion-easing-exit);
+  }
+  .mf-MegaMenu .mf-MegaMenu__panel[data-reduced] {
+    transition: none;
+  }
+}
