@@ -1,4 +1,4 @@
-/* @morphical-generated FRM-08 TextArea 0.1.0 inputs:4537eff6fb4290c2 output:bade36a7b221a8f6 */
+/* @morphical-generated FRM-08 TextArea 0.1.0 inputs:4537eff6fb4290c2 output:53adea7c5ae67da1 */
 /* The native textarea sits inside the frame, its own appearance is reset; the height is at least rows lines of the text style. */
 @layer mf-reset {
   .mf-TextArea .mf-TextArea__input {
@@ -34,6 +34,14 @@
   }
   .mf-TextArea[data-size="lg"] .mf-TextArea__input {
     min-block-size: calc(var(--mf-textarea-rows, 3) * var(--mf-typography-body-lg-line-height) * 1em);
+  }
+  .mf-TextArea .mf-TextArea-stack {
+    position: relative;
+    isolation: isolate;
+  }
+  .mf-TextArea .mf-TextArea-stack > textarea {
+    position: relative;
+    z-index: 1;
   }
   .mf-TextArea .mf-TextArea__counter {
     align-self: flex-end;

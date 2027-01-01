@@ -1,4 +1,5 @@
 // Shared generator functions: loading spec and tokens, naming, input hashes.
+import { addressFormatsTs, emojiTs, iconWordsTs } from './glyph-data.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -373,10 +374,13 @@ ${Object.entries(aliases).map(([a, z]) => `  '${a}': '${z}',`).join('\n')}
 `);
 }
 
-/** Shared data as a module next to a component's contract: the calling codes of PhoneInput (FRM-14), the zones of TimeZoneSelect (DTM-11), the basic set of Illustration (MED-08). */
+/** Shared data as a module next to a component's contract: the calling codes of PhoneInput (FRM-14), the zones of TimeZoneSelect (DTM-11), the basic set of Illustration (MED-08), the emoji, the words of icons and the address formats (glyph-data.mjs). */
 export function writeDataModules(pkg, specName) {
   if (specName === 'Illustration') return [writeIllustrations(pkg)];
   if (specName === 'TimeZoneSelect') return [writeTimeZones(pkg)];
+  if (specName === 'EmojiPicker') return [writeFile(`${pkg}/src/generated/emoji.ts`, emojiTs())];
+  if (specName === 'IconPicker') return [writeFile(`${pkg}/src/generated/iconWords.ts`, iconWordsTs())];
+  if (specName === 'AddressInput') return [writeFile(`${pkg}/src/generated/addressFormats.ts`, addressFormatsTs())];
   if (specName !== 'PhoneInput') return [];
   const { source, countries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/data/calling-codes.json'), 'utf8'));
   const rows = Object.entries(countries).map(([c, v]) => `  ${c}: { ${Object.entries(v).map(([k, x]) => `${k}: ${typeof x === 'string' ? `'${x}'` : x}`).join(', ')} },`);

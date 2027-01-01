@@ -1,4 +1,4 @@
-/* @morphical-generated FRM-08 TextArea 0.1.0 inputs:4537eff6fb4290c2 output:8bdb96f4e4a94208 */
+/* @morphical-generated FRM-08 TextArea 0.1.0 inputs:4537eff6fb4290c2 output:f22c946f4b8ce657 */
 /* The textarea sits inside the frame (inputWrapper), the native appearance is reset. */
 @layer mf-reset {
   .mf-TextArea .mf-TextArea__input {
@@ -23,6 +23,14 @@
   }
   .mf-TextArea .mf-TextArea__input[data-autoresize] {
     resize: none;
+  }
+  .mf-TextArea .mf-TextArea-stack {
+    position: relative;
+    isolation: isolate;
+  }
+  .mf-TextArea .mf-TextArea-stack > .mf-TextArea__input:first-child {
+    position: relative;
+    z-index: 1;
   }
   .mf-TextArea .mf-TextArea__counter {
     align-self: flex-end;

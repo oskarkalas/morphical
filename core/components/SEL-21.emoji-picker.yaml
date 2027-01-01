@@ -229,11 +229,15 @@ invariants:
   - id: one-category
     rule: The grid shows one category at a time; a press on a tab changes it.
   - id: search-everywhere
-    rule: A typed text finds emoji of all categories by the words of their names and key words, ignoring case, and hides the tabs.
+    rule: A typed text finds emoji of all categories by the words of their names and key words, ignoring case, hides the tabs and announces the number of results.
   - id: choose-reports
     rule: Choosing an emoji reports its text and name once and closes the panel, unless closeOnSelect is off.
+  - id: escape-steps
+    rule: Escape in the search with a text only empties it, the next one closes the panel.
   - id: recent-first
     rule: With recent a category of these emoji is first and open at the beginning, in the given order.
+  - id: category-stays
+    rule: The category at the beginning is decided when the panel opens; emoji added to recent meanwhile do not switch it.
   - id: no-results
     rule: When nothing matches, noResultsLabel is shown instead of the grid.
   - id: grid-keys
@@ -392,6 +396,10 @@ conformance:
       - { expect: focused, target: cellGrinning, value: false }
       - { do: keyDown, key: ArrowLeft }
       - { expect: focused, target: cellGrinning }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: cellGrinning, value: false }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: focused, target: cellGrinning }
       - { do: keyDown, key: ArrowUp }
       - { expect: focused, target: searchInput }
 
@@ -418,6 +426,35 @@ conformance:
       - { do: focus, target: searchInput }
       - { do: type, text: ovoce }
       - { expect: accessibleName, target: cellLemon, value: citron }
+
+  - id: escape
+    title: The first Escape empties the search, the second closes the panel.
+    covers: [escape-steps, search-everywhere]
+    given: { children: button, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: searchInput }
+      - { do: type, text: lemon }
+      - { do: wait, ms: 1000 }
+      - { expect: announced, text: 1 result, politeness: polite }
+      - { do: keyDown, key: Escape }
+      - { expect: present, target: cellGrinning, value: true }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: false } }
+
+  - id: recent-added
+    title: The first used emoji does not switch the category under the person.
+    covers: [category-stays]
+    given: { children: button, defaultOpen: true, closeOnSelect: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: cellGrinning }
+      - { do: setProps, props: { recent: ["😀"] } }
+      - { expect: present, target: tabRecent, value: true }
+      - { expect: attribute, target: tabRecent, name: selected, value: false }
 
   - id: tokens
     title: An emoji is a square of the height of a control (applies to Figma too).

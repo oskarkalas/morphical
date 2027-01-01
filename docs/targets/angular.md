@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(229 components after session F3, 1597 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(236 components after session F4, 1671 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -177,7 +177,7 @@ scenarios do not observe (selector, host attributes) against the idioms the cont
   - **ControllableState (BHV-02)**, `behaviors/controllableState.ts`: `controllableState(this.<prop>Control, () => default)`
     returns the displayed `value` signal and `set(next)`; the mode is fixed on the first read, because signal inputs are not
     set yet in the constructor. It works the same with both `controllableValues` idioms (`MfControl`). A controlled
-    TextField resets the input's DOM value after typing, because the property binding does not change.
+    TextField resets the input's DOM value after typing (in the next render), because the property binding does not change.
   - **Portal (BHV-03)**, `behaviors/portal.ts`: the directive `MfPortal` on the floating element
     (`<div mfPortal="tooltip">`). After the first render (`afterNextRender`, write phase: the view is inserted into the DOM
     after the directive is created) the element moves into a `div[data-mf-layer]` container at the end of body
@@ -836,6 +836,16 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
 - `composedOutputs(outputs, models, handlers)` in `runtime.ts` listens to the events of a composed component in both idioms of
   controllable values. Parts composed by others have a fixed selector (`mf-select-field-part`, `mf-card-part`, …), so they do not
   depend on the selector idiom.
+- A controlled text field takes back what the app did not accept with `restoreInput()` (`behaviors/controllableState.ts`), after the render that brings the
+  app's new value. Writing the old value at once moves the caret to the end; `test/typing.test.ts` checks it.
+- Options moved into an open list leave a comment in their place (`core.place` of the collection), otherwise Angular throws NG05106 when the
+  app changes them.
+- The same `<ng-content>` slot cannot be written twice, the last one wins: put it in one `ng-template` and render that with `ngTemplateOutlet`.
+- `.a > .b` does not match across the host of a `mf-*-part` (`display: contents`): use a descendant selector.
+- Moving blocks of `@for` loses the focus: restore it after the render (AddressInput).
+- `hostAttributes` does not exist in every idiom, read `contract().rootAttributes`.
+- `isFocusVisible()` starts to watch on its first call, so call it in the constructor.
+- The CSS of Image is in the layer `mf-variants`: a composing component overrides it there.
 
 ## In the project (D9)
 

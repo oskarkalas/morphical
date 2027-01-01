@@ -1,0 +1,20 @@
+/* @morphical-generated SEL-22 IconPicker 0.1.0 inputs:7e44b88d496bae6a output:457fea776a34c016 */
+/* The value is one truncated line. */
+@layer mf-base {
+  .mf-IconPicker .mf-IconPicker__valueText {
+    flex: 1 1 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-IconPicker__popover .mf-IconPicker__grid {
+    max-block-size: var(--mf-size-glyph-picker-height);
+  }
+  .mf-IconPicker__popover .mf-IconPicker__empty {
+    padding-block: var(--mf-space-4);
+  }
+  .mf-IconPicker__popover .mf-IconPicker__clear {
+    align-self: flex-start;
+  }
+}

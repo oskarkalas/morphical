@@ -259,6 +259,14 @@ invariants:
     rule: The body is a group named by the label and the pad an image that says whether it is signed.
   - id: stroke-reports
     rule: A finished stroke is reported once as an SVG with every stroke so far; nothing is reported while drawing.
+  - id: whole-pad
+    rule: >
+      A stored drawing is shown whole in the pad. A new stroke can go anywhere in the pad: the reported SVG then covers the whole pad in the coordinates of
+      the stored drawing, so nothing that was drawn is cut off.
+    verifiedBy: review
+  - id: canceled-stroke
+    rule: A stroke that the system takes away (a call, a gesture of the system) is dropped and not reported.
+    verifiedBy: review
   - id: undo-last
     rule: Undo removes the last stroke and reports the rest, null when none is left.
   - id: clear-all
@@ -301,7 +309,7 @@ platforms:
       An inline svg with one path per stroke, pointer events with capture, getCoalescedEvents, touch-action none on the pad. value is read by a regular
       expression for viewBox and d with the letters M, L and Q and numbers.
   angular:
-    notes: The same as React; ControlValueAccessor with the drawing.
+    notes: The same as React.
   react-native:
     notes: react-native-svg with a PanResponder that does not give the touch to the ScrollView around it.
   swiftui:

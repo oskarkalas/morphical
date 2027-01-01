@@ -1,0 +1,20 @@
+/* @morphical-generated FRM-25 AddressInput 0.1.0 inputs:b37c6483b5cf9b7f output:f17ce3dfbac601b6 */
+/* City, region and postal code side by side while each has a comfortable width. The city takes the free width; on a row without it the
+   other two share the width. */
+@layer mf-base {
+  .mf-AddressInput .mf-AddressInput__city,
+  .mf-AddressInput .mf-AddressInput__region,
+  .mf-AddressInput .mf-AddressInput__postalCode {
+    flex: 1 1 15ch;
+    inline-size: auto;
+    min-inline-size: 0;
+    /* Rows that wrapped are as far apart as the other fields; the gap itself is that between neighbors in a row. */
+    margin-block-end: calc(var(--mf-space-stack-md) - var(--mf-space-inline-md));
+  }
+  .mf-AddressInput .mf-AddressInput__locality {
+    margin-block-end: calc(var(--mf-space-inline-md) - var(--mf-space-stack-md));
+  }
+  .mf-AddressInput .mf-AddressInput__city {
+    flex: 1000 1 20ch;
+  }
+}

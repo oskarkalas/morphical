@@ -105,7 +105,7 @@ props:
     type: integer
   maxLength:
     type: integer
-    description: Largest length of the plain text, mentions as their names.
+    description: Largest length of the plain text, mentions as their names. It limits typing; a chosen mention may exceed it.
   showCount:
     type: boolean
     default: false
@@ -238,6 +238,8 @@ invariants:
     rule: Choosing a suggestion replaces the trigger and what follows by the mention and one space, closes the list and reports one change.
   - id: value-and-text
     rule: The value carries the key of every mention, the text only its name, and mentions the keys in order.
+  - id: mention-stays
+    rule: A change outside a mention keeps the mention and its key.
   - id: enter-by-list
     rule: Enter chooses only while the list is open, otherwise it is a new line.
   - id: escape-plain
@@ -282,7 +284,7 @@ platforms:
       A textarea with the plain text over a layer with the same text in which the mentions have their background; positions of the mentions are kept next
       to the text and shifted by every change. aria-activedescendant and aria-autocomplete list on the input.
   angular:
-    notes: The same algorithm; ControlValueAccessor with the value.
+    notes: The same algorithm.
   react-native:
     notes: TextInput with nested Text for the mentions; the list through the Portal as in Combobox, without virtual focus.
   swiftui:
@@ -402,6 +404,19 @@ conformance:
       - { do: keyDown, key: Backspace }
       - { expect: event, name: onChange, times: 1, with: { value: "Ask ", text: "Ask ", mentions: [] } }
       - { expect: state, name: mentioning, active: false }
+
+  - id: text-around
+    title: Typing around a mention keeps it.
+    covers: [mention-stays, value-and-text]
+    given: { label: Comment, children: people, defaultValue: "@[Anna Novak](anna)" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: keyDown, key: End }
+      - { do: type, text: "!" }
+      - { expect: event, name: onChange, times: 1, with: { value: "@[Anna Novak](anna)!", text: "@Anna Novak!", mentions: [anna] } }
+      - { expect: state, name: mentioning, active: true }
 
   - id: app-filters
     title: With filter none the list is what the app gives.

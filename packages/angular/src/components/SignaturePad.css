@@ -1,0 +1,44 @@
+/* @morphical-generated FRM-24 SignaturePad 0.1.0 inputs:cd58b357a635da76 output:0c38448b04de91dc */
+/* The ink covers the whole pad; its strokes have the same width as in the reported SVG and take the color of the text. */
+@layer mf-base {
+  .mf-SignaturePad .mf-SignaturePad__pad {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .mf-SignaturePad .mf-SignaturePad__line {
+    position: absolute;
+    inset-inline: var(--mf-space-4);
+    inset-block-end: 20%;
+    inline-size: auto;
+    pointer-events: none;
+  }
+  .mf-SignaturePad .mf-SignaturePad__ink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--mf-border-width-thick);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .mf-SignaturePad .mf-SignaturePad__switchMode {
+    margin-inline-start: auto;
+  }
+}
+@layer mf-states {
+  .mf-SignaturePad[data-state~="disabled"] .mf-SignaturePad__pad {
+    cursor: default;
+    touch-action: auto;
+  }
+}

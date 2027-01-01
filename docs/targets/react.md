@@ -501,6 +501,23 @@ matching (`behaviors/timeZone.ts`, the same file on all three targets). `--mf-an
 support the plans are shown, only their lines are not level. Import the composed components before the generated CSS of the composing one, so that it
 wins at the same specificity.
 
+**F4.**
+
+- EmojiPicker and IconPicker share the panel, grid and search in `components/glyphGrid.tsx`; ColorPicker and IconPicker draw their field with
+  `components/selectField.tsx`, whose trigger can now be a plain button that opens a dialog.
+- The algorithms in `behaviors/` are the same files on all three targets: `color.ts`, `glyphSearch.ts`, `address.ts`, `mentions.ts`, `signature.ts`,
+  `cropArea.ts`. Change all three copies.
+- The emoji are a module of their own, imported with the first opening.
+- `.mf-Image[data-ratio]` sets the inline size in the layer `mf-variants`: a composer that sizes the picture itself does not pass `ratio`.
+- A Button that gets `disabled` loses the focus. To keep it after its own press, use `aria-disabled` with `extraStates: ['disabled']` until blur
+  (SignaturePad).
+- Insert text with `document.execCommand('insertText')`, so that the undo of the browser keeps working; an `inputType` starting with `history`
+  needs its own way. A mention brought back by undo is plain text.
+- A layer behind a textarea is `inert` and takes its width from `clientWidth` (the scrollbar). Letters keep the color of the field, a mention has
+  only its background.
+- The content of a Popover cuts focus rings and handles at its edge, so a panel with handles takes over the padding.
+- Not checked by a Form: a `required` ColorPicker, IconPicker or drawn signature (the Form reads only inputs and checkboxes).
+
 ## Conformance tests
 
 Tests run in Chromium through Vitest browser mode (Playwright), so focus, Tab, hover, computed styles and dimensions

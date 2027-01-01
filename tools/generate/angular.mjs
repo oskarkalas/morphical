@@ -65,7 +65,7 @@ function controllablesOf(spec, mode) {
     const ev = p.controllable.changeEvent;
     const payload = Object.keys(spec.events?.[ev]?.payload ?? {});
     const model = mode === 'model' && payload.length === 1;
-    return { prop: k, p, event: ev, payloadKey: payload[0], payload, model, output: model ? `${k}Change` : outputName(ev) };
+    return { prop: k, p, event: ev, payloadKey: payload.includes(k) ? k : payload[0], payload, model, output: model ? `${k}Change` : outputName(ev) };
   });
 }
 

@@ -433,6 +433,10 @@ export const FIGMA_GROUPS = [
   { file: '49-hierarchies-transfer', section: 'Hierarchies and transfer lists', ids: ['SEL-16', 'SEL-17', 'SEL-18'] },
   { file: '50-products-cart', section: 'Products and cart', ids: ['MKT-09', 'MKT-12', 'MKT-15'] },
   { file: '51-pricing-consent', section: 'Pricing and consent', ids: ['MKT-03', 'MKT-13'] },
+  // F4 components: compositions of fields from the earlier groups (SearchInput, TextField, NativeSelect, Slider, ColorSwatchItem, Tab, Option).
+  { file: '52-pickers', section: 'Pickers of colors, emoji and icons', ids: ['SEL-20', 'SEL-21', 'SEL-22'] },
+  { file: '53-mentions-addresses', section: 'Mentions and addresses', ids: ['FRM-17', 'FRM-25'] },
+  { file: '54-signatures-cropping', section: 'Signatures and cropping', ids: ['FRM-24', 'MED-11'] },
 ];
 
 

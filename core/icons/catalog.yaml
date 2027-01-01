@@ -15,7 +15,7 @@ close:
 chevronDown:
   meaning: Opens something below; sorted descending.
   source: chevron-down
-  usedBy: [ACT-06, ACT-07, DAT-14, DAT-16, NAV-11, SEL-05, SEL-06, SEL-07, SEL-09, SEL-18]
+  usedBy: [ACT-06, ACT-07, DAT-14, DAT-16, NAV-11, SEL-05, SEL-06, SEL-07, SEL-09, SEL-18, SEL-20, SEL-22]
 chevronUp:
   meaning: Closes what is open below; sorted ascending.
   source: chevron-up

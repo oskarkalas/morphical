@@ -83,17 +83,17 @@ platformy.
 ## Stav
 
 - **MVP (57 položek katalogu):** spec mají všechny a prochází conformance testy bez dluhu. Fáze 1 a 2 jsou hotové, běží fáze 3:
-  **229 komponent** na aktivních targetech. SwiftUI a Compose jsou od 14. 12. 2026 pozastavené (komponenty si nechávají
+  **236 komponent** na aktivních targetech. SwiftUI a Compose jsou od 14. 12. 2026 pozastavené (komponenty si nechávají
   a dohoní se na konci katalogu):
 
   | Target | Testy | Komponenty, scénáře |
   |---|---|---|
-  | React (web) | Vitest v Chromiu | 229, 1597/1597 |
-  | Angular 22 (web) | Vitest v Chromiu (unit-test builder Angularu) | 229, 1597/1597 |
-  | React Native (iOS, Android) | Jest, React Native Testing Library | 229, 938 plně, 106 částečně, 17 N/A, 532 netestovatelných bez zařízení |
+  | React (web) | Vitest v Chromiu | 236, 1671/1671 |
+  | Angular 22 (web) | Vitest v Chromiu (unit-test builder Angularu) | 236, 1671/1671 |
+  | React Native (iOS, Android) | Jest, React Native Testing Library | 236, 969 plně, 111 částečně, 18 N/A, 569 netestovatelných bez zařízení |
   | SwiftUI (iOS 18+), pozastaveno | XCUITest na simulátoru | 38, 94 plně, 13 částečně, zbytek N/A podle profilu iOS |
   | Compose (Android), pozastaveno | Robolectric na JVM | 39, 169 plně, 15 částečně, 2 N/A |
-  | Figma | kontrola scénářů vzhledu | 195 komponent (všechny s vlastním vzhledem), 215/218, 3 přeskočené |
+  | Figma | kontrola scénářů vzhledu | 202 komponent (všechny s vlastním vzhledem), 222/225, 3 přeskočené |
 
 - Celý katalog (324 položek ve fázích MVP až 3) je v [`CATALOG.md`](CATALOG.md).
 - Referenční implementace v `packages/` dokazují, že kontext stačí. Nevydávají se.

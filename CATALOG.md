@@ -146,15 +146,15 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | FRM-14 | PhoneInput | Phone with country code selection | FRM-07, SEL-05 | 2 | ☑ |
 | FRM-15 | CurrencyInput | Amount with currency and localization | FRM-10 | 2 | ☑ |
 | FRM-16 | TagsInput | Entering multiple values as tags | FRM-06, DAT-05 | 2 | ☑ |
-| FRM-17 | MentionInput | Text with @mentions and suggestions | FRM-08, OVL-01, SEL-08, FBK-08, BHV-02, BHV-04, BHV-12, BHV-14 | 3 | ◐ |
+| FRM-17 | MentionInput | Text with @mentions and suggestions | FRM-08, OVL-01, SEL-08, FBK-08, BHV-02, BHV-04, BHV-12, BHV-14 | 3 | ☑ |
 | FRM-18 | InlineEdit / Editable | Text editable in place | FRM-06, TYP-01 | 2 | ☑ |
 | FRM-19 | RichTextEditor | WYSIWYG editor with a toolbar | ACT-11, TYP-12 | 3 | ☐ |
 | FRM-20 | MarkdownEditor | Markdown editor with preview | FRM-08, TYP-17, NAV-05 | 3 | ☐ |
 | FRM-21 | CodeEditor | Code editor (highlighting, line numbers) | DAT-17 | 3 | ☐ |
 | FRM-22 | FileUpload / Dropzone | File upload, dragging files from the computer (native file drop), validation; file list with progress (FBK-05) as a minor version | FRM-02, ACT-01 | 1 | ☑ |
 | FRM-23 | ImageUpload / AvatarUpload | Image upload with preview (cropping from phase 3 via MED-11) | FRM-22 | 2 | ☑ |
-| FRM-24 | SignaturePad | Signature drawing | FRM-02, FRM-06, ACT-01, BHV-01, BHV-02, BHV-12 | 3 | ◐ |
-| FRM-25 | AddressInput | Structured address with autocomplete | FRM-05, SEL-06, FRM-06, SEL-09, BHV-02, BHV-14 | 3 | ◐ |
+| FRM-24 | SignaturePad | Signature drawing | FRM-02, FRM-06, ACT-01, BHV-01, BHV-02, BHV-12 | 3 | ☑ |
+| FRM-25 | AddressInput | Structured address with autocomplete | FRM-05, SEL-06, FRM-06, SEL-09, BHV-02, BHV-14 | 3 | ☑ |
 
 ## 6. Selection controls (SEL)
 
@@ -179,9 +179,9 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | SEL-17 | Cascader | Step-by-step selection across levels | FRM-02, SEL-05, PRI-12, PRI-15, OVL-01, SEL-08, FBK-08, TYP-01, BHV-01, BHV-02, BHV-07, BHV-08, BHV-23 | 3 | ☑ |
 | SEL-18 | TransferList | Moving items between two lists | FRM-05, SEL-08, ACT-01, TYP-01, BHV-02, BHV-12 | 3 | ☑ |
 | SEL-19 | ColorSwatch | One color of a set of named swatches | PRI-12 | 2 | ☑ |
-| SEL-20 | ColorPicker | Color picker (area, hue, alpha, format) | FRM-02, PRI-12, PRI-15, OVL-01, SEL-13, FRM-06, SEL-19, ACT-01, BHV-01, BHV-02 | 3 | ◐ |
-| SEL-21 | EmojiPicker | Emoji picker with search and categories | OVL-01, FRM-11, NAV-05, PRI-12, TYP-01, BHV-07, BHV-12 | 3 | ◐ |
-| SEL-22 | IconPicker | Icon picker from the set | FRM-02, PRI-12, PRI-15, OVL-01, FRM-11, TYP-01, ACT-01, BHV-02, BHV-07, BHV-12 | 3 | ◐ |
+| SEL-20 | ColorPicker | Color picker (area, hue, alpha, format) | FRM-02, PRI-12, PRI-15, OVL-01, SEL-13, FRM-06, SEL-19, ACT-01, BHV-01, BHV-02 | 3 | ☑ |
+| SEL-21 | EmojiPicker | Emoji picker with search and categories | OVL-01, FRM-11, NAV-05, PRI-12, TYP-01, BHV-07, BHV-12 | 3 | ☑ |
+| SEL-22 | IconPicker | Icon picker from the set | FRM-02, PRI-12, PRI-15, OVL-01, FRM-11, TYP-01, ACT-01, BHV-02, BHV-07, BHV-12 | 3 | ☑ |
 
 ## 7. Date and time (DTM)
 
@@ -330,7 +330,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | MED-08 | Illustration | Illustration from the set (empty states, onboarding) | FND-17 | 2 | ☑ |
 | MED-09 | Animation | Vector animation (Lottie) that respects reduced-motion | FND-09 | 3 | ☑ |
 | MED-10 | Figure | Image with a caption | PRI-16, TYP-01 | 2 | ☑ |
-| MED-11 | ImageCropper | Image crop and zoom | SEL-13, PRI-16, TYP-01, BHV-01, BHV-02, BHV-12, BHV-24 | 3 | ◐ |
+| MED-11 | ImageCropper | Image crop and zoom | SEL-13, PRI-16, TYP-01, BHV-01, BHV-02, BHV-12, BHV-24 | 3 | ☑ |
 | MED-12 | Logo | Brand logo in variants (full, symbol, mono) | – | 1 | ☑ |
 
 ## 14. App layout (LAY)

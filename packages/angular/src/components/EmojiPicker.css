@@ -1,0 +1,26 @@
+/* @morphical-generated SEL-21 EmojiPicker 0.1.0 inputs:85367fe43a83a7f3 output:5fbcb5ee1ebf7a9c */
+/* Emoji in the font of the system, with a line that does not clip them. The grid, the text without results and the panel keep their size
+   while the emoji are loaded and while searching. */
+@layer mf-base {
+  .mf-EmojiPicker-glyph {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+    font-weight: normal;
+    line-height: normal;
+    letter-spacing: normal;
+  }
+  .mf-EmojiPicker .mf-EmojiPicker__empty {
+    display: grid;
+    place-content: center;
+    flex-shrink: 1;
+  }
+  .mf-EmojiPicker .mf-EmojiPicker__categories .mf-Tabs__list {
+    scrollbar-width: none;
+  }
+}
+@layer mf-variants {
+  .mf-EmojiPicker .mf-EmojiPicker__categories .mf-Tabs__tab {
+    flex: 1 0 auto;
+    padding-inline: var(--mf-space-1);
+    min-inline-size: var(--mf-size-control-sm-height);
+  }
+}

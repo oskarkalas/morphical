@@ -1,0 +1,45 @@
+/* @morphical-generated MED-11 ImageCropper 0.1.0 inputs:a241a25da1c6ef00 output:a29ee98d1fc740b0 */
+/* The frame keeps its ratio before the picture is there. The picture is laid out in multiples of the frame and moved by its own size. */
+@layer mf-base {
+  .mf-ImageCropper .mf-ImageCropper__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--mf-crop-ratio, 1);
+    flex-shrink: 0;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .mf-ImageCropper[data-state~="ready"] .mf-ImageCropper__frame {
+    cursor: grab;
+  }
+  .mf-ImageCropper .mf-ImageCropper__frame > .mf-ImageCropper__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    inline-size: var(--mf-crop-width);
+    block-size: var(--mf-crop-height);
+    max-inline-size: none;
+    display: block;
+    transform: translate(var(--mf-crop-x), var(--mf-crop-y));
+    pointer-events: none;
+  }
+  .mf-ImageCropper .mf-ImageCropper__shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - 1px), black);
+    mask-image: radial-gradient(circle closest-side, transparent calc(100% - 1px), black);
+  }
+}
+@layer mf-states {
+  .mf-ImageCropper[data-state~="panning"] .mf-ImageCropper__frame {
+    cursor: grabbing;
+  }
+  .mf-ImageCropper[data-state~="disabled"] .mf-ImageCropper__frame {
+    cursor: default;
+    touch-action: auto;
+  }
+}

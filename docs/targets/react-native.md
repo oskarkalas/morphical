@@ -5,7 +5,7 @@ code base for iOS and Android, so React Native is its own platform with its own 
 native one of the device (VoiceOver, TalkBack), not ARIA in a browser. The shared generator contract, input hash,
 platform profiles and conformance results are in [targets.md](../targets.md).
 
-Status: 229 components (34 MVP, phases 1 and 2, phase 3 up to session F3), 938 scenarios full, 106 partial, 17 N/A and 532 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
+Status: 236 components (34 MVP, phases 1 and 2, phase 3 up to session F4), 969 scenarios full, 111 partial, 18 N/A and 569 untestable in Node, 0 debt. The MVP had all 34 components, with the behaviors BHV-02 controllable state, BHV-04 positioning, BHV-05 dismissable
 layer, BHV-09 collection selection and BHV-10 presence. 113 scenarios run (10 of them partly, where a step is
 untestable or a state is N/A), 53 are untestable in Node: keyboard, focus, typing and layout need a device runner.
 
@@ -439,6 +439,20 @@ AppShell adds it again. Texts and Links in a slot flow through `src/components/t
 **F3.** TreeSelect and Cascader draw their field with `SelectTrigger`, exported from Select. The list of Combobox has a maximum height, scrolls and
 opens above the field when there is more room there; TimeZoneSelect depends on it (about 420 rows, all rendered). CookieConsent is the first
 child of the screen beside the scrolling content, and the app leaves room for it at the end of that content.
+
+**F4.**
+
+- The pickers and MentionInput place their panel with the software keyboard in mind (`useHeightAboveKeyboard` in positioning), and so does Combobox.
+  Popover does it only with `mfAvoidKeyboard`; it has no scrolling of its own, ColorPicker scrolls its content in a low window.
+- On opening the accessibility focus goes to the panel (ColorPicker: the handle), not into the search, so the keyboard does not cover it. Android's back
+  button first empties the search. Each cell of a grid is a button and a focus stop, arrow keys are not ported.
+- A multi-line TextInput cannot take both `value` and children: MentionInput uses `value` without mentions and nested Texts with them. Inline Text
+  has no rounded corners, so the background of a mention is square. Enter is always a new line.
+- Autofill is set per system (AddressInput): `textContentType` on iOS, the native names of `autoComplete` on Android, because the translation of
+  React Native is wrong for the lines of a street. There are no sections for shipping and billing.
+- `typography.lineHeight` of a part style is a multiplier, points are in `style.lineHeight`. `width: fill` is `alignSelf: stretch`, so a child of a
+  fixed height in a row sits at its top without `alignSelf: 'center'`.
+- In Jest `fireEvent` skips elements whose `onStartShouldSetResponder` returns false: call the handlers of a PanResponder directly with a `touchHistory`.
 
 ## Fields
 

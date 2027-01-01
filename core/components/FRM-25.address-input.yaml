@@ -49,15 +49,16 @@ anatomy:
     role: control
     composes: FRM-06
     presentWhen: { showLine2: true }
-    description: Apartment, floor, building. Never required.
+    description: Apartment, floor, building, or a district where the country has one (Brazil). Never required.
   locality:
     parent: fields
     role: container
-    description: City, region and postal code in the order of the country, side by side while they fit, otherwise below each other.
+    description: City, region and postal code in the order of the country, side by side while they fit, otherwise below each other. Above the street where the country writes them first (Japan).
   city:
     parent: locality
     role: control
     composes: FRM-06
+    presentWhen: { $state: cityUsed }
     description: Takes the free width.
   region:
     parent: locality
@@ -215,13 +216,17 @@ states:
     from: FRM-25
     priority: 3
     description: More than one country is offered.
-  regionUsed:
+  cityUsed:
     from: FRM-25
     priority: 4
+    description: Addresses of the country name a city apart (Singapore and Japan do not).
+  regionUsed:
+    from: FRM-25
+    priority: 5
     description: Addresses of the country have a region.
   postalCodeUsed:
     from: FRM-25
-    priority: 5
+    priority: 6
     description: Addresses of the country have a postal code.
   invalid:
     when: { invalid: true }
@@ -322,7 +327,7 @@ platforms:
       The formats in a generated module (order, used and needed fields, names of the region and the postal code). autocomplete with the section
       (shipping street: address-line1, address-level2, address-level1, postal-code, country).
   angular:
-    notes: The same module; ControlValueAccessor with the whole address as an object.
+    notes: The same module.
   react-native:
     notes: textContentType and autoComplete of TextInput; the country through NativeSelect.
   swiftui:
@@ -364,6 +369,19 @@ conformance:
       - { expect: accessibleName, target: postalCodeInput, value: ZIP code }
       - { expect: geometry, target: city, relation: before, of: region }
       - { expect: geometry, target: region, relation: before, of: postalCode }
+
+  - id: japanese
+    title: A Japanese address starts with the postal code and focus stays on the country.
+    covers: [country-order, country-fields]
+    given: { legend: Delivery address, countries: [CZ, JP], country: CZ, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: countrySelect }
+      - { do: setProps, props: { country: JP } }
+      - { expect: geometry, target: locality, relation: above, of: line1 }
+      - { expect: present, target: city, value: false }
+      - { expect: focused, target: countrySelect }
 
   - id: change-country
     title: Another country keeps the texts and hides what it does not use.
@@ -410,6 +428,7 @@ conformance:
       - { expect: event, name: onSearch, times: 4, with: { query: Main, country: US } }
       - { do: press, target: optMain12 }
       - { expect: event, name: onSuggestionSelect, times: 1, with: { key: main12 } }
+      - { expect: event, name: onChange, times: 4, with: { line1: Main } }
 
   - id: own-street
     title: A street outside the suggestions stays.

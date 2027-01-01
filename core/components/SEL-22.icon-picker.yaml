@@ -86,7 +86,7 @@ anatomy:
     role: control
     composes: PRI-12
     repeat: true
-    description: One icon. Its name shows in the system tooltip where there is one.
+    description: One icon of the size md. Its name shows in the system tooltip where there is one.
     change: fixed
     rationale: The cell carries the name.
   empty:
@@ -253,7 +253,6 @@ visual:
       radius: "{radius.control.sm}"
       background: none
       foreground: "{color.fg.default}"
-      iconSize: "{size.icon.md}"
       transition: "{motion.transition.fast}"
       direction: horizontal
       align: center
@@ -337,9 +336,11 @@ invariants:
   - id: only-offered
     rule: With icons the grid has just these, in their order; a name that is not in the set is left out.
   - id: search
-    rule: The search finds icons by the words of the name and the meaning, ignoring case; nothing found is said in words.
+    rule: The search finds icons by the words of the name and the meaning, ignoring case, and announces the number of results; nothing found is said in words.
   - id: clear
     rule: With clearable the button reports null and closes the panel.
+  - id: escape-steps
+    rule: Escape in the search with a text only empties it, the next one closes the panel.
   - id: grid-keys
     rule: The grid is one tab stop, the arrow keys move in rows and columns.
   - id: controlled-from-outside
@@ -382,7 +383,7 @@ platforms:
   react:
     notes: The list and the meanings in a generated module; the grid is shared with EmojiPicker.
   angular:
-    notes: The same as React; ControlValueAccessor with the name.
+    notes: The same as React.
   react-native:
     notes: The cells are buttons that carry selected.
   swiftui:
@@ -527,6 +528,25 @@ conformance:
       - { expect: event, name: onOpenChange, times: 0 }
       - { do: tab }
       - { expect: focused, target: after }
+
+  - id: escape
+    title: The first Escape empties the search, the second closes the panel.
+    covers: [escape-steps, search]
+    given: { label: Icon, icons: [star, calendar, mail, trash] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: searchInput }
+      - { do: type, text: cal }
+      - { do: wait, ms: 1000 }
+      - { expect: announced, text: 1 result, politeness: polite }
+      - { do: keyDown, key: Escape }
+      - { expect: present, target: cellStar, value: true }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: panel, value: false }
+      - { expect: focused, target: trigger }
 
   - id: tokens
     title: The field looks like a Select (applies to Figma too).

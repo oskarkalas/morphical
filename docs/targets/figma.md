@@ -63,6 +63,9 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `49-hierarchies-transfer.js` | SEL-16, SEL-17, SEL-18 |
 | `50-products-cart.js` | MKT-09, MKT-12, MKT-15 |
 | `51-pricing-consent.js` | MKT-03, MKT-13 |
+| `52-pickers.js` | SEL-20, SEL-21, SEL-22 |
+| `53-mentions-addresses.js` | FRM-17, FRM-25 |
+| `54-signatures-cropping.js` | FRM-24, MED-11 |
 | `icons.js` | the icons the library does not have yet, and the project's own drawn into the existing ones ([icons.md](../icons.md)); group 1 and every instance of its icons stay. A project gets it from `morphical generate --target figma` |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -165,6 +168,8 @@ page, which is the cover. If the file already has a thumbnail chosen by hand, ri
 - **A code or drawing as one vector:** QRCode's modules are a flattened SVG path, so the layer `modules` is a VECTOR and its
   `foreground` is read from the fill. The code in the library is a real one (the address of the website), kept in the builder as one
   number per row.
+- **Colors that are data:** the gradients of ColorPicker, its swatches and the sample picture of ImageCropper are plain paints, not
+  variables. The thumb of a composed Slider cannot be moved in an instance, so the sample color has the hue that lies under it.
 - **Combinations without a variant:** `variants.exclude` of the spec leaves them out (DeviceFrame has no landscape browser window).
 - **No set:** Countdown is a text and Masonry only a layout, so neither has a set in the library.
 - **Fixture names in a composite:** for a set of a repeated part with a composite, a scenario target that is not in

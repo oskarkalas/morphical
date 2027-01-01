@@ -1,0 +1,79 @@
+/* @morphical-generated SEL-20 ColorPicker 0.1.0 inputs:0a294166a000c6b9 output:011bea90ccb7797c */
+/* The colors are data: no theme and no forced colors change them. The checkerboard under a color that is not opaque is drawn here, in two
+   fixed grays, so it reads the same in every theme. The area is physical (saturation to the right), the sliders follow the text. */
+@layer mf-base {
+  .mf-ColorPicker .mf-ColorPicker__valueText {
+    contain: inline-size;
+    flex: 1 1 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-ColorPicker .mf-ColorPicker__preview,
+  .mf-Slider .mf-ColorPicker-opacities {
+    --mf-color-picker-board: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 8px 8px;
+    forced-color-adjust: none;
+  }
+  .mf-ColorPicker .mf-ColorPicker__preview {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    background: linear-gradient(var(--mf-color-picker-color), var(--mf-color-picker-color)), var(--mf-color-picker-board);
+  }
+  .mf-ColorPicker .mf-ColorPicker__preview[data-empty] {
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - var(--mf-border-width-thin)),
+      var(--mf-color-border-strong) calc(50% - var(--mf-border-width-thin)) calc(50% + var(--mf-border-width-thin)),
+      transparent calc(50% + var(--mf-border-width-thin))
+    );
+  }
+  .mf-ColorPicker__popover .mf-ColorPicker__panel {
+    max-inline-size: 100%;
+  }
+  .mf-Popover.mf-ColorPicker__popover {
+    box-sizing: border-box;
+    max-inline-size: var(--mf-available-width, 100vw);
+  }
+  /* The handles reach over the edges of the area and of the tracks: the scrolling content takes the padding of the panel over. */
+  .mf-ColorPicker__popover > .mf-Popover__content {
+    margin: calc(-1 * var(--mf-space-inset-md));
+    padding: var(--mf-space-inset-md);
+  }
+  .mf-ColorPicker__popover .mf-ColorPicker__area {
+    position: relative;
+    flex-shrink: 0;
+    touch-action: none;
+    user-select: none;
+    cursor: crosshair;
+    forced-color-adjust: none;
+    background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), var(--mf-color-picker-hue);
+  }
+  .mf-ColorPicker__popover .mf-ColorPicker__thumb {
+    position: absolute;
+    box-sizing: border-box;
+    translate: -50% 50%;
+    outline: none;
+    forced-color-adjust: none;
+  }
+  /* Without presets. */
+  .mf-ColorPicker__popover .mf-ColorPicker__presets[hidden] {
+    display: none;
+  }
+  .mf-ColorPicker__popover .mf-ColorPicker__clear {
+    align-self: flex-start;
+  }
+  .mf-Slider .mf-ColorPicker-hues {
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    forced-color-adjust: none;
+  }
+  .mf-Slider .mf-ColorPicker-hues:dir(rtl) {
+    background: linear-gradient(to left, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+  .mf-Slider .mf-ColorPicker-opacities {
+    background: linear-gradient(to right, transparent, var(--mf-color-picker-color)), var(--mf-color-picker-board);
+  }
+  .mf-Slider .mf-ColorPicker-opacities:dir(rtl) {
+    background: linear-gradient(to left, transparent, var(--mf-color-picker-color)), var(--mf-color-picker-board);
+  }
+}

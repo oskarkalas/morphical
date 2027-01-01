@@ -1,0 +1,44 @@
+/* @morphical-generated SEL-21 EmojiPicker 0.1.0 inputs:85367fe43a83a7f3 output:ba26cbb040ab3f22 */
+/* Only the grid scrolls: the panel never grows over the height the popover has, and the grid gives way. Focus rings are drawn inside the
+   cells, the scroller would cut them. */
+@layer mf-base {
+  .mf-GlyphGrid__popover.mf-Popover {
+    box-sizing: border-box;
+    max-inline-size: var(--mf-available-width, 100vw);
+  }
+  .mf-GlyphGrid__popover > .mf-Popover__content {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .mf-Popover .mf-GlyphGrid__panel {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    max-inline-size: 100%;
+  }
+  .mf-Popover .mf-GlyphGrid__panel > * {
+    flex-shrink: 0;
+  }
+  .mf-Popover .mf-GlyphGrid__panel > .mf-GlyphGrid__grid {
+    position: relative;
+    display: block;
+    flex-shrink: 1;
+    min-block-size: var(--mf-size-control-md-height);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .mf-GlyphGrid__row {
+    display: flex;
+  }
+  .mf-GlyphGrid__cell {
+    flex-shrink: 0;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+}
+@layer mf-states {
+  .mf-Popover .mf-GlyphGrid__grid .mf-GlyphGrid__cell[data-state~="focusVisible"] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

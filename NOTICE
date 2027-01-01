@@ -18,3 +18,10 @@ ISC License; the license text is in the file.
 
 core/data/calling-codes.json is derived from the metadata of Google libphonenumber,
 Copyright The Libphonenumber Authors, licensed under the Apache License, Version 2.0.
+
+core/data/emoji.json is derived from emojibase-data (https://emojibase.dev), Copyright (c) 2017-2019
+Miles Johnson, licensed under the MIT License; the names and key words come from Unicode data.
+
+core/data/address-formats.json is derived from the address metadata of Google libaddressinput
+(https://github.com/google/libaddressinput), licensed under the Creative Commons Attribution 4.0
+International License; it was reduced to the order, the needed fields and the names of the parts.

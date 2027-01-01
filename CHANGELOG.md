@@ -45,7 +45,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   refreshes them.
 - Specs of seven items (F4): ColorPicker (SEL-20), EmojiPicker (SEL-21), IconPicker (SEL-22), MentionInput (FRM-17), SignaturePad (FRM-24),
   AddressInput (FRM-25) and ImageCropper (MED-11).
+- `core/data/emoji.json` (EmojiPicker) and `core/data/address-formats.json` (AddressInput) with the tools that refresh them, `tools/vendor-emoji.mjs` and
+  `tools/vendor-address-formats.mjs`; their sources are credited in `NOTICE`.
 - Adapters `emojiNames` and `iconNames`; tokens `size.colorPicker`, `size.glyphPicker`, `size.signaturePad` and `size.imageCropper`.
+- The seven items of F4 on React, Angular and React Native and in the Figma library (groups 52 to 54).
+- Gestures (BHV-24) recognize a pinch with two fingers, on the web also the wheel with Ctrl.
+- Angular: a test of typing into controlled fields (`test/typing.test.ts`).
 
 ### Changed
 
@@ -65,11 +70,24 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   most twice its least width; after a choice in CookieConsent the focus goes on into the page.
 - React Native: the list of Combobox (SEL-09) scrolls within a maximum height and opens above the field when there is more room.
 - Text (TYP-01) rendered as a paragraph on the web has no margin of its own, so the description of Section takes less space (React).
+- F4 specs clarified during implementation: a stroke added to a stored signature of another size is kept whole, the reported SVG then covers the whole
+  pad; a stroke the system takes away is dropped; the handle of ColorPicker has a light ring in every theme; Escape forgets a code that was not applied;
+  the category of EmojiPicker is decided by the opening; a chosen mention may exceed `maxLength`; AddressInput hides the city where the country
+  does not use it.
+- Combobox (SEL-09): text that the browser fills in while the focus is elsewhere no longer opens the list (React, Angular).
+- React Native: the panel of Combobox stays above the software keyboard.
 
 ### Fixed
 
 - Angular: the `iconArtwork` adapter also draws the icons inside other components (Button, Alert, Menu), before only a standalone Icon.
 - Generated web CSS: states of repeated parts inside a panel in a portal apply (Cascader options).
+- Angular: typing in the middle of a text of a controlled TextField, TextArea, SearchInput, InputGroup, PromptInput, Combobox or CommandPalette no longer
+  moves the caret to the end.
+- Angular: Listbox, Select and Combobox no longer throw when the app changes the options while the list is open.
+- Angular: TextArea takes part in the validation of a Form.
+- Angular contracts: a component with several controllable values in one event reports each under its own name (AddressInput).
+- React Native: the height of TextArea follows its number of rows, the track of Slider and RangeSlider is level with the handle, and a long list of
+  NativeSelect scrolls on Android.
 - Angular: a controlled Combobox (SEL-09) reported a press on an item twice, and a long list did not scroll to the chosen item when first opened.
 - React Native: on a window wider than its maximum width Dialog (OVL-07) stands in the middle, not at the start.
 - Pagination in right-to-left text: the arrows of Previous and Next point the right way (React, Angular, React Native).

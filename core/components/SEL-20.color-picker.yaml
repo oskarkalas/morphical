@@ -38,6 +38,7 @@ dependsOn:
   - FND-08   # Opacity
   - FND-09   # Motion
   - FND-16   # Focus ring
+  - FND-17   # Media – the ring of the handle over any color
 
 anatomy:
   root:
@@ -264,7 +265,7 @@ visual:
       width: "{size.icon.lg}"
       height: "{size.icon.lg}"
       radius: "{radius.full}"
-      borderColor: "{color.bg.default}"
+      borderColor: "{color.media.onScrim}"   # light in every theme: the colors under it do not change
       borderWidth: "{border.width.thick}"
       shadow: "{shadow.md}"
   states:
@@ -311,7 +312,7 @@ a11y:
     - keys: [Enter]
       action: In the hex code applies it.
     - keys: [Escape]
-      action: Closes the panel, the color stays, focus returns to the trigger.
+      action: Closes the panel, the color stays, focus returns to the trigger. A code that was typed and not applied is forgotten.
   attributes:
     - name: expanded
       value: true
@@ -339,7 +340,7 @@ invariants:
     rule: Hue and saturation stay where the user left them while the color is gray, white or black, so going back gives the same color.
     rationale: White has no hue. A picker that computes it back from the code jumps to red.
   - id: hex-typed
-    rule: The hex field takes three, four, six or eight digits with or without the hash, and applies them on Enter or on leaving; anything else returns to the current code.
+    rule: The hex field takes three, four, six or eight digits with or without the hash, and applies them on Enter or on leaving; anything else returns to the current code, and Escape forgets what was typed.
   - id: presets-apply
     rule: A press on a preset applies its color, and the preset equal to the color is the chosen one.
   - id: alpha-only-when-asked
@@ -383,7 +384,7 @@ platforms:
       The area from two gradients (white to the hue, transparent to black) with forced-color-adjust none. Colors are kept as hue, saturation,
       brightness and opacity, the code is computed. aria-haspopup dialog on the trigger, aria-valuetext on the handle.
   angular:
-    notes: The same model as React; ControlValueAccessor with the hex code.
+    notes: The same model as React.
   react-native:
     notes: The gradients with react-native-svg; the handle has accessibilityActions for saturation and brightness.
   swiftui:
@@ -543,6 +544,21 @@ conformance:
       - { expect: event, name: onOpenChange, times: 0 }
       - { do: tab }
       - { expect: focused, target: after }
+
+  - id: hex-escape
+    title: Escape forgets a code that was not applied.
+    covers: [hex-typed]
+    given: { label: Brand color, defaultValue: "#4F46E5" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: hexInput }
+      - { do: paste, target: hexInput, text: 0af }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: panel, value: false }
+      - { expect: event, name: onValueChange, times: 0 }
 
   - id: tokens
     title: The field looks like a Select (applies to Figma too).

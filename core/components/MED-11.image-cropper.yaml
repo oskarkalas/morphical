@@ -80,7 +80,7 @@ props:
     type: enum
     values: [rectangle, circle]
     default: rectangle
-    description: circle only dims the corners for a round photo; the kept area stays a rectangle.
+    description: circle only dims the corners for a round photo, with another ratio than 1 those of an ellipse; the kept area stays a rectangle.
   value:
     type: list
     items: number
@@ -247,7 +247,7 @@ invariants:
   - id: frame-look
     rule: The frame has the radius of a field and the cropper the largest width size.imageCropper.
   - id: press-centers
-    rule: A press without moving brings the pressed place to the middle, as far as the edges allow.
+    rule: A press without moving brings the pressed place to the middle, as far as the edges allow, and moves focus to the frame, so that the arrow keys go on from there.
     verifiedBy: review
   - id: pinch
     rule: A pinch zooms around the place between the fingers, and the page behind does not zoom.
