@@ -512,6 +512,18 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 48, md: 72, lg: 96 } }
 
+  # MegaMenu (NAV-12): width of a column. Tour (OVL-12): the largest width of a step. NotificationCenter (FBK-15): width of the panel and the dot of an unread
+  # one. PropertyPanel (DAT-23): column of names. OrgChart (DAT-25): width of a card. ComparisonTable (DAT-26): the smallest width of a column. Independent of density.
+  - type: dimension
+    set:
+      size.megaMenu.column.width: { fn: grid, units: 56 }
+      size.tour.maxWidth: { fn: grid, units: 90 }
+      size.notificationCenter.width: { fn: grid, units: 96 }
+      size.notificationCenter.dot: { fn: grid, units: 2 }
+      size.propertyPanel.label: { fn: grid, units: 24 }
+      size.orgChart.card: { fn: grid, units: 56 }
+      size.comparisonTable.column: { fn: grid, units: 36 }
+
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension
     each: { r: [sm, md, lg, xl] }

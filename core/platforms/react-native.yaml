@@ -43,6 +43,7 @@ semantics:
     menuItem: menuitem
     menuItemCheckbox: [menuitem, checkbox]   # React Native has no checkbox menu item role; the item is a menu item (or checkbox) that carries checked
     menuItemRadio: [menuitem, radio]   # React Native has no radio menu item role; the item is a menu item (or radio) that carries checked
+    menuBar: menubar
     tooltip: tooltip
     listBox: list
     option: option

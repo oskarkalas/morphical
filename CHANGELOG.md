@@ -49,6 +49,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   `tools/vendor-address-formats.mjs`; their sources are credited in `NOTICE`.
 - Adapters `emojiNames` and `iconNames`; tokens `size.colorPicker`, `size.glyphPicker`, `size.signaturePad` and `size.imageCropper`.
 - The seven items of F4 on React, Angular and React Native and in the Figma library (groups 52 to 54).
+- Specs of nine items (F5): MegaMenu (NAV-12), Menubar (NAV-13), Tour (OVL-12), NotificationCenter (FBK-15), DiffViewer (DAT-18), JSONViewer
+  (DAT-19), PropertyPanel (DAT-23), OrgChart (DAT-25) and ComparisonTable (DAT-26).
+- Menu (OVL-04) 0.2.0 spec: submenus, shortcuts shown at items, a danger look and single toggles among actions, also for everything that uses its items.
+- TreeView (DAT-12) 0.3.0 spec: `content` draws an item its own way, the text stays its name (JSONViewer).
+- The role `menuBar`, the icon `bell` and the tokens `size.megaMenu`, `size.tour`, `size.notificationCenter`, `size.propertyPanel`, `size.orgChart` and
+  `size.comparisonTable`.
 - Gestures (BHV-24) recognize a pinch with two fingers, on the web also the wheel with Ctrl.
 - Angular: a test of typing into controlled fields (`test/typing.test.ts`).
 

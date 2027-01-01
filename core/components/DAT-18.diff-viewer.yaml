@@ -1,0 +1,393 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-18
+name: DiffViewer
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Two versions of a text compared line by line, side by side or one below the other, with the changed words marked.
+description: >
+  For a review of a change, the history of a document, a difference between two configurations. The component takes both texts and finds the difference itself. In a wide window the old version stands beside
+  the new one, in a narrow one both are in a single column. Long parts without a change are folded and open with a press. Lines wrap, so nothing is hidden sideways. It only shows: accepting changes, comments
+  on lines and syntax colors come later. One version of a code is a CodeBlock (DAT-17), two pictures ImageComparison, a table of products ComparisonTable (DAT-26).
+rationale: >
+  Red and green alone do not tell some people what was added and removed. Here the sign and the words say it, color only helps.
+
+dependsOn:
+  - DAT-17   # CodeBlock – the look of code
+  - ACT-01   # Button – unfold
+  - TYP-01   # Text
+  - PRI-14   # VisuallyHidden – Added, Removed
+  - BHV-23   # MediaQuery
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The frame, a group named by title or label.
+  header:
+    role: container
+  title:
+    parent: header
+    role: text
+    composes: TYP-01
+    presentWhen: { title: { not: null } }
+    description: File name or what is compared.
+  stats:
+    parent: header
+    role: text
+    composes: TYP-01
+    description: "Numbers of added and removed lines, \"+3 −1\", in words for assistive technologies."
+  table:
+    role: container
+    presentWhen: { $state: different }
+    description: Table named as the group, a row per line.
+  columnHeaders:
+    parent: table
+    role: container
+    description: beforeLabel and afterLabel, visible in the split layout, otherwise only for assistive technologies.
+  row:
+    parent: table
+    role: container
+    repeat: true
+    description: A line. In the split layout the old and the new line side by side, paired when one replaces the other.
+  lineNumber:
+    parent: row
+    role: text
+    a11yHidden: true
+    repeat: true
+    description: Number of the line in its version, two columns in the unified layout.
+  sign:
+    parent: row
+    role: text
+    repeat: true
+    description: "+ or −; assistive technologies get addedLabel or removedLabel instead."
+    change: fixed
+  line:
+    parent: row
+    role: text
+    repeat: true
+    description: The text of the line, wrapped, with every space.
+  changedPart:
+    parent: line
+    role: text
+    repeat: true
+    description: The words of a paired line that differ.
+  fold:
+    parent: table
+    role: control
+    composes: ACT-01
+    repeat: true
+    description: Ghost button over the whole row in place of folded lines.
+  equal:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: equal }
+
+props:
+  before:
+    type: string
+    required: true
+    description: The old version.
+  after:
+    type: string
+    required: true
+    description: The new version.
+  title:
+    type: string
+    default: null
+  label:
+    type: string
+    default: Changes
+    description: Accessible name without a title.
+  layout:
+    type: enum
+    values: [auto, split, unified]
+    default: auto
+    description: auto = split from the window size expanded up, otherwise unified.
+  contextLines:
+    type: integer
+    default: 3
+    description: Unchanged lines kept around a change. -1 = nothing is folded.
+  beforeLabel:
+    type: string
+    default: Before
+  afterLabel:
+    type: string
+    default: After
+  addedLabel:
+    type: string
+    default: Added
+  removedLabel:
+    type: string
+    default: Removed
+  statsLabel:
+    type: string
+    default: "{added} lines added, {removed} removed"
+  foldLabel:
+    type: string
+    default: "Show {count} unchanged lines"
+  equalLabel:
+    type: string
+    default: No differences
+  size:
+    type: enum
+    values: [sm, md]
+    default: sm
+
+variants:
+  axes: [size, layout]
+
+states:
+  split:
+    from: DAT-18
+    priority: 4
+    description: The versions stand side by side.
+  different:
+    from: DAT-18
+    priority: 5
+  equal:
+    from: DAT-18
+    priority: 6
+  added:
+    from: DAT-18
+    priority: 10
+    description: The line is only in the new version.
+  removed:
+    from: DAT-18
+    priority: 11
+    description: The line is only in the old version.
+
+behaviors:
+  - id: BHV-23
+    description: The window size for layout auto.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.md}"
+      background: "{color.bg.default}"
+      width: fill
+    header:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+      background: "{color.bg.subtle}"
+    title:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.default}"
+    stats:
+      typography: "{typography.code.sm}"
+      foreground: "{color.fg.muted}"
+    columnHeaders:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.1}"
+    lineNumber:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.2}"
+      textAlign: end
+    sign:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.default}"
+    line:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.default}"
+      paddingX: "{space.2}"
+      width: fill
+    equal:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.inset.$size}"
+  states:
+    added:
+      lineNumber:
+        foreground: "{color.intent.success.soft.fg}"
+        background: "{color.intent.success.soft.bg}"
+      sign:
+        foreground: "{color.intent.success.soft.fg}"
+        background: "{color.intent.success.soft.bg}"
+      line:
+        foreground: "{color.intent.success.soft.fg}"
+        background: "{color.intent.success.soft.bg}"
+      changedPart:
+        background: "{color.intent.success.soft.bgPressed}"
+        textDecoration: underline
+    removed:
+      lineNumber:
+        foreground: "{color.intent.danger.soft.fg}"
+        background: "{color.intent.danger.soft.bg}"
+      sign:
+        foreground: "{color.intent.danger.soft.fg}"
+        background: "{color.intent.danger.soft.bg}"
+      line:
+        foreground: "{color.intent.danger.soft.fg}"
+        background: "{color.intent.danger.soft.bg}"
+      changedPart:
+        background: "{color.intent.danger.soft.bgPressed}"
+        textDecoration: underline
+
+a11y:
+  role: group
+  accessibleName:
+    required: false   # label defaults to the localized "Changes"
+    sources: [title, label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Moves through the folded parts.
+    - keys: [Enter, Space]
+      action: Unfolds the part and moves focus to its first line.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The lines are rows of a table, so they can be walked through. A changed line is read as "Added" or "Removed" and its text; an unchanged one only as its text, in the split layout once. Line numbers
+    are hidden. The underline under changed words is a visual hint, the two lines read after each other say the same.
+
+invariants:
+  - id: whole-difference
+    rule: The unchanged and removed lines together are exactly the old version, the unchanged and added ones exactly the new one. Only a different kind of line break is not a change.
+  - id: signs-and-words
+    rule: Every changed line has a sign and is introduced by addedLabel or removedLabel for assistive technologies.
+  - id: counts
+    rule: The header says how many lines were added and removed, also in words.
+  - id: folds
+    rule: Unchanged lines farther than contextLines from a change are folded into a button that says how many they are, when they are more than one; a press shows them all and focus goes to the first.
+  - id: layout-by-window
+    rule: With layout auto the versions stand side by side in a wide window and in one column in a narrow one, the removed lines of a change before the added ones.
+  - id: no-sideways-scroll
+    rule: Lines wrap and the component is never wider than its container.
+  - id: equal-in-words
+    rule: Two same texts show equalLabel instead of a table.
+  - id: changed-words
+    rule: In a removed line replaced by an added one, the words that differ are marked in both.
+    verifiedBy: review
+
+mustNot:
+  - Tell added and removed apart only by color.
+  - Ignore changes in spaces without saying so.
+  - Interpret the text as HTML or Markdown.
+  - Block the page on a long text; above a few thousand changed lines a coarser comparison is enough, still complete.
+
+fixture:
+  description: Texts are in given. Lines are found by their text.
+  parts:
+    lineOld: "The removed line \"b: 2\"."
+    lineNew: "The added line \"b: 3\"."
+    firstFold: The first folded part.
+    lineOne: "The line \"1\"."
+
+platforms:
+  react:
+    element: div
+    notes: A table with white-space pre-wrap; the comparison is src/behaviors/diff.ts (Myers by lines, then by words), the same file in the three packages.
+  angular:
+    notes: The same comparison.
+  react-native:
+    notes: The same comparison; rows are Views, long texts inside VirtualList (DAT-20).
+  swiftui:
+    implementation:
+      - { library: Swift, api: "CollectionDifference over lines; Grid of Text" }
+  compose:
+    implementation:
+      - { library: Compose, api: "LazyColumn of Rows with AnnotatedString" }
+  figma:
+    componentSetName: DiffViewer
+    unsupportedProps: [before, after, title, label, contextLines, beforeLabel, afterLabel, addedLabel, removedLabel, statsLabel, foldLabel, equalLabel]
+    notes: Sample by size and layout (split, unified).
+
+conformance:
+  - id: change
+    title: A replaced line is removed and added, in words and numbers.
+    covers: [signs-and-words, counts, whole-difference]
+    given: { before: "a: 1\nb: 2\nc: 3", after: "a: 1\nb: 3\nc: 3", title: config.yaml, layout: unified }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: config.yaml }
+      - { expect: role, target: table, value: table }
+      - { expect: accessibleName, target: stats, value: "1 lines added, 1 removed" }
+      - { expect: state, target: lineOld, name: removed, active: true }
+      - { expect: accessibleName, target: lineOld, value: "Removed b: 2" }
+      - { expect: accessibleName, target: lineNew, value: "Added b: 3" }
+      - { expect: geometry, target: lineOld, relation: above, of: lineNew }
+
+  - id: auto-wide
+    title: In a wide window the versions stand side by side.
+    covers: [layout-by-window]
+    given: { before: "a: 1\nb: 2", after: "a: 1\nb: 3" }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: lineOld, relation: before, of: lineNew }
+      - { do: resize, width: narrow }
+      - { expect: geometry, target: lineOld, relation: above, of: lineNew }
+
+  - id: folded
+    title: Lines far from a change are folded and open with a press.
+    covers: [folds]
+    given: { before: "1\n2\n3\n4\n5\n6\nb: 2", after: "1\n2\n3\n4\n5\n6\nb: 3", layout: unified }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: firstFold, value: Show 3 unchanged lines }
+      - { expect: present, target: lineOne, value: false }
+      - { do: press, target: firstFold }
+      - { expect: present, target: lineOne, value: true }
+      - { expect: present, target: firstFold, value: false }
+      - { expect: focused, target: lineOne }
+
+  - id: nothing-folded
+    title: Folding can be turned off.
+    covers: [folds]
+    given: { before: "1\n2\n3\n4\n5\n6\nb: 2", after: "1\n2\n3\n4\n5\n6\nb: 3", contextLines: -1 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: firstFold, value: false }
+      - { expect: present, target: lineOne, value: true }
+
+  - id: equal
+    title: Two same texts say so, also with another kind of line break.
+    covers: [equal-in-words, whole-difference]
+    given: { before: "a: 1\nb: 2", after: "a: 1\r\nb: 2" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: equal, value: No differences }
+      - { expect: present, target: table, value: false }
+
+  - id: wraps
+    title: A long line stays inside a narrow window.
+    covers: [no-sideways-scroll]
+    given: { before: "a", after: "b: a very long line that could never fit into a narrow window on a phone without being wrapped at least once or twice" }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { expect: geometry, target: table, relation: inside, of: viewport }
+
+  - id: tokens
+    title: Lines use the code style (also applies to Figma).
+    given: { before: "a: 1\nb: 2", after: "a: 1\nb: 3", size: md, layout: unified }
+    steps:
+      - { do: render }
+      - { expect: style, target: line, property: typography, value: "{typography.code.md}" }

@@ -1,0 +1,418 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-25
+name: OrgChart
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: People or units in a hierarchy drawn from top to bottom with connecting lines, on a phone as an indented list.
+description: >
+  For the structure of a company, a team, a holding or a family of products, where everything has exactly one parent. Each item is a card with a name, optionally a picture and a description (a position). Branches open and close,
+  so a large company starts with its top levels. A press on a card reports it, usually to open a profile. In a wide window the children stand side by side below their parent, in a compact one the same tree is an
+  indented list. A hierarchy people search and select in is a TreeView (DAT-12); diagrams with more parents, loops or free placement are not in the library.
+rationale: >
+  A picture of a hierarchy is understood at a glance, but only while it fits. Closed branches and the list on a phone keep it readable, and the tree semantics say the same to people who do not see the lines.
+
+dependsOn:
+  - DAT-06   # Card – the look of an item
+  - DAT-01   # Avatar
+  - DAT-12   # TreeView – semantics and keyboard of a tree
+  - PRI-11   # ScrollArea
+  - PRI-15   # Icon
+  - TYP-01   # Text
+  - BHV-01   # Interactions
+  - BHV-02   # ControllableState
+  - BHV-07   # RovingFocus
+  - BHV-08   # Typeahead
+  - BHV-23   # MediaQuery
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.orgChart.card
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: PRI-11
+    description: Scrolls in both directions when the chart is larger than its place.
+  tree:
+    role: container
+    description: The tree.
+  item:
+    parent: tree
+    role: control
+    repeat: true
+    description: The card of an item.
+    change: fixed
+  avatar:
+    parent: item
+    role: indicator
+    composes: DAT-01
+    a11yHidden: true
+    repeat: true
+    description: Picture or initials, when showAvatars.
+  itemBody:
+    parent: item
+    role: container
+    repeat: true
+  name:
+    parent: itemBody
+    role: text
+    composes: TYP-01
+    repeat: true
+  description:
+    parent: itemBody
+    role: text
+    composes: TYP-01
+    repeat: true
+  toggle:
+    parent: item
+    role: control
+    a11yHidden: true
+    repeat: true
+    description: The number of direct children with a chevron on the edge of a card that has some. A target for the pointer, not a tab stop.
+  connector:
+    parent: tree
+    role: decoration
+    a11yHidden: true
+    repeat: true
+    description: Lines from a parent to its open children.
+
+props:
+  children:
+    type: node
+    required: true
+    description: "The top item: key, name, optionally description, src (picture) and nested items. Exactly one."
+  label:
+    type: string
+    required: true
+    description: Accessible name ("Company structure").
+    change: fixed
+  layout:
+    type: enum
+    values: [auto, chart, list]
+    default: auto
+    description: auto = chart from the window size medium up, otherwise list.
+  expandedKeys:
+    type: list
+    items: string
+    controllable: { defaultProp: defaultExpandedKeys, changeEvent: onExpandedChange }
+  defaultExpandedKeys:
+    type: list
+    items: string
+    description: Without it the top item is open.
+  currentKey:
+    type: string
+    default: null
+    description: The item people are at ("you are here", an open profile). The path to it is open at first.
+  showAvatars:
+    type: boolean
+    default: true
+    description: false for units and products.
+
+events:
+  onAction:
+    description: A card was activated.
+    payload: { key: key }
+    change: fixed
+  onExpandedChange:
+    payload: { keys: value }
+    description: A branch was opened or closed.
+    change: fixed
+
+states:
+  list:
+    from: DAT-25
+    priority: 4
+    description: The indented list is shown.
+  chart:
+    from: DAT-25
+    priority: 3
+    description: The chart with lines is shown.
+  hover:
+    from: BHV-01
+    priority: 10
+  pressed:
+    from: BHV-01
+    priority: 12
+  focused:
+    from: BHV-07
+    priority: 15
+  expanded:
+    from: DAT-25
+    priority: 20
+  current:
+    from: DAT-25
+    priority: 30
+
+behaviors:
+  - id: BHV-01
+    description: Press and hover of cards.
+  - id: BHV-02
+    description: expandedKeys / defaultExpandedKeys / onExpandedChange.
+  - id: BHV-07
+    config: { orientation: both, loop: false }
+  - id: BHV-08
+    description: Typeahead over the names of the visible items.
+  - id: BHV-23
+    description: The window size for layout auto.
+
+visual:
+  base:
+    root:
+      width: fill
+    item:
+      direction: horizontal
+      align: center
+      gap: "{space.3}"
+      paddingX: "{space.3}"
+      paddingY: "{space.3}"
+      width: "{size.orgChart.card}"
+      radius: "{radius.md}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.thin}"
+    itemBody:
+      direction: vertical
+      align: stretch
+      width: fill
+    name:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    description:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    toggle:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      background: "{color.bg.subtle}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.full}"
+      paddingX: "{space.2}"
+      gap: "{space.1}"
+    connector:
+      borderColor: "{color.border.strong}"
+      borderWidth: "{border.width.thin}"
+  states:
+    list:
+      item:
+        width: fill
+    hover:
+      item:
+        background: "{color.bg.subtle}"
+    pressed:
+      item:
+        background: "{color.bg.muted}"
+    focused:
+      item:
+        focusRing: "{focus.ring.default}"
+    current:
+      item:
+        borderColor: "{color.intent.primary.solid.bg}"
+        borderWidth: "{border.width.thick}"
+
+a11y:
+  role: tree
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowDown]
+      action: In the chart opens a closed item, then moves to its first child; in the list the next visible item.
+    - keys: [ArrowUp]
+      action: In the chart moves to the parent; in the list the previous visible item.
+    - keys: [ArrowLeft, ArrowRight]
+      action: In the chart previous / next item with the same parent; in the list as in TreeView.
+    - keys: ["-"]
+      action: Closes the item, or the parent of an item without open children.
+    - keys: [Home, End]
+      action: The top item / the last visible one.
+    - keys: [Enter, Space]
+      action: Activates the card.
+    - keys: ["letter"]
+      action: Jumps to a name.
+  attributes:
+    - name: expanded
+      value: true
+      target: item
+      when: { $state: expanded }
+    - name: current
+      value: true
+      target: item
+      when: { $state: current }
+    - name: orientation
+      value: horizontal
+      when: { $state: chart }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A tree named by label. Cards are treeItems named by the name and the description, with level, positionInSet and setSize, so "Eva Nováková, Head of Sales, level 2, 1 of 3, closed" says what the lines show. Arrows follow what people see:
+    down the chart is deeper, sideways are the siblings. The focused card scrolls into view.
+
+invariants:
+  - id: tree-semantics
+    rule: The chart is a tree named by label, every visible card a treeItem with its name, level and position; only an item with children carries expanded.
+  - id: one-tab-stop
+    rule: The chart is one tab stop, first the current item, otherwise the top one.
+  - id: arrows-follow-picture
+    rule: In the chart down opens and enters, up goes to the parent, left and right to the siblings.
+  - id: toggle-only-opens
+    rule: A press on the number opens or closes the branch and does not report onAction; a press on the card reports it and opens nothing.
+  - id: top-open
+    rule: At first the top item is open, and the path to the current one.
+  - id: layout-by-window
+    rule: With layout auto children stand side by side below their parent in a wide window and in an indented list below each other in a narrow one.
+  - id: parent-centered
+    rule: In the chart a parent stands in the middle above its children.
+    verifiedBy: review
+  - id: focus-kept
+    rule: Closing a branch with the focused item moves focus to the branch.
+  - id: page-does-not-scroll-sideways
+    rule: A chart wider than its place scrolls inside the component.
+    verifiedBy: review
+
+mustNot:
+  - Shrink the cards or the text so that the chart fits.
+  - Show an item under two parents.
+  - Put buttons or links into the cards.
+  - Say a relation only by the color of a line.
+
+fixture:
+  description: >
+    Eva Nováková (key eva, "CEO") with Jan Malý (jan, "Sales"), who has Petr Dlouhý (petr, "Account manager"), and Iva Krátká (iva, "Finance"). A focusable element before and after.
+  parts:
+    company: The top item.
+    before: Focusable element before the chart.
+    itemEva: Card of Eva Nováková.
+    itemJan: Card of Jan Malý.
+    itemPetr: Card of Petr Dlouhý.
+    itemIva: Card of Iva Krátká.
+    toggleJan: The number on the card of Jan Malý.
+    after: Focusable element after the chart.
+
+platforms:
+  react:
+    notes: Nested groups of role group inside treeitems would repeat the whole branch in the name, so cards are flat treeitems with aria-level, as in TreeView, placed by a computed layout (src/behaviors/treeLayout.ts, the same file in the three packages). Connectors are an SVG behind them.
+  angular:
+    notes: The items are an input with data.
+  react-native:
+    notes: Absolutely placed Views over an SVG, in a ScrollView for each direction.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "a custom Layout with anchorPreference lines; OutlineGroup for the list" }
+  compose:
+    implementation:
+      - { library: Compose, api: "a custom Layout with drawBehind lines" }
+  figma:
+    componentSetName: OrgChart Card
+    stateAxis: [hover, pressed, focused, current]
+    unsupportedProps: [children, label, layout, expandedKeys, defaultExpandedKeys, currentKey]
+    notes: The card is a set; OrgChart is a composed chart of three levels.
+
+conformance:
+  - id: semantics
+    title: Cards are items of a tree, the top one is open.
+    covers: [tree-semantics, top-open]
+    given: { children: company, label: Company structure, layout: chart }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: tree, value: tree }
+      - { expect: accessibleName, target: tree, value: Company structure }
+      - { expect: role, target: itemEva, value: treeItem }
+      - { expect: accessibleName, target: itemEva, value: "Eva Nováková, CEO" }
+      - { expect: attribute, target: itemEva, name: expanded, value: true }
+      - { expect: attribute, target: itemJan, name: level, value: 2 }
+      - { expect: attribute, target: itemJan, name: setSize, value: 2 }
+      - { expect: attribute, target: itemJan, name: expanded, value: false }
+      - { expect: attribute, target: itemIva, name: expanded, value: null }
+      - { expect: present, target: itemPetr, value: false }
+
+  - id: current-path
+    title: The path to the current item is open.
+    covers: [top-open, one-tab-stop]
+    given: { children: company, label: Company structure, layout: chart, currentKey: petr }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: itemPetr, name: current, value: true }
+      - { do: focus, target: before }
+      - { do: tab }
+      - { expect: focused, target: itemPetr }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: toggle
+    title: The number opens a branch, the card reports itself.
+    covers: [toggle-only-opens]
+    given: { children: company, label: Company structure, layout: chart }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: toggleJan }
+      - { expect: event, name: onExpandedChange, times: 1, with: { keys: [eva, jan] } }
+      - { expect: event, name: onAction, times: 0 }
+      - { expect: present, target: itemPetr, value: true }
+      - { do: press, target: itemJan }
+      - { expect: event, name: onAction, times: 1, with: { key: jan } }
+      - { expect: event, name: onExpandedChange, times: 1 }
+
+  - id: arrows
+    title: Arrows follow the picture.
+    covers: [arrows-follow-picture]
+    given: { children: company, label: Company structure, layout: chart }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: itemEva }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: itemJan }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: itemIva }
+      - { do: keyDown, key: ArrowLeft }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: attribute, target: itemJan, name: expanded, value: true }
+      - { expect: focused, target: itemJan }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: itemPetr }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: focused, target: itemJan }
+
+  - id: layout
+    title: Children stand side by side in a wide window, below each other in a narrow one.
+    covers: [layout-by-window]
+    given: { children: company, label: Company structure }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: itemJan, relation: below, of: itemEva }
+      - { expect: geometry, target: itemJan, relation: before, of: itemIva }
+      - { do: resize, width: narrow }
+      - { expect: geometry, target: itemJan, relation: above, of: itemIva }
+
+  - id: close-with-focus
+    title: Closing a branch from outside moves focus to it.
+    covers: [focus-kept]
+    given: { children: company, label: Company structure, layout: chart, expandedKeys: [eva, jan] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: itemPetr }
+      - { do: setProps, props: { expandedKeys: [eva] } }
+      - { expect: focused, target: itemJan }
+
+  - id: tokens
+    title: A card has its width in the chart (also applies to Figma).
+    given: { children: company, label: Company structure, layout: chart }
+    steps:
+      - { do: render }
+      - { expect: style, target: item, property: width, value: "{size.orgChart.card}" }
+      - { expect: style, target: name, property: typography, value: "{typography.label.md}" }

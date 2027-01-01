@@ -30,6 +30,7 @@ semantics:
     menuItem: menuitem
     menuItemCheckbox: menuitemcheckbox
     menuItemRadio: menuitemradio
+    menuBar: menubar
     tooltip: tooltip
     listBox: listbox
     option: option

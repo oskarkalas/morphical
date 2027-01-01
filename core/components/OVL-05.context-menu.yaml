@@ -11,7 +11,7 @@ description: >
   A faster way to the actions of a thing on screen (a file, a row, a picture) for people who know it. The panel and the
   items are those of a Menu (OVL-04) with actions only; what differs is how it opens and where: at the pointer, at the
   finger, or at the focused element. Because nothing shows that it exists, the same actions must also be reachable
-  visibly, usually from a MenuButton (ACT-07) on the item. Submenus and destructive styling come together with Menu.
+  visibly, usually from a MenuButton (ACT-07) on the item.
 rationale: >
   A context menu replaces something the system does by itself, so it has to work with every way the system offers it
   (right button, long press, menu key) and must never be the only way to an action.

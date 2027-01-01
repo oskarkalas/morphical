@@ -1,0 +1,385 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-13
+name: Menubar
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The bar of menus of a desktop-like app (File, Edit, View), one tab stop, whose shortcuts work as long as it is on the screen.
+description: >
+  For editors and tools with many commands that people use all day, on a computer with a keyboard and a mouse. Every entry opens a Menu (OVL-04) with its items,
+  sections, submenus, check marks and shortcuts. Once one menu is open, the arrows and the pointer move to the neighbouring ones. The shortcuts written at the items are run
+  by the Menubar itself, also while the menus are closed. Navigation between pages is NavigationMenu (NAV-11), a handful of actions a Toolbar (ACT-11), and on a phone one MenuButton (ACT-07) with
+  the same items.
+rationale: >
+  A menu bar teaches an app: everything it can do stands in one place with its shortcut. That holds only if the keys it shows really work and the bar behaves as on the
+  desktop, where people learned it.
+
+dependsOn:
+  - OVL-04   # Menu – the panels, items, submenus
+  - PRI-12   # Pressable – the entries
+  - BHV-02   # ControllableState – openKey
+  - BHV-07   # RovingFocus
+  - BHV-08   # Typeahead
+  - BHV-15   # Hotkeys – shortcuts of the items
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The bar.
+    change: fixed
+  entry:
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: The name of a menu. Without a chevron, as in the system's own menu bars.
+    change: fixed
+  menu:
+    parent: none
+    role: container
+    composes: OVL-04
+    presentWhen: { $state: open }
+    description: The panel of the open entry, below its start.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Menus in order, each with a key, a label, items (items, sections, separators and submenus as in Menu) and optionally disabled. Keys of the items are
+      unique across the whole bar.
+  label:
+    type: string
+    required: true
+    description: Accessible name of the bar ("Document").
+    change: fixed
+  openKey:
+    type: string
+    nullable: true
+    description: Key of the open menu, null when none is.
+    controllable: { defaultProp: defaultOpenKey, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpenKey:
+    type: string
+  shortcutsDisabled:
+    type: boolean
+    default: false
+    description: The shortcuts stay visible but the app handles them itself.
+  size:
+    type: enum
+    values: [sm, md]
+    default: sm
+    description: Height of the entries and of the items.
+
+events:
+  onAction:
+    description: An item was activated, by a press, a key or its shortcut.
+    payload: { key: key }
+    change: fixed
+  onOpenChange:
+    description: A menu opened (its key) or the open one closed (null). Moving to another menu fires once.
+    payload: { key: key? }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  open:
+    from: NAV-13
+    priority: 20
+    description: The menu of the entry is open.
+    change: fixed
+  disabled:
+    from: NAV-13
+    priority: 40
+    description: The menu is disabled, and so are the shortcuts in it.
+    suppresses: [hover, focusVisible]
+
+behaviors:
+  - id: BHV-02
+    description: openKey / defaultOpenKey / onOpenChange.
+  - id: BHV-07
+    config: { orientation: horizontal, loop: true }
+    description: Between the entries.
+  - id: BHV-08
+    description: Over the entries while no menu is open.
+  - id: BHV-15
+    config: { scope: global, allowInTextInput: true }
+    description: One instance per enabled item with a shortcut.
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      width: hug
+    entry:
+      direction: horizontal
+      align: center
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      radius: "{radius.sm}"
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+      background: "{color.intent.neutral.ghost.bg}"
+  states:
+    hover:
+      entry:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    focusVisible:
+      entry:
+        focusRing: "{focus.ring.default}"
+    open:
+      entry:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    disabled:
+      entry:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: menuBar
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Tab]
+      action: Into the bar to the last used entry, and out of it. Closes an open menu.
+    - keys: [ArrowLeft, ArrowRight]
+      action: Previous / next entry, around the ends. With a menu open, opens the neighbouring one with focus on its first item, except where the arrow opens or closes a submenu.
+    - keys: [ArrowDown, Enter, Space]
+      action: On an entry opens its menu with focus on the first item.
+    - keys: [ArrowUp]
+      action: On an entry opens its menu with focus on the last item.
+    - keys: [Escape]
+      action: Closes the submenu, then the menu, and returns focus to the entry.
+    - keys: ["letter"]
+      action: On an entry jumps to the next one starting with the letter.
+  attributes:
+    - name: expanded
+      value: true
+      target: entry
+      when: { $state: open }
+    - name: disabled
+      value: true
+      target: entry
+      when: { $state: disabled }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The bar has the role menuBar named by label, its entries are menuItems that carry expanded and open a menu named by the entry. Inside a menu everything is as in Menu.
+    In right-to-left text direction the left and right arrows swap.
+
+invariants:
+  - id: bar-semantics
+    rule: The root is a menuBar named by label with menuItem entries that carry expanded.
+  - id: one-tab-stop
+    rule: The bar is one tab stop with arrows between the enabled entries, around the ends.
+  - id: press-opens
+    rule: A press on an entry opens its menu and a second one closes it. Hover opens nothing while all menus are closed.
+  - id: moves-while-open
+    rule: While a menu is open, the left and right arrows and hovering another entry open that entry's menu instead, reported once.
+  - id: shortcut-works
+    rule: The shortcut of an enabled item fires onAction with its key wherever focus is, also in a text field and with the menus closed, and never opens a menu.
+    rationale: A shortcut that is shown and does nothing is worse than none.
+  - id: disabled-shortcut
+    rule: The shortcut of a disabled item, of an item in a disabled menu, and all of them with shortcutsDisabled do nothing.
+  - id: action-closes
+    rule: Activating an item fires onAction once, closes the menu and returns focus to where it was before the bar, when the bar was opened by the pointer, otherwise to the entry.
+    verifiedBy: review
+  - id: checked-from-app
+    rule: An item with a check mark only reports onAction; the app changes its checked state.
+    verifiedBy: review
+  - id: controlled-respected
+    rule: A controlled bar opens a menu only when openKey changes from outside.
+
+mustNot:
+  - Use the bar for navigation between pages.
+  - Show it in a narrow window or on a phone; use one MenuButton there.
+  - Take over shortcuts of the browser or the system (Mod+W, Mod+T, Mod+Q).
+  - Open a menu on hover while none is open.
+  - Put text fields or other controls among the entries.
+
+fixture:
+  description: >
+    Menus File (key file) with New (new, shortcut Alt+N), Save (save, Mod+S) and Delete (delete, disabled, Alt+D), Edit (edit) with Undo (undo) and View (view) with Show grid (grid,
+    checked). A text field precedes the bar, a button follows. Mod is Ctrl in the harness. Closing waits 1000 ms.
+  parts:
+    menus: The three menus.
+    field: Text field before the bar.
+    entryFile: Entry File.
+    entryEdit: Entry Edit.
+    entryView: Entry View.
+    itemNew: Item New.
+    itemSave: Item Save.
+    itemUndo: Item Undo.
+    itemGrid: Item Show grid.
+    after: Button after the bar.
+
+platforms:
+  react:
+    notes: div role menubar with buttons role menuitem and aria-haspopup; the panels are the Menu's with the same item data; aria-keyshortcuts on the items.
+  angular:
+    notes: The menus are an input with data, because the items of closed menus have to be known for their shortcuts.
+  react-native:
+    notes: A row of Pressables with the Menu's panels; without hardware key events the shortcuts are inert and not shown. For tablets.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: ".commands { CommandMenu } for the app's own menu bar (iPadOS, macOS)" }
+    notes: The system draws the bar.
+  compose:
+    implementation:
+      - { library: Compose, api: "Row of TextButtons with DropdownMenu" }
+  figma:
+    componentSetName: Menubar Entry
+    stateAxis: [hover, focusVisible, open, disabled]
+    unsupportedProps: [children, label, openKey, defaultOpenKey, shortcutsDisabled]
+    notes: The entry is a set by size and state; Menubar is a composed bar with an open menu.
+
+conformance:
+  - id: semantics
+    title: The bar and its entries have menu roles.
+    covers: [bar-semantics]
+    given: { children: menus, label: Document }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: menuBar }
+      - { expect: accessibleName, value: Document }
+      - { expect: role, target: entryFile, value: menuItem }
+      - { expect: attribute, target: entryFile, name: expanded, value: false }
+
+  - id: press
+    title: A press opens a menu and a second press closes it, hover alone does nothing.
+    covers: [press-opens]
+    given: { children: menus, label: Document }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: hover, target: entryEdit, pointer: mouse }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: press, target: entryFile }
+      - { expect: event, name: onOpenChange, times: 1, with: { key: file } }
+      - { expect: attribute, target: entryFile, name: expanded, value: true }
+      - { expect: present, target: itemNew, value: true }
+      - { do: press, target: entryFile }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: null } }
+
+  - id: one-stop
+    title: The bar is one tab stop with arrows around the ends.
+    covers: [one-tab-stop]
+    given: { children: menus, label: Document }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: tab }
+      - { expect: focused, target: entryFile }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: focused, target: entryView }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: entryFile }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: arrows-while-open
+    title: With a menu open the arrow opens the next one.
+    covers: [moves-while-open]
+    given: { children: menus, label: Document }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: entryFile }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: itemNew }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: edit } }
+      - { expect: focused, target: itemUndo }
+
+  - id: hover-while-open
+    title: With a menu open the pointer opens the neighbouring one.
+    covers: [moves-while-open]
+    given: { children: menus, label: Document }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: entryFile }
+      - { do: hover, target: entryEdit, pointer: mouse }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: edit } }
+      - { expect: present, target: itemUndo, value: true }
+
+  - id: shortcut
+    title: A shortcut works from a text field with the menus closed.
+    covers: [shortcut-works, disabled-shortcut]
+    given: { children: menus, label: Document }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: keyDown, key: s, modifiers: [ctrl] }
+      - { expect: event, name: onAction, times: 1, with: { key: save } }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { expect: focused, target: field }
+      - { do: keyDown, key: d, modifiers: [alt] }
+      - { expect: event, name: onAction, times: 1 }
+
+  - id: shortcuts-disabled
+    title: With shortcutsDisabled the app handles the keys.
+    covers: [disabled-shortcut]
+    given: { children: menus, label: Document, shortcutsDisabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: keyDown, key: s, modifiers: [ctrl] }
+      - { expect: event, name: onAction, times: 0 }
+
+  - id: controlled
+    title: A controlled bar opens only from outside.
+    covers: [controlled-respected]
+    given: { children: menus, label: Document, openKey: null }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: entryFile }
+      - { expect: event, name: onOpenChange, times: 1, with: { key: file } }
+      - { expect: attribute, target: entryFile, name: expanded, value: false }
+      - { do: setProps, props: { openKey: edit } }
+      - { expect: attribute, target: entryEdit, name: expanded, value: true }
+
+  - id: checked
+    title: An item with a check mark is a checkbox item and only reports.
+    given: { children: menus, label: Document, defaultOpenKey: view }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: itemGrid, value: menuItemCheckbox }
+      - { expect: attribute, target: itemGrid, name: checked, value: true }
+      - { do: press, target: itemGrid }
+      - { expect: event, name: onAction, times: 1, with: { key: grid } }
+
+  - id: tokens
+    title: Entries have the control height (also applies to Figma).
+    given: { children: menus, label: Document, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: entry, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: entry, property: typography, value: "{typography.label.md}" }

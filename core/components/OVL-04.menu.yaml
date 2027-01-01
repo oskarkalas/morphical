@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: OVL-04
 name: Menu
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "1"
 status: draft
 summary: Action menu in a floating panel anchored to a trigger, with items, sections, separators and checkbox or radio items.
@@ -11,10 +11,11 @@ description: >
   For commands that act on the current context (Edit, Duplicate, Delete) or a short set of options to toggle (Show
   grid) or choose (Sort by). Selecting a value for a form is a Select (SEL-05), navigation between pages is navigation
   (NAV-*), not a menu. The panel is a Popover (OVL-01) with a list of items in roving focus. Items have a key, a text,
-  optionally a text for typeahead, a leading icon, an address and a disabled flag; sections group items under an
-  optional heading and separators divide them. With a selection mode the items become checkbox items (multiple) or
+  optionally a text for typeahead, a leading icon, a shortcut, an address, a disabled and a danger flag; sections group items under an
+  optional heading and separators divide them. An item with its own items opens a submenu beside the menu, in a compact window in its place. A single toggle among actions is
+  an item with checked true or false, whose state the app changes on onAction. With a selection mode the items become checkbox items (multiple) or
   radio items (single). MenuButton (ACT-07) is the usual trigger; Breadcrumbs (NAV-06) shows its collapsed items in a
-  Menu. Submenus come in 0.2 together with ContextMenu (OVL-05) and Menubar (NAV-13); destructive item styling too.
+  Menu. ContextMenu (OVL-05) and Menubar (NAV-13) use the same items.
 rationale: >
   A menu is a well known pattern with a strict keyboard contract (one tab stop, arrows, typeahead, Escape back to the
   trigger). One spec keeps it identical in every menu of the app, so people can operate any of them without looking.
@@ -26,6 +27,7 @@ dependsOn:
   - BHV-07   # RovingFocus
   - BHV-08   # Typeahead
   - BHV-09   # CollectionSelection – checkbox and radio items
+  - BHV-23   # MediaQuery – submenu in place in a compact window
   - FND-01   # Color
   - FND-02   # Typography
   - FND-03   # Spacing
@@ -76,6 +78,28 @@ anatomy:
     parent: item
     role: text
     description: Item text, the item's accessible name.
+  itemShortcut:
+    parent: item
+    role: text
+    repeat: true
+    a11yHidden: true
+    description: The shortcut at the end in the form of the platform (⌘S, Ctrl+S), as Hotkeys (BHV-15) displays it. Exposed as the shortcut of the item, not as a part of its name. Not shown where there is no keyboard.
+  submenuIcon:
+    parent: item
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+    description: chevronRight on an item with a submenu, in place of the shortcut.
+  submenu:
+    parent: none
+    role: container
+    description: Panel with the look of the menu beside its item, aligned with it, on the other side when there is no room.
+    presentWhen: { $state: submenuOpen }
+  back:
+    role: control
+    description: In a compact window the first row of a submenu, which replaces the items of the menu. Leads back, icon chevronLeft.
+    presentWhen: { $state: nested }
   checkIndicator:
     parent: item
     role: indicator
@@ -95,8 +119,8 @@ props:
     type: node
     required: true
     description: >
-      Menu items: items (key, text, optionally textValue for typeahead, icon, href and disabled), sections (optional
-      heading) and separators.
+      Menu items: items (key, text, optionally textValue for typeahead, icon, shortcut (notation of Hotkeys, BHV-15), href, disabled, danger, checked and nested
+      items), sections (optional heading) and separators. Keys are unique across all levels.
   label:
     type: string
     default: null
@@ -128,6 +152,10 @@ props:
     type: boolean
     default: true
     description: Close the menu after an item is activated or checked. Set it to false for a menu of several toggles.
+  backLabel:
+    type: string
+    default: Back to {parent}
+    description: Name of the back row after its visible text, {parent} is the level above (localized by the app).
   side:
     type: enum
     values: [top, bottom, start, end]
@@ -162,10 +190,22 @@ states:
     from: BHV-07
     priority: 20
     description: The item is active in roving focus. Hovering an item with a pointer moves the focus to it.
+  danger:
+    from: OVL-04
+    priority: 10
+    description: The item has the danger flag, for actions that destroy something.
+  submenuOpen:
+    from: OVL-04
+    priority: 15
+    description: On an item, its submenu is open.
+  nested:
+    from: OVL-04
+    priority: 16
+    description: The window is compact and the items of a submenu are shown.
   checked:
     from: BHV-09
     priority: 30
-    description: The item's key is in selectedKeys (selection modes).
+    description: The item's key is in selectedKeys (selection modes), or the item has checked true.
   disabled:
     from: BHV-09
     priority: 40
@@ -181,6 +221,8 @@ behaviors:
   - id: BHV-09
     config: { selectionMode: $selectionMode }
     description: Checkbox items toggle (multiple), radio items replace the checked one (single). Mode none selects nothing.
+  - id: BHV-23
+    description: Submenus beside the menu from the size class medium up, in its place below it.
 
 visual:
   base:
@@ -217,7 +259,42 @@ visual:
     checkIndicator:
       iconSize: "{size.icon.$size}"
       foreground: "{color.intent.primary.ghost.fg}"
+    itemShortcut:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    submenuIcon:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+    submenu:
+      background: "{color.bg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      paddingX: "{space.1}"
+      paddingY: "{space.1}"
+      minWidth: "{size.menu.minWidth}"
+      radius: "{radius.md}"
+      shadow: "{shadow.lg}"
+      direction: vertical
+      align: stretch
+    back:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      gap: "{space.control.$size.gap}"
+      radius: "{radius.sm}"
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.muted}"
+      direction: horizontal
+      align: center
+      width: fill
   states:
+    danger:
+      item:
+        foreground: "{color.intent.danger.ghost.fg}"
+      itemIcon:
+        foreground: "{color.intent.danger.ghost.fg}"
+    submenuOpen:
+      item:
+        background: "{color.intent.neutral.ghost.bgHover}"
     focused:
       item:
         background: "{color.intent.neutral.ghost.bgHover}"
@@ -245,8 +322,12 @@ a11y:
       action: First / last enabled item.
     - keys: [Enter, Space]
       action: Activates the item (fires onAction), toggles a checkbox item or checks a radio item; with closeOnSelect the menu closes.
+    - keys: [ArrowRight]
+      action: On an item with a submenu opens it with focus on its first item (Enter and Space too).
+    - keys: [ArrowLeft]
+      action: In a submenu closes it and returns to its item.
     - keys: [Escape]
-      action: Closes the menu and returns focus to the trigger.
+      action: Closes the innermost submenu, otherwise the menu, and returns focus to its item or the trigger.
     - keys: [Tab]
       action: Closes the menu and focus moves on from the trigger, as if the menu was not there.
     - keys: ["letter"]
@@ -260,6 +341,10 @@ a11y:
       value: true
       target: item
       when: { $state: disabled }
+    - name: expanded
+      value: true
+      target: item
+      when: { $state: submenuOpen }
   minTargetSize: "{size.target.min}"
   notes: >
     Items have the menuItem role in mode none, menuItemCheckbox in mode multiple and menuItemRadio in mode single, and
@@ -294,6 +379,23 @@ invariants:
     rule: >
       In the selection modes items carry the checked state and the check mark; multiple toggles an item, single
       replaces the checked item, and onSelectionChange reports the new list of keys.
+  - id: submenu
+    rule: >
+      An item with items carries expanded, opens its submenu by a press, Enter, Space, ArrowRight or after the mouse rests on it, and never fires onAction. ArrowLeft and Escape close only the submenu and return
+      focus to the item.
+  - id: submenu-action
+    rule: Activating an item of a submenu fires onAction with its key and with closeOnSelect closes all levels.
+  - id: submenu-compact
+    rule: In a compact window the submenu replaces the items of the menu, with a row that leads back.
+  - id: toggle-item
+    rule: An item with checked true or false has the menuItemCheckbox role in mode none, fires onAction and changes only from the app.
+  - id: shortcut-shown
+    rule: The shortcut is shown in the form of the platform, is not a part of the item's name and the Menu itself does not run it.
+    verifiedBy: review
+    rationale: A closed menu is not there to listen; the app or a Menubar registers the shortcut.
+  - id: danger-in-words
+    rule: The danger look never stands alone, the text of the item says what will be destroyed.
+    verifiedBy: review
   - id: controlled-respected
     rule: A controlled menu only reports the request through onOpenChange and opens only when open changes from outside.
   - id: non-modal
@@ -301,6 +403,8 @@ invariants:
     verifiedBy: review
 
 mustNot:
+  - Nest submenus deeper than two levels, or put more than an overview of options into one.
+  - Close a submenu as soon as the pointer leaves its item on the way to it.
   - Make every item a separate tab stop; the menu is one stop with roving focus.
   - Trap focus inside the menu or hide the page (it closes on Tab instead).
   - Show a checked item by color alone; it carries the checked state and the check mark.
@@ -318,6 +422,11 @@ fixture:
     items: The menu items and sections described above.
     itemEdit: Item Edit, the first.
     itemDuplicate: Item Duplicate.
+    nestedItems: "Items Edit (edit), Show grid (grid, checked false) and Share (share) with the submenu Copy link (link) and Send by mail (mail)."
+    itemGrid: Item Show grid.
+    itemShare: Item Share, opens a submenu.
+    itemLink: Item Copy link, the first of the submenu.
+    itemMail: Item Send by mail.
     sectionMore: Section with the heading “More”.
     itemArchive: Item Archive, disabled.
     itemDelete: Item Delete, the last.
@@ -346,8 +455,8 @@ platforms:
       - { library: Compose Material 3, api: "DropdownMenu + DropdownMenuItem (leadingIcon, trailingIcon check) + HorizontalDivider" }
   figma:
     componentSetName: Menu
-    stateAxis: [focused, checked, disabled]
-    unsupportedProps: [open, defaultOpen, label, selectedKeys, defaultSelectedKeys, closeOnSelect, side, align]
+    stateAxis: [focused, checked, disabled, danger, submenuOpen]
+    unsupportedProps: [open, defaultOpen, label, selectedKeys, defaultSelectedKeys, closeOnSelect, side, align, backLabel]
     notes: Component set for an item (MenuItem) by size and state, and a composed Menu panel with a slot for the items.
 
 conformance:
@@ -523,6 +632,89 @@ conformance:
       - { do: press, target: itemDuplicate }
       - { expect: event, name: onSelectionChange, times: 1, with: { keys: [duplicate] } }
       - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+
+  - id: submenu-keyboard
+    title: The right arrow opens a submenu, the left one and Escape return to its item.
+    covers: [submenu]
+    given: { children: button, items: nestedItems }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: attribute, target: itemShare, name: expanded, value: false }
+      - { do: keyDown, key: End }
+      - { expect: focused, target: itemShare }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: attribute, target: itemShare, name: expanded, value: true }
+      - { expect: focused, target: itemLink }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: focused, target: itemShare }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: itemLink }
+      - { do: keyDown, key: Escape }
+      - { expect: focused, target: itemShare }
+      - { expect: event, name: onAction, times: 0 }
+      - { expect: event, name: onOpenChange, times: 1 }
+
+  - id: submenu-hover
+    title: A mouse resting on the item opens the submenu beside the menu.
+    covers: [submenu]
+    given: { children: button, items: nestedItems }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: press, target: button }
+      - { do: hover, target: itemShare, pointer: mouse }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: itemLink, value: true }
+      - { expect: geometry, target: itemLink, relation: after, of: itemShare }
+
+  - id: submenu-action
+    title: An item of a submenu reports its key and closes everything.
+    covers: [submenu-action]
+    given: { children: button, items: nestedItems }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { do: press, target: itemShare }
+      - { do: press, target: itemMail }
+      - { expect: event, name: onAction, times: 1, with: { key: mail } }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: button }
+
+  - id: submenu-compact
+    title: On a phone the submenu replaces the items and the first row leads back.
+    covers: [submenu-compact]
+    given: { children: button, items: nestedItems }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: narrow }
+      - { do: render }
+      - { do: press, target: button }
+      - { do: press, target: itemShare }
+      - { expect: present, target: itemLink, value: true }
+      - { expect: present, target: itemEdit, value: false }
+      - { do: press, target: back }
+      - { expect: present, target: itemEdit, value: true }
+      - { expect: focused, target: itemShare }
+
+  - id: toggle-item
+    title: A toggle among actions reports and waits for the app.
+    covers: [toggle-item]
+    given: { children: button, items: nestedItems, closeOnSelect: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: role, target: itemGrid, value: menuItemCheckbox }
+      - { expect: attribute, target: itemGrid, name: checked, value: false }
+      - { do: press, target: itemGrid }
+      - { expect: event, name: onAction, times: 1, with: { key: grid } }
+      - { expect: attribute, target: itemGrid, name: checked, value: false }
 
   - id: controlled
     title: A controlled menu opens only from outside.

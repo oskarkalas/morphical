@@ -1,0 +1,450 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: NAV-12
+name: MegaMenu
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The horizontal main navigation of a large website, whose panels show several named columns of links and optionally one promoted item.
+description: >
+  For a shop, a university or a product family with dozens of destinations that people need to see together. The row and the way panels
+  open are those of NavigationMenu (NAV-11): a press or a key, never hover, one at a time. What differs is the panel: links stand in
+  groups, every group is a column with a visible title, and at the end there can be one featured item (a picture with a link, a
+  promotion) supplied by the app. One row can mix plain links, panels with a single group and panels with several. Up to about seven links per entry suit a
+  NavigationMenu, commands a Menubar (NAV-13), and a narrow window a SideNav (NAV-02) in a drawer.
+rationale: >
+  A large panel is useful because people compare destinations side by side. That works only with few named columns and a panel that stays open until
+  people close it; a panel that vanishes with the pointer is the most frequent complaint about mega menus.
+
+dependsOn:
+  - NAV-11   # NavigationMenu – the row, opening, keyboard, look of buttons and links
+  - PRI-04   # Grid – equal columns
+  - PRI-10   # Surface – the panel
+  - PRI-15   # Icon – chevron, icon of a link
+  - TYP-05   # Link
+  - TYP-01   # Text
+  - BHV-02   # ControllableState – openKey
+  - BHV-04   # Positioning
+  - BHV-05   # DismissableLayer
+  - BHV-06   # FocusScope
+  - BHV-10   # Presence
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.megaMenu.column.width
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-07   # Elevation
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: NAV-11
+    description: The navigation landmark with the row of entries, all as in NavigationMenu.
+    change: fixed
+  trigger:
+    role: control
+    repeat: true
+    description: The button of an entry with a panel, as in NavigationMenu.
+    change: fixed
+  panel:
+    parent: none
+    role: container
+    composes: PRI-10
+    presentWhen: { $state: open }
+    description: Floating surface below the row, aligned to the start of its button and shifted to stay in the window.
+  columns:
+    parent: panel
+    role: container
+    composes: PRI-04
+    description: One column per group, all equally wide, up to four in a row. Further groups wrap below.
+  group:
+    parent: columns
+    role: container
+    repeat: true
+  groupTitle:
+    parent: group
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: Visible title of the group, plain text that names its list. Absent when the panel has a single group without a title.
+  groupList:
+    parent: group
+    role: container
+    repeat: true
+    description: List of the links, named by the group title, without one by the label of the button.
+  panelLink:
+    parent: groupList
+    role: control
+    composes: TYP-05
+    repeat: true
+    description: Link in its own list item, an optional icon beside the label and the description. The whole area is pressable.
+  linkIcon:
+    parent: panelLink
+    role: icon
+    composes: PRI-15
+    repeat: true
+    a11yHidden: true
+  linkText:
+    parent: panelLink
+    role: container
+    repeat: true
+    description: Label above the description.
+  panelLabel:
+    parent: linkText
+    role: text
+    composes: TYP-01
+    repeat: true
+  panelDescription:
+    parent: linkText
+    role: text
+    composes: TYP-01
+    repeat: true
+  featured:
+    parent: panel
+    role: slot
+    description: One promoted item of the entry after the columns, with a link in it. Below the columns when it does not fit beside them.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Entries in order. An entry has a key, a label and either href or groups, optionally featured (a node). A group has a key, links and a title
+      (needed when the panel has more than one). A link has a key, a label, href and optionally a description and an icon.
+  current:
+    type: string
+    default: null
+    description: Key of the page where the user is, an entry or a link in a panel. The parent (router) decides it.
+    change: fixed
+  label:
+    type: string
+    default: Main
+    description: Accessible name of the navigation landmark (localized by the app).
+  openKey:
+    type: string
+    nullable: true
+    description: Key of the entry whose panel is open, null when none is.
+    controllable: { defaultProp: defaultOpenKey, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpenKey:
+    type: string
+
+events:
+  onNavigate:
+    description: A link of the row or of a panel was activated. Navigation to its href happens as with Link.
+    payload: { key: key }
+    change: fixed
+  onOpenChange:
+    description: A panel opened (its entry's key) or the open one closed (null). Moving to another panel fires once.
+    payload: { key: key? }
+    change: fixed
+
+states:
+  hover:
+    from: NAV-11
+    priority: 10
+  focusVisible:
+    from: NAV-11
+    priority: 15
+  pressed:
+    from: NAV-11
+    priority: 20
+  open:
+    from: NAV-11
+    priority: 25
+    change: fixed
+  current:
+    from: NAV-11
+    priority: 30
+    description: On a link in a panel, its key equals current.
+    change: fixed
+  containsCurrent:
+    from: NAV-11
+    priority: 31
+    description: On a button, its panel holds the current page.
+
+behaviors:
+  - id: BHV-02
+    description: openKey / defaultOpenKey / onOpenChange.
+  - id: BHV-04
+    config: { side: bottom, align: start, offset: sm }
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: true, closeOnBlur: true }
+  - id: BHV-06
+    config: { contain: false, autoFocus: false, restoreFocus: true }
+    description: Focus in the featured item counts as inside the panel.
+  - id: BHV-10
+    config: { speed: fast }
+
+visual:
+  base:
+    panel:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.md}"
+      shadow: "{shadow.lg}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: stretch
+      wrap: wrap
+      gap: "{space.6}"
+      paddingX: "{space.4}"
+      paddingY: "{space.4}"
+      width: hug
+    columns:
+      gap: "{space.6}"
+    group:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      width: "{size.megaMenu.column.width}"
+    groupTitle:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.3}"
+    groupList:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    panelLink:
+      direction: horizontal
+      align: start
+      gap: "{space.3}"
+      paddingX: "{space.3}"
+      paddingY: "{space.2}"
+      radius: "{radius.sm}"
+      width: fill
+      background: "{color.intent.neutral.ghost.bg}"
+      textDecoration: none
+    linkIcon:
+      iconSize: "{size.icon.md}"
+      foreground: "{color.fg.muted}"
+    linkText:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    panelLabel:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    panelDescription:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    featured:
+      width: "{size.megaMenu.column.width}"
+  states:
+    hover:
+      panelLink:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    focusVisible:
+      panelLink:
+        focusRing: "{focus.ring.default}"
+    pressed:
+      panelLink:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    current:
+      panelLink:
+        background: "{color.intent.primary.soft.bg}"
+      panelLabel:
+        foreground: "{color.intent.primary.soft.fg}"
+
+a11y:
+  role: navigation
+  accessibleName:
+    required: false   # label defaults to the localized "Main"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab, Shift+Tab]
+      action: From the button of an open panel through its links column by column, then the featured item, then the next entry, which closes the panel.
+    - keys: [Enter, Space]
+      action: On a button opens or closes its panel; focus stays on the button.
+    - keys: [ArrowDown]
+      action: On a button opens its panel and moves focus to the first link.
+    - keys: [Escape]
+      action: Closes the open panel and returns focus to its button.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+    - name: current
+      value: true
+      target: panelLink
+      when: { $state: current }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    As NavigationMenu. Every group is a list named by its title, so a screen reader says which column a link is in. Titles are not headings: the
+    panel would otherwise add a dozen headings to the outline of every page. A title is never a link; a page for the whole group is the first link in it.
+
+invariants:
+  - id: as-navigation-menu
+    rule: The row, opening, closing and the keyboard keep the contract of NavigationMenu, also with respect to hover.
+  - id: named-groups
+    rule: Every group is a list of links named by its visible title.
+  - id: column-order
+    rule: Focus and reading go through the first column from top to bottom, then the next one.
+  - id: columns-beside
+    rule: In a wide window the groups stand side by side with the same width, and the panel stays inside the window.
+  - id: featured-last
+    rule: The featured item follows the links in the order of focus and belongs to the panel.
+  - id: navigate-closes
+    rule: Following a link fires onNavigate with its key and closes the panel.
+  - id: current
+    rule: The link whose key equals current carries the current state and its button shows containsCurrent.
+  - id: few-columns
+    rule: A panel has at most four columns and one featured item.
+    verifiedBy: review
+
+mustNot:
+  - Open a panel on hover.
+  - Use menu roles or arrow keys between links.
+  - Dim or block the page under the panel.
+  - Make the title of a group a link or a heading.
+  - Put forms, search or a carousel into the panel.
+  - Squeeze the row into a narrow window; show a SideNav in a drawer there.
+
+fixture:
+  description: >
+    Entries Home (key home, href /) and Products (products) with the groups "Analytics" (analytics: Reports, key reports, /reports, description "See what people
+    use"; Dashboards, dashboards, /dashboards) and "Sales" (sales: Billing, billing, /billing) and a featured item with the link "What is new". A focusable
+    element follows. Links do not leave the test page. Closing waits 1000 ms.
+  parts:
+    entries: The two entries.
+    productsButton: The button Products.
+    listAnalytics: The list of the group Analytics.
+    listSales: The list of the group Sales.
+    reports: The link Reports.
+    dashboards: The link Dashboards.
+    billing: The link Billing.
+    news: The link in the featured item.
+    after: Focusable element after the component.
+
+platforms:
+  react:
+    element: nav
+    notes: Shares the implementation of NavigationMenu, the panel is rendered in place in the list item. Columns are a grid with a fixed column width.
+  angular:
+    notes: Entries, groups and links are directives with fixed selectors, as in NavigationMenu; featured is an ng-template.
+  react-native:
+    notes: The panel renders through the package's portal and scrolls when it is higher than the window. For tablets; phones use SideNav or BottomNav.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "HStack of Buttons with .popover holding a Grid" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Row of buttons with a Popup holding a FlowRow" }
+  figma:
+    componentSetName: MegaMenu
+    unsupportedProps: [children, current, label, openKey, defaultOpenKey]
+    notes: A set for the link with an icon, and a composed MegaMenu with an open panel of three columns and a featured item.
+
+conformance:
+  - id: groups
+    title: The panel holds lists named by their titles.
+    covers: [named-groups, as-navigation-menu]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: navigation }
+      - { expect: attribute, target: productsButton, name: expanded, value: false }
+      - { do: press, target: productsButton }
+      - { expect: event, name: onOpenChange, times: 1, with: { key: products } }
+      - { expect: attribute, target: productsButton, name: expanded, value: true }
+      - { expect: role, target: listAnalytics, value: list }
+      - { expect: accessibleName, target: listAnalytics, value: Analytics }
+      - { expect: accessibleName, target: listSales, value: Sales }
+      - { expect: role, target: reports, value: link }
+
+  - id: hover
+    title: Hover opens nothing.
+    covers: [as-navigation-menu]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: hover, target: productsButton, pointer: mouse }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: order
+    title: Tab goes down the columns, then to the featured item, and leaving closes the panel.
+    covers: [column-order, featured-last]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: productsButton }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: reports }
+      - { do: tab }
+      - { expect: focused, target: dashboards }
+      - { do: tab }
+      - { expect: focused, target: billing }
+      - { do: tab }
+      - { expect: focused, target: news }
+      - { expect: event, name: onOpenChange, times: 1 }
+      - { do: tab }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: null } }
+
+  - id: escape
+    title: Escape from a link closes the panel and returns to the button.
+    covers: [as-navigation-menu]
+    given: { children: entries }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: productsButton }
+      - { do: keyDown, key: ArrowDown }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onOpenChange, times: 2, with: { key: null } }
+      - { expect: focused, target: productsButton }
+
+  - id: navigate
+    title: Following a link closes the panel.
+    covers: [navigate-closes]
+    given: { children: entries, defaultOpenKey: products }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: billing }
+      - { expect: event, name: onNavigate, times: 1, with: { key: billing } }
+      - { expect: event, name: onOpenChange, times: 1, with: { key: null } }
+
+  - id: current
+    title: The current link carries the state, its button shows it.
+    covers: [current]
+    given: { children: entries, defaultOpenKey: products, current: billing }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: billing, name: current, value: true }
+      - { expect: state, target: productsButton, name: containsCurrent, active: true }
+
+  - id: columns
+    title: The groups stand side by side inside the window.
+    covers: [columns-beside]
+    given: { children: entries, defaultOpenKey: products }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: listAnalytics, relation: before, of: listSales }
+      - { expect: geometry, target: panel, relation: inside, of: viewport }
+
+  - id: tokens
+    title: A column has its width and a description is muted (also applies to Figma).
+    given: { children: entries, defaultOpenKey: products }
+    steps:
+      - { do: render }
+      - { expect: style, target: group, property: width, value: "{size.megaMenu.column.width}" }
+      - { expect: style, target: panelDescription, property: foreground, value: "{color.fg.muted}" }

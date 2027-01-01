@@ -178,7 +178,7 @@ the Czech group separator, a 12 hour clock before AM/PM) is not used as an expec
 not the web vocabulary:
 
 - **roles** (`a11y.role`, `{ expect: role }`): `a11yRole` in the schema: `button`, `link`, `image`, `progressBar`, `meter` (a level in a known range, not progress: web meter, React Native progressbar),
-  `checkbox`, `switch`, `radio`, `radioGroup`, `slider`, `spinButton`, `textField`, `heading`, `tab`, `tabList`, `tabPanel`, `dialog`, `alertDialog`, `menu`, `menuItem`, `menuItemCheckbox`, `menuItemRadio`, `tooltip`, `listBox`, `option`,
+  `checkbox`, `switch`, `radio`, `radioGroup`, `slider`, `spinButton`, `textField`, `heading`, `tab`, `tabList`, `tabPanel`, `dialog`, `alertDialog`, `menu`, `menuItem`, `menuItemCheckbox`, `menuItemRadio`, `menuBar`, `tooltip`, `listBox`, `option`,
   `comboBox`, `list`, `listItem`, `table`, `row`, `columnHeader`, `rowHeader`, `cell`, `grid`, `gridCell`, `separator`, `group`, `article`, `navigation`, `region`, `banner`, `main`, `complementary`, `contentInfo`, `toolbar`, `tree`, `treeItem`, `none` (no role);
 - **states** (`a11y.attributes[].name`, `{ expect: attribute, name }`): `a11yState`: `busy`, `checked`, `current`, `disabled`,
   `expanded`, `hidden`, `invalid`, `level`, `live`, `modal`, `multiSelectable`, `orientation`, `positionInSet`, `pressed`, `readOnly`,
@@ -194,6 +194,7 @@ counterpart and uses a text field). `pressed` is the on state of a toggle button
 Android as a dialog. `menu` is a panel of commands (Menu, OVL-04) with `menuItem` items, `menuItemCheckbox` items in
 mode multiple and `menuItemRadio` items in mode single; the checkbox and radio items carry `checked`. iOS and Android
 have no menu role (the items are buttons), React Native has only `menuitem` (checkbox and radio items add `checked`).
+`menuBar` (Menubar, NAV-13) is a row of `menuItem`s that carry `expanded` and open a `menu`; iOS and Android have no such role.
 `table` (Table, DAT-15) holds `row`s of `cell`s; `columnHeader` and `rowHeader` cells name the cells of their
 column and row. iOS has no table or row role (cells are read in order, headers carry the header trait), Android carries
 the position through collection item info.

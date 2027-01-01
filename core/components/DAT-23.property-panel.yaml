@@ -1,0 +1,341 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-23
+name: PropertyPanel
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Compact panel with the properties of the selected object, names beside their fields, in sections that open and close.
+description: >
+  For editors and builders, where people change the selected thing and see the result at once: the inspector of a design tool, a form builder, a dashboard editor. The panel gives the arrangement: sections, names in
+  one column, fields in the other, the way back to the default value and a note that the selected objects differ. The fields are the app's, any field of the library in the size sm, and take their name from the row. Every
+  change applies at once. Values that are sent together are a Form (FRM-01), values only to read a DescriptionList (DAT-08), settings of an app the SettingsPage pattern.
+rationale: >
+  Inspectors grow to dozens of rows. They stay usable when all names are in one column, sections remember what is open, and a changed value is visible and can be taken back.
+
+dependsOn:
+  - DAT-08   # DescriptionList – rows with a value only to read
+  - DAT-13   # Accordion – sections
+  - FRM-02   # FormField – name, error and description for the field
+  - ACT-02   # IconButton – reset
+  - TYP-04   # Label
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.propertyPanel.label
+
+anatomy:
+  root:
+    role: container
+    description: The panel, a group named by label.
+  sections:
+    role: container
+    composes: DAT-13
+    description: Accordion of type multiple.
+  section:
+    parent: sections
+    role: container
+    repeat: true
+  row:
+    parent: section
+    role: container
+    repeat: true
+    description: One property, the name beside the field, above it when the panel is narrow.
+  name:
+    parent: row
+    role: text
+    composes: TYP-04
+    repeat: true
+    description: The Label of the field; for a value only to read its term.
+  field:
+    parent: row
+    role: slot
+    repeat: true
+    description: The field of the app, which receives the name, the description and the invalid state as in FormField, or the value as text.
+  reset:
+    parent: row
+    role: control
+    composes: ACT-02
+    repeat: true
+    description: "IconButton (ghost, sm, icon refresh) named by resetLabel, only on a changed property. Its space is always kept."
+  note:
+    parent: row
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The error, otherwise mixedLabel for a mixed property, otherwise the description; below the field and part of its description.
+  empty:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: empty }
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Sections (key, title) with rows. A row has a key, a label and a field (a node) or a value (text), and optionally description, errorMessage, changed and mixed.
+  label:
+    type: string
+    required: true
+    description: What the properties belong to ("Button properties").
+    change: fixed
+  expandedKeys:
+    type: list
+    items: string
+    description: Open sections.
+    controllable: { defaultProp: defaultExpandedKeys, changeEvent: onExpandedChange }
+  defaultExpandedKeys:
+    type: list
+    items: string
+    description: Without it all sections are open.
+  headingLevel:
+    type: integer
+    default: 3
+    change: fixed
+  resetLabel:
+    type: string
+    default: "Reset {label}"
+  mixedLabel:
+    type: string
+    default: Mixed values
+    description: Said when the selected objects differ in this property.
+  emptyLabel:
+    type: string
+    default: Nothing selected
+
+events:
+  onReset:
+    description: The property should go back to its default value.
+    payload: { key: key }
+    change: fixed
+  onExpandedChange:
+    payload: { keys: value }
+    change: fixed
+
+states:
+  empty:
+    from: DAT-23
+    priority: 4
+    description: There is no section.
+  stacked:
+    from: DAT-23
+    priority: 5
+    description: The panel is narrower than twice the column of names plus a field, so names stand above fields.
+  changed:
+    from: DAT-23
+    priority: 10
+    description: On a row, the value differs from the default.
+  mixed:
+    from: DAT-23
+    priority: 12
+    description: On a row, the selected objects differ.
+  invalid:
+    from: DAT-23
+    priority: 20
+    description: On a row, it has an errorMessage.
+
+behaviors:
+  - id: BHV-02
+    description: expandedKeys / defaultExpandedKeys / onExpandedChange.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+    section:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+    row:
+      direction: horizontal
+      align: start
+      wrap: wrap
+      gap: "{space.2}"
+      width: fill
+    name:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      width: "{size.propertyPanel.label}"
+    field:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.default}"
+      width: fill
+    note:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      width: fill
+    empty:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      textAlign: center
+      paddingY: "{space.6}"
+  states:
+    changed:
+      name:
+        foreground: "{color.fg.default}"
+    invalid:
+      note:
+        foreground: "{color.intent.danger.ghost.fg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Through the headers of sections, the fields and the reset buttons, in the order of the rows.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A group named by label. Every field is named by its row and described by its note, as in FormField. Sections are headings with buttons as in Accordion. That a value is changed is said by the presence of the button
+    "Reset Width". A change of the selected object is not announced, people made it themselves.
+
+invariants:
+  - id: names-connected
+    rule: Every field takes its accessible name from the label of its row, without the app repeating it.
+  - id: sections-open
+    rule: Sections open and close independently, all are open at first, and closed ones report the new list.
+  - id: reset-only-changed
+    rule: Only a changed property has the reset button, named with the property; it reports the key and the value changes only from the app. When the button disappears, focus goes to the field.
+  - id: no-shift
+    rule: Showing and hiding the reset button does not move or resize the field.
+    verifiedBy: review
+  - id: mixed-in-words
+    rule: A mixed property says mixedLabel in words.
+  - id: error-first
+    rule: An error replaces the description and the mixed note and makes the field invalid.
+  - id: empty-in-words
+    rule: Without sections the panel says emptyLabel.
+  - id: names-in-column
+    rule: All names have the same width, so the fields start on one line; in a narrow panel names stand above fields.
+
+mustNot:
+  - Collect changes behind a Save button; that is a form.
+  - Know types of values or create fields itself.
+  - Show a changed value only by color.
+  - Use it for more objects side by side; that is a DataGrid.
+
+fixture:
+  description: >
+    Two sections: Layout (key layout) with Width (width, TextField "320", changed), Align (align, NativeSelect, mixed) and Type (type, value "Button" only to read), and Text (text) with Title (title, TextField, errorMessage "Enter a
+    title", description "Shown in the header"). The transition of sections waits 1000 ms.
+  parts:
+    properties: The two sections.
+    unchanged: The same sections, Width not changed.
+    none: No sections.
+    headerLayout: Header of the section Layout.
+    headerText: Header of the section Text.
+    fieldWidth: The input of Width.
+    fieldAlign: The select of Align.
+    fieldTitle: The input of Title.
+    resetWidth: The reset button of Width.
+    noteAlign: The note of Align.
+    noteTitle: The note of Title.
+
+platforms:
+  react:
+    notes: Rows provide the same context as FormField. The width of the panel is measured by a container query.
+  angular:
+    notes: Rows are directives with fixed selectors ([mfPropertySection], [mfProperty]) in the projected content; they provide the same token as FormField.
+  react-native:
+    notes: The width from onLayout.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Form with .formStyle(.grouped), Section(isExpanded:), LabeledContent" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Column of Collapsibles with Rows" }
+  figma:
+    componentSetName: PropertyPanel Row
+    stateAxis: [changed, mixed, invalid, stacked]
+    unsupportedProps: [children, label, expandedKeys, defaultExpandedKeys, headingLevel, resetLabel, mixedLabel, emptyLabel]
+    notes: The row is a set; PropertyPanel is a composed panel with two sections.
+
+conformance:
+  - id: names
+    title: Fields are named by their rows.
+    covers: [names-connected, sections-open]
+    given: { children: properties, label: Button properties }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Button properties }
+      - { expect: accessibleName, target: fieldWidth, value: Width }
+      - { expect: accessibleName, target: fieldAlign, value: Align }
+      - { expect: attribute, target: headerLayout, name: expanded, value: true }
+      - { expect: attribute, target: headerText, name: expanded, value: true }
+
+  - id: sections
+    title: Closing a section leaves the other one open.
+    covers: [sections-open]
+    given: { children: properties, label: Button properties }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: headerText }
+      - { expect: event, name: onExpandedChange, times: 1, with: { keys: [layout] } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: fieldTitle, value: false }
+      - { expect: present, target: fieldWidth, value: true }
+
+  - id: reset
+    title: A changed property can be reset by the app.
+    covers: [reset-only-changed]
+    given: { children: properties, label: Button properties }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: resetWidth, value: Reset Width }
+      - { do: press, target: resetWidth }
+      - { expect: event, name: onReset, times: 1, with: { key: width } }
+      - { do: setProps, props: { children: unchanged } }
+      - { expect: present, target: resetWidth, value: false }
+      - { expect: focused, target: fieldWidth }
+
+  - id: notes
+    title: Mixed values and errors are in words.
+    covers: [mixed-in-words, error-first]
+    given: { children: properties, label: Button properties }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: noteAlign, value: Mixed values }
+      - { expect: accessibleName, target: noteTitle, value: Enter a title }
+      - { expect: attribute, target: fieldTitle, name: invalid, value: true }
+
+  - id: empty
+    title: Without a selected object the panel says so.
+    covers: [empty-in-words]
+    given: { children: none, label: Properties }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: empty, value: Nothing selected }
+
+  - id: columns
+    title: Names stand beside fields.
+    covers: [names-in-column]
+    given: { children: properties, label: Button properties }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: name, relation: before, of: fieldWidth }
+
+  - id: tokens
+    title: Names have the width of their column (also applies to Figma).
+    covers: [names-in-column]
+    given: { children: properties, label: Button properties }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: style, target: name, property: width, value: "{size.propertyPanel.label}" }
+      - { expect: style, target: name, property: typography, value: "{typography.label.sm}" }

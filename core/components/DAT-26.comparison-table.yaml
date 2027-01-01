@@ -1,0 +1,375 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-26
+name: ComparisonTable
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Two to five things compared feature by feature in columns, with what each has in words and an option to show only the differences.
+description: >
+  For choosing between products, plans or offers once people have a short list. The things are columns with a name and optionally a picture, a price and a button; the features are rows, in named groups. A value is a text, yes, no, or
+  not known, which is not the same as no. A switch leaves only the rows that differ. While scrolling the names of the things stay on top. In a narrow window the name of a feature stands above its values, so two things fit on a phone. Plans
+  with a price and a few points are a PricingTable (MKT-03), often with this table below it; other data are a Table (DAT-15).
+rationale: >
+  People compare to find the difference. Long tables hide it among the same rows, and marks without words leave it unclear whether a missing tick means no or nobody filled it in.
+
+dependsOn:
+  - DAT-15   # Table – semantics, scrolling, sticky header
+  - SEL-04   # Switch – only differences
+  - DAT-03   # Badge – the recommended thing
+  - PRI-15   # Icon – yes, no
+  - PRI-14   # VisuallyHidden
+  - TYP-01   # Text
+  - BHV-02   # ControllableState – differencesOnly
+  - BHV-23   # MediaQuery
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.comparisonTable.*
+  - FND-06   # Border
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The switch above the table.
+  differences:
+    role: control
+    composes: SEL-04
+    presentWhen: { showDifferencesToggle: true }
+    description: Switch named by differencesLabel.
+  scroller:
+    role: container
+    description: Scrolls sideways when the columns do not fit, as in Table.
+  table:
+    parent: scroller
+    role: container
+    change: fixed
+  itemHeader:
+    parent: table
+    role: container
+    repeat: true
+    description: Column header of one thing.
+  media:
+    parent: itemHeader
+    role: slot
+    repeat: true
+  itemName:
+    parent: itemHeader
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The name, which also names the column.
+  itemExtra:
+    parent: itemHeader
+    role: slot
+    repeat: true
+    description: Price and one button, supplied by the app, not a part of the name of the column.
+  badge:
+    parent: itemHeader
+    role: container
+    composes: DAT-03
+    repeat: true
+    description: The thing's badge ("Recommended"), a text from the app.
+  groupHeader:
+    parent: table
+    role: text
+    repeat: true
+    description: Name of a group of features over the whole row.
+  featureHeader:
+    parent: table
+    role: text
+    repeat: true
+    description: Row header, the name of the feature with an optional explanation below it.
+  cell:
+    parent: table
+    role: text
+    repeat: true
+    description: The value of one thing.
+  valueIcon:
+    parent: cell
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    repeat: true
+    description: check for yes, minus for no, with the words yesLabel or noLabel hidden beside it.
+  same:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: noDifferences }
+    description: noDifferencesLabel in place of the rows.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Two to five items (key, name, optionally media, extra and badge) and groups (key, optionally a title) of features (key, label, optionally description, and a value per item: text, true, false or null = not known).
+  caption:
+    type: string
+    required: true
+    description: Accessible name of the table ("Comparison of laptops").
+    change: fixed
+  differencesOnly:
+    type: boolean
+    controllable: { defaultProp: defaultDifferencesOnly, changeEvent: onDifferencesOnlyChange }
+  defaultDifferencesOnly:
+    type: boolean
+    default: false
+  showDifferencesToggle:
+    type: boolean
+    default: true
+  differencesLabel:
+    type: string
+    default: Show only differences
+  noDifferencesLabel:
+    type: string
+    default: No differences
+  yesLabel:
+    type: string
+    default: "Yes"
+  noLabel:
+    type: string
+    default: "No"
+  unknownLabel:
+    type: string
+    default: Not available
+    description: Shown as a text, for a value nobody knows.
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+
+events:
+  onDifferencesOnlyChange:
+    payload: { differencesOnly: boolean }
+    change: fixed
+
+variants:
+  axes: [size]
+
+states:
+  compact:
+    from: BHV-23
+    priority: 5
+    description: The window is compact, the name of a feature stands above its values.
+  noDifferences:
+    from: DAT-26
+    priority: 6
+    description: Only differences are shown and there are none.
+  different:
+    from: DAT-26
+    priority: 10
+    description: On a row, the values are not all the same.
+
+behaviors:
+  - id: BHV-02
+    description: differencesOnly / defaultDifferencesOnly / onDifferencesOnlyChange.
+  - id: BHV-23
+    description: The compact window.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      width: fill
+    itemHeader:
+      direction: vertical
+      align: start
+      gap: "{space.2}"
+      minWidth: "{size.comparisonTable.column}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.inset.$size}"
+      background: "{color.bg.default}"
+    itemName:
+      typography: "{typography.label.lg}"
+      foreground: "{color.fg.default}"
+    groupHeader:
+      typography: "{typography.label.$size}"
+      foreground: "{color.fg.default}"
+      background: "{color.bg.subtle}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+    featureHeader:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.muted}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+    cell:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.default}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.2}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+    valueIcon:
+      iconSize: "{size.icon.md}"
+      foreground: "{color.fg.default}"
+    same:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+      textAlign: center
+      paddingY: "{space.6}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: The switch, the scrolling table when it overflows, then the buttons in the headers.
+    - keys: [Space]
+      action: On the switch shows only the differences or everything.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A table named by the caption; things are columnHeaders named only by their name, features rowHeaders, so a cell is read with both. Yes, no and not known are words, not only icons. In a compact window the structure of the table stays
+    the same, only the row header is drawn above the values. After the switch the number of rows changes silently, the switch itself says its state.
+
+invariants:
+  - id: table-semantics
+    rule: The table is named by the caption, every thing is a columnHeader named by its name and every feature a rowHeader.
+  - id: values-in-words
+    rule: Yes, no and not known are each readable as words, and not known never looks like no.
+  - id: only-differences
+    rule: With differencesOnly a row stays only when its values are not all the same; a group without rows disappears too. A value that is not known differs from every known one.
+  - id: none-left
+    rule: When nothing differs, noDifferencesLabel is shown.
+  - id: names-stay
+    rule: The names of the things stay visible while the rows scroll.
+  - id: compact-layout
+    rule: In a compact window the name of a feature stands above its values.
+  - id: controlled-respected
+    rule: A controlled table shows only differences when the value changes from outside.
+  - id: no-winner
+    rule: The component does not rate values or mark the best one; a badge comes from the app.
+    verifiedBy: review
+
+mustNot:
+  - Show yes and no only by color or an icon without words.
+  - Leave a cell empty for a value that is not known.
+  - Reorder things or features.
+  - Compare more than five things.
+
+fixture:
+  description: >
+    Items Air (key air, extra with the button "Buy Air") and Pro (pro, badge "Recommended"); the group Hardware (hardware) with Memory (memory, "16 GB" and "32 GB") and Ports (ports, "2" and "2"), and the group Software (software) with Backup (backup, true and false), Updates
+    (updates, true and true) and Support (support, null and "2 years").
+  parts:
+    laptops: The items and groups.
+    twins: The items with the feature Ports only.
+    headerAir: Column header Air.
+    headerPro: Column header Pro.
+    featureMemory: Row header Memory.
+    featurePorts: Row header Ports.
+    featureUpdates: Row header Updates.
+    memoryAir: The value of Memory for Air.
+    backupAir: The value of Backup for Air.
+    backupPro: The value of Backup for Pro.
+    supportAir: The value of Support for Air.
+
+platforms:
+  react:
+    notes: A native table as in Table; in a compact window the row header is a block over the whole row by CSS grid with explicit table roles. The header row is sticky.
+  angular:
+    notes: The items and groups are an input with data, media and extra are templates.
+  react-native:
+    notes: Rows of Views; the header row stays by stickyHeaderIndices.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Grid in a ScrollView with pinnedViews" }
+  compose:
+    implementation:
+      - { library: Compose, api: "LazyColumn with stickyHeader and Rows of weights" }
+  figma:
+    componentSetName: ComparisonTable
+    unsupportedProps: [children, caption, differencesOnly, defaultDifferencesOnly, showDifferencesToggle, differencesLabel, noDifferencesLabel, yesLabel, noLabel, unknownLabel]
+    notes: Sample of three things by size.
+
+conformance:
+  - id: semantics
+    title: Things are column headers, features row headers and values words.
+    covers: [table-semantics, values-in-words]
+    given: { children: laptops, caption: Comparison of laptops }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: table, value: table }
+      - { expect: accessibleName, target: table, value: Comparison of laptops }
+      - { expect: role, target: headerAir, value: columnHeader }
+      - { expect: accessibleName, target: headerAir, value: Air }
+      - { expect: role, target: featureMemory, value: rowHeader }
+      - { expect: accessibleName, target: memoryAir, value: 16 GB }
+      - { expect: accessibleName, target: backupAir, value: "Yes" }
+      - { expect: accessibleName, target: backupPro, value: "No" }
+      - { expect: accessibleName, target: supportAir, value: Not available }
+
+  - id: differences
+    title: The switch leaves only the rows that differ.
+    covers: [only-differences]
+    given: { children: laptops, caption: Comparison of laptops }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: differences, value: Show only differences }
+      - { do: press, target: differences }
+      - { expect: event, name: onDifferencesOnlyChange, times: 1, with: { differencesOnly: true } }
+      - { expect: present, target: featurePorts, value: false }
+      - { expect: present, target: featureUpdates, value: false }
+      - { expect: present, target: featureMemory, value: true }
+      - { expect: present, target: supportAir, value: true }
+
+  - id: nothing-differs
+    title: When nothing differs, it is said.
+    covers: [none-left]
+    given: { children: twins, caption: Comparison of laptops, defaultDifferencesOnly: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: same, value: No differences }
+      - { expect: present, target: featurePorts, value: false }
+
+  - id: controlled
+    title: A controlled table changes only from outside.
+    covers: [controlled-respected]
+    given: { children: laptops, caption: Comparison of laptops, differencesOnly: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: differences }
+      - { expect: event, name: onDifferencesOnlyChange, times: 1 }
+      - { expect: present, target: featurePorts, value: true }
+
+  - id: sticky
+    title: The names stay visible while the rows scroll.
+    covers: [names-stay]
+    given: { children: laptops, caption: Comparison of laptops }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { do: scroll, target: headerAir, to: outOfView }
+      - { expect: visible, target: headerAir, value: true }
+
+  - id: compact
+    title: On a phone the name of a feature stands above its values.
+    covers: [compact-layout]
+    given: { children: laptops, caption: Comparison of laptops }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: featureMemory, relation: before, of: memoryAir }
+      - { do: resize, width: narrow }
+      - { expect: geometry, target: featureMemory, relation: above, of: memoryAir }
+
+  - id: tokens
+    title: Names of features are muted and values use the body style (also applies to Figma).
+    given: { children: laptops, caption: Comparison of laptops, size: sm }
+    steps:
+      - { do: render }
+      - { expect: style, target: featureHeader, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, target: cell, property: typography, value: "{typography.body.sm}" }

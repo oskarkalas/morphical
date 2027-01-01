@@ -155,6 +155,12 @@ Overview of groups (seed `default`, 564 tokens in each mode):
 | `size.glyphPicker.width / height` | width of the panel (320 px) and height of the grid (240 px) in EmojiPicker and IconPicker |
 | `size.signaturePad.sm–lg` | height of the pad in SignaturePad (120 / 160 / 240 px) |
 | `size.imageCropper.sm–lg` | largest width of the frame in ImageCropper (192 / 288 / 384 px) |
+| `size.megaMenu.column.width` | width of a column in a MegaMenu (224 px) |
+| `size.tour.maxWidth` | largest width of a step of a Tour (360 px) |
+| `size.notificationCenter.width / dot` | width of the panel (384 px) and the dot of an unread notification (8 px) |
+| `size.propertyPanel.label` | column of names in a PropertyPanel (96 px) |
+| `size.orgChart.card` | width of a card in an OrgChart (224 px) |
+| `size.comparisonTable.column` | smallest width of a column in a ComparisonTable (144 px) |
 | `motion.distance.sm` | slide distance in a transition (8 px) |
 | `gesture.slop`, `gesture.swipe.distance / velocity` | gesture thresholds (BHV-24) where the platform has no recognizer of its own: movement before a pan starts (8 px), minimum swipe travel (32 px) and speed (0.3 px/ms); native targets use the system values; independent of the seed and of density |
 | `motion.hold.short / normal / long` | how long a transient confirmation holds before it resets (1000, 2000, 4000 ms), the copied state of Clipboard (BHV-22); independent of the seed `motion` and of reduced motion |

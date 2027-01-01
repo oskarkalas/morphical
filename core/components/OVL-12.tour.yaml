@@ -1,0 +1,407 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: OVL-12
+name: Tour
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A short guide through a screen, step by step, each step beside the element it explains while the rest is dimmed.
+description: >
+  For a first visit or a redesigned screen, three to five steps. Each step has a title, a message and the element it is about, which stays bright while the rest of
+  the page is dimmed; a step without an element stands in the middle (a welcome). People go forward, back, or leave at any time. The app decides when the tour starts and
+  remembers that it was finished or skipped. One hint about one new thing is a Coachmark (OVL-13), which does not stop the work; help on request is a Popover (OVL-01).
+rationale: >
+  A tour interrupts, so it must be short, say how long it is and be left with one press from every step. It explains the screen, it does not test people by making them press
+  the real buttons.
+
+dependsOn:
+  - OVL-01   # Popover – the look of the panel, the arrow
+  - OVL-06   # Overlay – the color and fade of the scrim
+  - ACT-01   # Button – Back, Next, Done, Skip
+  - TYP-02   # Heading
+  - TYP-01   # Text
+  - BHV-02   # ControllableState – stepKey
+  - BHV-03   # Portal
+  - BHV-04   # Positioning
+  - BHV-05   # DismissableLayer – Escape
+  - BHV-06   # FocusScope – modal
+  - BHV-10   # Presence
+  - BHV-11   # ScrollLock
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.tour.maxWidth
+  - FND-05   # Radius
+  - FND-07   # Elevation
+  - FND-09   # Motion
+
+anatomy:
+  scrim:
+    parent: none
+    role: decoration
+    a11yHidden: true
+    description: Dims the window except for the place of the target.
+  spotlight:
+    parent: none
+    role: decoration
+    a11yHidden: true
+    presentWhen: { $state: anchored }
+    description: The bright place around the target with a small padding and a ring.
+  root:
+    role: container
+    composes: OVL-01
+    description: The panel of the current step, beside the target, or in the middle of the window.
+  arrow:
+    role: decoration
+    a11yHidden: true
+    presentWhen: { $state: anchored }
+  title:
+    role: text
+    composes: TYP-02
+  message:
+    role: text
+    composes: TYP-01
+  footer:
+    role: container
+    description: Progress at the start, buttons at the end.
+  progress:
+    parent: footer
+    role: text
+    composes: TYP-01
+    description: "Which step of how many, in words (\"2 of 4\")."
+    change: fixed
+    rationale: People stay when they know how long it takes.
+  actions:
+    parent: footer
+    role: container
+  skip:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { $state: hasNext }
+    description: Ghost neutral button that leaves the tour. On every step but the last, where Done does the same.
+    change: fixed
+    rationale: The way out is visible from the first step on.
+  back:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { $state: hasPrevious }
+    description: Outline neutral button.
+  next:
+    parent: actions
+    role: control
+    composes: ACT-01
+    description: Solid primary button, Next, on the last step Done.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Steps in order, each with a key, a title, a message and optionally target (the name of a place on the screen marked as a tour target) and side (top, bottom, start, end).
+  stepKey:
+    type: string
+    nullable: true
+    description: Key of the shown step, null = the tour does not run.
+    controllable: { defaultProp: defaultStepKey, changeEvent: onStepChange }
+    change: fixed
+    rationale: One value says both whether the tour runs and where.
+  defaultStepKey:
+    type: string
+  nextLabel:
+    type: string
+    default: Next
+  backLabel:
+    type: string
+    default: Back
+  doneLabel:
+    type: string
+    default: Done
+  skipLabel:
+    type: string
+    default: Skip tour
+  progressLabel:
+    type: string
+    default: "{step} of {count}"
+
+events:
+  onStepChange:
+    description: The tour moved to another step, or ended (null).
+    payload: { key: key? }
+    change: fixed
+  onEnd:
+    description: The tour ended. completed = with Done on the last step, otherwise it was skipped. The app stores it.
+    payload: { completed: boolean }
+    change: fixed
+
+states:
+  anchored:
+    from: OVL-12
+    priority: 5
+    description: The step has a target that is on the screen.
+  hasPrevious:
+    from: OVL-12
+    priority: 6
+    description: The step is not the first one.
+  hasNext:
+    from: OVL-12
+    priority: 7
+    description: The step is not the last one.
+
+behaviors:
+  - id: BHV-02
+    description: stepKey / defaultStepKey / onStepChange.
+  - id: BHV-03
+    config: { layer: modal }
+  - id: BHV-04
+    config: { side: bottom, align: center, arrow: true, offset: md }
+    description: The side comes from the step; the anchor is the spotlight.
+  - id: BHV-05
+    config: { closeOnEscape: true, closeOnInteractOutside: false, closeOnBlur: false }
+  - id: BHV-06
+    config: { contain: true, autoFocus: true, restoreFocus: true }
+    description: At every step focus goes to the panel itself, so the title and the message are read.
+  - id: BHV-10
+    config: { speed: normal }
+  - id: BHV-11
+    description: The page does not scroll, only the tour scrolls to a target.
+
+visual:
+  base:
+    scrim:
+      background: "{color.overlay.scrim}"
+    spotlight:
+      radius: "{radius.md}"
+      borderColor: "{color.media.onScrim}"
+      borderWidth: "{border.width.thick}"
+      transition: "{motion.transition.normal}"
+    root:
+      background: "{color.bg.default}"
+      foreground: "{color.fg.default}"
+      radius: "{radius.md}"
+      shadow: "{shadow.lg}"
+      paddingX: "{space.inset.md}"
+      paddingY: "{space.inset.md}"
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.sm}"
+      width: fill
+      maxWidth: "{size.tour.maxWidth}"
+      transition: "{motion.transition.normal}"
+    arrow:
+      background: "{color.bg.default}"
+      width: "{size.arrow.md.width}"
+      height: "{size.arrow.md.height}"
+    title:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    message:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+    footer:
+      direction: horizontal
+      align: center
+      justify: between
+      wrap: wrap
+      gap: "{space.inline.md}"
+    progress:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    actions:
+      direction: horizontal
+      align: center
+      gap: "{space.inline.sm}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: true
+    sources: [children]
+  focus:
+    focusable: true
+  keyboard:
+    - keys: [Tab, Shift+Tab]
+      action: Through the buttons of the step, never into the page.
+    - keys: [Enter, Space]
+      action: On a button goes forward, back or leaves.
+    - keys: [Escape]
+      action: Leaves the tour as Skip does.
+  attributes:
+    - name: modal
+      value: true
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The panel is a modal dialog named by the title of the step and described by its message and progress. Every step moves focus to the panel, so a screen reader reads it as a
+    new dialog. After the end focus returns to where it was before the tour.
+
+invariants:
+  - id: modal-dialog
+    rule: A running tour is a modal dialog named by the title of the step; the page behind it is not available, not even the highlighted element.
+  - id: focus-per-step
+    rule: Every step puts focus on its panel.
+  - id: moves
+    rule: Next and Back report the key of the neighbouring step; the first step has no Back, the last one has Done and no Skip.
+  - id: ends
+    rule: Done ends the tour with completed true, Skip and Escape with completed false; each reports onEnd once and onStepChange with null.
+  - id: no-accidental-end
+    rule: A press on the dimmed page or the highlighted element changes nothing.
+  - id: progress-in-words
+    rule: The position and the number of steps are always shown as text.
+  - id: target-in-view
+    rule: The target is scrolled into view before its step is shown, and the panel does not cover it where there is room.
+    verifiedBy: review
+  - id: missing-target
+    rule: A step whose target is not on the screen is left out, in both directions, and is not counted.
+    rationale: Pointing at nothing is worse than a shorter tour.
+  - id: focus-returns
+    rule: After the end focus is where it was before the tour.
+  - id: controlled-respected
+    rule: A controlled tour moves and ends only when stepKey changes from outside.
+
+mustNot:
+  - Start again after it was finished or skipped; the app remembers it.
+  - Move on by itself after a while.
+  - Ask people to press the highlighted element to go on.
+  - Put forms, videos or more actions into a step.
+  - Hide Skip or shrink it to an icon.
+
+fixture:
+  description: >
+    A button "Start" with focus before the tour, the targets "Search" (name search) and "Export" (export), and four steps: Welcome (welcome, without a target), Search (search), Gone (gone, with the target missing that is
+    not on the screen) and Export (export).
+  parts:
+    steps: The four steps.
+    start: The button Start.
+    exportButton: The target Export.
+    outside: A place on the dimmed page.
+
+platforms:
+  react:
+    notes: >
+      Places are marked by the exported TourTarget, which wraps one element and adds nothing to the page. The hole in the scrim is the shadow of the spotlight, so nothing in the page changes its layer. The rest of the
+      page is inert.
+  angular:
+    notes: Places are marked by the directive [mfTourTarget].
+  react-native:
+    notes: TourTarget measures its child in the window; the tour is a transparent Modal with four dimmed rectangles around the place.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "anchorPreference for the places, an overlay with a blendMode hole" }
+  compose:
+    implementation:
+      - { library: Compose, api: "onGloballyPositioned for the places, Popup with a Canvas and BlendMode.Clear" }
+  figma:
+    componentSetName: Tour
+    unsupportedProps: [children, stepKey, defaultStepKey, nextLabel, backLabel, doneLabel, skipLabel, progressLabel]
+    notes: The panel by side with and without an arrow; one composed example with the scrim and the spotlight.
+
+conformance:
+  - id: opens
+    title: The tour is a modal dialog with focus on the panel.
+    covers: [modal-dialog, focus-per-step, progress-in-words]
+    given: { children: steps, defaultStepKey: welcome }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: dialog }
+      - { expect: attribute, name: modal, value: true }
+      - { expect: accessibleName, value: Welcome }
+      - { expect: focused }
+      - { expect: accessibleName, target: progress, value: 1 of 3 }
+      - { expect: present, target: back, value: false }
+      - { expect: present, target: spotlight, value: false }
+
+  - id: walks
+    title: Next goes through the steps and leaves out the one without its target.
+    covers: [moves, missing-target, focus-per-step]
+    given: { children: steps, defaultStepKey: welcome }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 1, with: { key: search } }
+      - { expect: accessibleName, value: Search }
+      - { expect: focused }
+      - { expect: present, target: spotlight, value: true }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 2, with: { key: export } }
+      - { expect: accessibleName, target: progress, value: 3 of 3 }
+      - { expect: accessibleName, target: next, value: Done }
+      - { expect: present, target: skip, value: false }
+      - { do: press, target: back }
+      - { expect: event, name: onStepChange, times: 3, with: { key: search } }
+
+  - id: done
+    title: Done completes the tour.
+    covers: [ends]
+    given: { children: steps, defaultStepKey: export }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 1, with: { key: null } }
+      - { expect: event, name: onEnd, times: 1, with: { completed: true } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+
+  - id: skip
+    title: Skip leaves the tour as not completed.
+    covers: [ends]
+    given: { children: steps, defaultStepKey: welcome }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: skip, value: Skip tour }
+      - { do: press, target: skip }
+      - { expect: event, name: onEnd, times: 1, with: { completed: false } }
+
+  - id: escape-returns
+    title: Escape leaves the tour and focus returns.
+    covers: [ends, focus-returns]
+    given: { children: steps, stepKey: null }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: start }
+      - { do: setProps, props: { stepKey: welcome } }
+      - { expect: focused }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onEnd, times: 1, with: { completed: false } }
+      - { do: setProps, props: { stepKey: null } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: start }
+
+  - id: outside
+    title: Presses outside the panel change nothing.
+    covers: [no-accidental-end]
+    given: { children: steps, defaultStepKey: export }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: pressOutside }
+      - { expect: event, name: onStepChange, times: 0 }
+      - { expect: event, name: onEnd, times: 0 }
+      - { expect: present, target: root, value: true }
+
+  - id: controlled
+    title: A controlled tour moves only from outside.
+    covers: [controlled-respected]
+    given: { children: steps, stepKey: welcome }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: next }
+      - { expect: event, name: onStepChange, times: 1, with: { key: search } }
+      - { expect: accessibleName, value: Welcome }
+      - { do: setProps, props: { stepKey: search } }
+      - { expect: accessibleName, value: Search }
+
+  - id: tokens
+    title: The panel has its largest width (also applies to Figma).
+    given: { children: steps, defaultStepKey: export }
+    steps:
+      - { do: render }
+      - { expect: style, property: maxWidth, value: "{size.tour.maxWidth}" }
+      - { expect: style, target: progress, property: foreground, value: "{color.fg.muted}" }

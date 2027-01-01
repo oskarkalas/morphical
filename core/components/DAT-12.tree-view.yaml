@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DAT-12
 name: TreeView
 kind: component
-version: 0.2.0
+version: 0.3.0
 phase: "2"
 status: draft
 summary: Hierarchy of items that open and close, with arrow keys, optional selection and children loaded on demand.
@@ -70,7 +70,7 @@ anatomy:
     role: text
     composes: TYP-01
     repeat: true
-    description: The item's text on one line, truncated.
+    description: The item's text on one line, truncated, or its content.
   checkIndicator:
     parent: item
     role: icon
@@ -90,7 +90,7 @@ props:
   children:
     type: node
     required: true
-    description: "The items of the first level: key, text, optionally icon, disabled, hasChildren and nested items."
+    description: "The items of the first level: key, text, optionally icon, disabled, hasChildren, nested items and content (a node drawn in place of the text, which stays the name of the row)."
   label:
     type: string
     required: true
@@ -322,6 +322,8 @@ invariants:
     rule: Closing a branch that contains the focused row moves focus to the branch.
   - id: lazy
     rule: Opening a branch with hasChildren and no children fires onLoad once; while its key is in loadingKeys the row is busy.
+  - id: content-named
+    rule: An item with content is drawn by it, its name, and typeahead, still come from the text. Nothing in the content can be focused or pressed on its own.
   - id: selection-independent
     rule: Selecting a branch does not select its children, and closing a branch does not change the selection.
   - id: disabled
@@ -342,6 +344,8 @@ fixture:
   parts:
     before: Focusable element before the tree.
     files: The items.
+    drawn: One leaf app (text "app.ts") whose content is the part drawnText.
+    drawnText: The text "app" of that content.
     rowSrc: Row src.
     chevronSrc: Chevron of row src.
     rowApp: Row app.ts.
@@ -531,6 +535,16 @@ conformance:
       - { expect: focused, target: rowPackage }
       - { do: keyDown, key: ArrowDown }
       - { expect: focused, target: rowPackage }
+
+  - id: content
+    title: A row with content of its own is still named by its text.
+    covers: [content-named]
+    given: { children: drawn, label: Project files }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: present, target: drawnText, value: true }
+      - { expect: accessibleName, target: rowApp, value: app.ts }
 
   - id: disabled
     title: A press on a disabled row does nothing.

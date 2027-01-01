@@ -189,3 +189,7 @@ cart:
   meaning: Shopping cart.
   source: shopping-cart
   usedBy: [MKT-15]
+bell:
+  meaning: Notifications.
+  source: bell
+  usedBy: [FBK-15]

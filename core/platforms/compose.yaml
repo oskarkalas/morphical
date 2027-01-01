@@ -37,6 +37,7 @@ semantics:
     menuItem: Role.Button
     menuItemCheckbox: [Role.Checkbox, Role.Button]
     menuItemRadio: [Role.RadioButton, Role.Button]
+    menuBar: { na: "Android has no menu bar role; the entries are read in order as buttons." }
     tooltip: { untestable: "A tooltip is a popup without a role, the test only detects the text." }
     listBox: CollectionInfo
     option: Selected

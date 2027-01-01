@@ -24,7 +24,7 @@ const OUT = arg('out', 'build/tokens');
 const MODE_KEYS = new Set(['light', 'dark', 'highContrast', 'default']);
 const errors = [];
 const isModeObj = (o) => o && typeof o === 'object' && !Array.isArray(o) && !('fn' in o) && Object.keys(o).length > 0 && Object.keys(o).every((k) => MODE_KEYS.has(k));
-const isAlias = (s) => typeof s === 'string' && /^\{[^{}]+\}$/.test(s);
+const isAlias = (s) => typeof s === 'string' && /^\{[A-Za-z$][\w$.-]*\}$/.test(s);   // not a JSON text in a scenario
 
 // ── Colors: sRGB ↔ OKLCH, contrast ──────────────────────────────
 const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);

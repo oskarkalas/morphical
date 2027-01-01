@@ -39,6 +39,7 @@ semantics:
     menuItem: button
     menuItemCheckbox: button   # a Toggle in a native Menu, announced as a button with the selected trait
     menuItemRadio: button   # a Picker in a native Menu, announced as a button with the selected trait
+    menuBar: { na: "iOS has no menu bar role for a view; the entries are read in order as buttons." }
     tooltip: { na: "Help on iOS is .help (context menu), not an element with a role." }
     listBox: [table, collectionView]
     option: [cell, button]

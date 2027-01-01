@@ -1,0 +1,471 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FBK-15
+name: NotificationCenter
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A bell with the number of unread notifications that opens their list, where each one leads to what it is about.
+description: >
+  For messages that wait until people have time: a comment, an assigned task, a finished export. Usually in the actions of a TopBar (NAV-01). The bell says how many are
+  unread, the panel lists the notifications in the given order with the time and a mark of the unread ones. A press on a notification reports it and closes the panel;
+  the app opens the place, marks it as read and sends a new list. Something that happens right now and needs a look is a Toast (FBK-03), a history of a project is a Feed (DAT-10).
+  Settings of what to notify about belong to a page, whose link can be in the footer.
+rationale: >
+  The number is a promise that something waits. It therefore only falls when people have seen the thing or said so, not by opening the panel.
+
+dependsOn:
+  - OVL-01   # Popover
+  - ACT-02   # IconButton – the bell
+  - ACT-01   # Button – mark all as read
+  - DAT-03   # Badge – the number
+  - DAT-01   # Avatar – who it is from
+  - PRI-12   # Pressable – a notification
+  - PRI-14   # VisuallyHidden – "Unread"
+  - PRI-15   # Icon
+  - TYP-02   # Heading
+  - TYP-01   # Text
+  - TYP-15   # RelativeTime
+  - FBK-08   # Spinner
+  - BHV-02   # ControllableState – open
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.notificationCenter.*
+  - FND-05   # Radius
+  - FND-16   # Focus ring
+
+anatomy:
+  trigger:
+    parent: none
+    role: control
+    composes: ACT-02
+    description: IconButton with the icon bell, named by label and the number of unread ones.
+    change: fixed
+  count:
+    parent: trigger
+    role: indicator
+    composes: DAT-03
+    a11yHidden: true
+    presentWhen: { $state: hasUnread }
+    description: Badge (danger, solid, sm) over the corner of the bell, at most 99+. The number is a part of the name of the bell.
+  root:
+    role: container
+    composes: OVL-01
+    description: The panel.
+  header:
+    role: container
+  title:
+    parent: header
+    role: text
+    composes: TYP-02
+    description: The label as a heading, names the panel.
+  markAll:
+    parent: header
+    role: control
+    composes: ACT-01
+    presentWhen: { $state: hasUnread }
+    description: Ghost button of size sm.
+  list:
+    role: container
+    description: List of notifications, scrolls inside the panel.
+  item:
+    parent: list
+    role: container
+    repeat: true
+    description: List item.
+  action:
+    parent: item
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: Covers the whole item, a button or a link (with href), named by the title; unread ones start with the hidden unreadLabel.
+    change: fixed
+  media:
+    parent: action
+    role: indicator
+    repeat: true
+    a11yHidden: true
+    description: Avatar of the person or the icon of the notification, decorative.
+  itemBody:
+    parent: action
+    role: container
+    repeat: true
+  itemTitle:
+    parent: itemBody
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: A whole sentence from the app ("Eva commented on Invoice 12").
+  itemMessage:
+    parent: itemBody
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: Optional extract, at most two lines.
+  itemTime:
+    parent: itemBody
+    role: text
+    composes: TYP-15
+    repeat: true
+  unreadDot:
+    parent: action
+    role: indicator
+    repeat: true
+    a11yHidden: true
+    description: Dot at the end of an unread notification.
+  empty:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: empty }
+  loadingIndicator:
+    role: indicator
+    composes: FBK-08
+    presentWhen: { loading: true }
+    description: Spinner below the notifications, in place of the empty text.
+  footer:
+    role: slot
+    presentWhen: { footer: { not: null } }
+    description: A link to all notifications or to the settings.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Notifications in order, usually the newest first: key, title, timestamp (ISO 8601 with an offset or Z), unread, and optionally message, href, actor (name and src of the avatar) or icon.
+  unreadCount:
+    type: integer
+    default: null
+    description: Number of all unread ones when the list holds only some of them. Without it the unread ones in the list are counted.
+  label:
+    type: string
+    default: Notifications
+  unreadCountLabel:
+    type: string
+    default: "{count} unread"
+    description: Second part of the name of the bell.
+  unreadLabel:
+    type: string
+    default: Unread
+  markAllLabel:
+    type: string
+    default: Mark all as read
+  emptyLabel:
+    type: string
+    default: No notifications
+  loading:
+    type: boolean
+    default: false
+  footer:
+    type: node
+    default: null
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    change: fixed
+  defaultOpen:
+    type: boolean
+    default: false
+  now:
+    type: string
+    default: null
+    description: The current instant for all times (RelativeTime). null = the device clock.
+  locale:
+    type: string
+    default: null
+
+events:
+  onAction:
+    description: A notification was activated. Navigation to its href happens as with Link; marking it as read is up to the app.
+    payload: { key: key }
+    change: fixed
+  onMarkAllRead:
+    description: The button was pressed. The app sends the changed list.
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+    description: The panel opened or closed. Opening is a moment to load the newest ones, not to mark them as read.
+    change: fixed
+
+states:
+  hasUnread:
+    from: FBK-15
+    priority: 5
+    description: The number of unread ones is above zero.
+  empty:
+    from: FBK-15
+    priority: 6
+    description: There is no notification and none is being loaded.
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  unread:
+    from: FBK-15
+    priority: 8
+    description: On an item, the notification is unread.
+
+behaviors:
+  - id: BHV-02
+    description: open / defaultOpen / onOpenChange.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: none
+      paddingX: none
+      paddingY: none
+      width: "{size.notificationCenter.width}"
+    header:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+      paddingX: "{space.4}"
+      paddingY: "{space.3}"
+    title:
+      typography: "{typography.heading.sm}"
+      foreground: "{color.fg.default}"
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+      width: fill
+    action:
+      direction: horizontal
+      align: start
+      gap: "{space.3}"
+      paddingX: "{space.2}"
+      paddingY: "{space.3}"
+      radius: "{radius.sm}"
+      background: "{color.intent.neutral.ghost.bg}"
+      width: fill
+    media:
+      foreground: "{color.fg.muted}"
+    itemBody:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    itemTitle:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+    itemMessage:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    itemTime:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    unreadDot:
+      width: "{size.notificationCenter.dot}"
+      height: "{size.notificationCenter.dot}"
+      radius: "{radius.full}"
+      background: "{color.intent.primary.solid.bg}"
+    empty:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.muted}"
+      textAlign: center
+      paddingX: "{space.4}"
+      paddingY: "{space.8}"
+    footer:
+      paddingX: "{space.4}"
+      paddingY: "{space.3}"
+  states:
+    unread:
+      itemTitle:
+        typography: "{typography.label.md}"
+    hover:
+      action:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    focusVisible:
+      action:
+        focusRing: "{focus.ring.default}"
+    pressed:
+      action:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: false   # label defaults to the localized "Notifications"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: On the bell opens the panel; on a notification opens what it is about.
+    - keys: [Tab]
+      action: Through the button, the notifications and the footer.
+    - keys: [Escape]
+      action: Closes the panel and returns focus to the bell.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { open: true }
+    - name: busy
+      value: true
+      target: list
+      when: { loading: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The bell is named "Notifications, 3 unread", without unread ones only "Notifications". A new number is not announced by itself; a thing worth an interruption is a Toast. The panel
+    is a non-modal dialog as in Popover with a list inside. The dot and the bolder title are repeated in words by unreadLabel.
+
+invariants:
+  - id: count-in-name
+    rule: The name of the bell contains the number of unread notifications; with none it is only the label and the badge is gone.
+  - id: open-keeps-unread
+    rule: Opening and closing the panel reports only onOpenChange and changes neither the number nor the marks.
+  - id: unread-in-words
+    rule: An unread notification has a dot and is introduced by unreadLabel for assistive technologies.
+  - id: action-reports
+    rule: Activating a notification reports its key once, closes the panel and returns focus to the bell.
+  - id: mark-all
+    rule: The button is present only while something is unread, reports onMarkAllRead and keeps the panel open; the marks change only with a new list. When the button disappears, focus goes to the panel.
+  - id: given-order
+    rule: The notifications keep the given order and are neither sorted nor grouped.
+  - id: empty-in-words
+    rule: Without notifications the panel says emptyLabel, while they load it shows the spinner instead.
+  - id: count-capped
+    rule: The badge shows at most 99+, the name the whole number.
+
+mustNot:
+  - Mark notifications as read when the panel opens.
+  - Animate the bell or play a sound.
+  - Announce every new notification.
+  - Put more buttons or menus into a notification in this version.
+  - Ask for the permission to send system notifications here.
+
+fixture:
+  description: >
+    Three notifications, now is 2026-12-16T12:00:00Z: "Eva commented on Invoice 12" (key comment, 5 minutes earlier, unread, actor Eva Nováková, message "Looks good."), "Export finished" (export, 3 hours earlier, unread, icon check)
+    and "Jan joined the project" (joined, the day before, read). A focusable element follows. Closing waits 1000 ms.
+  parts:
+    notifications: The three notifications.
+    allRead: The same ones, all read.
+    none: No notifications.
+    itemComment: The pressable of the first one.
+    itemJoined: The pressable of the third one.
+    after: Focusable element after the bell.
+
+platforms:
+  react:
+    notes: The Popover with an IconButton as its trigger; ul with li, each holding a button or a link. The list scrolls inside a limited height of the window.
+  angular:
+    notes: The notifications are an input with data.
+  react-native:
+    notes: The Popover's Modal as wide as the window allows; the list is a ScrollView.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Button with .popover holding a List" }
+  compose:
+    implementation:
+      - { library: Compose Material 3, api: "BadgedBox with IconButton, Popup with a LazyColumn" }
+  figma:
+    componentSetName: NotificationCenter Item
+    stateAxis: [unread, hover, focusVisible, pressed]
+    unsupportedProps: [children, unreadCount, label, unreadCountLabel, unreadLabel, markAllLabel, emptyLabel, loading, footer, open, defaultOpen, now, locale]
+    notes: The item is a set; NotificationCenter is a composed bell with the open panel.
+
+conformance:
+  - id: bell
+    title: The bell says how many are unread.
+    covers: [count-in-name]
+    given: { children: notifications }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: trigger, value: button }
+      - { expect: accessibleName, target: trigger, value: "Notifications, 2 unread" }
+      - { expect: present, target: count, value: true }
+      - { do: setProps, props: { children: allRead } }
+      - { expect: accessibleName, target: trigger, value: Notifications }
+      - { expect: present, target: count, value: false }
+
+  - id: many
+    title: The badge is capped, the name is not.
+    covers: [count-capped]
+    given: { children: notifications, unreadCount: 128 }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: trigger, value: "Notifications, 128 unread" }
+
+  - id: opens
+    title: Opening shows the list and keeps everything unread.
+    covers: [open-keeps-unread, unread-in-words, given-order]
+    given: { children: notifications, now: "2026-12-16T12:00:00Z", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: event, name: onMarkAllRead, times: 0 }
+      - { expect: role, target: root, value: dialog }
+      - { expect: accessibleName, target: root, value: Notifications }
+      - { expect: role, target: list, value: list }
+      - { expect: state, target: itemComment, name: unread, active: true }
+      - { expect: accessibleName, target: itemComment, value: Unread Eva commented on Invoice 12 }
+      - { expect: accessibleName, target: itemJoined, value: Jan joined the project }
+      - { expect: geometry, target: itemComment, relation: above, of: itemJoined }
+
+  - id: action
+    title: A notification reports its key and closes the panel.
+    covers: [action-reports]
+    given: { children: notifications }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: itemComment }
+      - { expect: event, name: onAction, times: 1, with: { key: comment } }
+      - { expect: event, name: onOpenChange, times: 2, with: { open: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: trigger }
+
+  - id: mark-all
+    title: Marking all as read is reported and the panel stays open.
+    covers: [mark-all]
+    given: { children: notifications, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: markAll }
+      - { expect: event, name: onMarkAllRead, times: 1 }
+      - { expect: state, target: itemComment, name: unread, active: true }
+      - { do: setProps, props: { children: allRead } }
+      - { expect: present, target: markAll, value: false }
+      - { expect: present, target: root, value: true }
+      - { expect: focused, target: root }
+
+  - id: empty
+    title: An empty list says so, unless it is loading.
+    covers: [empty-in-words]
+    given: { children: none, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: empty, value: No notifications }
+      - { do: setProps, props: { loading: true } }
+      - { expect: present, target: empty, value: false }
+      - { expect: present, target: loadingIndicator, value: true }
+
+  - id: tokens
+    title: The panel has its width and the time is muted (also applies to Figma).
+    given: { children: notifications, defaultOpen: true }
+    steps:
+      - { do: render }
+      - { expect: style, target: root, property: width, value: "{size.notificationCenter.width}" }
+      - { expect: style, target: itemTime, property: foreground, value: "{color.fg.muted}" }

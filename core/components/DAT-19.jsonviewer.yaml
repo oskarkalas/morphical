@@ -1,0 +1,392 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: DAT-19
+name: JSONViewer
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: JSON data as a tree that opens branch by branch, with the path and the whole value of the selected row.
+description: >
+  For developers and support: the response of an API, an event in a log, a saved configuration. The component takes the text of the JSON, not an object, so large numbers, the order of keys and
+  repeated keys stay as they were sent. Every row shows a key and a value colored by its type, a closed branch how much is in it. The selected row shows its path and the whole value below the
+  tree, ready to copy. Text that is not valid JSON is shown as it is with a message. Short JSON in documentation is a CodeBlock (DAT-17), editing is CodeEditor (FRM-21), data for people a DescriptionList
+  (DAT-08).
+rationale: >
+  JSON printed as text is unreadable from the second level on, and the usual viewers silently change long numbers by parsing them. People look for one value and its path, so these two are one press away.
+
+dependsOn:
+  - DAT-12   # TreeView – rows, opening, keyboard
+  - DAT-17   # CodeBlock – text that is not valid JSON
+  - ACT-10   # CopyButton
+  - TYP-01   # Text
+  - TYP-06   # Code – the monospaced style
+  - FND-01   # Color – color.syntax.*
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The frame, a group named by label.
+  header:
+    role: container
+    description: The label and the button that copies everything.
+  title:
+    parent: header
+    role: text
+    composes: TYP-01
+  copyAll:
+    parent: header
+    role: control
+    composes: ACT-10
+    presentWhen: { copyable: true }
+    description: Copies the json prop as it was given.
+  tree:
+    role: container
+    composes: DAT-12
+    presentWhen: { $state: valid }
+    description: TreeView named by label with selectionMode single. Its rows are the entries of the outermost object or array; a single value is one row.
+  row:
+    parent: tree
+    role: control
+    repeat: true
+    description: A row of the TreeView, whose text is the key, a colon and the value or the summary.
+  key:
+    parent: row
+    role: text
+    repeat: true
+    description: The key of an object, or the index in an array.
+  value:
+    parent: row
+    role: text
+    repeat: true
+    description: The value as written in JSON, a string in quotes, on one line and shortened at the end.
+  summary:
+    parent: row
+    role: text
+    repeat: true
+    description: What a branch holds, "{ 3 keys }" or "[ 12 items ]".
+  detail:
+    role: container
+    presentWhen: { $state: selected }
+    description: Path and whole value of the selected row.
+  path:
+    parent: detail
+    role: text
+    composes: TYP-06
+  copyPath:
+    parent: detail
+    role: control
+    composes: ACT-10
+    presentWhen: { copyable: true }
+  fullValue:
+    parent: detail
+    role: text
+    description: The whole value, wrapped; a string without quotes and with its line breaks. For a branch its summary.
+  copyValue:
+    parent: detail
+    role: control
+    composes: ACT-10
+    presentWhen: { copyable: true }
+    description: Copies the value, a string without quotes, a branch as its JSON.
+  error:
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: invalid }
+    description: invalidLabel with the line and column.
+  raw:
+    role: container
+    composes: DAT-17
+    presentWhen: { $state: invalid }
+    description: The text as it was given, without a second copy button.
+
+props:
+  json:
+    type: string
+    required: true
+    description: The text of the JSON.
+    change: fixed
+    rationale: A parsed object has already lost the digits of long numbers and repeated keys.
+  label:
+    type: string
+    default: JSON
+    description: What the data are ("Response"). Visible, names the tree.
+  defaultExpandedLevels:
+    type: integer
+    default: 1
+    description: How many levels are open at first. 0 = only the outermost entries.
+  selectedPath:
+    type: string
+    nullable: true
+    description: Path of the selected row, null = none.
+    controllable: { defaultProp: defaultSelectedPath, changeEvent: onSelectionChange }
+  defaultSelectedPath:
+    type: string
+  copyable:
+    type: boolean
+    default: true
+  keysLabel:
+    type: string
+    default: "{count} keys"
+  itemsLabel:
+    type: string
+    default: "{count} items"
+  invalidLabel:
+    type: string
+    default: "Not valid JSON (line {line}, column {column})"
+  copyAllLabel:
+    type: string
+    default: Copy JSON
+  copyPathLabel:
+    type: string
+    default: Copy path
+  copyValueLabel:
+    type: string
+    default: Copy value
+  size:
+    type: enum
+    values: [sm, md]
+    default: sm
+
+events:
+  onSelectionChange:
+    description: Another row was selected.
+    payload: { path: "string?" }
+    change: fixed
+  onCopy:
+    description: The JSON, a path or a value was copied.
+    payload: { value: string }
+    suppressedWhen: { copyable: false }
+
+variants:
+  axes: [size]
+
+states:
+  valid:
+    from: DAT-19
+    priority: 4
+  invalid:
+    from: DAT-19
+    priority: 5
+    description: The text cannot be parsed.
+  selected:
+    from: DAT-19
+    priority: 6
+    description: A row that is in the data is selected.
+
+behaviors:
+  - id: BHV-02
+    description: selectedPath / defaultSelectedPath / onSelectionChange.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      background: "{color.bg.subtle}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      radius: "{radius.md}"
+      width: fill
+    header:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.inline.md}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.1}"
+    title:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+    tree:
+      paddingX: "{space.1}"
+      paddingY: "{space.1}"
+      width: fill
+    key:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.default}"
+    value:
+      typography: "{typography.code.$size}"
+      foreground: "{color.syntax.string}"
+    summary:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.muted}"
+    detail:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      paddingX: "{space.inset.$size}"
+      paddingY: "{space.inset.$size}"
+      background: "{color.bg.default}"
+    fullValue:
+      typography: "{typography.code.$size}"
+      foreground: "{color.fg.default}"
+    error:
+      typography: "{typography.body.sm}"
+      foreground: "{color.intent.danger.ghost.fg}"
+      paddingX: "{space.inset.$size}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false   # label defaults to "JSON"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Home, End, "letter"]
+      action: In the tree as in TreeView.
+    - keys: [Enter, Space]
+      action: Selects the row.
+    - keys: [Tab]
+      action: Copy JSON, the tree, then the buttons of the selected row.
+  notes: >
+    A row is read as "name: "Eva"", a branch as "address: { 2 keys }" with its expanded state. The type is readable from the notation (quotes, null, true), color only repeats it. The detail is next in the
+    reading order and is not announced.
+
+invariants:
+  - id: text-kept
+    rule: Numbers are shown with exactly the digits of the text, keys keep their order and repeated keys are all shown.
+  - id: tree-of-entries
+    rule: The entries are rows of a TreeView named by label; branches carry expanded and say how many keys or items they hold.
+  - id: levels-open
+    rule: At first defaultExpandedLevels levels are open.
+  - id: type-in-notation
+    rule: The type of a value is readable without color, strings are in quotes.
+  - id: detail-of-selection
+    rule: The selected row shows its path and its whole value; the path starts with $ and uses .name for plain keys, otherwise ["a key"], and [0] for items.
+  - id: copy-exact
+    rule: Copy JSON copies the json prop untouched, copying a value copies a string without quotes and its escapes resolved.
+  - id: invalid-shown
+    rule: Text that is not valid JSON is shown whole with the message and the place of the error, never an empty component.
+  - id: long-arrays
+    rule: An array with more than 100 items is divided into ranges of a hundred that open like branches.
+    rationale: Thousands of rows at once would freeze the page.
+  - id: never-executes
+    rule: The text is only parsed by a JSON grammar, never evaluated, and links in it are not pressable.
+    verifiedBy: review
+
+mustNot:
+  - Convert numbers to the platform's number type and back.
+  - Sort keys or hide null values.
+  - Load data from an address itself.
+  - Offer editing.
+
+fixture:
+  description: The clipboard of the harness. The JSON is in given; rows are found by their path.
+  parts:
+    rowId: "The row of the path $.id."
+    rowUser: "The row of the path $.user."
+    rowName: "The row of the path $.user.name."
+    firstRange: "The first range of the array at $."
+
+platforms:
+  react:
+    notes: The TreeView with content of its own in the rows. The parser is src/behaviors/json.ts, the same file in the three packages; it keeps the text of numbers.
+  angular:
+    notes: The same parser; the rows use the item template of TreeView.
+  react-native:
+    notes: The same parser; the detail is below the tree in the same scroll area.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "OutlineGroup over a parsed value" }
+  compose:
+    implementation:
+      - { library: Compose, api: "LazyColumn of flat rows" }
+  figma:
+    componentSetName: JSONViewer
+    unsupportedProps: [json, label, defaultExpandedLevels, selectedPath, defaultSelectedPath, copyable, keysLabel, itemsLabel, invalidLabel, copyAllLabel, copyPathLabel, copyValueLabel]
+    notes: Sample data by size with one selected row.
+
+conformance:
+  - id: tree
+    title: The entries are rows with their values and branches say what they hold.
+    covers: [tree-of-entries, levels-open, type-in-notation]
+    given: { json: '{"id": 7, "user": {"name": "Eva", "email": null}}', label: Response }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: tree, value: tree }
+      - { expect: accessibleName, target: tree, value: Response }
+      - { expect: accessibleName, target: rowId, value: "id: 7" }
+      - { expect: accessibleName, target: rowUser, value: "user: { 2 keys }" }
+      - { expect: attribute, target: rowUser, name: expanded, value: true }
+      - { expect: accessibleName, target: rowName, value: 'name: "Eva"' }
+
+  - id: closed
+    title: With no open levels only the outermost entries are there.
+    covers: [levels-open]
+    given: { json: '{"id": 7, "user": {"name": "Eva"}}', defaultExpandedLevels: 0 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: rowUser, name: expanded, value: false }
+      - { expect: present, target: rowName, value: false }
+
+  - id: long-number
+    title: A long number keeps its digits.
+    covers: [text-kept]
+    given: { json: '{"id": 12345678901234567890}' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: rowId, value: "id: 12345678901234567890" }
+
+  - id: select
+    title: The selected row shows its path and value and copies both.
+    covers: [detail-of-selection, copy-exact]
+    given: { json: '{"id": 7, "user": {"name": "Eva"}}' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: detail, value: false }
+      - { do: press, target: rowName }
+      - { expect: event, name: onSelectionChange, times: 1, with: { path: $.user.name } }
+      - { expect: accessibleName, target: path, value: $.user.name }
+      - { expect: accessibleName, target: fullValue, value: Eva }
+      - { do: press, target: copyValue }
+      - { expect: event, name: onCopy, times: 1, with: { value: Eva } }
+
+  - id: copy-all
+    title: The whole text is copied untouched.
+    covers: [copy-exact]
+    given: { json: '{ "id":  1.0 }' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: copyAll, value: Copy JSON }
+      - { do: press, target: copyAll }
+      - { expect: event, name: onCopy, times: 1, with: { value: '{ "id":  1.0 }' } }
+
+  - id: invalid
+    title: Text that is not JSON is shown with the place of the error.
+    covers: [invalid-shown]
+    given: { json: '{"id": }' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: error, value: "Not valid JSON (line 1, column 8)" }
+      - { expect: present, target: raw, value: true }
+      - { expect: present, target: tree, value: false }
+
+  - id: ranges
+    title: A long array is divided into ranges.
+    covers: [long-arrays]
+    given: { json: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100]", defaultExpandedLevels: 0 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: firstRange, value: "0 – 99: [ 100 items ]" }
+      - { expect: attribute, target: firstRange, name: expanded, value: false }
+      - { expect: attribute, target: firstRange, name: setSize, value: 2 }
+
+  - id: tokens
+    title: Values use the code style (also applies to Figma).
+    given: { json: '{"name": "Eva"}', size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: value, property: typography, value: "{typography.code.md}" }
+      - { expect: style, target: title, property: foreground, value: "{color.fg.muted}" }

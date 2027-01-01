@@ -618,6 +618,7 @@
         "menuItem",
         "menuItemCheckbox",
         "menuItemRadio",
+        "menuBar",
         "tooltip",
         "listBox",
         "option",
