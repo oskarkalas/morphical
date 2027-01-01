@@ -1,5 +1,6 @@
 # Validation, token derivation, generation, verify of stamped code and the React, React Native and Angular conformance tests.
-# The jobs run side by side; each installs only what it needs, and the whole run takes as long as the slowest one.
+# The jobs run side by side; each installs what it needs and derives the tokens itself (build/ is not
+# in the repository), and the whole run takes as long as the slowest one.
 # iOS (XCUITest) and Android (Robolectric) conformance run locally before a release (CONTRIBUTING.md).
 name: check
 
@@ -40,6 +41,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: npm run tokens
       - run: npm run test:react
 
   react-native:
@@ -53,6 +55,7 @@ jobs:
       - run: npm ci
       # npm 10 (Node 22) rejects this lockfile on Linux (picomatch through an optional peer), npm 11 installs it
       - run: npx -y npm@11 ci --prefix packages/react-native
+      - run: npm run tokens
       - run: npm run test:react-native
 
   # Angular has its own dependency root (TypeScript 6.0 for Angular 22, React uses 7.x). The suite runs with the default stack
@@ -72,4 +75,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx -y npm@11 ci --prefix packages/angular
+      - run: npm run tokens
+      # the idiom variants regenerate only the Angular part
+      - run: npm run generate
       - run: npm run ${{ matrix.suite }}

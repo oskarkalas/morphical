@@ -94,7 +94,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - React Native: the panel of Combobox stays above the software keyboard.
 - The documents of React, Angular and React Native hold only the rules for every component; notes on single behaviors and components moved to
   `docs/targets/<target>-notes.md`.
-- CI runs in parallel jobs (checks, React, React Native, Angular and its two idiom variants).
+- CI runs in parallel jobs (checks, React, React Native, Angular and its two idiom variants);
+  each job derives the tokens itself.
 - Web CSS generator: a part with the role `control` that is rendered as a button loses its native look, not only the root.
 
 ### Fixed
