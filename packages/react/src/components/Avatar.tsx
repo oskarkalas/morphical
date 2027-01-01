@@ -1,4 +1,4 @@
-// @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:9fb2ef4320d03690
+// @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:13455f87a5f95c6d
 import { useState, type HTMLAttributes, type Ref } from 'react';
 import '../generated/Avatar.css';
 import './Avatar.css';
@@ -16,12 +16,21 @@ export function initialsOf(name: string): string {
   return (first + last).toLocaleUpperCase();
 }
 
+export interface AvatarInternalProps {
+  ref?: Ref<HTMLSpanElement>;
+  rootProps?: HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, unknown>;
+  /** Class of a composing component (PresenceAvatars) on the picture. */
+  pictureClassName?: string;
+  /** State of the person in a composing component (idle), on the root and on the picture. */
+  personState?: string;
+}
+
 /**
  * Picture with initials as long as it is missing or loading (DAT-01). One image named by name (and the status label);
  * the Image, the initials and the status dot are hidden inside it. A composing component (AvatarGroup, Feed) adds
  * attributes to the root through rootProps.
  */
-export function Avatar(props: AvatarProps & { ref?: Ref<HTMLSpanElement>; rootProps?: HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, unknown> }) {
+export function Avatar(props: AvatarProps & AvatarInternalProps) {
   const [phase, setPhase] = useState<Phase>(props.src ? 'loading' : 'failed');
   const imageState = props.src ? phase : 'failed';
   const c = useAvatarContract(props, {
@@ -38,12 +47,14 @@ export function Avatar(props: AvatarProps & { ref?: Ref<HTMLSpanElement>; rootPr
       ref={props.ref}
       className={cx(avatarClasses.root, props.className)}
       {...c.dataAttributes}
+      data-state={cx(c.dataAttributes['data-state'], props.personState) || undefined}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : name}
       aria-hidden={decorative ? true : undefined}
     >
       <Image
-        className={avatarClasses.image}
+        className={cx(avatarClasses.image, props.pictureClassName)}
+        extraStates={props.personState ? [props.personState] : undefined}
         src={props.src}
         alt=""
         ratio={1}

@@ -1,0 +1,30 @@
+/* @morphical-generated COM-06 Reactions 0.1.0 inputs:539fad6cc2ee4a28 output:fec4cff1204bbb98 */
+/* The number takes the color of the pill and keeps its width while it changes. */
+@layer mf-base {
+  .mf-Reactions .mf-Reactions__reaction {
+    flex: none;
+    justify-content: center;
+    min-inline-size: var(--mf-size-target-min);
+    min-block-size: var(--mf-size-target-min);
+    white-space: nowrap;
+  }
+  .mf-Reactions .mf-Reactions__emoji {
+    user-select: none;
+    font-variant-emoji: emoji;
+  }
+  .mf-Reactions .mf-Reactions-number {
+    display: flex;
+  }
+  .mf-Reactions .mf-Reactions__count.mf-Text {
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-Reactions .mf-Reactions__add {
+    flex: none;
+  }
+}
+@layer mf-states {
+  .mf-Reactions .mf-Reactions__reaction[data-state~='disabled'] {
+    cursor: default;
+  }
+}

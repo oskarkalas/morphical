@@ -1,0 +1,45 @@
+/* @morphical-generated AIX-10 SourceCard 0.1.0 inputs:0bf40c7872cd4749 output:3938ab81f9217c21 */
+/* The root is a link or a button, so both lose their native look here. Long titles and passages are cut, the whole text is in the name and the
+   description. */
+@layer mf-reset {
+  .mf-SourceCard {
+    appearance: none;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+  }
+}
+@layer mf-base {
+  .mf-SourceCard {
+    min-inline-size: 0;
+    justify-content: flex-start;
+    overflow-wrap: anywhere;
+  }
+  .mf-SourceCard .mf-SourceCard__siteText {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-SourceCard .mf-SourceCard__order {
+    flex: none;
+    display: inline-flex;
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-SourceCard .mf-SourceCard__title,
+  .mf-SourceCard .mf-SourceCard__excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .mf-SourceCard .mf-SourceCard__title {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .mf-SourceCard .mf-SourceCard__excerpt {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}

@@ -1,4 +1,4 @@
-/* @morphical-generated NAV-08 Stepper 0.1.0 inputs:e1c97c106962a442 output:a05560498a89f294 */
+/* @morphical-generated NAV-08 Stepper 0.1.0 inputs:e1c97c106962a442 output:35fec8dcd70130b5 */
 /* The list has no browser markers or indent; a step is positioned so its connector runs from the indicator to the next step. */
 @layer mf-reset {
   .mf-Stepper {
@@ -16,5 +16,25 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+  }
+  /* Vertical: the connector stands below the indicator, long texts wrap beside both. */
+  .mf-Stepper[data-orientation='vertical'] .mf-Stepper__step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: var(--mf-space-1);
+  }
+  .mf-Stepper[data-orientation='vertical'] .mf-Stepper__content {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    justify-content: center;
+    min-block-size: var(--mf-size-control-sm-height);
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .mf-Stepper[data-orientation='vertical'] .mf-Stepper__connector {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: center;
   }
 }

@@ -1,0 +1,71 @@
+/* @morphical-generated COM-05 CommentThread 0.1.0 inputs:7ea8bff577125567 output:dc0179cf14d84c83 */
+/* Replies start where the text of the first comment does. The head is as high as its menu button, so comments with and without a menu
+   stand the same and the name is level with the avatar. */
+@layer mf-base {
+  .mf-CommentThread {
+    min-inline-size: 0;
+  }
+  .mf-CommentThread .mf-CommentThread__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-CommentThread :is(.mf-CommentThread__comment, .mf-CommentThread-moreItem)[data-reply] {
+    padding-inline-start: calc(var(--mf-size-control-sm-height) + var(--mf-space-3));
+  }
+  .mf-CommentThread .mf-CommentThread__comment:focus-visible {
+    border-radius: var(--mf-radius-sm);
+  }
+  .mf-CommentThread .mf-CommentThread__avatar {
+    flex: none;
+  }
+  .mf-CommentThread .mf-CommentThread__body {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-CommentThread .mf-CommentThread__head {
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-CommentThread .mf-CommentThread-who {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--mf-space-2);
+    min-inline-size: 0;
+  }
+  .mf-CommentThread .mf-CommentThread__authorName {
+    overflow-wrap: anywhere;
+  }
+  /* Level with the first line of a long name. */
+  .mf-CommentThread .mf-CommentThread__menuButton {
+    flex: none;
+    align-self: flex-start;
+  }
+  .mf-CommentThread .mf-CommentThread-words {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .mf-CommentThread .mf-CommentThread-mention {
+    color: var(--mf-color-intent-primary-ghost-fg);
+    font-weight: var(--mf-typography-label-md-font-weight);
+  }
+  .mf-CommentThread .mf-CommentThread__comment[data-deleted] .mf-CommentThread__text {
+    color: var(--mf-color-fg-muted);
+  }
+  .mf-CommentThread .mf-CommentThread-failed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--mf-space-2);
+  }
+  /* Beside the icon and the buttons, not in a line of its own. */
+  .mf-CommentThread .mf-CommentThread__resolvedText {
+    flex: 1 1 auto;
+    inline-size: auto;
+  }
+  /* In a narrow thread the last button goes to the next line, to its end. */
+  .mf-CommentThread .mf-CommentThread__reopen {
+    margin-inline-start: auto;
+  }
+}

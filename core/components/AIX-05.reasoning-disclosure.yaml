@@ -39,17 +39,17 @@ anatomy:
   title:
     role: text
     composes: TYP-01
-    description: thinkingLabel, doneLabel with the time, or stoppedLabel.
+    description: thinkingLabel, doneLabel with the time, or stoppedLabel. The chevron stands right after it, the whole line can be pressed.
   content:
     role: container
     composes: TYP-17
-    description: The reasoning in the region, with a line at its start.
+    description: The reasoning in the region, with a line at its start. Markdown of size sm with baseLevel 4, all its texts in the muted color.
 
 props:
   content:
     type: string
     required: true
-    description: All reasoning received so far as Markdown. Without any the line cannot be opened.
+    description: All reasoning received so far as Markdown. Without any, or with white space only, the line cannot be opened.
   status:
     type: enum
     values: [thinking, done, stopped]
@@ -58,7 +58,7 @@ props:
   duration:
     type: number
     default: null
-    description: How long it took in seconds. Without it doneLabelShort is shown.
+    description: How long it took in seconds, rounded to whole ones and at least one. Null, zero or an invalid number shows doneLabelShort.
   open:
     type: boolean
     controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }

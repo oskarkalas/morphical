@@ -510,3 +510,19 @@ holds for any component belongs in `angular.md` instead.
 - When the focused card of OrgChart disappears with a closed branch, the focus goes to the nearest card above it.
 - Known limits: a long value of JSONViewer loses its beginning in right-to-left text; Tour does not follow a target that moves without a scroll or a resize; the
   bell of NotificationCenter has no tooltip.
+
+**F6.**
+
+- MessageList, ConversationList, Reactions, PresenceAvatars and ModelSelector take their data in `items` (with `key`), AIGeneratingState in `steps`, Markdown and StreamingMessage in `sources`, which is data with every `namedContent` idiom. `content`, `attachments`, `reactions` and `actions`
+  of a message in MessageList take a template.
+- `messages.ts` (MessageList) and `citations.ts` (Markdown) in `behaviors/` are the same files as on React. Scrolling of MessageList is in `components/conversationScroll.ts`.
+- Composer and MentionInput share `mentionField()` and `mf-mention-layer-part`, the frame is `mf-prompt-input-part` of PromptInput. The mention field listens to keydown with `capture`, so it takes Enter before the prompt sends. People who load later come through the template `people`.
+- Citation draws the part of Link and the card of HoverCard; its `styleUrls` list the styles of Link, HoverCard and Text first, so its own win.
+- Listbox: the text of an option lies in `mf-Listbox__texts` also without a description, because content can be projected only once.
+- Collapsible and Stepper: a composing component uses `mf-collapsible-part` and `mf-stepper-part` and passes the content as a template, so it is not created while closed.
+- ToolCallView: the effect on `status` runs before the view is updated and reads where the focus is, `afterRenderEffect` moves it.
+- PresenceAvatars: the panel of AvatarGroup is in a portal, so the paleness there has a rule of its own.
+- Reactions and ConversationList: `removedFocus({ keys, elementOf })` also handles items that move, because Angular loses the focus when `@for` moves a block.
+- MessageBubble hides the wrapper of its reactions when its only child is the empty host of a component that renders nothing: `mfPresent` counts such a host as content.
+- CommentThread: `mfCompose` adds the class of the part only after the render, so its `afterRenderEffect` finds a composed element by its place. An element that is being removed also fires `focusout`: decide in a microtask whether it is still connected. People
+  given as projected `[mfPeople]` show only their text and description, because one element cannot stand in two fields.

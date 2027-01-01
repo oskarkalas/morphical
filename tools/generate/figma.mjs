@@ -441,6 +441,12 @@ export const FIGMA_GROUPS = [
   { file: '55-menus-guides', section: 'Menu bars, tours and notifications', ids: ['NAV-13', 'NAV-12', 'OVL-12', 'FBK-15'] },
   { file: '56-code-data', section: 'Code and data viewers', ids: ['DAT-19', 'DAT-18'] },
   { file: '57-panels-structures', section: 'Properties, structures and comparison', ids: ['DAT-23', 'DAT-25', 'DAT-26'] },
+  // F6 components. New icons bellOff, smile and tool (icons.js). MessageList instances MessageBubble and TypingIndicator (group 45), CommentThread Composer,
+  // ToolCallView JSONViewer (group 56).
+  { file: '58-messages', section: 'Messages and presence', ids: ['COM-07', 'COM-06', 'COM-01', 'COM-02'] },
+  { file: '59-conversations', section: 'Conversations and comments', ids: ['COM-09', 'COM-03', 'COM-05'] },
+  { file: '60-ai-sources', section: 'AI sources, reasoning and waiting', ids: ['AIX-04', 'AIX-10', 'AIX-05', 'AIX-09'] },
+  { file: '61-ai-tools-models', section: 'AI tools and models', ids: ['AIX-06', 'AIX-08'] },
 ];
 
 

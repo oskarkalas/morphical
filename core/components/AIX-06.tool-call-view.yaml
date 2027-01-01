@@ -37,7 +37,7 @@ anatomy:
   disclosure:
     role: container
     composes: DAT-14
-    description: Collapsible whose trigger is the line. Without input, output and an error the line is a plain text.
+    description: Collapsible whose trigger is the line. Without input and output the line is a plain text.
   icon:
     parent: disclosure
     role: icon
@@ -59,7 +59,7 @@ anatomy:
     parent: disclosure
     role: text
     composes: TYP-01
-    description: The state in words at the end of the line.
+    description: The state in words at the end of the line, in a narrow place below the title.
     change: fixed
   name:
     parent: disclosure
@@ -140,7 +140,7 @@ props:
   defaultOpen:
     type: boolean
     default: null
-    description: null = open while the action needs approval, otherwise closed.
+    description: null = closed. While the action needs approval the details open in any case.
   approveLabel:
     type: string
     default: Allow
@@ -177,6 +177,7 @@ events:
     change: fixed
   onOpenChange:
     payload: { open: boolean }
+    description: The person opened or closed the details. Opening and closing with the status is not reported.
 
 states:
   open:
@@ -261,13 +262,13 @@ a11y:
     - { politeness: polite, when: { status: error }, message: "errorLabel and title, when the action fails" }
   minTargetSize: "{size.target.min}"
   notes: >
-    The request for a permission is announced and takes no focus, neither button is a default one. After a choice the focus goes to the line, or to the group when the line cannot be opened. Running and success are not announced, an assistant can do many actions in a row.
+    An approval is announced also when the component appears with it, a failure only when the status changes to it. The request for a permission is announced and takes no focus, neither button is a default one. After a choice the focus goes to the line, or to the group when the line cannot be opened. Running and success are not announced, an assistant can do many actions in a row.
 
 invariants:
   - id: named-state
     rule: The root is a group named by the title, and the state is always written in words on the line.
   - id: approval-shows-input
-    rule: While an approval is needed the input is visible from the start, with a question and both buttons.
+    rule: When an approval is asked for, the details open unless the app controls them, and show the whole input, every branch open, long values and lines of code wrapped, also when it changes meanwhile; only the ranges of a long list stay closed, with their count. Below it are a question and both buttons.
   - id: approval-reports
     rule: Allow and Deny each call their event once and change nothing by themselves.
   - id: no-focus-taken
@@ -291,6 +292,7 @@ fixture:
   parts:
     before: Focusable element before the component.
     trigger: The line that opens the details.
+    nested: The row of the key room in the input, three levels deep.
 
 platforms:
   react:
@@ -340,6 +342,7 @@ conformance:
       - { expect: announced, text: "Needs your approval: Create an event", politeness: polite }
       - { expect: focused, target: before }
       - { expect: visible, target: input, value: true }
+      - { expect: event, name: onOpenChange, times: 0 }
       - { expect: accessibleName, target: deny, value: Deny }
       - { do: press, target: approve }
       - { expect: event, name: onApprove, times: 1 }
@@ -348,6 +351,18 @@ conformance:
       - { do: setProps, props: { status: running } }
       - { expect: present, target: approve, value: false }
       - { expect: focused, target: trigger }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: approval-whole
+    title: The input of a permission is open to its last branch, also when it changes.
+    covers: [approval-shows-input]
+    given: { title: Create an event, status: needsApproval, input: "{\"place\":{\"hall\":{\"room\":\"A2\"}}}" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: nested, value: true }
+      - { do: setProps, props: { input: "{\"venue\":{\"wing\":{\"room\":\"B7\"}}}" } }
+      - { expect: visible, target: nested, value: true }
 
   - id: failed
     title: A failure says why without opening.

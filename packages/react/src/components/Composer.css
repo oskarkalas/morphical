@@ -1,0 +1,28 @@
+/* @morphical-generated COM-03 Composer 0.1.0 inputs:dc2d79fc4b6a467b output:51192d5be7abd458 */
+/* The frame is PromptInput's, the background of the mentions MentionInput's. */
+@layer mf-base {
+  .mf-Composer .mf-Composer__contextText {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .mf-Composer .mf-Composer-contextLabel {
+    font-weight: var(--mf-typography-label-sm-font-weight);
+    color: var(--mf-color-fg-default);
+    overflow-wrap: anywhere;
+  }
+  .mf-Composer .mf-Composer-contextQuote {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mf-Composer .mf-Composer__contextClear {
+    flex: none;
+  }
+}
+/* The frame of a disabled field is faded as a whole, its buttons are not faded a second time. */
+@layer mf-states {
+  .mf-Composer[data-state~="disabled"] :is(.mf-Composer__emojiButton, .mf-Composer__contextClear) {
+    opacity: 1;
+  }
+}

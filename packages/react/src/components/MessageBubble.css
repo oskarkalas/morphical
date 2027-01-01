@@ -1,0 +1,106 @@
+/* @morphical-generated COM-01 MessageBubble 0.1.0 inputs:3122df2d6d26f71a output:bd4bdf265bf5a24e */
+/* The actions stand over the free space beside the bubble, so they never move the message: a message with actions leaves the width of three
+   small buttons free. A conversation narrower than 30 rem has them in the row of the time, where their space is kept. */
+@layer mf-base {
+  .mf-MessageBubble {
+    container: mf-message / inline-size;
+  }
+  .mf-MessageBubble .mf-MessageBubble__avatar,
+  .mf-MessageBubble .mf-MessageBubble-avatarSpace {
+    flex: none;
+  }
+  .mf-MessageBubble .mf-MessageBubble-avatarSpace {
+    inline-size: var(--mf-size-control-sm-height);
+  }
+  .mf-MessageBubble .mf-MessageBubble__column,
+  .mf-MessageBubble .mf-MessageBubble__content,
+  .mf-MessageBubble .mf-MessageBubble__attachments {
+    min-inline-size: 0;
+  }
+  /* Reactions that render nothing leave no gap. */
+  .mf-MessageBubble .mf-MessageBubble__reactions:empty {
+    display: none;
+  }
+  .mf-MessageBubble .mf-MessageBubble-line {
+    position: relative;
+    max-inline-size: 100%;
+  }
+  .mf-MessageBubble .mf-MessageBubble__bubble {
+    max-inline-size: 100%;
+  }
+  .mf-MessageBubble .mf-MessageBubble__authorName,
+  .mf-MessageBubble .mf-MessageBubble__content {
+    overflow-wrap: anywhere;
+  }
+  .mf-MessageBubble .mf-MessageBubble__content[data-plain] {
+    white-space: pre-wrap;
+  }
+  .mf-MessageBubble .mf-MessageBubble__actions {
+    position: absolute;
+    inset-block-start: var(--mf-space-1);
+    inset-inline-start: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--mf-space-1);
+    padding-inline: var(--mf-space-1);
+  }
+  .mf-MessageBubble[data-own="true"] .mf-MessageBubble__actions {
+    inset-inline: auto 100%;
+  }
+  .mf-MessageBubble[data-own="true"] .mf-MessageBubble__meta {
+    justify-content: flex-end;
+  }
+  @container mf-message (inline-size >= 30rem) {
+    .mf-MessageBubble .mf-MessageBubble__column:has(> .mf-MessageBubble-line > .mf-MessageBubble__actions) {
+      --mf-message-beside: calc(3 * var(--mf-size-control-sm-height) + 4 * var(--mf-space-1));
+      max-inline-size: min(var(--mf-size-message-bubble-max-width), 100% - var(--mf-message-beside) - var(--mf-size-control-sm-height) - var(--mf-space-2));
+    }
+  }
+  .mf-MessageBubble .mf-MessageBubble__failedIcon {
+    margin-inline-end: calc(-1 * var(--mf-space-1));
+  }
+  @container mf-message (inline-size < 30rem) {
+    .mf-MessageBubble .mf-MessageBubble__column:has(> .mf-MessageBubble-line > .mf-MessageBubble__actions) {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+    }
+    .mf-MessageBubble[data-own="true"] .mf-MessageBubble__column:has(> .mf-MessageBubble-line > .mf-MessageBubble__actions) {
+      grid-template-columns: 1fr auto;
+      justify-items: end;
+      column-gap: var(--mf-space-2);
+    }
+    .mf-MessageBubble .mf-MessageBubble-line:has(> .mf-MessageBubble__actions) {
+      display: contents;
+    }
+    .mf-MessageBubble .mf-MessageBubble__column:has(> .mf-MessageBubble-line > .mf-MessageBubble__actions) > *,
+    .mf-MessageBubble .mf-MessageBubble__column > .mf-MessageBubble-line:has(> .mf-MessageBubble__actions) > .mf-MessageBubble__bubble {
+      grid-column: 1 / -1;
+    }
+    .mf-MessageBubble .mf-MessageBubble__column:has(> .mf-MessageBubble-line > .mf-MessageBubble__actions) > .mf-MessageBubble__meta {
+      order: 1;
+      grid-column: 1;
+      align-self: center;
+    }
+    .mf-MessageBubble .mf-MessageBubble__column > .mf-MessageBubble-line > .mf-MessageBubble__actions {
+      position: static;
+      order: 2;
+      grid-column: auto;
+      align-self: center;
+      padding-inline: 0;
+    }
+    .mf-MessageBubble[data-own="true"] .mf-MessageBubble__column > .mf-MessageBubble-line > .mf-MessageBubble__actions {
+      order: 1;
+      grid-column: 1;
+    }
+    .mf-MessageBubble[data-own="true"] .mf-MessageBubble__column:has(> .mf-MessageBubble-line > .mf-MessageBubble__actions) > .mf-MessageBubble__meta {
+      grid-column: 2;
+    }
+  }
+  /* Hidden by opacity: they stay focus stops and their space stays. An action whose menu is open keeps them drawn. */
+  @media (hover: hover) {
+    .mf-MessageBubble:not(:hover, :focus-within, :has([aria-expanded="true"])) .mf-MessageBubble__actions {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+/* @morphical-generated AIX-09 AIGeneratingState 0.1.0 inputs:4a533bc5a696f0df output:617cb930defd9510 */
+/* The placeholder has the shape of the result: one block in the ratio of the picture, or a heading and lines of a document. */
+@layer mf-base {
+  .mf-AIGeneratingState .mf-AIGeneratingState__placeholder {
+    display: flex;
+  }
+  .mf-AIGeneratingState .mf-AIGeneratingState__spinner {
+    flex: none;
+    color: var(--mf-color-fg-muted);
+  }
+  .mf-AIGeneratingState .mf-AIGeneratingState__text {
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-AIGeneratingState :is(.mf-AIGeneratingState__stop, .mf-AIGeneratingState__retry) {
+    flex: none;
+  }
+}
+@layer mf-variants {
+  .mf-AIGeneratingState[data-shape="image"] .mf-AIGeneratingState__placeholder > .mf-Skeleton {
+    block-size: auto;
+    aspect-ratio: var(--mf-ai-generating-ratio);
+  }
+  .mf-AIGeneratingState .mf-AIGeneratingState__placeholder > .mf-AIGeneratingState__heading {
+    inline-size: 50%;
+    margin-block-end: var(--mf-space-2);
+  }
+  .mf-AIGeneratingState[data-shape="document"] .mf-AIGeneratingState__placeholder > .mf-Skeleton:last-child {
+    inline-size: 70%;
+  }
+}

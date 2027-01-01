@@ -1,7 +1,7 @@
-/* @morphical-generated FRM-17 MentionInput 0.1.0 inputs:cbe87e4a7ccfeda6 output:83d7661bdd91fef0 */
+/* @morphical-generated FRM-17 MentionInput 0.1.0 inputs:5bd9bc5f8e56ea28 output:d8790b89d84798c8 */
 /* The layer under the textarea wraps the same text in the same way; its letters are transparent, those of the textarea are seen. */
 @layer mf-base {
-  .mf-MentionInput .mf-MentionInput-layer {
+  .mf-MentionInput .mf-MentionInput-layer.mf-MentionInput__input {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;

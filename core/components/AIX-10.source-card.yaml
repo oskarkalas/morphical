@@ -173,6 +173,7 @@ fixture:
 
 platforms:
   react:
+    element: a
     notes: a with target _blank and rel noopener noreferrer, or a button.
   angular:
     notes: As React.

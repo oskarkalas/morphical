@@ -1,0 +1,77 @@
+/* @morphical-generated COM-02 MessageList 0.1.0 inputs:9e2c9ea6dcf06fa5 output:e2318382bdb5b920 */
+/* The place is kept by conversationScroll, the browser's own anchoring would move it a second time. */
+@layer mf-reset {
+  .mf-MessageList .mf-MessageList__list {
+    margin: 0;
+    list-style: none;
+  }
+}
+@layer mf-base {
+  .mf-MessageList {
+    position: relative;
+    min-block-size: 0;
+  }
+  .mf-MessageList .mf-MessageList__scroller {
+    overflow-anchor: none;
+    overscroll-behavior-block: contain;
+  }
+  /* Equally high without anything in it, with the spinner and with the button. */
+  .mf-MessageList .mf-MessageList__older {
+    min-block-size: calc(var(--mf-size-control-sm-height) + 2 * var(--mf-space-3));
+  }
+  .mf-MessageList .mf-MessageList-item {
+    position: relative;
+  }
+  .mf-MessageList .mf-MessageList__message[data-state~="groupEnd"] {
+    margin-block-end: var(--mf-space-3);
+  }
+  .mf-MessageList .mf-MessageList-item:last-child .mf-MessageList__message[data-state] {
+    margin-block-end: 0;
+  }
+  .mf-MessageList .mf-MessageList__day {
+    display: block;
+  }
+  .mf-MessageList .mf-MessageList__unreadMark {
+    display: flex;
+    align-items: center;
+    gap: var(--mf-space-3);
+    inline-size: 100%;
+  }
+  .mf-MessageList .mf-MessageList__unreadMark::before,
+  .mf-MessageList .mf-MessageList__unreadMark::after {
+    content: "";
+    flex: 1;
+    border-block-start: var(--mf-border-width-thin) solid currentColor;
+  }
+  /* The end of the newest message: seen = the message was seen. */
+  .mf-MessageList .mf-MessageList-end {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    block-size: min(100%, var(--mf-space-8));
+    pointer-events: none;
+  }
+  .mf-MessageList .mf-MessageList__latest {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: var(--mf-space-3);
+    margin-inline: auto;
+    box-shadow: var(--mf-shadow-md);
+  }
+  .mf-MessageList .mf-MessageList__footer {
+    padding-block-end: var(--mf-space-3);
+  }
+}
+/* The button stands over the messages, the outline look alone would let them through. */
+@layer mf-variants {
+  .mf-MessageList .mf-MessageList__latest.mf-Button[data-emphasis] {
+    background-color: var(--mf-color-bg-default);
+  }
+}
+@layer mf-states {
+  /* The ring of the region is inside, the edge of a window would cut it. */
+  .mf-MessageList .mf-MessageList__scroller[data-state~="focusVisible"] {
+    outline-offset: calc(-1 * var(--mf-focus-ring-default-width));
+  }
+}

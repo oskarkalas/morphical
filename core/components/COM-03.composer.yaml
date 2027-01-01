@@ -78,6 +78,10 @@ props:
     type: node
     default: null
     description: Who can be mentioned, items as in MentionInput. Without it @ is a plain character.
+  peopleLabel:
+    type: string
+    default: People
+    description: Name of the list of offered people.
   contextLabel:
     type: string
     default: null
@@ -238,7 +242,7 @@ platforms:
   angular:
     notes: As React, internal parts with fixed selectors.
   react-native:
-    notes: The emoji keyboard of the system is there too; the button can be turned off with emoji false.
+    notes: The emoji keyboard of the system is there too; the button can be turned off with emoji false. Android's back button leaves the context only while the text has the focus.
   swiftui:
     notes: As PromptInput; the system emoji keyboard instead of the picker.
   compose:
@@ -247,7 +251,7 @@ platforms:
     componentSetName: Composer
     textProps: [placeholder, contextLabel, contextText]
     booleanProps: [emoji, attachable]
-    unsupportedProps: [label, value, defaultValue, people, contextClearLabel, recentEmoji, emojiLabel, accept, maxSize, attachments, maxRows, submitKey, errorMessage, sendLabel, attachLabel, disabled]
+    unsupportedProps: [label, value, defaultValue, people, peopleLabel, contextClearLabel, recentEmoji, emojiLabel, accept, maxSize, attachments, maxRows, submitKey, errorMessage, sendLabel, attachLabel, disabled]
 
 conformance:
   - id: send
@@ -278,6 +282,7 @@ conformance:
       - { do: press, target: emojiButton }
       - { do: wait, ms: 1000 }
       - { do: press, target: grinning }
+      - { do: wait, ms: 1000 }
       - { expect: event, name: onChange, times: 3, with: { value: Hi😀 } }
       - { expect: event, name: onEmojiSelect, times: 1, with: { emoji: "😀" } }
       - { expect: present, target: emojiPicker, value: true }

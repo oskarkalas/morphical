@@ -69,6 +69,10 @@ is pasted unchanged. The limit for one script is 50,000 characters, the generato
 | `55-menus-guides.js` | NAV-13, NAV-12, OVL-12, FBK-15 |
 | `56-code-data.js` | DAT-19, DAT-18 |
 | `57-panels-structures.js` | DAT-23, DAT-25, DAT-26 |
+| `58-messages.js` | COM-07, COM-06, COM-01, COM-02 |
+| `59-conversations.js` | COM-09, COM-03, COM-05 |
+| `60-ai-sources.js` | AIX-04, AIX-10, AIX-05, AIX-09 |
+| `61-ai-tools-models.js` | AIX-06, AIX-08 |
 | `icons.js` | the icons the library does not have yet, and the project's own drawn into the existing ones ([icons.md](../icons.md)); group 1 and every instance of its icons stay. A project gets it from `morphical generate --target figma` |
 
 Each group is one section on the "Components" page. **The order is binding:** later groups insert instances
@@ -88,7 +92,9 @@ styles, the group scripts create the Components page and their sections.
 
 A change only in tokens (a new token, a different value) needs only `tokens.js`: the script updates variables and styles in place
 (by name), creates missing ones, and component bindings stay. Groups are rebuilt only when a spec, a builder
-or the runtime layer changes. Check after an update: the number of sets and of bindings to nonexistent variables (0).
+or the runtime layer changes. A set that only gets a hidden layer behind a new BOOLEAN property (Option with a description, AvatarGroup with
+the dots of the states) can be changed in place instead of a rebuild: add the layer to every variant as the builder would, move existing nodes instead of
+making them anew, and the instances in later groups stay valid. Check after an update: the number of sets and of bindings to nonexistent variables (0).
 
 ## Cover
 

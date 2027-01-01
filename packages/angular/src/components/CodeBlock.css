@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-17 CodeBlock 0.1.0 inputs:ebbf7b267a97e461 output:251b2e895289cebc */
+/* @morphical-generated DAT-17 CodeBlock 0.1.0 inputs:ebbf7b267a97e461 output:1fdc912128b10e68 */
 /* The scroller takes the row and the copy button its own column, so it never covers a line; the code keeps every space and
    line break and never wraps. The line numbers cannot be selected. */
 @layer mf-reset {
@@ -40,5 +40,15 @@
   }
   .mf-CodeBlock .mf-CodeBlock__copyCell {
     flex: none;
+  }
+  /* Nothing is out of sight: long lines wrap, the spaces and line breaks stay. */
+  .mf-CodeBlock--wrap.mf-CodeBlock .mf-CodeBlock__scroller > .mf-ScrollArea__content {
+    inline-size: 100% !important;
+  }
+  .mf-CodeBlock--wrap.mf-CodeBlock .mf-CodeBlock__code {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }

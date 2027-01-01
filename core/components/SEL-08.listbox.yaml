@@ -199,7 +199,7 @@ a11y:
 
 invariants:
   - id: description
-    rule: An item with a description shows it below its text; the name of the option stays the text alone.
+    rule: An item with a description shows it below its text; the name of the option stays the text alone. An item without one is not higher than size.control.<size>.height.
   - id: listbox-with-options
     rule: The list has the listBox role named by label, and every item has the option role.
   - id: focus-does-not-select

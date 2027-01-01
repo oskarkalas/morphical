@@ -54,11 +54,12 @@ anatomy:
     role: indicator
     composes: DAT-03
     repeat: true
-    description: The optional word, after the name.
+    description: The optional word, after the name. Badge primary, soft, sm.
   footer:
     parent: root
     role: slot
     presentWhen: { footer: { not: null } }
+    description: Below the list, with a line at its top.
 
 props:
   children:
@@ -109,12 +110,15 @@ visual:
   base:
     root:
       width: "{size.modelSelector.width}"
+      paddingX: none
+      paddingY: none
     chevron:
       iconSize: "{size.icon.sm}"
     footer:
       paddingX: "{space.3}"
       paddingY: "{space.3}"
       borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
 
 a11y:
   role: dialog
@@ -150,7 +154,7 @@ invariants:
   - id: choose-closes
     rule: Choosing calls onSelectionChange once, closes the list and returns the focus to the button; choosing the same one only closes it.
   - id: disabled-explained
-    rule: A model that cannot be chosen stays in the list with its description readable.
+    rule: A model that cannot be chosen stays in the list; only its name and badge are faded, the description stays readable.
   - id: footer-stays-open
     rule: Using a setting in the footer does not close the list.
     verifiedBy: review

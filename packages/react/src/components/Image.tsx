@@ -1,4 +1,4 @@
-// @morphical-generated PRI-16 Image 0.1.0 inputs:4a6e3e1d577cca29 output:80465b2c936ccdf6
+// @morphical-generated PRI-16 Image 0.1.0 inputs:4a6e3e1d577cca29 output:b25a5083bb440169
 import { useEffect, useState, type CSSProperties, type Ref } from 'react';
 import '../generated/Image.css';
 import './Image.css';
@@ -12,7 +12,15 @@ export type Phase = 'loading' | 'loaded' | 'failed';
  * img hidden from assistive technologies and drawn only once it has loaded. Without src the state is failed at once.
  * The project's imageSource adapter (D13) turns src into the loaded address; without it src is used unchanged.
  */
-export function Image(props: ImageProps & { ref?: Ref<HTMLSpanElement>; onPhaseChange?: (phase: Phase) => void; fallbackWhileLoading?: boolean }) {
+export function Image(
+  props: ImageProps & {
+    ref?: Ref<HTMLSpanElement>;
+    onPhaseChange?: (phase: Phase) => void;
+    fallbackWhileLoading?: boolean;
+    /** States of a composing component (PresenceAvatars: idle) beside the image's own. */
+    extraStates?: readonly string[];
+  },
+) {
   const { imageSource } = useImageAdapters();
   const src = props.src == null || props.src === '' || !imageSource ? props.src ?? null : imageSource({ src: props.src });
   const [result, setResult] = useState<{ src: string | null; phase: Phase }>({ src, phase: 'loading' });
@@ -33,6 +41,7 @@ export function Image(props: ImageProps & { ref?: Ref<HTMLSpanElement>; onPhaseC
       className={cx(imageClasses.root, props.className)}
       {...c.dataAttributes}
       {...ratioAttr}
+      data-state={cx(c.dataAttributes['data-state'], ...(props.extraStates ?? [])) || undefined}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : props.alt}
       aria-hidden={decorative ? true : undefined}

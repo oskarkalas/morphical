@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-02 AvatarGroup 0.1.0 inputs:d6b2981c26040a9b output:4f95946f264ddf98 */
+/* @morphical-generated DAT-02 AvatarGroup 0.2.0 inputs:86a51db251fc6036 output:e4df3d2c7af7ea42 */
 /* The button is a part, so its native look is reset here. Every item but the first covers the end of the previous one;
    overflowDetection counts the same overlap. */
 @layer mf-reset {
@@ -14,6 +14,11 @@
 @layer mf-base {
   .mf-AvatarGroup {
     min-inline-size: 0;
+    isolation: isolate;
+  }
+  /* The next avatar covers the end of the picture, not the state. */
+  .mf-AvatarGroup .mf-AvatarGroup__avatar .mf-Avatar__status {
+    z-index: 1;
   }
   .mf-AvatarGroup .mf-AvatarGroup__avatar,
   .mf-AvatarGroup .mf-AvatarGroup__overflow {

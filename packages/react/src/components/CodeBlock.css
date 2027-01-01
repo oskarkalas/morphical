@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-17 CodeBlock 0.1.0 inputs:ebbf7b267a97e461 output:6e4bf17d04703ab6 */
+/* @morphical-generated DAT-17 CodeBlock 0.1.0 inputs:ebbf7b267a97e461 output:fe52a5f34dc7bca4 */
 /* Native pre and code styles off, whitespace exactly as given, the numbers and the code in one scrolling row. */
 @layer mf-reset {
   .mf-CodeBlock .mf-CodeBlock__code {
@@ -38,5 +38,15 @@
     user-select: none;
     -webkit-user-select: none;
     font-variant-numeric: tabular-nums;
+  }
+  /* Nothing is out of sight: long lines wrap, the spaces and line breaks stay. */
+  .mf-CodeBlock--wrap.mf-CodeBlock .mf-CodeBlock__scroller > .mf-ScrollArea__content {
+    inline-size: 100% !important;
+  }
+  .mf-CodeBlock--wrap.mf-CodeBlock .mf-CodeBlock__code {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }

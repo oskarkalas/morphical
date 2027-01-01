@@ -1,0 +1,7 @@
+/* @morphical-generated COM-07 PresenceAvatars 0.1.0 inputs:85589a907ee3787f output:baaaa1f641a4ba75 */
+/* The panel with the rest is in a portal, outside the root: the picture of an idle person is as pale there as in the row. */
+@layer mf-states {
+  .mf-AvatarGroup__panel .mf-PresenceAvatars__picture[data-state~='idle'] {
+    opacity: var(--mf-opacity-disabled);
+  }
+}

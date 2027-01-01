@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:36d635bcbbcb3af2 */
+/* @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:33a321d31b0dcc23 */
 /* The picture is laid over the initials until it loads; the status dot sits at the bottom end corner inside the box. */
 @layer mf-variants {
   .mf-Avatar {
@@ -27,11 +27,8 @@
     position: absolute;
     inset-inline-end: 0;
     inset-block-end: 0;
-    box-sizing: border-box;
-    inline-size: var(--mf-size-dot-md);
-    block-size: var(--mf-size-dot-md);
-  }
-  .mf-Avatar[data-size="sm"] .mf-Avatar__status {
+    /* The dot has the size of a small StatusIndicator, the ring is around it. */
+    box-sizing: content-box;
     inline-size: var(--mf-size-dot-sm);
     block-size: var(--mf-size-dot-sm);
   }

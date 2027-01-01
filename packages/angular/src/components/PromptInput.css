@@ -1,4 +1,4 @@
-/* @morphical-generated AIX-01 PromptInput 0.1.1 inputs:c153f5ecda1e88b8 output:3ae91ca8ea762e0b */
+/* @morphical-generated AIX-01 PromptInput 0.1.1 inputs:c153f5ecda1e88b8 output:896f7e4c91367afc */
 /* The textarea has no look of its own, the frame carries it; its height is set from its content. Send and Stop stand at the end
    of the bar. The paper plane of Send points along the text. */
 @layer mf-reset {
@@ -21,6 +21,14 @@
   }
   .mf-PromptInput[data-state~="disabled"] .mf-PromptInput__frame {
     cursor: default;
+  }
+  .mf-PromptInput .mf-PromptInput-stack {
+    position: relative;
+    isolation: isolate;
+  }
+  .mf-PromptInput .mf-PromptInput-stack > .mf-PromptInput__input:first-child {
+    position: relative;
+    z-index: 1;
   }
   .mf-PromptInput .mf-PromptInput__input::placeholder {
     color: var(--mf-color-fg-muted);

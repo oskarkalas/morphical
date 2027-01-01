@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-07 MultiSelect 0.1.0 inputs:b96c678551781654 output:55c5644f0c90fcdf */
+/* @morphical-generated SEL-07 MultiSelect 0.1.0 inputs:a52207ff50dee9a3 output:50c93c84ee35a8b1 */
 /* The trigger takes the rest of the row beside the chips, without an appearance of its own; the frame draws its focus. */
 @layer mf-reset {
   .mf-MultiSelect .mf-MultiSelect__trigger {

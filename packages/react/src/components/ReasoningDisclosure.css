@@ -1,0 +1,34 @@
+/* @morphical-generated AIX-05 ReasoningDisclosure 0.1.0 inputs:57d4914cc5696e73 output:f27e369946db9ae3 */
+/* The chevron stands right after the words, the whole line is pressable. The content has a line only at its start. */
+@layer mf-base {
+  .mf-ReasoningDisclosure > .mf-Collapsible__trigger {
+    justify-content: flex-start;
+    gap: var(--mf-space-1);
+  }
+  .mf-ReasoningDisclosure .mf-ReasoningDisclosure__line {
+    display: flex;
+    align-items: center;
+    gap: var(--mf-space-2);
+    /* As high as the chevron, so nothing moves when the first content comes. */
+    min-block-size: var(--mf-size-icon-md);
+    color: var(--mf-color-fg-muted);
+  }
+  .mf-ReasoningDisclosure .mf-ReasoningDisclosure__plain {
+    padding-block: var(--mf-space-2);
+  }
+  .mf-ReasoningDisclosure .mf-ReasoningDisclosure__content {
+    border-block-width: 0;
+    border-inline-end-width: 0;
+  }
+}
+@layer mf-variants {
+  /* Quieter than the answer: the texts of Markdown take the muted color. */
+  .mf-ReasoningDisclosure .mf-ReasoningDisclosure__content :is(.mf-Prose, .mf-Paragraph, .mf-Heading, .mf-List__item, .mf-Blockquote__quote) {
+    color: inherit;
+  }
+}
+@layer mf-states {
+  .mf-ReasoningDisclosure[data-state~="hover"] > .mf-Collapsible__trigger .mf-ReasoningDisclosure__title {
+    color: var(--mf-color-intent-primary-ghost-fg);
+  }
+}

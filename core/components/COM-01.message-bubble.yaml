@@ -70,7 +70,7 @@ anatomy:
   meta:
     parent: column
     role: container
-    description: The time, the mark of a change and the state, below the bubble. Within a group only at the last message and at one that is being sent or has failed.
+    description: The time, the mark of a change and the state, below the bubble. Within a group only at the last message, at an edited one and at one that is being sent or has failed; sent, delivered and read are not shown inside a group.
   time:
     parent: meta
     role: text
@@ -85,7 +85,7 @@ anatomy:
     role: text
     composes: TYP-01
     presentWhen: { status: { not: none } }
-    description: The state in words, after a failure with the icon error before it.
+    description: The state in words, after a failure with failedIcon before it.
     change: fixed
     rationale: One and two check marks are a code that has to be learned and that says nothing to a screen reader.
   failedIcon:
@@ -94,6 +94,7 @@ anatomy:
     composes: PRI-15
     a11yHidden: true
     presentWhen: { status: failed }
+    description: Icon alertCircle.
   retry:
     parent: meta
     role: control
@@ -103,7 +104,7 @@ anatomy:
   actions:
     role: slot
     presentWhen: { actions: { not: null } }
-    description: Small buttons beside the bubble (react, reply, more). Drawn while the pointer is over the message or the focus is in it, where there is no pointer always. Their space is kept.
+    description: Small buttons beside the bubble (react, reply, more). Drawn while the pointer is over the message or the focus is in it, where there is no pointer always. They stand towards the free side, a message with actions keeps the space for them; in a conversation too narrow for it (about 480 px) they stand in the row of the time.
 
 props:
   children:

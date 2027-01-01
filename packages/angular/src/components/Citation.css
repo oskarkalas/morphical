@@ -1,0 +1,43 @@
+/* @morphical-generated AIX-04 Citation 0.1.0 inputs:6f360be22a19ac75 output:27ea65ec3562554e */
+/* The pill is inline, not a box of its own: its padding and background do not change the height of the line, and the number never
+   starts a line without the word it belongs to. */
+@layer mf-base {
+  .mf-Citation {
+    position: relative;
+    display: inline;
+    white-space: nowrap;
+    /* In right-to-left text the number would join a number before it and split the pill. */
+    unicode-bidi: isolate;
+    padding-block: 1px;
+    margin-inline-start: calc(var(--mf-space-1) / 2);
+    text-decoration-line: none;
+    font-variant-numeric: tabular-nums;
+  }
+  /* A word joiner: no line break between the word, also one that ends with a mark, and the number. */
+  .mf-Citation .mf-Citation__number::before {
+    content: '\2060';
+  }
+  /* A copied answer has only the number. */
+  .mf-Citation .mf-VisuallyHidden {
+    user-select: none;
+  }
+  .mf-Citation__texts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-1);
+    overflow-wrap: anywhere;
+  }
+  .mf-Citation__card .mf-Citation__cardExcerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+}
+/* Link underlines on hover, here the color shows it. */
+@layer mf-states {
+  .mf-Citation[data-state~='hover'] {
+    text-decoration-line: none;
+  }
+}

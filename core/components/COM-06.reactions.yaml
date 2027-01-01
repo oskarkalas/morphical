@@ -26,14 +26,13 @@ dependsOn:
   - FND-04   # Sizing
   - FND-05   # Radius
   - FND-06   # Border
-  - FND-08   # Opacity
   - FND-09   # Motion
   - FND-16   # Focus ring
 
 anatomy:
   root:
     role: container
-    description: Wrapping row, a group named by label. Without reactions and without adding nothing is rendered.
+    description: Wrapping row, a group named by label. Without reactions and without the button nothing is rendered.
   reaction:
     role: control
     composes: PRI-12
@@ -61,8 +60,8 @@ anatomy:
   add:
     role: control
     composes: ACT-02
-    presentWhen: { addable: true }
-    description: IconButton smile at the end, the trigger of the picker.
+    presentWhen: { addable: true, disabled: false }
+    description: IconButton smile (ghost, neutral, sm) at the end, the trigger of the picker, which is named addLabel and closes after a choice.
 
 props:
   children:
@@ -104,7 +103,7 @@ props:
 events:
   onToggle:
     payload: { emoji: string, selected: boolean }
-    description: The person wants to join (true) or leave (false). From the picker always true, also for an emoji that is there already; one the person has chosen is not reported again.
+    description: The person wants to join (true) or leave (false). From the picker always true, also for an emoji that is there already; one the person has chosen is not reported again. The same emoji with and without the variation selector (❤, ❤️) is one, reported as the app wrote it; skin tones are different ones.
     suppressedWhen: { disabled: true }
     change: fixed
 
@@ -191,7 +190,7 @@ a11y:
   minTargetSize: "{size.target.min}"
   notes: >
     The name is the emoji in words and the number ("thumbs up, 3"); the people are its description, so they are reachable without hovering. Disabled reactions stay focusable, because who reacted is still worth reading.
-    When a reaction disappears under the focus (the last person left), the focus goes to the next one, then to the button that adds one.
+    When a reaction disappears under the focus (the last person left), the focus goes to the next one, then to the button that adds one, otherwise to the one before.
 
 invariants:
   - id: named-toggles
@@ -207,7 +206,7 @@ invariants:
   - id: disabled-readable
     rule: When disabled the reactions stay focusable and report nothing, and the button that adds one is not there.
   - id: nothing-empty
-    rule: Without reactions and with addable false nothing is rendered.
+    rule: Without reactions and without the button that adds one (addable false, or disabled) nothing is rendered.
 
 mustNot:
   - Change the number by itself.
@@ -232,7 +231,7 @@ platforms:
   angular:
     notes: The reactions are the input items.
   react-native:
-    notes: No tooltip on touch; the people are the accessibilityHint and the app shows them in its own sheet.
+    notes: No tooltip on touch, a mouse or a pen shows it; the people are the accessibilityHint and the app shows them in its own sheet.
   swiftui:
     notes: Toggle with a button style; .help for the people.
   compose:
@@ -293,7 +292,7 @@ conformance:
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
       - { do: render }
-      - { do: focus, target: party }
+      - { do: hover, target: party, pointer: mouse }
       - { do: wait, ms: 1000 }
       - { expect: accessibleName, target: tooltip, value: Petra }
 
@@ -305,10 +304,18 @@ conformance:
     steps:
       - { do: render }
       - { expect: present, target: add, value: false }
-      - { do: tab }
-      - { expect: focused, target: thumbs }
       - { do: press, target: thumbs }
       - { expect: event, name: onToggle, times: 0 }
+
+  - id: disabled-focus
+    title: Disabled reactions stay in the tab order.
+    covers: [disabled-readable]
+    given: { children: reactions, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { expect: focused, target: thumbs }
 
   - id: nothing
     title: Without reactions and adding there is nothing.

@@ -62,7 +62,7 @@ anatomy:
     parent: panel
     role: container
     composes: DAT-07
-    description: Static ItemList of the hidden people in order, a decorative Avatar and the name in each row.
+    description: Static ItemList of the hidden people in order, a decorative Avatar, the name and below it statusLabel in each row.
 
 props:
   children:
@@ -187,7 +187,7 @@ invariants:
   - id: no-stop-without-rest
     rule: When nobody is hidden there is no button and no focus stop.
   - id: overlap
-    rule: Each avatar covers the end of the previous one by size.avatarGroup.<size>.overlap and its ring separates them.
+    rule: Each avatar covers the end of the previous one by size.avatarGroup.<size>.overlap and its ring separates them. The dot of a state stays above the next avatar.
     verifiedBy: review
   - id: one-size
     rule: All avatars and the +N button have the same diameter, size.control.<size>.height.
@@ -257,7 +257,6 @@ conformance:
     given: { children: present, label: Project members }
     platforms: { exclude: [figma], reason: Runtime semantics. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { expect: accessibleName, target: avatarEva, value: "Eva Nováková, Active" }
 

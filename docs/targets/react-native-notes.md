@@ -355,3 +355,30 @@ child of the screen beside the scrolling content, and the app leaves room for it
   react-native-web `start` needs a View with `dir`.
 - A field in a PropertyPanel row reads `FieldRowContext` from FormField. Props starting with `mf` (`mfPanelRef`, `mfOver`, `mfHandle`, `mfInspect`…) are for composing
   components only, not for apps.
+
+**F6.**
+
+- Citation is a nested Text, which takes no padding or margin: the pill is made of narrow no-break spaces (U+202F) on a background, which also keep the number at its word. iOS and Android read a nested link by its visible text, so inside a sentence the name of the source is
+  not read (not checked on a device): show SourceCards below the answer. A mouse or a pen opens the preview where it came in, when there is an OverlayProvider.
+- Citation and SourceCard: `onPress` replaces the opening of the address, as in Link. The host is read without `URL`.
+- Markdown: a paragraph with only a Citation has an empty `plainText`, ask `isBlank`. The tables of `citations.ts` differ from the web, the rest of the file is the same.
+- AvatarGroup draws the status dots in a layer after the avatars, because `zIndex` does not lift a view out of its parent.
+- Listbox: an option with a description has `aria-label` with its text and the description as `accessibilityHint`.
+- ReasoningDisclosure: texts inherit no color, so the content sits in a theme whose `color.fg.default` is the muted one. Without `Intl.ListFormat` the parts of a duration are joined by a space.
+- ToolCallView and AIGeneratingState: the focused element cannot be read, so the last press decides where the focus goes after a button leaves. ToolCallView shows the input of a request whole (`mfWhole` of JSONViewer, `mfWrap` of CodeBlock and TreeView).
+- ModelSelector is a Popover like Select. Popover overrides `width` of `mfPanelStyle`, so the width is set on the content.
+- Reactions: the chosen state is `checked`, the people are the `accessibilityHint`. Without `Intl.ListFormat` (Hermes) the names are joined by commas.
+- ConversationList is a FlatList and must not stand in a ScrollView. The gap between rows is inside the row and the focus ring is drawn inside it, because the list would cut it. With `hasMore` and no rows the first batch is asked for at once. Without `onAction` an
+  absolute `href` opens through Linking.
+- `useRemovedFocus` (Reactions, ConversationList): the focus cannot be read, so the item pressed last counts until something else is pressed. Only the accessibility focus moves, not that of a hardware keyboard.
+- Tooltip (OVL-02): an absolute View without a width wraps its text at the width of its parent, so the bubble lies in a box of the largest width; it is measured in the window and shifts or flips.
+- Pressable (PRI-12): `usePressable` returns `disabled: undefined` instead of false. React Native lets a false win over `aria-disabled`, and a loading Button would be read as usable.
+- MessageList: a FlatList with `maintainVisibleContentPosition`, `minIndexForVisible` 1, because row 0 is the day and its key changes when older messages of the same day come. Gaps lie inside the rows, a `gap` of the content would shift the list. A long list
+  needs `initialScrollIndex` near the place where it opens. `initialNumToRender` may be 0 only once the list stands in its place, a newly keyed FlatList that starts with 0 stays blank. react-native-web has no `maintainVisibleContentPosition`, so its picture of the list misleads.
+- MessageList in Jest: the fixture field `scroll` reports the sizes of a scrolling part, because Jest lays nothing out and the list would never open.
+- MessageList: when older messages of the same author are added within five minutes above the first one, that message loses its name and moves by its height.
+- Composer and MentionInput share `components/mentionField.tsx`, Composer uses the frame of PromptInput through its internal props.
+- MessageBubble: a Reactions that renders nothing still leaves the gap of its row, because a parent cannot tell it; pass `reactions` null when there are none and none can be added.
+- CommentThread starts with a hidden heading with its `label`, because VoiceOver and TalkBack skip a group; it is also the last place for the focus. After Reopen only the accessibility focus goes to the reply field, so the keyboard does not open; an edit opens it.
+- CommentThread, Menu: an action of a Menu that opens another Modal or the keyboard waits one motion step longer than the exit of the menu (not checked on a device).
+- CommentThread in Jest: the mock of TextInput returns undefined from `isFocused`, mock `TextInput.prototype.isFocused` to test the focus.

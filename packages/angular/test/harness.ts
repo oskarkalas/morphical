@@ -41,6 +41,8 @@ interface ComponentUnderTest {
    * Fixture component (src/fixtures): <ng-template mfPart> parts and the scene around <ng-content />. Test implementations
    * of the component's adapters are its static adapters property. A component whose children are data (its template has no
    * wildcard ng-content) takes them through its input items; the fixture has the named data in its static values property.
+   * A named content that is data (the sources of Markdown) is an input of the component itself with every idiom, its data
+   * are in values too.
    * static removedBy names the spec event after which the app removes the component (onDismiss), as a parent with @if does.
    */
   fixture?: Type<unknown> & { adapters?: AdapterImplementations; values?: Record<string, unknown>; removedBy?: string };
@@ -197,7 +199,8 @@ export async function mount(
   // the fixture template or the text).
   const selectors = reflectComponentType(c.Component)?.ngContentSelectors ?? [];
   const itemsInput = !selectors.includes('*') && reflectComponentType(c.Component)?.inputs.some((i) => i.propName === 'items');
-  const projected = (k: string) => (k === 'children' && !itemsInput) || (!c.inputs.includes(k) && k in (c.slots ?? {}));
+  const isInput = (k: string) => c.inputs.includes(k) || !!reflectComponentType(c.Component)?.inputs.some((i) => i.propName === k);
+  const projected = (k: string) => (k === 'children' && !itemsInput) || (!isInput(k) && k in (c.slots ?? {}));
   for (const k of Object.keys(given)) {
     if (k !== 'children' && projected(k) && !selectors.includes(c.slots![k])) throw new Error(`${k}: the component template has no <ng-content select="${c.slots![k]}" />.`);
   }
@@ -213,8 +216,9 @@ export async function mount(
         ref.setInput('items', items);
         continue;
       }
-      if (!c.inputs.includes(k)) throw new Error(`${k} is not an input of the component.`);
-      ref.setInput(k, fromFixture(v));
+      if (!isInput(k)) throw new Error(`${k} is not an input of the component.`);
+      const data = k in (c.slots ?? {}) && typeof v === 'string' ? c.fixture?.values?.[v] : undefined;
+      ref.setInput(k, data ?? fromFixture(v));
     }
   };
   // deferred: the scenario has steps before render (resize, focus on a scene element); the scene is rendered without the

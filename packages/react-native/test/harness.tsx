@@ -122,8 +122,21 @@ export async function mount(
       driven.set(e, uri);
     }
   };
+  // Sizes of a scrolling part, as the system reports them after layout (fixture.scroll).
+  let reports = 0;
+  const driveScroll = async () => {
+    for (const [part, size] of Object.entries(c.fixture?.scroll ?? {})) {
+      const e = r.container.queryAll((x) => x.props.testID === `mf.${c.name}.${part}`)[0];
+      if (!e) continue;
+      const { width, height, contentHeight } = size;
+      if (!reports) await fireEvent(e, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height } } });
+      await fireEvent(e, 'contentSizeChange', width, contentHeight + reports);
+    }
+    reports++;
+  };
   await settle();
   await act(driveImages);
+  await driveScroll();
 
   // A part is found by its testID, or by mfPart when the element carries an item's own identity (inspect tag).
   const byPart = (id: string) => r.container.queryAll((e) => e.props.mfPart === id);
@@ -259,6 +272,7 @@ export async function mount(
       await r.rerender(ui());
       await settle();
       await act(driveImages);
+      await driveScroll();
     },
     async unmountComponent() {
       mounted = false;

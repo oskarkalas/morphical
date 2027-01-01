@@ -185,11 +185,11 @@ function portaledPart(spec, part) {
   return deps.includes('BHV-03') || deps.includes('BHV-04') ? rootClass(s) : null;
 }
 
-// A part inside a part that is itself in a portal (DateRangePicker panel in its popover) is not a descendant of root either:
-// the class of the nearest portaled ancestor; null when the part is under root.
+// A part inside a part that is itself in a portal (DateRangePicker panel in its popover) or in a control beside the root (ModelSelector
+// chevron in its trigger) is not a descendant of root either: the class of that ancestor; null when the part is under root.
 function portalAncestor(spec, part) {
   for (let p = spec.anatomy[part].parent, guard = 0; p && p !== 'root' && spec.anatomy[p] && guard < 20; guard++) {
-    if (spec.anatomy[p].parent === 'none' && portaledPart(spec, p)) return partClass(spec, p);
+    if (spec.anatomy[p].parent === 'none' && (portaledPart(spec, p) || (spec.anatomy[p].role === 'control' && spec.anatomy[p].composes))) return partClass(spec, p);
     p = spec.anatomy[p].parent;
   }
   return null;

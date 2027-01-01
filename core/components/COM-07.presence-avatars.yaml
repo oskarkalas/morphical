@@ -29,7 +29,13 @@ anatomy:
     role: indicator
     composes: DAT-02
     repeat: true
-    description: The avatar of one person with the dot; an idle one is paler.
+    description: The avatar of one person with the dot.
+  picture:
+    parent: person
+    role: decoration
+    repeat: true
+    a11yHidden: true
+    description: The picture or the initials in the avatar; of an idle person paler, the dot and the ring are not.
 
 props:
   children:
@@ -72,7 +78,7 @@ visual:
       width: fill
   states:
     idle:
-      person:
+      picture:
         opacity: "{opacity.disabled}"
 
 a11y:
@@ -112,6 +118,8 @@ fixture:
     nobody: No people.
     avatarEva: The avatar of Eva Nováková.
     avatarJan: The avatar of Jan Malý.
+    avatarPetra: The avatar of Petra Dvořáková.
+    pictureJan: The picture in the avatar of Jan Malý.
     avatarAli: The avatar of Ali Khan.
 
 platforms:
@@ -132,18 +140,16 @@ platforms:
 conformance:
   - id: names
     title: People are named with their presence.
-    covers: [presence-in-words, count-in-name, order-kept]
+    covers: [presence-in-words, count-in-name]
     given: { children: here }
     platforms: { exclude: [figma], reason: Runtime semantics. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { expect: role, value: group }
       - { expect: accessibleName, value: "Here now: 3" }
       - { expect: accessibleName, target: avatarEva, value: "Eva Nováková, Active" }
       - { expect: accessibleName, target: avatarJan, value: "Jan Malý, Idle" }
       - { expect: state, target: avatarJan, name: idle, active: true }
-      - { expect: geometry, target: avatarEva, relation: before, of: avatarJan }
 
   - id: comes
     title: A person who comes is added at the end without an announcement.
@@ -151,12 +157,21 @@ conformance:
     given: { children: here }
     platforms: { exclude: [figma], reason: Runtime behavior. }
     steps:
-      - { do: resize, width: wide }
       - { do: render }
       - { do: setProps, props: { children: moreHere } }
       - { expect: accessibleName, value: "Here now: 4" }
-      - { expect: geometry, target: avatarJan, relation: before, of: avatarAli }
       - { expect: announced, text: Ali Khan, politeness: polite, value: false }
+
+  - id: order
+    title: An idle person keeps the place in the given order.
+    covers: [order-kept]
+    given: { children: moreHere }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: geometry, target: avatarEva, relation: before, of: avatarPetra }
+      - { expect: geometry, target: avatarJan, relation: before, of: avatarAli }
 
   - id: nobody
     title: Nothing is shown while nobody else is here.
@@ -172,4 +187,4 @@ conformance:
     given: { children: here }
     steps:
       - { do: render }
-      - { expect: style, target: avatarJan, property: opacity, value: "{opacity.disabled}" }
+      - { expect: style, target: pictureJan, property: opacity, value: "{opacity.disabled}" }

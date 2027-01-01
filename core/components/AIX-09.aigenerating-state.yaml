@@ -61,6 +61,7 @@ anatomy:
     role: control
     composes: ACT-01
     presentWhen: { stoppable: true, status: generating }
+    description: Outline neutral button of size sm, as is retry.
   retry:
     parent: head
     role: control
@@ -70,7 +71,7 @@ anatomy:
     role: container
     composes: NAV-08
     presentWhen: { steps: { not: null } }
-    description: Vertical Stepper, the step that failed is marked.
+    description: Vertical Stepper named by label, the step that failed is marked.
 
 props:
   label:
@@ -169,7 +170,7 @@ a11y:
     - { politeness: polite, when: { status: error }, message: errorMessage }
   minTargetSize: "{size.target.min}"
   notes: >
-    The finished result is announced by the app, which puts it in this place and moves the focus there when it was on Stop. After a failure the focus of Stop goes to Try again.
+    The finished result is announced by the app, which puts it in this place and moves the focus there when it was on Stop. After a failure the focus of Stop goes to Try again, after Try again to Stop, or to the group when it cannot be stopped. A component that appears already failed announces nothing, a new try announces the label again.
 
 invariants:
   - id: named-busy

@@ -1,0 +1,58 @@
+/* @morphical-generated AIX-06 ToolCallView 0.1.0 inputs:d495d4d8ab695c2f output:86a018943549ce72 */
+/* The line takes the width of the trigger: the title wraps, the state stays whole at the end, in a narrow place below the title. */
+@layer mf-base {
+  .mf-ToolCallView {
+    min-inline-size: 0;
+  }
+  .mf-ToolCallView .mf-ToolCallView__disclosure > .mf-Collapsible__trigger > :first-child {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  .mf-ToolCallView .mf-ToolCallView__line {
+    display: flex;
+    align-items: center;
+    gap: var(--mf-space-2);
+    /* As high as the chevron, so nothing moves when the first data come. */
+    min-block-size: var(--mf-size-icon-md);
+  }
+  .mf-ToolCallView .mf-ToolCallView__spinner {
+    flex: none;
+    color: var(--mf-color-fg-muted);
+  }
+  .mf-ToolCallView .mf-ToolCallView__words {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--mf-space-2);
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  .mf-ToolCallView .mf-ToolCallView__title {
+    flex: 1 1 calc(5 * var(--mf-space-8));
+    overflow-wrap: anywhere;
+  }
+  .mf-ToolCallView .mf-ToolCallView__statusText {
+    flex: none;
+  }
+  .mf-ToolCallView .mf-ToolCallView__plain {
+    padding-block: var(--mf-space-2);
+  }
+  .mf-ToolCallView .mf-ToolCallView__details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mf-space-2);
+    min-inline-size: 0;
+  }
+  .mf-ToolCallView :is(.mf-ToolCallView__name, .mf-ToolCallView__error, .mf-ToolCallView__question) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .mf-ToolCallView .mf-ToolCallView__error {
+    padding-block-end: var(--mf-space-2);
+  }
+}
+@layer mf-states {
+  .mf-ToolCallView .mf-ToolCallView__disclosure[data-state~="hover"] > .mf-Collapsible__trigger .mf-ToolCallView__title {
+    color: var(--mf-color-intent-primary-ghost-fg);
+  }
+}

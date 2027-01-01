@@ -1,5 +1,5 @@
-// @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:4e520c3ddb663a1d
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect, signal } from '@angular/core';
+// @morphical-generated DAT-01 Avatar 0.1.0 inputs:6e52437eb682a15d output:29f3765d2bce3078
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect, input, signal } from '@angular/core';
 import { AvatarContract, avatarSelector } from '../generated/Avatar.contract';
 import { MfAttrs } from '../runtime';
 
@@ -15,12 +15,12 @@ import { MfAttrs } from '../runtime';
     @let p = contract().props;
     <span
       [class]="contract().rootClass"
-      [mfAttrs]="contract().rootAttributes"
+      [mfAttrs]="attributes()"
       role="img"
       [attr.aria-label]="label()"
       [attr.aria-hidden]="p.decorative ? 'true' : null"
     >
-      <span [class]="classes.image" aria-hidden="true">
+      <span [class]="classes.image + ' ' + pictureClass()" [attr.data-state]="personState()" aria-hidden="true">
         @if (pictureState() !== 'failed') {
           <img class="mf-Avatar__picture" alt="" [attr.src]="p.src" [hidden]="pictureState() !== 'loaded'" (load)="done(p.src, 'loaded')" (error)="done(p.src, 'failed')" />
         }
@@ -39,6 +39,15 @@ import { MfAttrs } from '../runtime';
   host: { style: 'display: contents' },
 })
 export class Avatar extends AvatarContract {
+  /** @internal Class of a composing component on the picture (PresenceAvatars). */
+  readonly pictureClass = input('');
+  /** @internal State of the person in a composing component (idle), added to the states of the root and of the picture. */
+  readonly personState = input<string | null>(null);
+  protected readonly attributes = computed(() => {
+    const own = this.contract().rootAttributes as Record<string, string>;
+    const state = this.personState();
+    return state ? { ...own, 'data-state': [own['data-state'], state].filter(Boolean).join(' ') } : own;
+  });
   private readonly result = signal<{ src: string; kind: 'loaded' | 'failed' } | null>(null);
 
   protected readonly pictureState = computed<'loading' | 'loaded' | 'failed'>(() => {

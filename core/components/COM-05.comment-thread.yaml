@@ -47,7 +47,7 @@ anatomy:
     composes: PRI-15
     a11yHidden: true
     presentWhen: { resolved: true }
-    description: Icon success.
+    description: Icon checkCircle.
   resolvedText:
     parent: resolvedRow
     role: text
@@ -73,7 +73,7 @@ anatomy:
     parent: list
     role: container
     repeat: true
-    description: One comment, a list item. Replies are shifted by the width of the avatar.
+    description: One comment, a list item. Replies are shifted by the avatar and the gap, so that they start where the text of the first comment does.
   avatar:
     parent: comment
     role: indicator
@@ -88,7 +88,7 @@ anatomy:
     parent: body
     role: container
     repeat: true
-    description: The name, the time, the mark of a change and the menu.
+    description: The name, the time, the mark of a change (sendingLabel while the comment is being saved) and the menu. A deleted comment keeps only the name and the time.
   authorName:
     parent: head
     role: text
@@ -104,13 +104,13 @@ anatomy:
     role: text
     composes: TYP-01
     repeat: true
-    description: editedLabel, when the comment was changed.
+    description: sendingLabel while the status is sending, otherwise editedLabel when the comment was changed.
   menuButton:
     parent: head
     role: control
     composes: ACT-02
     repeat: true
-    description: IconButton more with a Menu (Edit, Delete). Absent when the person may do neither. Named by moreLabel with the author.
+    description: IconButton ellipsis with a Menu (Edit, Delete). Absent when the person may do neither. Named by moreLabel with the author.
   text:
     parent: body
     role: text
@@ -122,7 +122,7 @@ anatomy:
     role: control
     composes: COM-03
     presentWhen: { $state: editing }
-    description: Composer with the text of the comment in the place of the text.
+    description: Composer with the text of the comment in the place of the text, with the context row editingLabel and its button cancelLabel to leave.
   more:
     parent: list
     role: control
@@ -147,7 +147,7 @@ anatomy:
     description: Composer below the comments.
   actions:
     role: container
-    presentWhen: { resolved: false }
+    presentWhen: { resolved: false, resolvable: true }
   resolve:
     parent: actions
     role: control
@@ -175,7 +175,7 @@ props:
   people:
     type: node
     default: null
-    description: Who can be mentioned (Composer).
+    description: Who can be mentioned (Composer). Give it whenever the texts can contain mentions, without it such a comment is edited as raw text, @[name](key).
   resolved:
     type: boolean
     default: false
@@ -195,6 +195,7 @@ props:
   defaultOpen:
     type: boolean
     default: false
+    description: When the thread is reopened, an uncontrolled open returns to false without an event, so the next resolving shrinks it again.
   replyLabel:
     type: string
     default: Reply
@@ -235,6 +236,26 @@ props:
   editedLabel:
     type: string
     default: Edited
+  editingLabel:
+    type: string
+    default: Editing the comment
+  cancelLabel:
+    type: string
+    default: Cancel
+    description: The button that leaves an edit and the one in the dialog.
+  sendingLabel:
+    type: string
+    default: Saving
+  sendLabel:
+    type: string
+    default: Send
+    description: Passed to Composer, as emojiLabel and peopleLabel.
+  emojiLabel:
+    type: string
+    default: Emoji
+  peopleLabel:
+    type: string
+    default: People
   deletedLabel:
     type: string
     default: Comment deleted
@@ -298,7 +319,7 @@ behaviors:
     description: open / defaultOpen / onOpenChange.
   - id: BHV-12
     config: { politeness: polite }
-    description: resolvedLabel after the thread was resolved.
+    description: resolvedLabel after the thread was resolved, failedLabel when a comment could not be saved.
 
 visual:
   base:
@@ -374,7 +395,7 @@ a11y:
     - keys: [Tab]
       action: Through the menus of the comments, the field and the button.
     - keys: [Escape]
-      action: In the editor leaves the change and returns focus to the menu button of the comment.
+      action: In the editor leaves the change, as the button cancelLabel does, and returns focus to the menu button of the comment.
   attributes:
     - name: expanded
       value: true
@@ -382,7 +403,7 @@ a11y:
       when: { $state: shown }
   notes: >
     The focus is never lost: after saving or leaving an edit it is on the menu button of the comment, after deleting on the next comment's menu button or else on the thread, after resolving on the
-    button that shows the comments, after reopening in the field. A new comment of somebody else is not announced.
+    button that shows the comments, after reopening in the field, after showing the hidden replies on the first of them, after Try again on the menu button of the comment or else on the comment. A new comment of somebody else is not announced.
 
 invariants:
   - id: named-group
@@ -392,7 +413,7 @@ invariants:
   - id: rights
     rule: Edit and Delete are offered only at comments that are editable or deletable; a comment with neither has no menu.
   - id: edit-in-place
-    rule: Editing replaces the text by a Composer with it, sending calls onEdit once and closes it, Escape changes nothing and returns focus.
+    rule: Editing replaces the text by a Composer with it, sending calls onEdit once and closes it, Escape and the button cancelLabel change nothing and return the focus.
   - id: delete-asks
     rule: onDelete is called only after the confirmation in the dialog.
   - id: resolve-reports
@@ -400,7 +421,7 @@ invariants:
   - id: resolved-folds
     rule: A resolved thread shows one row with its comments hidden until they are opened, without a field for a reply.
   - id: folds-middle
-    rule: With more than four replies the first comment and the last two replies are shown and a button shows the rest.
+    rule: With more than four replies the first comment and the last two replies are shown and a button shows the rest. Replies that were shown once do not fold when others arrive, nor does the one being edited; a thread that was hidden folds again.
   - id: app-owns-data
     rule: The component adds, changes and removes no comment by itself.
 
@@ -435,7 +456,7 @@ platforms:
   angular:
     notes: The comments are the input items.
   react-native:
-    notes: The editor and the field move above the keyboard with the screen of the app.
+    notes: The editor and the field move above the keyboard with the screen of the app. After reopening only the accessibility focus goes to the field, the keyboard stays closed; an edit opens it.
   swiftui:
     notes: VStack with accessibilityElement(children contain); .confirmationDialog before deleting.
   compose:
@@ -443,7 +464,7 @@ platforms:
   figma:
     componentSetName: CommentThread
     booleanProps: [resolved]
-    unsupportedProps: [children, label, people, resolvable, canReply, open, defaultOpen, replyLabel, resolveLabel, resolvedLabel, reopenLabel, showLabel, hideLabel, foldedLabel, moreLabel, editLabel, deleteLabel, deleteTitle, deleteText, editedLabel, deletedLabel, failedLabel, retryLabel, now, locale]
+    unsupportedProps: [children, label, people, resolvable, canReply, open, defaultOpen, replyLabel, resolveLabel, resolvedLabel, reopenLabel, showLabel, hideLabel, foldedLabel, moreLabel, editLabel, deleteLabel, deleteTitle, deleteText, editedLabel, editingLabel, cancelLabel, sendingLabel, sendLabel, emojiLabel, peopleLabel, deletedLabel, failedLabel, retryLabel, now, locale]
 
 conformance:
   - id: semantics
@@ -530,6 +551,8 @@ conformance:
       - { expect: present, target: list, value: true }
       - { do: press, target: reopen }
       - { expect: event, name: onResolvedChange, times: 2, with: { resolved: false } }
+      - { do: setProps, props: { resolved: false } }
+      - { expect: focused, target: replyField }
 
   - id: folded
     title: The middle of a long thread is hidden behind a button.

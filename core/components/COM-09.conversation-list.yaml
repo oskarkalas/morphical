@@ -11,7 +11,7 @@ description: >
   The left side of a chat or the first screen of it on a phone. Each row leads to one conversation; the one that is open beside the list is marked. The order is the app's, usually by the last message with pinned ones first. A search is a SearchInput (FRM-11)
   above the list, two panes are a MasterDetail (LAY-05), archiving and muting belong to a ContextMenu (OVL-05) around the list or to the conversation itself. The messages are a MessageList (COM-02), notifications about other things a NotificationCenter (FBK-15).
 rationale: >
-  People look for one thing here, who wrote something they have not read. The name, the bold preview and the number say it at a glance, and the name of the row says it first to those who listen.
+  People look for one thing here, who wrote something they have not read. The name, the darker preview and the number say it at a glance, and the name of the row says it first to those who listen.
 
 dependsOn:
   - PRI-12   # Pressable – a row
@@ -111,7 +111,7 @@ anatomy:
   retry:
     role: control
     composes: ACT-01
-    presentWhen: { loadStatus: error }
+    presentWhen: { loadStatus: error, hasMore: true }
   empty:
     role: slot
     presentWhen: { $state: empty }
@@ -175,7 +175,7 @@ states:
   empty:
     from: COM-09
     priority: 5
-    description: There are no conversations and none are being loaded.
+    description: There are no conversations, loadStatus is idle and hasMore false.
   unread:
     from: COM-09
     priority: 8
@@ -291,7 +291,7 @@ a11y:
   minTargetSize: "{size.target.min}"
   notes: >
     A row is named by the name, the number of unread ones and mutedLabel, in this order ("Eva Nováková, 2 unread"); the preview and the time are its description, so going through the list is quick. A new message that
-    moves a conversation up keeps the focus on its row and is not announced.
+    moves a conversation up keeps the focus on its row and is not announced. Loading is silent, a failure is announced.
 
 invariants:
   - id: named-list
@@ -303,11 +303,11 @@ invariants:
   - id: current-marked
     rule: The row of currentKey is marked as the current one, for assistive technologies too.
   - id: focus-follows
-    rule: When the order changes, the focus stays on the same conversation.
+    rule: When the order changes, the focus stays on the same conversation. When its conversation or Try again goes away, the focus goes to the next conversation, after the last one to the one before.
   - id: given-order
     rule: The conversations keep the given order.
   - id: empty-shown
-    rule: Without conversations the empty content is shown, not while they load.
+    rule: Without conversations the empty content is shown, not while they load, when loading failed or when there are more to load.
 
 mustNot:
   - Mark a conversation as read when it is chosen.
@@ -334,7 +334,7 @@ platforms:
   angular:
     notes: As React, the rows tracked by key; the focus is restored after the render.
   react-native:
-    notes: FlatList; accessibilityLabel from the name and the number, accessibilityHint from the rest.
+    notes: FlatList that scrolls itself and fills its container; accessibilityLabel from the name and the number, accessibilityHint from the rest.
   swiftui:
     notes: List with swipeActions of the app.
   compose:

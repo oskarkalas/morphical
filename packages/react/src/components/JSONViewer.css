@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-19 JSONViewer 0.1.0 inputs:ca3230f3912e4f04 output:6c0d809984d70565 */
+/* @morphical-generated DAT-19 JSONViewer 0.1.0 inputs:ca3230f3912e4f04 output:47106d5068e99d97 */
 /* A row is one truncated line (TreeView), the color of a value repeats its type. The detail wraps and keeps the line breaks of a
    string. Each of its lines has the copy button at its end. */
 @layer mf-base {
@@ -23,6 +23,22 @@
   .mf-JSONViewer .mf-TreeView__itemLabel:dir(rtl) {
     direction: ltr;
     text-align: right;
+  }
+  /* Nothing is cut: long values wrap and their rows grow. */
+  .mf-JSONViewer--whole.mf-JSONViewer .mf-TreeView__item {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-JSONViewer--whole.mf-JSONViewer[data-size="md"] .mf-TreeView__item {
+    min-block-size: var(--mf-size-control-md-height);
+  }
+  .mf-JSONViewer--whole.mf-JSONViewer .mf-TreeView__itemLabel {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .mf-JSONViewer--whole.mf-JSONViewer :is(.mf-JSONViewer__key, .mf-JSONViewer__value, .mf-JSONViewer__summary) {
+    white-space: pre-wrap;
   }
   .mf-JSONViewer .mf-JSONViewer__path {
     font-size: var(--mf-typography-code-sm-font-size);

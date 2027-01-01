@@ -1,4 +1,4 @@
-/* @morphical-generated DAT-19 JSONViewer 0.1.0 inputs:ca3230f3912e4f04 output:882fdf64121367ef */
+/* @morphical-generated DAT-19 JSONViewer 0.1.0 inputs:ca3230f3912e4f04 output:d2cf10a0838c65af */
 /* A row is one line cut at its end; the color of a value repeats what its notation says. The detail wraps everything and its
    buttons keep to the first line. */
 @layer mf-base {
@@ -50,5 +50,21 @@
   }
   .mf-JSONViewer .mf-CodeBlock {
     border: none;
+  }
+  /* Nothing is cut: long values wrap and their rows grow. */
+  .mf-JSONViewer--whole.mf-JSONViewer .mf-TreeView .mf-TreeView__item {
+    block-size: auto;
+    min-block-size: var(--mf-size-control-sm-height);
+  }
+  .mf-JSONViewer--whole.mf-JSONViewer[data-size="md"] .mf-TreeView .mf-TreeView__item {
+    min-block-size: var(--mf-size-control-md-height);
+  }
+  .mf-JSONViewer--whole.mf-JSONViewer .mf-TreeView__itemLabel {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .mf-JSONViewer--whole.mf-JSONViewer :is(.mf-JSONViewer__key, .mf-JSONViewer__value, .mf-JSONViewer__summary) {
+    white-space: pre-wrap;
   }
 }

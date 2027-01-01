@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-05 Select 0.2.0 inputs:c7d4b6f7658b99df output:15696a1a3680e9a2 */
+/* @morphical-generated SEL-05 Select 0.2.0 inputs:ddc2377d07e19b38 output:9803f27c6866fa19 */
 /* The trigger inside another field's frame (PhoneInput, CurrencyInput): no frame of its own, only the focus ring. An
    invisible hit area keeps the minimum target size. */
 @layer mf-reset {

@@ -286,6 +286,11 @@ export interface Fixture {
   /** Test implementations of the component's adapters; a scenario with adapters: [name] plugs them in. */
   adapters?: AdapterImplementations;
   /**
+   * Sizes the system would report for a scrolling part (part → size), for a component that decides by them. Jest lays nothing out: the harness
+   * reports them after mounting and, one point higher each time, after every change of props. The offset never changes.
+   */
+  scroll?: Record<string, { width: number; height: number; contentHeight: number }>;
+  /**
    * Fixture parts the component renders itself (calendar days, date segments), found by their accessible name: part →
    * name. The harness looks a fixture target up by testID first, then by this name. within: only inside that part, when
    * two parts hold elements of the same name (the day segments of a range's two fields). part: the part of a composed

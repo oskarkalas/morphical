@@ -1,7 +1,8 @@
-/* @morphical-generated FRM-17 MentionInput 0.1.0 inputs:cbe87e4a7ccfeda6 output:83d7661bdd91fef0 */
-/* The layer under the textarea wraps the same text in the same way; its letters are transparent, those of the textarea are seen. */
+/* @morphical-generated FRM-17 MentionInput 0.1.0 inputs:5bd9bc5f8e56ea28 output:d30ef30e4cac74f7 */
+/* The layer under the textarea wraps the same text in the same way; its letters are transparent, those of the textarea are seen.
+   The class of the part is in the selector so that the rules win over those of the textarea whatever the order of the style sheets. */
 @layer mf-base {
-  .mf-MentionInput .mf-MentionInput-layer {
+  .mf-MentionInput .mf-MentionInput-layer.mf-MentionInput__input {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;

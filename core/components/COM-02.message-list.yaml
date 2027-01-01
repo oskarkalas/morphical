@@ -95,7 +95,7 @@ anatomy:
     role: control
     composes: ACT-01
     presentWhen: { $state: away }
-    description: Button of size sm with the icon chevronDown over the bottom of the list, latestLabel, or newLabel with the number when something arrived below.
+    description: Button of size sm with the icon chevronDown over the bottom of the list, latestLabel, or newLabel with the number when something arrived below. Neutral outline on an opaque background with a shadow.
     change: fixed
 
 props:
@@ -103,7 +103,8 @@ props:
     type: node
     required: true
     description: >
-      Messages from the oldest: key, author (key, name and optionally src), own, timestamp (ISO 8601 with an offset or Z), content, and optionally status, edited, attachments, reactions and actions.
+      Messages from the oldest: key, author (key, name and optionally src), own, timestamp (ISO 8601 with an offset or Z), content, and optionally status, edited, attachments, reactions, actions and the labels of
+      MessageBubble (ownLabel, sendingLabel, sentLabel, deliveredLabel, readLabel, failedLabel, retryLabel, editedLabel). A key never changes, not even when the server takes a sent message over.
   label:
     type: string
     required: true
@@ -139,6 +140,10 @@ props:
     type: string
     default: "{author}: {text}"
     description: What is announced when one message of another person arrives.
+  messageFromLabel:
+    type: string
+    default: "New message from {author}"
+    description: The same for a message whose content is not a text.
   messagesLabel:
     type: string
     default: "{count} new messages"
@@ -165,7 +170,7 @@ props:
 
 events:
   onLoadOlder:
-    description: The start comes near. Once per batch.
+    description: The start comes near. Once per batch. Not while the list stands at its end, unless the messages do not fill it.
     suppressedWhen: { hasOlder: false }
     change: fixed
   onLatestVisible:
@@ -199,7 +204,7 @@ behaviors:
     config: { locale: $locale }
   - id: BHV-21
     config: { hasMore: $hasOlder, status: $loadStatus }
-    description: Turned around, the near end is the start of the list.
+    description: Turned around, the near end is the start of the list. Only a failure is announced.
 
 visual:
   base:
@@ -234,6 +239,7 @@ visual:
       paddingY: "{space.2}"
     footer:
       paddingX: "{space.4}"
+      paddingY: "{space.3}"
 
 a11y:
   role: none
@@ -253,7 +259,7 @@ a11y:
       when: { loadStatus: loading }
   notes: >
     The list itself is not a live region: older messages, reactions and states would be read out too. Only new messages of others at the end are announced, wherever the person is
-    reading. The content is announced when it is a text, otherwise only the author. After the button for the latest the focus goes to the region.
+    reading. Messages that arrive right after one another are announced together. After the button for the latest the focus goes to the region.
 
 invariants:
   - id: named-region
@@ -263,11 +269,11 @@ invariants:
   - id: follows-at-end
     rule: While the end is in view, a new message scrolls into view; an own message does so always.
   - id: stays-while-reading
-    rule: While the end is out of view, a message of another person moves nothing and the button says how many arrived.
+    rule: While the end is out of view or a text in the conversation is selected, a message of another person moves nothing and the button says how many arrived.
   - id: older-keeps-place
     rule: Older messages added above leave the message being read where it was on the screen.
   - id: grouped
-    rule: Messages of one author within five minutes on one day form a group; a day separator and the mark of unread ones end it.
+    rule: Messages of one author within five minutes on one day form a group; a day separator and the mark of unread ones end it. Groups are further apart than the messages in them.
   - id: days
     rule: A separator with the day stands above the first message of every day, in the time zone of the component.
   - id: announced
@@ -286,7 +292,7 @@ fixture:
   description: >
     The list is 400 px high, now is 2026-12-16T15:00:00Z. history = twenty messages that do not fit: the first ten of Eva Nováková and the person on 2026-12-15, ten on
     2026-12-16; the last three are from Eva at 14:00, 14:01 and 14:30. short = two messages: Eva "Hello" (2026-12-15T09:00Z) and Eva "Are you there?" (2026-12-16T09:00Z).
-    withNew = history and the message of Eva "One more thing" (key new). withOwn = history and an own message. withOlder = ten older messages before history. none = no messages.
+    withNew = history and the message of Eva "One more thing" (key new). withOwn = history and an own message "I will be there.". withOlder = ten older messages before history. none = no messages.
     Scrolling waits 1000 ms.
   parts:
     history: The twenty messages.
@@ -311,14 +317,14 @@ platforms:
   angular:
     notes: The messages are the input items; the position is corrected in afterRenderEffect.
   react-native:
-    notes: A FlatList with maintainVisibleContentPosition, which also leaves far messages out. Not inverted, so the order for a screen reader is right.
+    notes: A FlatList with maintainVisibleContentPosition, which also leaves far messages out. Not inverted, so the order for a screen reader is right. A text selection is not known to the component, only the scroll position decides whether the list follows. Messages far from the window are unmounted, so state opened inside them is lost.
   swiftui:
     notes: ScrollView with defaultScrollAnchor(.bottom) and scrollPosition(id:).
   compose:
     notes: LazyColumn with reverseLayout false and a remembered first visible item.
   figma:
     componentSetName: MessageList
-    unsupportedProps: [children, label, firstUnreadKey, hasOlder, loadStatus, footer, empty, unreadLabel, latestLabel, newLabel, messageLabel, messagesLabel, failedLabel, errorLabel, retryLabel, now, timeZone, locale]
+    unsupportedProps: [children, label, firstUnreadKey, hasOlder, loadStatus, footer, empty, unreadLabel, latestLabel, newLabel, messageLabel, messageFromLabel, messagesLabel, failedLabel, errorLabel, retryLabel, now, timeZone, locale]
 
 conformance:
   - id: semantics
@@ -396,6 +402,7 @@ conformance:
       - { do: setProps, props: { children: withOwn } }
       - { do: wait, ms: 1000 }
       - { expect: geometry, target: newMessage, relation: inside, of: scroller }
+      - { expect: announced, text: I will be there., politeness: polite, value: false }
 
   - id: older
     title: Older messages are asked for once and do not move what is being read.

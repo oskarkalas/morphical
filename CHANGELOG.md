@@ -62,6 +62,8 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Markdown (TYP-17) and StreamingMessage (AIX-02) 0.2.0 specs: `sources` turn marks `[^key]` in the text into Citations. Citation moves to phase 2 with them.
 - AvatarGroup (DAT-02) 0.2.0 spec: a state of a person, as a dot and in words. Listbox (SEL-08) 0.4.0 spec: an item shows its description.
 - Icons `bellOff`, `smile` and `tool`; tokens `size.messageBubble` and `size.modelSelector`.
+- The thirteen items of F6, AvatarGroup 0.2.0, Listbox 0.4.0, Markdown 0.2.0 and StreamingMessage 0.2.0 on React, Angular and React Native and in the Figma library (groups 58 to
+  61; Markdown has no builder).
 - Figma builders can leave out combinations of a set with `exclude`.
 - Gestures (BHV-24) recognize a pinch with two fingers, on the web also the wheel with Ctrl.
 - Angular: a test of typing into controlled fields (`test/typing.test.ts`).
@@ -95,6 +97,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   scroll area is not a tab stop; a press on a range of JSONViewer opens it and does not select it; code, values and numbers of lines are written from
   left to right; the panel of Tour goes across or to the bottom of the window when its side has no room; a field in PropertyPanel does not draw its own label; the
   badge of ComparisonTable stands below the name.
+- F6 specs clarified during implementation: ToolCallView shows the input of a request for a permission whole, with every branch open and long lines wrapped, also when it changes
+  (tested); CommentThread has a button that leaves an edit, says that a comment is being saved and lets every text be translated; MessageList names a message by `messageFromLabel`;
+  Reactions count an emoji with and without the variation selector as one; the empty content of ConversationList is not shown after an error.
 - The React and Angular test harness takes an element outside the window for invisible.
 - Combobox (SEL-09): text that the browser fills in while the focus is elsewhere no longer opens the list (React, Angular).
 - React Native: the panel of Combobox stays above the software keyboard.
@@ -106,6 +111,11 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Fixed
 
+- Stepper (NAV-08), vertical: the connector stands below the indicator and long labels wrap (React, Angular, React Native).
+- Web CSS generator: the styles of a part inside a control that stands beside the root (the chevron of ModelSelector) had a selector that never matched.
+- React Native: a loading Button and other blocked controls are read as disabled (PRI-12 Pressable); the names in a Tooltip (OVL-02) on a small trigger no longer wrap into a narrow column and the bubble stays in the window; a
+  virtualized list (BHV-19) that started empty shows the rows that come later.
+- React Native: the chevron of Collapsible (DAT-14) has its muted color; the initials of Avatar (DAT-01) are readable in the dark theme.
 - Angular: the `iconArtwork` adapter also draws the icons inside other components (Button, Alert, Menu), before only a standalone Icon.
 - Generated web CSS: states of repeated parts inside a panel in a portal apply (Cascader options).
 - Angular: typing in the middle of a text of a controlled TextField, TextArea, SearchInput, InputGroup, PromptInput, Combobox or CommandPalette no longer

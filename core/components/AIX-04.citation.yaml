@@ -29,7 +29,7 @@ anatomy:
   root:
     role: control
     composes: TYP-05
-    description: The number in a small pill, a link to href. Without a safe address a plain text.
+    description: The number in a small pill, a link to href. Without a safe address a plain text. The external icon of Link is not drawn, its hint stays in the name.
     change: fixed
   number:
     parent: root
@@ -39,7 +39,7 @@ anatomy:
     parent: none
     role: container
     composes: OVL-03
-    description: The preview. Nothing in it can be pressed.
+    description: The preview, only with a safe address. Nothing in it can be pressed. Without an address the SourceCard shows the site and the excerpt.
   cardTitle:
     parent: card
     role: text
@@ -164,7 +164,9 @@ platforms:
   angular:
     notes: As React.
   react-native:
-    notes: A nested Text with the role link; there is no preview on touch.
+    notes: >
+      A nested Text with the role link. A mouse or a pen opens the preview when there is an OverlayProvider, touch opens the source. Inside a sentence screen readers read the number alone, the full
+      name is heard only when the citation stands by itself, so SourceCards belong below the answer.
   swiftui:
     notes: Link in a Text through AttributedString.
   compose:
@@ -210,6 +212,14 @@ conformance:
     steps:
       - { do: render }
       - { expect: role, value: none }
+
+  - id: unsafe-focus
+    title: A citation without an address is skipped by Tab.
+    covers: [safe-address]
+    given: { number: 1, title: Prize, href: "javascript:alert(1)" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
       - { do: tab }
       - { expect: focused, target: after }
 

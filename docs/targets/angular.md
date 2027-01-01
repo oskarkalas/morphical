@@ -4,7 +4,7 @@ Reference target for Angular 22 (profile `core/platforms/angular.yaml`). Angular
 platform of its own: the DOM contract, the token and component CSS and the WAI-ARIA semantics are the same as
 [React](react.md). The shared generator contract, input hash, platform profiles and conformance results are in
 [targets.md](../targets.md). The MVP is complete on Angular: all 34 MVP components plus the first phase 1 components
-(245 components after session F5, 1747 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
+(258 components after session F6, 1820 scenarios, all full, no debt; Status table in [targets.md](../targets.md#status)).
 
 ## Stack
 
@@ -355,6 +355,9 @@ as React's harness; a spec no longer needs a positioned fixture area for a `fill
 - `hostAttributes` does not exist in every idiom, read `contract().rootAttributes`.
 - `isFocusVisible()` starts to watch on its first call, so call it in the constructor.
 - The CSS of Image is in the layer `mf-variants`: a composing component overrides it there.
+- Angular adds the styles of a component when it is first created, so moving `styleUrls` into a part changes their order: a rule that overrides another component needs a higher specificity, not a later place.
+- `scrollIntoView` in a floating panel belongs into an `afterRenderEffect` registered after `positioning()`. Before that the panel lies at the end of the page and the whole page scrolls there.
+- An optional row in a named slot of a part: wrap the `@if` in `<ng-container ngProjectAs="[slot]">`.
 
 ## In the project (D9)
 

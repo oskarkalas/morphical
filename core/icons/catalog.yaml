@@ -15,7 +15,7 @@ close:
 chevronDown:
   meaning: Opens something below; sorted descending.
   source: chevron-down
-  usedBy: [ACT-06, ACT-07, DAT-14, DAT-16, DAT-25, NAV-11, SEL-05, SEL-06, SEL-07, SEL-09, SEL-18, SEL-20, SEL-22]
+  usedBy: [ACT-06, ACT-07, DAT-14, DAT-16, DAT-25, NAV-11, SEL-05, SEL-06, SEL-07, SEL-09, SEL-18, SEL-20, SEL-22, COM-02]
 chevronUp:
   meaning: Closes what is open below; sorted ascending.
   source: chevron-up
@@ -34,7 +34,7 @@ externalLink:
   meaning: The link leaves the app or opens a new window.
   source: external-link
   mirror: true
-  usedBy: [ACT-15, TYP-05]
+  usedBy: [ACT-15, TYP-05, AIX-10]
 info:
   meaning: Information.
   source: info
@@ -42,7 +42,7 @@ info:
 alertCircle:
   meaning: Error.
   source: circle-exclamation-point
-  usedBy: [FBK-01, FBK-03, FBK-12, FRM-04, NAV-08]
+  usedBy: [FBK-01, FBK-03, FBK-12, FRM-04, NAV-08, COM-01]
 alertTriangle:
   meaning: Warning.
   source: triangle-exclamation-point
@@ -50,7 +50,7 @@ alertTriangle:
 checkCircle:
   meaning: Success.
   source: circle-check
-  usedBy: [FBK-01, FBK-03, MKT-08]
+  usedBy: [FBK-01, FBK-03, MKT-08, COM-05]
 minus:
   meaning: Less, partly chosen, no change.
   source: minus
@@ -90,7 +90,7 @@ file:
 ellipsis:
   meaning: More actions, left-out items.
   source: ellipsis
-  usedBy: [ACT-11, NAV-06]
+  usedBy: [ACT-11, NAV-06, COM-05]
 calendar:
   meaning: Choose a date.
   source: calendar

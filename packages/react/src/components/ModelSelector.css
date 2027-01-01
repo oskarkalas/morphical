@@ -1,0 +1,25 @@
+/* @morphical-generated AIX-08 ModelSelector 0.1.0 inputs:ac6b0c2038ea301c output:7bde89aa40700fec */
+/* The list and the settings reach the edges of the panel, a line divides them. */
+@layer mf-base {
+  .mf-Popover.mf-ModelSelector {
+    max-inline-size: calc(100vw - 2 * var(--mf-space-2));
+    padding: 0;
+  }
+  /* Room for the focus ring of an option. */
+  .mf-ModelSelector .mf-ModelSelector__list {
+    padding-inline: var(--mf-space-1);
+  }
+  .mf-ModelSelector .mf-ModelSelector__footer {
+    border-block-end-width: 0;
+    border-inline-width: 0;
+  }
+}
+@layer mf-states {
+  /* The reason why a model cannot be chosen stays readable, only its name is faded. */
+  .mf-Popover.mf-ModelSelector .mf-ModelSelector__option[data-state~="disabled"] {
+    opacity: 1;
+  }
+  .mf-Popover.mf-ModelSelector .mf-ModelSelector__option[data-state~="disabled"] :is(.mf-Listbox__optionLabel, .mf-Listbox__badge) {
+    opacity: var(--mf-opacity-disabled);
+  }
+}

@@ -1,4 +1,4 @@
-/* @morphical-generated SEL-08 Listbox 0.3.0 inputs:fa58e45f4a899bfd output:538fdcd957f2861b */
+/* @morphical-generated SEL-08 Listbox 0.4.0 inputs:6da95017ed3d1243 output:a7d96f67f9b24c9b */
 /* An item is a row with text and a selection mark at the end. The focused state draws focus (native outline removed). */
 @layer mf-base {
   .mf-Listbox {
@@ -12,8 +12,33 @@
     outline: none;
     user-select: none;
   }
+  /* The padding is for long texts and two lines. One line keeps the height of the control also where the two together are
+     higher (sm in the compact density). */
+  .mf-Listbox[data-size="sm"] .mf-Listbox__option {
+    padding-block: min(var(--mf-space-1), (var(--mf-size-control-sm-height) - 1lh) / 2);
+  }
+  .mf-Listbox .mf-Listbox__texts {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
   .mf-Listbox .mf-Listbox__optionLabel {
     flex: 1 1 auto;
     min-inline-size: 0;
+  }
+  /* A word after the text (ModelSelector). */
+  .mf-Listbox .mf-Listbox__line {
+    display: flex;
+    align-items: center;
+    gap: var(--mf-space-2);
+    min-inline-size: 0;
+  }
+  .mf-Listbox .mf-Listbox__line > .mf-Listbox__optionLabel {
+    flex: 0 1 auto;
+  }
+  .mf-Listbox .mf-Listbox__badge {
+    display: inline-flex;
+    flex: none;
   }
 }

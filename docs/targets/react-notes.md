@@ -410,3 +410,22 @@ wins at the same specificity.
   window.
 - OrgChart places the cards with `inset-inline-start`; in right-to-left text only the SVG of the lines is flipped.
 - Code, paths and shortcuts are written in `dir="ltr"` on an inner `<bdi>`: on the element itself it would also turn its logical margins.
+**F6.**
+- MessageList and the days and groups of messages: `messages.ts`; the marks of sources of Markdown: `citations.ts`. Both in `behaviors/` are the same on all three targets (React Native differs in the tables of `citations.ts`). Change all copies.
+- MessageList: all scrolling is in `components/conversationScroll.ts`. `overflow-anchor` is off and the component keeps the place itself by the first message in view, less what the person scrolled since the last measurement. Whether the
+  list is at its end is judged by the last measured height, so content that has just grown does not count as leaving the end. `scrollTo` the current place stops a smooth scroll that still runs.
+- MessageList and ConversationList: the nearness to the edge and the number of items for InfiniteLoading must come from the same measurement, otherwise a new batch asks for the next one at once.
+- MessageBubble is a size container. Its actions are hidden by opacity only under `(hover: hover)` and stay visible while one of them has `aria-expanded="true"`.
+- Composer and MentionInput share `components/mentionField.tsx` (the text, the people, the layer under the textarea); Composer draws it in the frame of PromptInput through its internal props.
+- Citation: the pill is `display: inline`, so the line keeps its height. A word joiner before the number keeps it at its word, `unicode-bidi: isolate` keeps it whole in right-to-left text, the hidden name has `user-select: none`, so a copied answer has only the
+  number. Citation and SourceCard share `components/sourceAddress.ts`.
+- Markdown compares `sources` by content, so a list written in the render does not draw every block again.
+- Listbox: only an option with a description gets `aria-labelledby` and `aria-describedby`; its padding shrinks so that the others keep their height in every density.
+- AvatarGroup and PresenceAvatars: the status dot is lifted by `z-index` in an isolated root. An opacity on the whole avatar would close it in again, so an idle person has only the picture paler.
+- ReasoningDisclosure: a color on the root of Markdown does not reach its texts, they are set to `inherit` in the layer `mf-variants`. Durations are joined by `Intl.ListFormat` of the type unit.
+- ModelSelector: Popover clones its trigger with attributes that Button ignores; they go to `buttonProps` of Button and `triggerProps` stays empty.
+- ToolCallView shows the input of a request for a permission whole: `whole` of JSONViewer opens every branch and wraps the rows, lines of code wrap too.
+- Reactions: ❤ with and without the variation selector is one emoji. The wrapper of Tooltip stays also without names, otherwise the button would be made anew and lose the focus.
+- `useRemovedFocus` (`components/removedFocus.ts`) moves the focus when a row of ConversationList or a reaction of Reactions goes away; a keyed row that moves keeps it by itself.
+- CommentThread: a dialog opened from an item of a menu cannot return the focus, the item is gone. The thread does it in a microtask after the dialog, and after every render it looks whether the focused element left.
+- CodeBlock with the internal `wrap` needs `inline-size: 100% !important`, because ScrollArea writes `max-content` inline.

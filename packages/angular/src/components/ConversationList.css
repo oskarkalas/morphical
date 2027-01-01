@@ -1,0 +1,68 @@
+/* @morphical-generated COM-09 ConversationList 0.1.0 inputs:3781d48d3c4b8fc4 output:225d80d192d77b7a */
+/* One line for the name with the time and one for the preview with the number; only the name and the preview give way. */
+@layer mf-base {
+  .mf-ConversationList .mf-ConversationList__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mf-ConversationList .mf-ConversationList__list:empty {
+    display: none;
+  }
+  .mf-ConversationList .mf-ConversationList__item {
+    display: flex;
+    min-inline-size: 0;
+  }
+  .mf-ConversationList .mf-ConversationList__action {
+    min-inline-size: 0;
+    min-block-size: var(--mf-size-target-min);
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mf-ConversationList .mf-ConversationList__texts {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .mf-ConversationList .mf-ConversationList-line {
+    display: flex;
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  /* As high with the name of an unread one as with that of a read one: reading does not move the rows below. */
+  .mf-ConversationList .mf-ConversationList__top > .mf-ConversationList-line {
+    align-items: center;
+    min-block-size: calc(var(--mf-typography-body-md-line-height) * var(--mf-typography-body-md-font-size));
+  }
+  .mf-ConversationList .mf-ConversationList-time {
+    flex: none;
+    white-space: nowrap;
+  }
+  .mf-ConversationList .mf-ConversationList-number {
+    display: flex;
+    flex: none;
+  }
+  /* As high with the number as without it. */
+  .mf-ConversationList .mf-ConversationList__bottom {
+    min-block-size: calc(var(--mf-typography-body-sm-line-height) * var(--mf-typography-body-sm-font-size));
+  }
+  .mf-ConversationList .mf-ConversationList-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mf-space-2);
+    padding: var(--mf-space-3);
+    text-align: center;
+  }
+  .mf-ConversationList .mf-ConversationList__errorText {
+    margin: 0;
+  }
+}
+@layer mf-variants {
+  /* The line fills the width and the text is as wide as it is: one in the other direction still starts where the others do. */
+  .mf-ConversationList .mf-ConversationList-line > .mf-Text {
+    flex: 0 1 auto;
+    inline-size: auto;
+  }
+}
