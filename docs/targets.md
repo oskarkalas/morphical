@@ -105,6 +105,22 @@ project, not from the Morphical core. The input hash is computed the same way, o
 changes the manifest of a component or its dependencies, the header shows which implementations need to be reviewed.
 Transfer and checking are done by `tools/project.mjs` (section below).
 
+## Adding many components at once
+
+How a phase of the catalog is generated on several targets. Every check stays (full suites, mutation check, looking at the result); what
+it saves is repeated reading and the same question answered on each target.
+
+1. **Shared parts first.** Algorithms without a DOM (`src/behaviors/`, the same file in every package) are written and tested once.
+2. **One target leads.** The hardest components, those with a new kind of interaction or layout, go to React first. What is unclear or
+   wrong in a spec shows there, and the spec is corrected before the other targets start.
+3. **Small batches.** One agent takes three or four related components, tests and stamps them and ends with a short report. The next batch
+   starts with a fresh context and gets that report, not the conversation.
+4. **Only the context that is needed.** The platform document, the specs of the batch and `npm run notes -- <ID>… --target <target>`.
+   A new fact about one component goes to `<target>-notes.md`, a rule for every component to `<target>.md`.
+5. **A fault that repeats goes to the generator.** When the second component works around the same thing in its own CSS or code, fix it in
+   `tools/generate/`.
+6. **Full suites once, at the end**, with nothing else running; during the work only `npm run test:one`.
+
 ## Manifests in the project (D9): `tools/project.mjs`
 
 ```bash

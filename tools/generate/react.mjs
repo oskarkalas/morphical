@@ -195,6 +195,10 @@ function portalAncestor(spec, part) {
   return null;
 }
 
+// A part outside the root that composes nothing (Tour scrim, Menu submenu): the implementation decides where it lies in the
+// DOM, so its own class is the selector, doubled to keep the specificity of a part under the root.
+const standalonePart = (spec, part) => part !== 'root' && spec.anatomy[part].parent === 'none' && !spec.anatomy[part].composes;
+
 // A repeated part (repeat) or the nearest repeated ancestor of a part through anatomy.parent; null outside repeats.
 function repeatedItem(spec, part) {
   for (let p = part, guard = 0; p && p !== 'root' && guard < 20; guard++) {
@@ -223,6 +227,13 @@ function rulesFor(spec, partsStyle, baseSel, partSel = '') {
         if (portaled) {
           if (baseSel || Object.keys(attrs).length) throw new Error(`${spec.id}: part ${part} is in a portal, its style must not depend on props or root state.`);
           const sel = `.${portaled}.${partClass(spec, part)}`;
+          if (!rules.has(sel)) rules.set(sel, []);
+          rules.get(sel).push(...decls);
+          continue;
+        }
+        if (standalonePart(spec, part)) {
+          if (baseSel || Object.keys(attrs).length) throw new Error(`${spec.id}: part ${part} lies outside the root, its style must not depend on props or root state.`);
+          const sel = `.${partClass(spec, part)}.${partClass(spec, part)}`;
           if (!rules.has(sel)) rules.set(sel, []);
           rules.get(sel).push(...decls);
           continue;
@@ -259,7 +270,7 @@ function layoutRules(spec) {
   for (const [part, a] of Object.entries(spec.anatomy ?? {})) {
     const style = base[part] ?? {};
     const isFlex = ['gap', 'direction', 'align', 'justify', 'wrap'].some((k) => k in style);
-    const sel = part === 'root' ? `.${rootClass(spec)}` : `.${portalAncestor(spec, part) ?? rootClass(spec)} .${partClass(spec, part)}`;
+    const sel = part === 'root' ? `.${rootClass(spec)}` : standalonePart(spec, part) ? `.${partClass(spec, part)}.${partClass(spec, part)}` : `.${portalAncestor(spec, part) ?? rootClass(spec)} .${partClass(spec, part)}`;
     const decls = [];
     if (a.role === 'control' && part === 'root') {
       decls.push(['display', 'inline-flex'], ['align-items', 'center'], ['justify-content', 'center'], ['box-sizing', 'border-box']);
@@ -280,11 +291,24 @@ const RESET_BUTTON = [
   ['text-decoration', 'none'], ['cursor', 'pointer'], ['outline', 'none'],
 ];
 
+// A part with the control role that draws its own button (an item of Menu, the trigger of Collapsible) loses the native look too.
+// The rule matches only when the implementation renders a button. The native outline goes only where the spec draws a focus
+// ring, and the native centering of the text stays.
+const PART_COMPOSES_BUTTON = new Set([undefined, 'PRI-12']);
+function partResets(spec, reset) {
+  for (const [part, a] of Object.entries(spec.anatomy ?? {})) {
+    if (part === 'root' || a.role !== 'control' || !PART_COMPOSES_BUTTON.has(a.composes)) continue;
+    const ring = Object.values(spec.visual?.states ?? {}).some((st) => st[part]?.focusRing);
+    reset.set(`:where(button).${partClass(spec, part)}`, RESET_BUTTON.filter(([k]) => k !== 'text-align' && (k !== 'outline' || ring)));
+  }
+}
+
 export function componentCss(spec) {
   const out = [`/* ${GENERATED_HEADER(`${spec.id} ${spec.name} ${spec.version}`)} */`];
   const el = spec.platforms?.react?.element;
   const reset = new Map();
   if (el === 'button' || el === 'a') reset.set(`.${rootClass(spec)}`, RESET_BUTTON);
+  partResets(spec, reset);
   if (reset.size) out.push(`@layer mf-reset {\n${printRules(reset)}\n}`);
 
   // Layout by role and visuals from base; the same selector is merged (visuals after layout).

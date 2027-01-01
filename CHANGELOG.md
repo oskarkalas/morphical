@@ -59,6 +59,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Figma builders can leave out combinations of a set with `exclude`.
 - Gestures (BHV-24) recognize a pinch with two fingers, on the web also the wheel with Ctrl.
 - Angular: a test of typing into controlled fields (`test/typing.test.ts`).
+- `npm run notes -- <ID|Name>…` (`tools/target-notes.mjs`): prints the implementation notes that concern given components and their
+  dependencies, with tests (`npm run test:notes`, also in CI).
+- `docs/targets.md`: how many components are generated at once (Adding many components at once).
 
 ### Changed
 
@@ -89,6 +92,10 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - The React and Angular test harness takes an element outside the window for invisible.
 - Combobox (SEL-09): text that the browser fills in while the focus is elsewhere no longer opens the list (React, Angular).
 - React Native: the panel of Combobox stays above the software keyboard.
+- The documents of React, Angular and React Native hold only the rules for every component; notes on single behaviors and components moved to
+  `docs/targets/<target>-notes.md`.
+- CI runs in parallel jobs (checks, React, React Native, Angular and its two idiom variants).
+- Web CSS generator: a part with the role `control` that is rendered as a button loses its native look, not only the root.
 
 ### Fixed
 
@@ -112,6 +119,10 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - Angular: a space typed at the start of an email field no longer moves the caret (FRM-06 TextField, FRM-07 InputGroup).
 - React Native: a vertical Divider (PRI-07) in a row is visible and does not take the width of the row; Blockquote (TYP-08), SideNav (NAV-02),
   NavigationRail (NAV-03) and the separators of Toolbar (ACT-11) keep their width.
+- Web CSS generator: the styles of a part outside the root that composes nothing (the scrim and the spotlight of Tour, the submenu of Menu) had a
+  selector that never matched; Tour no longer repeats them in its own CSS.
+- The triggers of Select, TreeSelect, Cascader, ColorPicker and IconPicker kept a part of the native button look on the web (a 1 px padding, the
+  default cursor, in some of them the font).
 
 ## [0.8.0] - 2026-12-30
 

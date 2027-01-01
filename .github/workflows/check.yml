@@ -1,4 +1,5 @@
 # Validation, token derivation, generation, verify of stamped code and the React, React Native and Angular conformance tests.
+# The jobs run side by side; each installs only what it needs, and the whole run takes as long as the slowest one.
 # iOS (XCUITest) and Android (Robolectric) conformance run locally before a release (CONTRIBUTING.md).
 name: check
 
@@ -21,19 +22,54 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npm run check
       - run: npm run test:mcp
       - run: npm run test:qr
       - run: npm run test:icons
+      - run: npm run test:notes
       # the packed archive installed into an empty project
       - run: npm run test:package
+
+  react:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run test:react
+
+  react-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       # npm 10 (Node 22) rejects this lockfile on Linux (picomatch through an optional peer), npm 11 installs it
       - run: npx -y npm@11 ci --prefix packages/react-native
       - run: npm run test:react-native
-      # Angular has its own dependency root (TypeScript 6.0 for Angular 22, React uses 7.x); Chromium is installed above
+
+  # Angular has its own dependency root (TypeScript 6.0 for Angular 22, React uses 7.x). The suite runs with the default stack
+  # idioms and with two sets of the other ones, so that every option of every idiom is tested.
+  angular:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ['test:angular', 'test:angular:idioms -- --variant 1', 'test:angular:idioms -- --variant 2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npx -y npm@11 ci --prefix packages/angular
-      - run: npm run test:angular
-      # the same suite with non-default stack idioms (every option of every idiom)
-      - run: npm run test:angular:idioms
+      - run: npm run ${{ matrix.suite }}

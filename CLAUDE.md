@@ -23,6 +23,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `tools/mcp.mjs` – read-only MCP server behind `npx morphical mcp` (stdio; tools catalog, get_component, get_context, check, verify, get_doc; `docs/mcp.md`), `tools/mcp-common.mjs` its tool definitions without Node imports, `tools/mcp-launch.mjs` starts it for the plugin, `tools/test-mcp.mjs` tests it
 - `tools/release-check.mjs` (guard of `npm publish`: clean checkout of the release tag), `tools/test-package.mjs` (installs the packed archive into an empty project)
 - `tools/openui.mjs` – lossy export of the manifests (core or `<project>/morphical/components`) to an OpenUI spec file `openui.yaml` (`docs/targets.md`, Export formats)
+- `tools/target-notes.mjs` – prints the notes of `docs/targets/<target>-notes.md` that concern given components (`npm run notes`)
 - `tools/docs-data.mjs` – data export for the documentation website (`npm run docs:data`)
 - `tools/badge/` – "Built with Morphical" badge (`docs/brand.md`): `badge.mjs` options and renderers per stack (no Node imports, the website can import it), `mark.mjs` the butterfly outline (generated, `--import-mark`), `build.mjs` (`npm run badge` → `build/badge/`), `cli.mjs` behind `morphical badge`
 - `tools/generate/` – target generator (tokens → CSS/Swift, spec → CSS, contracts and tests for React)
@@ -32,7 +33,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `packages/angular/` – Angular 22 package (own `package-lock.json`, not a workspace: Angular needs TypeScript 6.0): `src/components/`, `src/behaviors/`, `src/fixtures/` (LLM), `src/generated/` (the same token and component CSS as React, contracts), `src/index.ts` and `test/conformance/` (template, gitignored), `src/runtime.ts`, `test/harness.ts` and `test/providers.ts` by hand; `angular.json` runs the tests through `@angular/build:unit-test`
 - `packages/react-native/` – React Native package (own `package-lock.json`, not a workspace): `src/components/`, `src/behaviors/`, `src/fixtures/` (LLM), `src/generated/` and `test/conformance/` (template, gitignored), `src/runtime.ts` and `test/harness.tsx` by hand
 - `build/` – output (gitignored, do not edit)
-- `.github/workflows/check.yml` – CI: `npm run check`, `test:mcp`, `test:qr`, `test:icons`, `test:package`, `test:react`, `test:react-native` and `test:angular` on push, pull request and `v*` tags
+- `.github/workflows/check.yml` – CI in parallel jobs: `npm run check` with `test:mcp`, `test:qr`, `test:icons`, `test:notes` and `test:package`; `test:react`; `test:react-native`; `test:angular` and its two idiom variants; on push, pull request and `v*` tags
 - Versioning and the release checklist are in `CONTRIBUTING.md` (Versioning and releases); releases are git tags `vX.Y.Z` with a GitHub Release, docs pin the install to the latest tag
 - `README.md` (English) and `README.cs.md` (Czech translation) – introduction for visitors (what it is, the flow, status, commands); when
   the status or commands change, update both versions
@@ -44,7 +45,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
   `morphical-react|swiftui|compose|react-native|angular` (based on `docs/targets/<platform>.md`), `morphical-new-target`; update them when the source changes
 - `.claude-plugin/` (Claude Code plugin and marketplace, icon; declares the MCP server through `tools/mcp-launch.mjs`) and `hooks/` (plugin hook: `check` after a change in
   `<project>/morphical/`); check with `claude plugin validate .`. The maintainer's local development hook is separate in `.claude/hooks/`
-- `docs/` – `brand.md` (trademark use and the badge), `icons.md` (icon catalog, a project's own icons), `mcp.md` (the MCP server), `cli.md` (installing and using the CLI, also published at morphical.io/docs/cli), `guide.md` (guide from input to components in the project, D10), `generation-flow.md` (decisions D1–D10, processes), `component-spec.md` (how to write a spec), `tokens.md`, `targets.md` (shared generator contract, profiles, status) and `targets/<platform>.md` (React, Angular, SwiftUI, Compose, React Native, Figma; source of the platform skills), `review-mvp.md` (findings from generation for review)
+- `docs/` – `brand.md` (trademark use and the badge), `icons.md` (icon catalog, a project's own icons), `mcp.md` (the MCP server), `cli.md` (installing and using the CLI, also published at morphical.io/docs/cli), `guide.md` (guide from input to components in the project, D10), `generation-flow.md` (decisions D1–D10, processes), `component-spec.md` (how to write a spec), `tokens.md`, `targets.md` (shared generator contract, profiles, status) and `targets/<platform>.md` (React, Angular, SwiftUI, Compose, React Native, Figma; source of the platform skills; notes by component of React, Angular and React Native in `targets/<platform>-notes.md`), `review-mvp.md` (findings from generation for review)
 
 ## Commands
 
@@ -57,6 +58,7 @@ All repository content (code, specs, docs, changelog, commit messages) is in Eng
 - `npm run test:mcp` – tests of the MCP server (in-memory client on a temporary exported project, `node --test`; also in CI)
 - `npm run test:qr` – tests of the QR encoder behind QRCode (`src/behaviors/qr.ts`, the same code in all three packages)
 - `npm run test:icons` – tests of the icon set: catalog, reader of a project's SVG files, a project with its own icons
+- `npm run notes -- <ID|Name>… [--target react,angular,react-native] [--direct]` – notes on implementing these components and what they depend on, instead of reading a whole `docs/targets/<target>-notes.md`; `npm run test:notes` tests it
 - `npm run test:package` – packs Morphical, installs it into an empty project and runs its commands on every platform
 - `npm run openui [-- ID…] [--out <file>]` – OpenUI spec file from the core manifests into `build/openui/openui.yaml` (`npx morphical openui` in a project)
 - `npm run badge` – badge SVGs, `badges.json` with every snippet and `preview.html` into `build/badge/` (contrast check)

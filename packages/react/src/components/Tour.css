@@ -1,14 +1,11 @@
-/* @morphical-generated OVL-12 Tour 0.1.0 inputs:4d0eb2db920ab68f output:abf5164661372357 */
+/* @morphical-generated OVL-12 Tour 0.1.0 inputs:4d0eb2db920ab68f output:352ce6325e50f584 */
 /* The scrim covers the window and takes every press. Beside a target it is clear and the shadow of the spotlight dims the rest. */
 @layer mf-base {
   .mf-Tour__spotlight {
     position: fixed;
     box-sizing: border-box;
-    border: var(--mf-border-width-thick) solid var(--mf-color-media-on-scrim);
-    border-radius: var(--mf-radius-md);
     box-shadow: 0 0 0 max(200vw, 200vh) var(--mf-color-overlay-scrim);
     pointer-events: none;
-    transition: opacity var(--mf-motion-transition-normal-duration) var(--mf-motion-easing-enter);
   }
   .mf-Tour {
     --mf-tour-room: calc(2 * var(--mf-space-inset-sm));

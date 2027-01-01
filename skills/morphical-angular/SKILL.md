@@ -13,6 +13,9 @@ Platform part of the Morphical guide (skill `morphical`). The reference is `<mor
 together with the shared contract in `<morphical>/docs/targets.md`; read them before writing code. `<morphical>` is
 two directories above this file, or `$MORPHICAL_HOME`.
 
+Notes on single behaviors and components are in `docs/targets/angular-notes.md`. Do not read it as a whole: print only those that concern
+your components with `node <morphical>/tools/target-notes.mjs <ID|Name>… --target angular`.
+
 ## Package
 
 `node <morphical>/tools/project.mjs generate . --target angular --into <package>` writes the template part. Layout

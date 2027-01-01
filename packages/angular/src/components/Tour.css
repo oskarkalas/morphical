@@ -1,23 +1,17 @@
-/* @morphical-generated OVL-12 Tour 0.1.0 inputs:4d0eb2db920ab68f output:72e613023a7a61be */
+/* @morphical-generated OVL-12 Tour 0.1.0 inputs:4d0eb2db920ab68f output:31fe765ef4d4be15 */
 /* The scrim catches every press. With a place it has no color itself: the dimming is the shadow of the spotlight, whose inside
    stays bright. The panel without a place is in the middle of the window. */
 @layer mf-base {
   .mf-Tour__scrim {
     position: fixed;
     inset: 0;
-    background-color: var(--mf-color-overlay-scrim);
+    transition: opacity var(--mf-motion-transition-normal-duration) var(--mf-motion-easing-enter);
   }
   .mf-Tour__spotlight {
     position: fixed;
     box-sizing: border-box;
-    border: var(--mf-border-width-thick) solid var(--mf-color-media-on-scrim);
-    border-radius: var(--mf-radius-md);
     box-shadow: 0 0 0 200vmax var(--mf-color-overlay-scrim);
     pointer-events: none;
-  }
-  .mf-Tour__scrim,
-  .mf-Tour__spotlight {
-    transition: opacity var(--mf-motion-transition-normal-duration) var(--mf-motion-easing-enter);
   }
   .mf-Tour {
     position: fixed;
