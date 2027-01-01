@@ -171,7 +171,8 @@ step becomes `h.render()`. A scene element focused before the render that must n
 (PageHeader's and Page's `before`). `focused: false` on a target that is not in the tree passes (the items of a closed
 group).
 
-The test page must not navigate away: for the duration of the test, the harness cancels navigation through the Navigation API (`navigate`).
+The test page must not navigate away: for the duration of the test, the harness cancels navigation through the Navigation API (`navigate`). A link with `target` would open a real tab and leave the
+test page in the background, where Chromium slows its timers and frames; the harness cancels such a click on the window (Angular does the same).
 The component still sees an uncanceled `click` on the link.
 
 | Step | Execution |

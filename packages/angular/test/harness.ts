@@ -267,6 +267,12 @@ export async function mount(
   const nav = (window as unknown as { navigation: EventTarget }).navigation;
   const blockNavigation = (e: Event) => e.preventDefault();
   nav.addEventListener('navigate', blockNavigation);
+  // A link with target _blank is not a navigation of this page: it would open a real tab, and Chromium slows timers and frames of the page left
+  // in the background for every test after it. The window is the last to hear the click, so the handlers of the component see it untouched.
+  const blockNewTab = (e: Event) => {
+    if ((e.target as Element | null)?.closest?.('a[target]')) e.preventDefault();
+  };
+  window.addEventListener('click', blockNewTab);
   await settle();
 
   const find = (t: Target): HTMLElement | null => {
@@ -807,6 +813,7 @@ export async function mount(
       await page.viewport(1280, 800);
       window.scrollTo(0, 0);
       nav.removeEventListener('navigate', blockNavigation);
+      window.removeEventListener('click', blockNewTab);
       destroyComponent();
       fixtureRef?.destroy();
       sceneFixture.destroy();

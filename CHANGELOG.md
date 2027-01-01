@@ -111,6 +111,7 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 
 ### Fixed
 
+- React and Angular test harness: a press on a link with `target="_blank"` no longer opens a real tab, which left the test page in the background and slowed the tests after it.
 - Stepper (NAV-08), vertical: the connector stands below the indicator and long labels wrap (React, Angular, React Native).
 - Web CSS generator: the styles of a part inside a control that stands beside the root (the chevron of ModelSelector) had a selector that never matched.
 - React Native: a loading Button and other blocked controls are read as disabled (PRI-12 Pressable); the names in a Tooltip (OVL-02) on a small trigger no longer wrap into a narrow column and the bubble stays in the window; a
