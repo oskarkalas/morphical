@@ -1,0 +1,539 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-22
+name: IconPicker
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One icon chosen from the icon set of the app, with a search by name.
+description: >
+  For letting people mark something of their own with an icon (a category, a project, a saved view). The field shows the chosen icon with its name and
+  opens a panel with a search and a grid of icons. The value is the name of an icon from the catalog, so it is drawn by Icon (PRI-15) in
+  the drawings of the project. icons narrows the choice to those that make sense; a project adds its own in morphical/icons. Emoji are an
+  EmojiPicker (SEL-21), a few choices with texts a Select (SEL-05).
+rationale: >
+  The chosen value has to survive a change of the drawings and to work on every platform, so it is a name, never a picture. And since a small picture
+  means something else to everybody, its name is always written next to it.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - PRI-12   # Pressable – the trigger and each icon
+  - PRI-15   # Icon – the icons
+  - OVL-01   # Popover – the panel
+  - FRM-11   # SearchInput – search
+  - TYP-01   # Text – no results
+  - ACT-01   # Button – clear
+  - BHV-02   # ControllableState – value
+  - BHV-07   # RovingFocus – one tab stop in the grid
+  - BHV-12   # LiveAnnouncer – number of results
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+  trigger:
+    role: control
+    composes: PRI-12
+    description: The field with the icon, its name and the chevron. Opens the panel.
+    change: fixed
+    rationale: The trigger carries the name with the value and the expanded state.
+  valueIcon:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { $state: filled }
+  valueText:
+    parent: trigger
+    role: text
+    description: The name of the icon, or the placeholder.
+  chevron:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+    description: Panel named by the label.
+  panel:
+    parent: popover
+    role: container
+    description: The search, the grid and the button below each other.
+  search:
+    parent: panel
+    role: control
+    composes: FRM-11
+    presentWhen: { searchable: true }
+    description: SearchInput in the size sm named by searchLabel.
+  grid:
+    parent: panel
+    role: container
+    description: The icons in rows. It grows with them up to its height, then scrolls.
+  cell:
+    parent: grid
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: One icon. Its name shows in the system tooltip where there is one.
+    change: fixed
+    rationale: The cell carries the name.
+  empty:
+    parent: panel
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: empty }
+  clear:
+    parent: panel
+    role: control
+    composes: ACT-01
+    presentWhen: { clearable: true }
+    description: Button (ghost, neutral, sm) that removes the icon and closes the panel.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: string
+    nullable: true
+    description: Name of the icon, null = none.
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: string
+  icons:
+    type: list
+    items: string
+    default: null
+    description: Names of the offered icons in their order. Without it the whole set of the app.
+  searchable:
+    type: boolean
+    default: true
+    description: Turn the search off for a few icons that fit on one look.
+  clearable:
+    type: boolean
+    default: false
+    description: The icon can be removed (null).
+  clearLabel:
+    type: string
+    default: No icon
+  placeholder:
+    type: string
+    default: Choose an icon
+  searchLabel:
+    type: string
+    default: Search icons
+  noResultsLabel:
+    type: string
+    default: No icons found
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Size of the field. The panel has one size.
+
+events:
+  onValueChange:
+    payload: { value: string? }
+    description: Another icon was chosen or the icon was removed.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+
+variants:
+  axes: [size]
+
+states:
+  filled:
+    from: SEL-22
+    priority: 5
+    description: An icon is chosen.
+  empty:
+    from: SEL-22
+    priority: 6
+    description: Nothing matches the typed text.
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  open:
+    from: SEL-22
+    priority: 18
+  selected:
+    from: BHV-02
+    priority: 25
+    description: The icon of the cell is the value.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focusVisible]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onValueChange.
+  - id: BHV-07
+    config: { orientation: both, loop: false }
+    description: Arrows move by one icon and by one row.
+  - id: BHV-12
+    description: The number of results, politely, once typing pauses.
+
+visual:
+  base:
+    trigger:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      gap: "{space.control.$size.gap}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      width: fill
+    valueIcon:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.default}"
+    valueText:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.subtle}"
+      width: fill
+    chevron:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+    popover:
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+    panel:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      width: "{size.glyphPicker.width}"
+    grid:
+      direction: horizontal
+      wrap: wrap
+      align: start
+      width: fill
+    cell:
+      width: "{size.control.md.height}"
+      height: "{size.control.md.height}"
+      radius: "{radius.control.sm}"
+      background: none
+      foreground: "{color.fg.default}"
+      iconSize: "{size.icon.md}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      justify: center
+    empty:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      textAlign: center
+  states:
+    filled:
+      valueText:
+        foreground: "{color.fg.default}"
+    hover:
+      trigger:
+        borderColor: "{color.border.strong}"
+      cell:
+        background: "{color.bg.muted}"
+    focusVisible:
+      trigger:
+        focusRing: "{focus.ring.default}"
+      cell:
+        focusRing: "{focus.ring.default}"
+    selected:
+      cell:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    invalid:
+      trigger:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      trigger:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: button
+  accessibleName:
+    required: true
+    sources: [label, value]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space]
+      action: On the trigger opens the panel with focus in the search, without the search on the chosen or the first icon. In the grid chooses the icon.
+    - keys: [ArrowDown]
+      action: In the search moves to the chosen or the first icon.
+    - keys: [Enter]
+      action: In the search with a typed text chooses the first result.
+    - keys: [ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End]
+      action: In the grid as in EmojiPicker.
+    - keys: [Escape]
+      action: Empties the search when there is a text, otherwise closes the panel and returns focus to the trigger.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+    - name: disabled
+      value: true
+      target: trigger
+      when: { disabled: true }
+    - name: selected
+      value: true
+      target: cell
+      when: { $state: selected }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The trigger is a button named by the label with the name of the icon ("Icon, Star"), or with the placeholder, that opens a dialog of the same name. The
+    grid and its cells are those of EmojiPicker. Names come from the catalog: the name split into words ("Trending up"), found also by
+    the words of its meaning.
+
+invariants:
+  - id: trigger-named
+    rule: The trigger is a button named by the label and the name of the icon, or the placeholder, and says whether the panel is open.
+  - id: value-is-name
+    rule: The value is the name of an icon from the catalog and it is drawn by Icon, in the drawing of the project.
+  - id: choose-closes
+    rule: Choosing an icon reports its name once, closes the panel and returns focus to the trigger; the chosen icon again only closes.
+  - id: only-offered
+    rule: With icons the grid has just these, in their order; a name that is not in the set is left out.
+  - id: search
+    rule: The search finds icons by the words of the name and the meaning, ignoring case; nothing found is said in words.
+  - id: clear
+    rule: With clearable the button reports null and closes the panel.
+  - id: grid-keys
+    rule: The grid is one tab stop, the arrow keys move in rows and columns.
+  - id: controlled-from-outside
+    rule: A controlled picker shows only the icon from outside.
+  - id: disabled-inert
+    rule: A disabled field does not open and is skipped in the focus order.
+  - id: field-look
+    rule: The field looks like a Select of the same size.
+  - id: height-limited
+    rule: The grid is at most size.glyphPicker.height high, then it scrolls.
+    verifiedBy: review
+
+mustNot:
+  - Report a drawing (SVG, a file) instead of a name.
+  - Show icons without a name that a person can read or hear.
+  - Draw the icons any other way than through Icon (PRI-15).
+
+adapters:
+  iconNames:
+    description: The name and key words of an icon in the language of the app, separated by commas, the name first ("hvězda, oblíbené").
+    params:
+      name: { type: icon, required: true }
+      locale: { type: string }
+    returns: string
+    fallback: The English name split into words and the words of the meaning from the icon catalog.
+
+fixture:
+  description: >
+    The scenarios offer star, calendar, mail and trash. cell* are the cells, searchInput the input of the search. The adapter names the star
+    "hvězda, oblíbené". A focusable element after the field. Closing waits 1000 ms.
+  parts:
+    cellStar: Icon star.
+    cellCalendar: Icon calendar.
+    cellMail: Icon mail.
+    cellTrash: Icon trash.
+    searchInput: Input of the search.
+    after: Focusable element after the field.
+
+platforms:
+  react:
+    notes: The list and the meanings in a generated module; the grid is shared with EmojiPicker.
+  angular:
+    notes: The same as React; ControlValueAccessor with the name.
+  react-native:
+    notes: The cells are buttons that carry selected.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "LazyVGrid in .popover or .sheet" }
+  compose:
+    implementation:
+      - { library: Compose, api: "LazyVerticalGrid in a Popup or ModalBottomSheet" }
+  figma:
+    componentSetName: IconPicker
+    stateAxis: [filled, hover, focusVisible, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [value, defaultValue, icons, searchable, clearable, clearLabel, searchLabel, noResultsLabel, required]
+    notes: The open panel is a composed component.
+
+conformance:
+  - id: semantics
+    title: The trigger says the icon and opens a grid of named icons.
+    covers: [trigger-named, only-offered]
+    given: { label: Icon, defaultValue: star, icons: [star, calendar, mail, trash, unknownIcon] }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: trigger, value: button }
+      - { expect: accessibleName, target: trigger, value: "Icon, Star" }
+      - { expect: attribute, target: trigger, name: expanded, value: false }
+      - { do: press, target: trigger }
+      - { expect: attribute, target: trigger, name: expanded, value: true }
+      - { expect: role, target: grid, value: grid }
+      - { expect: role, target: cellStar, value: gridCell }
+      - { expect: accessibleName, target: cellCalendar, value: Calendar }
+      - { expect: attribute, target: cellStar, name: selected, value: true }
+      - { expect: attribute, target: cellCalendar, name: selected, value: false }
+      - { expect: focused, target: searchInput }
+
+  - id: choose
+    title: Choosing an icon reports its name and closes the panel.
+    covers: [choose-closes, value-is-name]
+    given: { label: Icon, icons: [star, calendar, mail, trash] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: trigger, value: "Icon, Choose an icon" }
+      - { do: press, target: trigger }
+      - { do: press, target: cellMail }
+      - { expect: event, name: onValueChange, times: 1, with: { value: mail } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: panel, value: false }
+      - { expect: present, target: valueIcon, value: true }
+      - { expect: accessibleName, target: trigger, value: "Icon, Mail" }
+      - { expect: focused, target: trigger }
+
+  - id: search
+    title: The search narrows the grid and Enter chooses the first result.
+    covers: [search]
+    given: { label: Icon, icons: [star, calendar, mail, trash] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: searchInput }
+      - { do: type, text: CAL }
+      - { expect: present, target: cellCalendar, value: true }
+      - { expect: present, target: cellStar, value: false }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onValueChange, times: 1, with: { value: calendar } }
+
+  - id: no-results
+    title: Nothing found is said in words.
+    covers: [search]
+    given: { label: Icon, icons: [star, calendar, mail, trash] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: searchInput }
+      - { do: type, text: qqq }
+      - { expect: accessibleName, target: empty, value: No icons found }
+
+  - id: clear
+    title: The icon can be removed.
+    covers: [clear]
+    given: { label: Icon, defaultValue: star, icons: [star, calendar, mail, trash], clearable: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: clear }
+      - { expect: event, name: onValueChange, times: 1, with: { value: null } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: panel, value: false }
+      - { expect: present, target: valueIcon, value: false }
+
+  - id: arrows
+    title: Without the search focus starts on the chosen icon and arrow keys move.
+    covers: [grid-keys]
+    given: { label: Icon, defaultValue: calendar, icons: [star, calendar, mail, trash], searchable: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: trigger }
+      - { do: keyDown, key: Enter }
+      - { expect: focused, target: cellCalendar }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: cellMail }
+      - { do: keyDown, key: Home }
+      - { expect: focused, target: cellStar }
+      - { expect: event, name: onValueChange, times: 0 }
+
+  - id: names-adapter
+    title: The names in the language of the app.
+    covers: [trigger-named, search]
+    given: { label: Ikona, defaultValue: star, icons: [star, calendar, mail, trash] }
+    adapters: [iconNames]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: trigger, value: "Ikona, hvězda" }
+
+  - id: controlled
+    title: A controlled icon changes only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Icon, value: star, icons: [star, calendar, mail, trash] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: cellMail }
+      - { expect: event, name: onValueChange, times: 1, with: { value: mail } }
+      - { expect: accessibleName, target: trigger, value: "Icon, Star" }
+      - { do: setProps, props: { value: mail } }
+      - { expect: accessibleName, target: trigger, value: "Icon, Mail" }
+
+  - id: disabled
+    title: A disabled field does not open.
+    covers: [disabled-inert]
+    given: { label: Icon, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The field looks like a Select (applies to Figma too).
+    covers: [field-look]
+    given: { label: Icon, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: trigger, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: trigger, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: chevron, property: iconSize, value: "{size.icon.md}" }

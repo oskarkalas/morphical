@@ -1,0 +1,429 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-21
+name: EmojiPicker
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A panel with emoji by category and a search by name, opened from any button.
+description: >
+  For inserting an emoji into a message and for a reaction. The app gives the trigger (an IconButton as a rule) and gets the chosen emoji as text. The
+  panel has a search, the categories as tabs and a grid of one category at a time; while something is typed, the grid shows the results from
+  all of them. recent fills a category of its own at the beginning, the app stores the list. The emoji come from the Unicode list up to version
+  15, which the systems in use can draw, and are drawn by the font of the system. Emoji of the app's own (pictures) and choosing a skin tone by a
+  long press come as minor versions; skinTone sets one tone for all.
+rationale: >
+  Almost two thousand pictures without words are of no use without sight and slow for everybody else. Every emoji has a name, the search is the
+  first thing with focus, and the arrow keys move in both directions.
+
+dependsOn:
+  - OVL-01   # Popover – the panel
+  - FRM-11   # SearchInput – search
+  - NAV-05   # Tabs – categories
+  - PRI-12   # Pressable – each emoji
+  - TYP-01   # Text – no results
+  - BHV-07   # RovingFocus – one tab stop in the grid
+  - BHV-12   # LiveAnnouncer – number of results
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  trigger:
+    parent: none
+    role: slot
+    description: The app's button (children).
+  root:
+    role: container
+    composes: OVL-01
+    description: The panel named by label.
+  panel:
+    role: container
+    description: The search, the categories and the grid below each other.
+  search:
+    parent: panel
+    role: control
+    composes: FRM-11
+    description: SearchInput in the size sm named by searchLabel.
+  categories:
+    parent: panel
+    role: container
+    composes: NAV-05
+    presentWhen: { $state: browsing }
+    description: Tabs in a row, each drawn as one emoji of its category and named by the name of the category. The row scrolls when it does not fit.
+  grid:
+    parent: panel
+    role: container
+    description: The emoji of the chosen category, or the results, in rows. It scrolls up and down and keeps its height.
+  cell:
+    parent: grid
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: One emoji. Its name shows in the system tooltip where there is one.
+    change: fixed
+    rationale: The cell carries the name.
+  empty:
+    parent: panel
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: empty }
+    description: noResultsLabel in the place of the grid.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The trigger.
+  label:
+    type: string
+    default: Emoji
+  recent:
+    type: list
+    items: string
+    default: []
+    description: Emoji used lately, the last one first. Shown as the first category and open at the beginning. The app stores them.
+  recentLabel:
+    type: string
+    default: Recently used
+  skinTone:
+    type: enum
+    values: [none, light, mediumLight, medium, mediumDark, dark]
+    default: none
+    description: Tone of the emoji of people and hands that have one.
+  closeOnSelect:
+    type: boolean
+    default: true
+    description: Turn it off where people insert more emoji one after another (a message).
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: false
+  searchLabel:
+    type: string
+    default: Search emoji
+  noResultsLabel:
+    type: string
+    default: No emoji found
+  categoryLabels:
+    type: list
+    items: string
+    default: null
+    description: >
+      Names of the eight categories in another language, in this order: smileys and emotion, people and body, animals and nature, food and drink,
+      travel and places, activities, objects and symbols, flags.
+
+events:
+  onSelect:
+    payload: { emoji: string, name: string }
+    description: An emoji was chosen, already in the tone of skinTone.
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+
+states:
+  browsing:
+    from: SEL-21
+    priority: 5
+    description: Nothing is typed in the search.
+  empty:
+    from: SEL-21
+    priority: 6
+    description: Nothing matches the typed text.
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+
+behaviors:
+  - id: BHV-07
+    config: { orientation: both, loop: false }
+    description: Arrows move by one emoji and by one row.
+  - id: BHV-12
+    description: The number of results, politely, once typing pauses.
+
+visual:
+  base:
+    root:
+      paddingX: "{space.2}"
+      paddingY: "{space.2}"
+    panel:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      width: "{size.glyphPicker.width}"
+    grid:
+      direction: horizontal
+      wrap: wrap
+      align: start
+      width: fill
+      height: "{size.glyphPicker.height}"
+    cell:
+      width: "{size.control.md.height}"
+      height: "{size.control.md.height}"
+      radius: "{radius.control.sm}"
+      background: none
+      typography: "{typography.heading.md}"
+      transition: "{motion.transition.fast}"
+      align: center
+      justify: center
+      direction: horizontal
+    empty:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      height: "{size.glyphPicker.height}"
+      textAlign: center
+  states:
+    hover:
+      cell:
+        background: "{color.bg.muted}"
+    focusVisible:
+      cell:
+        focusRing: "{focus.ring.default}"
+    pressed:
+      cell:
+        background: "{color.bg.muted}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: false   # label defaults to "Emoji"
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [ArrowDown]
+      action: In the search moves to the first emoji of the grid.
+    - keys: [Enter]
+      action: In the search with a typed text chooses the first result.
+    - keys: [ArrowRight, ArrowLeft, ArrowDown, ArrowUp]
+      action: In the grid move by one emoji or one row; up from the first row returns to the search.
+    - keys: [Home, End]
+      action: In the grid the first and the last emoji of the row.
+    - keys: [Enter, Space]
+      action: In the grid chooses the emoji.
+    - keys: [Escape]
+      action: Empties the search when there is a text, otherwise closes the panel and returns focus to the trigger.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The panel opens with focus in the search, on touch devices on the panel itself so that the keyboard does not cover it. The grid is a grid of
+    gridCells named by the names of the emoji, one tab stop, labelled by the chosen category. On platforms without a grid the emoji are buttons.
+
+invariants:
+  - id: opens-in-search
+    rule: The panel is a dialog named by label and opens with focus in the search.
+  - id: every-emoji-named
+    rule: Every emoji is a gridCell with its name, never only a picture.
+  - id: one-category
+    rule: The grid shows one category at a time; a press on a tab changes it.
+  - id: search-everywhere
+    rule: A typed text finds emoji of all categories by the words of their names and key words, ignoring case, and hides the tabs.
+  - id: choose-reports
+    rule: Choosing an emoji reports its text and name once and closes the panel, unless closeOnSelect is off.
+  - id: recent-first
+    rule: With recent a category of these emoji is first and open at the beginning, in the given order.
+  - id: no-results
+    rule: When nothing matches, noResultsLabel is shown instead of the grid.
+  - id: grid-keys
+    rule: The grid is one tab stop, the arrow keys move in rows and columns.
+  - id: skin-tone
+    rule: With skinTone the emoji that have tones are shown and reported in that tone, the others unchanged.
+  - id: cell-size
+    rule: An emoji is a square of the height of a control.
+  - id: loaded-late
+    rule: On the web the list of emoji is loaded with the first opening, not with the app.
+    verifiedBy: review
+
+mustNot:
+  - Draw emoji from pictures of a third party or load anything from the network.
+  - Offer emoji newer than the version in the data; they show as an empty box.
+  - Store the recently used emoji itself.
+  - Name an emoji by its code.
+
+adapters:
+  emojiNames:
+    description: >
+      Names and key words of an emoji in the language of the app, separated by commas, the name first ("citron, ovoce"). For example from the Unicode
+      CLDR annotations.
+    params:
+      emoji: { type: string, required: true }
+      locale: { type: string }
+    returns: string
+    fallback: The English name and key words from the data.
+
+fixture:
+  description: >
+    The trigger is a Button Add emoji. cellGrinning, cellThumbsUp and cellLemon are the cells of these emoji, tabFood the tab of the category Food
+    and drink, tabRecent the tab of recent, searchInput the input of the search. The adapter names the lemon "citron, ovoce". Closing waits 1000 ms.
+  parts:
+    button: The trigger Add emoji.
+    searchInput: Input of the search.
+    tabRecent: Tab Recently used.
+    tabFood: Tab Food and drink.
+    cellGrinning: The emoji grinning face, the first of the first category.
+    cellThumbsUp: The emoji thumbs up.
+    cellLemon: The emoji lemon.
+
+platforms:
+  react:
+    notes: >
+      role grid with rows computed from the width; the data in a module imported on opening. The font stack names the emoji fonts of the systems. Windows
+      draws flags as letters of the country, which stays readable.
+  angular:
+    notes: The trigger is projected as in Popover; the data through a dynamic import.
+  react-native:
+    notes: The panel as in Popover, a FlatList with a fixed number of columns; the cells are buttons.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "LazyVGrid in .popover or .sheet" }
+  compose:
+    implementation:
+      - { library: Compose, api: "LazyVerticalGrid in a Popup or ModalBottomSheet; the emoji2-emojipicker view is not used" }
+  figma:
+    componentSetName: EmojiPicker
+    textProps: [searchLabel]
+    unsupportedProps: [children, label, recent, recentLabel, skinTone, closeOnSelect, open, defaultOpen, noResultsLabel, categoryLabels]
+    notes: A component set of the cell with its states and a composed panel with sample emoji.
+
+conformance:
+  - id: opens
+    title: The trigger opens a named panel with focus in the search.
+    covers: [opens-in-search, every-emoji-named]
+    given: { children: button }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { do: press, target: button }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: role, value: dialog }
+      - { expect: accessibleName, value: Emoji }
+      - { expect: role, target: grid, value: grid }
+      - { expect: role, target: cellGrinning, value: gridCell }
+      - { expect: accessibleName, target: cellGrinning, value: grinning face }
+      - { expect: focused, target: searchInput }
+
+  - id: choose
+    title: Choosing reports the emoji and closes the panel.
+    covers: [choose-reports]
+    given: { children: button, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: cellGrinning }
+      - { expect: event, name: onSelect, times: 1, with: { emoji: "😀", name: grinning face } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: panel, value: false }
+
+  - id: stays-open
+    title: Without closeOnSelect the panel stays.
+    covers: [choose-reports]
+    given: { children: button, defaultOpen: true, closeOnSelect: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: cellGrinning }
+      - { do: press, target: cellGrinning }
+      - { expect: event, name: onSelect, times: 2 }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: panel, value: true }
+
+  - id: category
+    title: A tab changes the emoji in the grid.
+    covers: [one-category]
+    given: { children: button, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: cellLemon, value: false }
+      - { do: press, target: tabFood }
+      - { expect: present, target: cellLemon, value: true }
+      - { expect: present, target: cellGrinning, value: false }
+
+  - id: search
+    title: The search finds emoji of all categories and Enter chooses the first.
+    covers: [search-everywhere]
+    given: { children: button, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: searchInput }
+      - { do: type, text: LEMON }
+      - { expect: present, target: cellLemon, value: true }
+      - { expect: present, target: cellGrinning, value: false }
+      - { expect: present, target: categories, value: false }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSelect, times: 1, with: { emoji: "🍋", name: lemon } }
+
+  - id: no-results
+    title: Nothing found is said in words.
+    covers: [no-results]
+    given: { children: button, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: searchInput }
+      - { do: type, text: qqq }
+      - { expect: present, target: empty, value: true }
+      - { expect: accessibleName, target: empty, value: No emoji found }
+
+  - id: arrows
+    title: Arrow keys go from the search to the grid and along it.
+    covers: [grid-keys]
+    given: { children: button, defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: searchInput }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: focused, target: cellGrinning }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: focused, target: cellGrinning, value: false }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: focused, target: cellGrinning }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: focused, target: searchInput }
+
+  - id: recent
+    title: Recently used emoji are first and in the chosen tone.
+    covers: [recent-first, skin-tone]
+    given: { children: button, defaultOpen: true, recent: ["🍋", "👍"], skinTone: medium }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: tabRecent, name: selected, value: true }
+      - { expect: present, target: cellLemon, value: true }
+      - { do: press, target: cellThumbsUp }
+      - { expect: event, name: onSelect, times: 1, with: { emoji: "👍🏽" } }
+
+  - id: names-adapter
+    title: The names and the search in the language of the app.
+    covers: [every-emoji-named, search-everywhere]
+    given: { children: button, defaultOpen: true }
+    adapters: [emojiNames]
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: searchInput }
+      - { do: type, text: ovoce }
+      - { expect: accessibleName, target: cellLemon, value: citron }
+
+  - id: tokens
+    title: An emoji is a square of the height of a control (applies to Figma too).
+    covers: [cell-size]
+    given: { children: button, defaultOpen: true }
+    steps:
+      - { do: render }
+      - { expect: style, target: cell, property: width, value: "{size.control.md.height}" }
+      - { expect: style, target: cell, property: height, value: "{size.control.md.height}" }

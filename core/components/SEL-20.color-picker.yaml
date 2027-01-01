@@ -1,0 +1,555 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: SEL-20
+name: ColorPicker
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Any color, picked in an area of saturation and brightness with a hue slider, typed as a hex code or taken from presets.
+description: >
+  For a color nobody can list in advance (a brand color, a theme, the color of a label). The field shows the color with its hex code and opens a
+  panel with the area, the hue slider, with alpha also an opacity slider, a field for the hex code and the presets of the app. Every change
+  applies at once, onValueCommit says when a drag or a key press ended. The value is always a hex code in capitals (#4F46E5, with alpha
+  #4F46E580). A choice among a few given colors is a ColorSwatch (SEL-19), which is easier for everybody. Other notations (rgb, hsl), an
+  eyedropper and a contrast check come as minor versions.
+rationale: >
+  The area is a picture that a part of people cannot use: it needs sight and a steady hand. So the same color can always be typed, every handle works
+  with arrow keys, and named presets come before any of it.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - PRI-12   # Pressable – the trigger
+  - PRI-15   # Icon – chevron
+  - OVL-01   # Popover – the panel
+  - SEL-13   # Slider – hue and opacity
+  - FRM-06   # TextField – the hex code
+  - SEL-19   # ColorSwatch – presets
+  - ACT-01   # Button – clear
+  - BHV-01   # Interactions – the handle of the area
+  - BHV-02   # ControllableState – value
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-07   # Elevation
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+  trigger:
+    role: control
+    composes: PRI-12
+    description: The field with the color, its code and the chevron. Opens the panel.
+    change: fixed
+    rationale: The trigger carries the name with the value and the expanded state.
+  preview:
+    parent: trigger
+    role: decoration
+    description: A small square filled with the color, on a checkerboard when it is not opaque; empty and crossed out without a color.
+  valueText:
+    parent: trigger
+    role: text
+    description: The hex code, or the placeholder.
+  chevron:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+    description: Panel named by the label.
+  panel:
+    parent: popover
+    role: container
+    description: The controls below each other.
+  area:
+    parent: panel
+    role: container
+    description: The picture of the current hue, saturation growing to the right in every direction of text and brightness to the top.
+  thumb:
+    parent: area
+    role: control
+    description: The round handle filled with the color. Its place is computed at runtime.
+    change: fixed
+    rationale: One handle carries the slider role, the name and the focus.
+  hue:
+    parent: panel
+    role: control
+    composes: SEL-13
+    description: Slider from 0 to 360 whose whole track shows the hues instead of a filled part.
+  alpha:
+    parent: panel
+    role: control
+    composes: SEL-13
+    presentWhen: { alpha: true }
+    description: Slider from 0 to 100 percent whose track goes from transparent to the color over a checkerboard.
+  hex:
+    parent: panel
+    role: control
+    composes: FRM-06
+    description: TextField in the size sm with the hex code. Focus and applying select the whole code, so typing or pasting replaces it.
+  presets:
+    parent: panel
+    role: container
+    composes: SEL-19
+    presentWhen: { presets: { not: null } }
+    description: ColorSwatch in the size sm named by presetsLabel.
+  clear:
+    parent: panel
+    role: control
+    composes: ACT-01
+    presentWhen: { clearable: true }
+    description: Button (ghost, neutral, sm) that removes the color and closes the panel.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: string
+    nullable: true
+    description: "#RRGGBB, or #RRGGBBAA with alpha. null = no color."
+    controllable: { defaultProp: defaultValue, changeEvent: onValueChange }
+  defaultValue:
+    type: string
+  alpha:
+    type: boolean
+    default: false
+    description: Offers opacity too. Without it the two digits of opacity are dropped.
+  presets:
+    type: node
+    default: null
+    description: "Items as in ColorSwatch (a name is required), whose value is the color itself (#RRGGBB)."
+  presetsLabel:
+    type: string
+    default: Presets
+  clearable:
+    type: boolean
+    default: false
+    description: The color can be removed (null).
+  clearLabel:
+    type: string
+    default: No color
+  placeholder:
+    type: string
+    default: Choose a color
+  areaLabel:
+    type: string
+    default: Saturation and brightness
+  hueLabel:
+    type: string
+    default: Hue
+  alphaLabel:
+    type: string
+    default: Opacity
+  hexLabel:
+    type: string
+    default: Hex code
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Size of the field. The panel has one size.
+
+events:
+  onValueChange:
+    payload: { value: string? }
+    description: Another color, on every step of a drag.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onValueCommit:
+    payload: { value: string? }
+    description: The final color after a drag, a key press, a typed code, a preset or clearing. For saving and undo.
+    suppressedWhen: { disabled: true }
+  onOpenChange:
+    payload: { open: boolean }
+
+variants:
+  axes: [size]
+
+states:
+  filled:
+    from: SEL-20
+    priority: 5
+    description: There is a color.
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  open:
+    from: SEL-20
+    priority: 18
+  thumbFocusVisible:
+    from: BHV-01
+    priority: 20
+    description: The handle of the area has the visible focus.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focusVisible]
+
+behaviors:
+  - id: BHV-01
+    description: Press and drag in the area, focus of the handle.
+  - id: BHV-02
+    description: value / defaultValue / onValueChange.
+
+visual:
+  base:
+    trigger:
+      height: "{size.control.$size.height}"
+      paddingX: "{space.control.$size.paddingX}"
+      gap: "{space.control.$size.gap}"
+      radius: "{radius.control.$size}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+      direction: horizontal
+      align: center
+      width: fill
+    preview:
+      width: "{size.icon.$size}"
+      height: "{size.icon.$size}"
+      radius: "{radius.sm}"
+      borderColor: "{color.border.strong}"
+      borderWidth: "{border.width.thin}"
+    valueText:
+      typography: "{typography.body.$size}"
+      foreground: "{color.fg.subtle}"
+      width: fill
+    chevron:
+      iconSize: "{size.icon.$size}"
+      foreground: "{color.fg.muted}"
+    panel:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      width: "{size.colorPicker.width}"
+    area:
+      height: "{size.colorPicker.area}"
+      radius: "{radius.sm}"
+      width: fill
+    thumb:
+      width: "{size.icon.lg}"
+      height: "{size.icon.lg}"
+      radius: "{radius.full}"
+      borderColor: "{color.bg.default}"
+      borderWidth: "{border.width.thick}"
+      shadow: "{shadow.md}"
+  states:
+    filled:
+      valueText:
+        foreground: "{color.fg.default}"
+    hover:
+      trigger:
+        borderColor: "{color.border.strong}"
+    focusVisible:
+      trigger:
+        focusRing: "{focus.ring.default}"
+    thumbFocusVisible:
+      thumb:
+        focusRing: "{focus.ring.default}"
+    invalid:
+      trigger:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      trigger:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: button
+  accessibleName:
+    required: true
+    sources: [label, value]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter, Space]
+      action: On the trigger opens the panel with focus on the handle of the area.
+    - keys: [ArrowRight, ArrowLeft]
+      action: On the handle more or less saturation by one percent, the same in every direction of text.
+    - keys: [ArrowUp, ArrowDown]
+      action: On the handle more or less brightness by one percent.
+    - keys: [PageUp, PageDown]
+      action: On the handle brightness by ten percent.
+    - keys: [Home, End]
+      action: On the handle no or full saturation.
+    - keys: [Enter]
+      action: In the hex code applies it.
+    - keys: [Escape]
+      action: Closes the panel, the color stays, focus returns to the trigger.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+    - name: disabled
+      value: true
+      target: trigger
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The trigger is a button named by the label with the code ("Brand color, #4F46E5") that opens a dialog of the same name. The handle is a slider
+    whose value text says both numbers ("Saturation 69 %, brightness 90 %") and whose valueNow is the saturation; touch screen readers get four
+    actions (more and less saturation, brighter, darker). Hue reads degrees, opacity percent. A hex code says little when read aloud, so an app
+    that can should give presets with names. Error and required are described on the trigger, a button carries no such states.
+
+invariants:
+  - id: trigger-named
+    rule: The trigger is a button named by the label and the hex code, or the placeholder, and says whether the panel is open.
+  - id: hex-format
+    rule: The reported value is always a hash with six digits in capitals, with eight only when alpha is on and the color is not opaque.
+  - id: area-keys
+    rule: Arrow keys on the handle change saturation and brightness by one percent and report the color once.
+  - id: hue-survives
+    rule: Hue and saturation stay where the user left them while the color is gray, white or black, so going back gives the same color.
+    rationale: White has no hue. A picker that computes it back from the code jumps to red.
+  - id: hex-typed
+    rule: The hex field takes three, four, six or eight digits with or without the hash, and applies them on Enter or on leaving; anything else returns to the current code.
+  - id: presets-apply
+    rule: A press on a preset applies its color, and the preset equal to the color is the chosen one.
+  - id: alpha-only-when-asked
+    rule: The opacity slider is there only with alpha.
+  - id: clear
+    rule: With clearable the button reports null and closes the panel.
+  - id: commit-once
+    rule: onValueCommit is called once at the end of a drag and after every key press that changed the color.
+  - id: controlled-from-outside
+    rule: A controlled picker shows only the color from outside.
+  - id: disabled-inert
+    rule: A disabled field does not open and is skipped in the focus order.
+  - id: field-look
+    rule: The field looks like a Select of the same size.
+  - id: drag
+    rule: A press in the area moves the handle there, a drag past the edge stops at the edge.
+    verifiedBy: review
+
+mustNot:
+  - Make the area the only way to a color.
+  - Compute hue and saturation back from the code after a change the picker made itself.
+  - Bind the picked color or the gradients to tokens, or adjust them to the theme; they are data.
+  - Close the panel when a color changes.
+  - Use the system color dialog, which looks different everywhere and has no keyboard on some platforms.
+
+fixture:
+  description: >
+    The field and a focusable element after it. The presets are Navy (#1F2A5A) and Forest green (#2F6B3C). hueThumb and alphaThumb are the handles of
+    the two sliders, hexInput the input of the hex field. Closing waits 1000 ms.
+  parts:
+    swatches: The two presets.
+    presetNavy: Preset Navy.
+    hueThumb: Handle of the hue slider.
+    alphaThumb: Handle of the opacity slider.
+    hexInput: Input of the hex field.
+    after: Focusable element after the field.
+
+platforms:
+  react:
+    notes: >
+      The area from two gradients (white to the hue, transparent to black) with forced-color-adjust none. Colors are kept as hue, saturation,
+      brightness and opacity, the code is computed. aria-haspopup dialog on the trigger, aria-valuetext on the handle.
+  angular:
+    notes: The same model as React; ControlValueAccessor with the hex code.
+  react-native:
+    notes: The gradients with react-native-svg; the handle has accessibilityActions for saturation and brightness.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Canvas or LinearGradient layers with DragGesture; the system ColorPicker is not used" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Canvas with Brush.linearGradient and detectDragGestures" }
+  figma:
+    componentSetName: ColorPicker
+    stateAxis: [filled, hover, focusVisible, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [value, defaultValue, alpha, presets, presetsLabel, clearable, clearLabel, areaLabel, hueLabel, alphaLabel, hexLabel, required]
+    notes: The open panel is a composed component with sample colors as plain paints.
+
+conformance:
+  - id: semantics
+    title: The trigger says the color and opens a panel with named sliders.
+    covers: [trigger-named, alpha-only-when-asked]
+    given: { label: Brand color, defaultValue: "#4F46E5" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: trigger, value: button }
+      - { expect: accessibleName, target: trigger, value: "Brand color, #4F46E5" }
+      - { expect: attribute, target: trigger, name: expanded, value: false }
+      - { do: press, target: trigger }
+      - { expect: attribute, target: trigger, name: expanded, value: true }
+      - { expect: role, target: thumb, value: slider }
+      - { expect: accessibleName, target: thumb, value: Saturation and brightness }
+      - { expect: accessibleName, target: hueThumb, value: Hue }
+      - { expect: present, target: alpha, value: false }
+
+  - id: empty
+    title: Without a color the placeholder is shown and read.
+    covers: [trigger-named]
+    given: { label: Brand color }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: trigger, value: "Brand color, Choose a color" }
+      - { expect: state, name: filled, active: false }
+
+  - id: area-arrows
+    title: Arrow keys on the handle change saturation and brightness.
+    covers: [area-keys, commit-once, hex-format]
+    given: { label: Brand color, defaultValue: "#FF0000" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: thumb }
+      - { do: keyDown, key: ArrowLeft }
+      - { expect: event, name: onValueChange, times: 1, with: { value: "#FF0303" } }
+      - { expect: event, name: onValueCommit, times: 1, with: { value: "#FF0303" } }
+      - { do: keyDown, key: End }
+      - { expect: event, name: onValueChange, times: 2, with: { value: "#FF0000" } }
+      - { do: keyDown, key: ArrowUp }
+      - { expect: event, name: onValueChange, times: 2 }
+
+  - id: hue-survives-white
+    title: Going to white and back keeps the hue.
+    covers: [hue-survives]
+    given: { label: Brand color, defaultValue: "#00FF00" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: thumb }
+      - { do: keyDown, key: Home }
+      - { expect: event, name: onValueChange, times: 1, with: { value: "#FFFFFF" } }
+      - { expect: attribute, target: hueThumb, name: valueNow, value: 120 }
+      - { do: keyDown, key: End }
+      - { expect: event, name: onValueChange, times: 2, with: { value: "#00FF00" } }
+
+  - id: hex-typed
+    title: A short code is applied on Enter, nonsense returns to the color.
+    covers: [hex-typed, hex-format]
+    given: { label: Brand color, defaultValue: "#4F46E5" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: hexInput }
+      - { do: paste, target: hexInput, text: 0af }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onValueChange, times: 1, with: { value: "#00AAFF" } }
+      - { do: paste, target: hexInput, text: blue }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onValueChange, times: 1 }
+      - { expect: accessibleName, target: valueText, value: "#00AAFF" }
+
+  - id: presets
+    title: A preset applies its color and is then the chosen one.
+    covers: [presets-apply]
+    given: { label: Label color, defaultValue: "#4F46E5", presets: swatches }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: attribute, target: presetNavy, name: checked, value: false }
+      - { do: press, target: presetNavy }
+      - { expect: event, name: onValueChange, times: 1, with: { value: "#1F2A5A" } }
+      - { expect: attribute, target: presetNavy, name: checked, value: true }
+      - { expect: present, target: panel, value: true }
+
+  - id: alpha
+    title: Opacity adds two digits.
+    covers: [alpha-only-when-asked, hex-format]
+    given: { label: Overlay, defaultValue: "#FF0000", alpha: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: focus, target: alphaThumb }
+      - { do: keyDown, key: PageDown }
+      - { expect: event, name: onValueChange, times: 1, with: { value: "#FF0000E6" } }
+      - { do: keyDown, key: End }
+      - { expect: event, name: onValueChange, times: 2, with: { value: "#FF0000" } }
+
+  - id: clear
+    title: The color can be removed.
+    covers: [clear]
+    given: { label: Label color, defaultValue: "#4F46E5", clearable: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: clear }
+      - { expect: event, name: onValueChange, times: 1, with: { value: null } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: panel, value: false }
+      - { expect: state, name: filled, active: false }
+
+  - id: controlled
+    title: A controlled color changes only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Label color, value: "#4F46E5", presets: swatches }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: press, target: presetNavy }
+      - { expect: event, name: onValueChange, times: 1, with: { value: "#1F2A5A" } }
+      - { expect: accessibleName, target: valueText, value: "#4F46E5" }
+      - { do: setProps, props: { value: "#1F2A5A" } }
+      - { expect: accessibleName, target: valueText, value: "#1F2A5A" }
+
+  - id: disabled
+    title: A disabled field does not open.
+    covers: [disabled-inert]
+    given: { label: Brand color, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The field looks like a Select (applies to Figma too).
+    covers: [field-look]
+    given: { label: Brand color, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: trigger, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: trigger, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: preview, property: width, value: "{size.icon.md}" }

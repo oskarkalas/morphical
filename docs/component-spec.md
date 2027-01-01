@@ -320,8 +320,9 @@ types it (`<Name>Adapters`) and the app plugs implementations in once near its r
 without it. Core adapters: `iconArtwork` (Icon), `logoArtwork` (Logo), `imageSource` (Image), `filePicker` (FileUpload),
 `datePicker` (DatePicker, the system date picker on React Native), `timePicker` (TimePicker, the system time picker there),
 `highlighter` (CodeBlock, the project's syntax highlighter), `illustrationArtwork` (Illustration, the project's drawings),
-`shareSheet` (ShareButton, the system's share sheet), `embedView` (Embed, a web view on React Native), `animationPlayer` (Animation, the
-project's Lottie player). An app-wide setting the
+`shareSheet` (ShareButton, the system's share sheet), `embedView` (Embed, a web view on React Native), `animationPlayer`
+(Animation, the project's Lottie player), `emojiNames` (EmojiPicker) and `iconNames` (IconPicker), names and key words in the
+app's language. An app-wide setting the
 project supplies as code is an adapter of the component that uses it, not a provider component (SYS-07 IconProvider was
 dropped for `iconArtwork`).
 

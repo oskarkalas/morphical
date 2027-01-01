@@ -1,0 +1,438 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-17
+name: MentionInput
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A multi-line text in which typing @ offers people or things to mention.
+description: >
+  For comments and messages that call somebody by name. It is a TextArea (FRM-08) in which the character of trigger at the beginning of a word opens a list
+  below the field; what is typed after it narrows the list, Enter or a press puts the mention into the text. A mention is one piece: it is
+  highlighted, Backspace removes it whole and a change inside it makes it plain text. The value carries the mentions with their keys
+  (@[Anna Novak](anna)), the plain text comes with it. Another trigger (#) is another field setting; several kinds in one field and formatting
+  come later, formatted text is an editor.
+rationale: >
+  A name in a text says nothing to a computer: two people share it and it changes. So the value keeps the key next to the name, and the person who
+  writes sees only the name.
+
+dependsOn:
+  - FRM-08   # TextArea – the field
+  - OVL-01   # Popover – the panel, without moving focus
+  - SEL-08   # Listbox – the suggestions
+  - FBK-08   # Spinner – loading
+  - BHV-02   # ControllableState – value
+  - BHV-04   # Positioning – the panel below the field
+  - BHV-12   # LiveAnnouncer – number of suggestions
+  - BHV-14   # I18n – comparing by the locale
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-08
+    description: The TextArea with its label, frame, counter, error and helper text.
+  input:
+    role: control
+    description: The input of the TextArea.
+    change: fixed
+    rationale: The input keeps the focus and the link to the list.
+  mention:
+    parent: input
+    role: text
+    repeat: true
+    presentWhen: { $state: mentioning }
+    description: A mention in the text, with its background behind the letters. It takes no more room than its letters.
+  popover:
+    parent: none
+    role: container
+    composes: OVL-01
+    description: Panel with the suggestions, as wide as the field, below it or above it where there is no room.
+  listbox:
+    parent: popover
+    role: container
+    composes: SEL-08
+  spinner:
+    parent: popover
+    role: indicator
+    composes: FBK-08
+    presentWhen: { loading: true }
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  children:
+    type: node
+    required: true
+    description: Who can be mentioned, items as in Listbox (key, text, optionally disabled). The text is the name that goes into the field.
+  value:
+    type: string
+    description: "Text with mentions written as @[name](key). A backslash stands before a square or round bracket inside a name or a key."
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+    default: ""
+  trigger:
+    type: string
+    default: "@"
+    description: One character that opens the list.
+  filter:
+    type: enum
+    values: [contains, none]
+    default: contains
+    description: none = the app filters, by onSearch.
+  loading:
+    type: boolean
+    default: false
+  listLabel:
+    type: string
+    default: Suggestions
+  placeholder:
+    type: string
+  rows:
+    type: integer
+    default: 3
+  autoResize:
+    type: boolean
+    default: false
+  maxRows:
+    type: integer
+  maxLength:
+    type: integer
+    description: Largest length of the plain text, mentions as their names.
+  showCount:
+    type: boolean
+    default: false
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  readOnly:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { value: string, text: string, mentions: value }
+    description: The value with the mentions, the text as people see it, and the keys of the mentions in their order without repeating.
+    suppressedWhen: { $state: [disabled, readOnly] }
+    change: fixed
+  onSearch:
+    payload: { query: string }
+    description: What is typed after the trigger, without it; an empty string right after it.
+    suppressedWhen: { $state: [disabled, readOnly] }
+  onOpenChange:
+    payload: { open: boolean }
+
+variants:
+  axes: [size]
+
+states:
+  mentioning:
+    from: FRM-17
+    priority: 4
+    description: The text has a mention.
+  open:
+    from: FRM-17
+    priority: 5
+    description: The suggestions are shown.
+  hover:
+    from: FRM-08
+    priority: 10
+  focused:
+    from: FRM-08
+    priority: 20
+  readOnly:
+    when: { readOnly: true }
+    priority: 25
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, focused]
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange.
+  - id: BHV-04
+    config: { side: bottom, align: start, matchAnchorWidth: true }
+  - id: BHV-12
+    description: The number of suggestions, politely.
+  - id: BHV-14
+    description: Comparing ignores case by the locale.
+
+visual:
+  base:
+    root:
+      width: fill
+    mention:
+      background: "{color.intent.primary.soft.bg}"
+      foreground: "{color.intent.primary.soft.fg}"
+      radius: "{radius.sm}"
+    popover:
+      paddingX: "{space.0}"
+      paddingY: "{space.1}"
+
+a11y:
+  role: textField
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowDown, ArrowUp]
+      action: In the open list move the virtual focus; otherwise move the caret.
+    - keys: [Enter, Tab]
+      action: In the open list put the suggestion into the text. Without it Enter is a new line and Tab moves on.
+    - keys: [Escape]
+      action: Closes the list, the typed text stays plain.
+    - keys: [Backspace]
+      action: Right after a mention removes it whole.
+  attributes:
+    - name: invalid
+      value: true
+      target: input
+      when: { invalid: true }
+    - name: readOnly
+      value: true
+      target: input
+      when: { readOnly: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The input stays a multi-line textField, which has no expanded state everywhere, so that the list is open is said by announcing the number of suggestions
+    ("3 suggestions"). Focus never leaves the input; the first suggestion has the virtual focus as soon as the list opens. The list is a listBox
+    named listLabel. In the text a mention is read as the trigger with the name.
+
+invariants:
+  - id: field-stays-field
+    rule: The input is a textField named by the label and keeps the focus while the list is open.
+  - id: opens-at-word
+    rule: The list opens when the trigger is typed at the beginning of a word, never inside one (an email address), and narrows by what follows.
+  - id: choose-inserts
+    rule: Choosing a suggestion replaces the trigger and what follows by the mention and one space, closes the list and reports one change.
+  - id: value-and-text
+    rule: The value carries the key of every mention, the text only its name, and mentions the keys in order.
+  - id: enter-by-list
+    rule: Enter chooses only while the list is open, otherwise it is a new line.
+  - id: escape-plain
+    rule: Escape closes the list and leaves the typed text as it is; the list opens again with the next trigger.
+  - id: whole-mention
+    rule: Backspace right after a mention removes the whole mention.
+  - id: shows-names
+    rule: A given value shows the names, never the keys and brackets.
+  - id: nothing-found
+    rule: When nothing matches, the list closes and the text goes on as plain text.
+  - id: controlled-from-outside
+    rule: A controlled field shows only the value from outside.
+  - id: mention-look
+    rule: A mention has a soft primary background and does not move the text around it.
+    verifiedBy: review
+  - id: changed-mention
+    rule: A change inside a mention makes it plain text.
+    verifiedBy: review
+
+mustNot:
+  - Show the written form of the value to the person who writes.
+  - Move focus into the list.
+  - Choose a suggestion because the caret left the word.
+  - Send a notification or look people up; the app does.
+  - Build the field on an editable element with markup; it is a text field.
+
+fixture:
+  description: >
+    People as items: Anna Novak (anna), Ben Carter (ben) and Clara Diaz (clara). opt* are the suggestions. A focusable element after the field. Closing waits
+    1000 ms.
+  parts:
+    people: The three items.
+    optAnna: Suggestion Anna Novak.
+    optBen: Suggestion Ben Carter.
+    optClara: Suggestion Clara Diaz.
+    after: Focusable element after the field.
+
+platforms:
+  react:
+    element: textarea
+    notes: >
+      A textarea with the plain text over a layer with the same text in which the mentions have their background; positions of the mentions are kept next
+      to the text and shifted by every change. aria-activedescendant and aria-autocomplete list on the input.
+  angular:
+    notes: The same algorithm; ControlValueAccessor with the value.
+  react-native:
+    notes: TextInput with nested Text for the mentions; the list through the Portal as in Combobox, without virtual focus.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TextEditor(text: AttributedString) with attributes for the mentions" }
+  compose:
+    implementation:
+      - { library: Compose Foundation, api: "BasicTextField with VisualTransformation or OutputTransformation and a Popup" }
+  figma:
+    componentSetName: MentionInput
+    stateAxis: [mentioning, focused, invalid, disabled]
+    textProps: [label, placeholder, description, errorMessage]
+    unsupportedProps: [children, value, defaultValue, trigger, filter, loading, listLabel, rows, autoResize, maxRows, maxLength, showCount, required, readOnly]
+    notes: The open list is a composed component.
+
+conformance:
+  - id: semantics
+    title: The field is a text field and @ opens the list without moving focus.
+    covers: [field-stays-field, opens-at-word]
+    given: { label: Comment, children: people }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: input, value: textField }
+      - { expect: accessibleName, target: input, value: Comment }
+      - { do: focus, target: input }
+      - { do: type, text: "Hi @" }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: event, name: onSearch, times: 1, with: { query: "" } }
+      - { expect: role, target: listbox, value: listBox }
+      - { expect: accessibleName, target: listbox, value: Suggestions }
+      - { expect: present, target: optBen, value: true }
+      - { expect: focused, target: input }
+
+  - id: choose-enter
+    title: Typing narrows the list and Enter puts the mention in.
+    covers: [opens-at-word, choose-inserts, value-and-text, enter-by-list]
+    given: { label: Comment, children: people }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "@an" }
+      - { expect: present, target: optAnna, value: true }
+      - { expect: present, target: optBen, value: false }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 4, with: { value: "@[Anna Novak](anna) ", text: "@Anna Novak ", mentions: [anna] } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: listbox, value: false }
+      - { expect: state, name: mentioning, active: true }
+
+  - id: choose-press
+    title: A press on a suggestion puts it in and the field keeps the focus.
+    covers: [choose-inserts, field-stays-field]
+    given: { label: Comment, children: people }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "@" }
+      - { do: press, target: optClara }
+      - { expect: event, name: onChange, times: 2, with: { value: "@[Clara Diaz](clara) ", mentions: [clara] } }
+      - { expect: focused, target: input }
+
+  - id: email
+    title: The trigger inside a word opens nothing and Enter is a new line.
+    covers: [opens-at-word, enter-by-list]
+    given: { label: Comment, children: people }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "a@b" }
+      - { expect: event, name: onOpenChange, times: 0 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onChange, times: 4, with: { value: "a@b\n", mentions: [] } }
+
+  - id: escape
+    title: Escape leaves plain text.
+    covers: [escape-plain]
+    given: { label: Comment, children: people }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "@b" }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: listbox, value: false }
+      - { do: type, text: e }
+      - { expect: present, target: listbox, value: false }
+      - { expect: event, name: onChange, times: 3, with: { value: "@be", mentions: [] } }
+
+  - id: nothing-found
+    title: Nothing found closes the list.
+    covers: [nothing-found]
+    given: { label: Comment, children: people }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "@xy" }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: listbox, value: false }
+      - { expect: event, name: onChange, times: 3, with: { value: "@xy" } }
+
+  - id: backspace
+    title: Backspace removes the whole mention.
+    covers: [whole-mention, shows-names]
+    given: { label: Comment, children: people, defaultValue: "Ask @[Anna Novak](anna)" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: mention, value: "@Anna Novak" }
+      - { do: focus, target: input }
+      - { do: keyDown, key: End }
+      - { do: keyDown, key: Backspace }
+      - { expect: event, name: onChange, times: 1, with: { value: "Ask ", text: "Ask ", mentions: [] } }
+      - { expect: state, name: mentioning, active: false }
+
+  - id: app-filters
+    title: With filter none the list is what the app gives.
+    covers: [value-and-text]
+    given: { label: Comment, children: people, filter: none }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "@zz" }
+      - { expect: event, name: onSearch, times: 3, with: { query: zz } }
+      - { expect: present, target: optBen, value: true }
+      - { do: press, target: optBen }
+      - { expect: event, name: onChange, times: 4, with: { value: "@[Ben Carter](ben) ", text: "@Ben Carter " } }
+
+  - id: controlled
+    title: A controlled field shows only the value from outside.
+    covers: [controlled-from-outside]
+    given: { label: Comment, children: people, value: "Hi" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: input }
+      - { do: type, text: "!" }
+      - { expect: event, name: onChange, times: 1, with: { value: "Hi!" } }
+      - { do: setProps, props: { value: "Hi @[Ben Carter](ben)" } }
+      - { expect: state, name: mentioning, active: true }
+
+  - id: tokens
+    title: A mention has the soft primary background (applies to Figma too).
+    given: { label: Comment, children: people, defaultValue: "@[Anna Novak](anna)" }
+    steps:
+      - { do: render }
+      - { expect: style, target: mention, property: background, value: "{color.intent.primary.soft.bg}" }

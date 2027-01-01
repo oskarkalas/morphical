@@ -43,6 +43,9 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
   own).
 - `core/data/time-zones.json`, the names of the IANA time zones and their older names (TimeZoneSelect), and `tools/vendor-time-zones.mjs`, which
   refreshes them.
+- Specs of seven items (F4): ColorPicker (SEL-20), EmojiPicker (SEL-21), IconPicker (SEL-22), MentionInput (FRM-17), SignaturePad (FRM-24),
+  AddressInput (FRM-25) and ImageCropper (MED-11).
+- Adapters `emojiNames` and `iconNames`; tokens `size.colorPicker`, `size.glyphPicker`, `size.signaturePad` and `size.imageCropper`.
 
 ### Changed
 

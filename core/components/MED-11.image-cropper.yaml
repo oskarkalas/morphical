@@ -1,0 +1,394 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: MED-11
+name: ImageCropper
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: Choosing the part of a picture to keep by moving and zooming it under a fixed frame.
+description: >
+  For a profile photo, a cover or a product picture of a given shape. The frame stays, the picture moves under it: by dragging, by the arrow keys or by a
+  press, which brings the pressed place to the middle; zoom is a slider, a pinch or the wheel with Ctrl. The picture always fills the frame. The
+  result is the kept area as four fractions of the picture, so it fits every size of the file; the app or its server cuts the file. As a
+  rule it is the content of a Dialog with Cancel and Save. Dragging corners, turning and free shapes come as minor versions. Joining it
+  with ImageUpload is a later version of that component.
+rationale: >
+  A frame with eight handles is too small for a finger and cannot be used from the keyboard. A fixed frame shows the result itself all the time and
+  needs just two things, moving and zooming, both of which have a slider or keys.
+
+dependsOn:
+  - SEL-13   # Slider – zoom
+  - PRI-16   # Image – loading of the picture
+  - TYP-01   # Text – the picture could not be loaded
+  - BHV-01   # Interactions – press, focus
+  - BHV-02   # ControllableState – value
+  - BHV-12   # LiveAnnouncer – position after moving
+  - BHV-24   # Gestures – pan and pinch
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-08   # Opacity
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The frame and the zoom below each other.
+  frame:
+    role: control
+    description: The fixed frame in ratio with the picture under it; what is seen is what is kept.
+    change: fixed
+    rationale: The frame carries the name, the focus and the keys.
+  image:
+    parent: frame
+    role: decoration
+    composes: PRI-16
+    a11yHidden: true
+    description: The picture, moved and enlarged. Nothing is drawn over it but the shade.
+  shade:
+    parent: frame
+    role: decoration
+    presentWhen: { shape: circle }
+    description: Dims the corners outside the circle.
+  failed:
+    parent: frame
+    role: text
+    composes: TYP-01
+    presentWhen: { $state: failed }
+    description: failedLabel instead of the picture.
+  zoom:
+    role: control
+    composes: SEL-13
+    description: Slider from 1 to maxZoom by tenths, without the number.
+
+props:
+  src:
+    type: string
+    required: true
+  label:
+    type: string
+    default: Crop picture
+    description: Name of the frame.
+  ratio:
+    type: number
+    default: 1
+    description: Width divided by height of the frame, as in AspectRatio.
+  shape:
+    type: enum
+    values: [rectangle, circle]
+    default: rectangle
+    description: circle only dims the corners for a round photo; the kept area stays a rectangle.
+  value:
+    type: list
+    items: number
+    description: >
+      The kept area as four fractions of the picture (left, top, width, height, each from 0 to 1, rounded to four places). An empty list or nothing = the
+      largest area in the middle. An area of another ratio is replaced by the nearest one.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: list
+    items: number
+    default: []
+  maxZoom:
+    type: number
+    default: 3
+    description: Largest enlargement against the picture that just fills the frame.
+  zoomLabel:
+    type: string
+    default: Zoom
+  failedLabel:
+    type: string
+    default: The picture could not be loaded
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Largest width of the frame; it is narrower where there is no room.
+
+events:
+  onLoad:
+    payload: { value: value, width: number, height: number }
+    description: The picture is there; the area it starts with and the size of the picture in points.
+  onChange:
+    payload: { value: value }
+    description: The area on every step of moving and zooming.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onCommit:
+    payload: { value: value }
+    description: The area after a drag, a pinch, a press or a key.
+    suppressedWhen: { disabled: true }
+  onError:
+    description: The picture could not be loaded.
+
+variants:
+  axes: [shape, size]
+
+states:
+  loading:
+    from: MED-11
+    priority: 4
+    description: The picture is being loaded.
+  ready:
+    from: MED-11
+    priority: 5
+    description: The picture is there.
+  failed:
+    from: MED-11
+    priority: 6
+  focusVisible:
+    from: BHV-01
+    priority: 15
+  panning:
+    from: BHV-24
+    priority: 20
+    description: The picture is being moved.
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [focusVisible, panning]
+
+behaviors:
+  - id: BHV-01
+  - id: BHV-02
+    description: value / defaultValue / onChange.
+  - id: BHV-12
+    description: After a key the position politely ("Left 25 %, top 0 %"), once the keys rest.
+  - id: BHV-24
+    config: { pan: true, pinch: true, axis: both, isDisabled: $disabled }
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      maxWidth: "{size.imageCropper.$size}"
+      width: fill
+    frame:
+      width: fill
+      radius: "{radius.control.md}"
+      background: "{color.bg.muted}"
+      direction: vertical
+      align: center
+      justify: center
+    shade:
+      width: fill
+      height: fill
+      background: "{color.bg.default}"
+      opacity: "{opacity.disabled}"
+    failed:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      textAlign: center
+      paddingX: "{space.inset.md}"
+  states:
+    focusVisible:
+      frame:
+        focusRing: "{focus.ring.default}"
+    disabled:
+      frame:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false   # label defaults to "Crop picture"
+    sources: [label]
+  focus:
+    focusable: true
+    skipWhen: { disabled: true }
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [ArrowRight, ArrowLeft, ArrowDown, ArrowUp]
+      action: Move the kept area over the picture in that direction by a twentieth of the frame.
+    - keys: ["+", "-"]
+      action: Zoom by one tenth.
+  attributes:
+    - name: disabled
+      value: true
+      target: frame
+      when: { disabled: true }
+    - name: busy
+      value: true
+      target: frame
+      when: { $state: loading }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The frame is a focusable group named by label that describes its keys ("Arrow keys move the picture, plus and minus zoom"). Touch screen readers get the
+    actions move left, right, up and down. The zoom is a slider with a visible label. The picture itself is not described here, the person chose
+    it a moment ago.
+
+invariants:
+  - id: named-frame
+    rule: The frame is a group named by label, busy until the picture is there.
+  - id: starts-largest
+    rule: Without a value the area is the largest one of the ratio in the middle of the picture, reported by onLoad and not by onChange.
+  - id: fractions
+    rule: The area is reported as left, top, width and height in fractions of the picture, rounded to four places.
+  - id: always-filled
+    rule: The picture always fills the frame; moving and zooming stop at its edges, and a key at the edge reports nothing.
+  - id: keys-move
+    rule: An arrow key moves the area by a twentieth of the frame in its direction and reports it once by onChange and onCommit.
+  - id: zoom-keeps-center
+    rule: Zooming keeps the middle of the area in its place as long as the edges allow.
+  - id: controlled-from-outside
+    rule: A controlled cropper shows only the area from outside.
+  - id: failed-said
+    rule: A picture that cannot be loaded is replaced by failedLabel and reported once.
+  - id: disabled-inert
+    rule: A disabled cropper cannot be moved or zoomed and is skipped in the focus order.
+  - id: frame-look
+    rule: The frame has the radius of a field and the cropper the largest width size.imageCropper.
+  - id: press-centers
+    rule: A press without moving brings the pressed place to the middle, as far as the edges allow.
+    verifiedBy: review
+  - id: pinch
+    rule: A pinch zooms around the place between the fingers, and the page behind does not zoom.
+    verifiedBy: review
+
+mustNot:
+  - Change, cut or upload the file.
+  - Report points of the screen; they say nothing about the picture.
+  - Make dragging or pinching the only way to move or zoom.
+  - Zoom the picture on a wheel without Ctrl, which belongs to the page.
+  - Draw a grid or handles over the picture.
+
+fixture:
+  description: >
+    test-image-ok is a local picture of the ratio 4 to 3, test-image-missing fails; a wait of 1000 ms covers both. zoomThumb is the handle of the zoom. A
+    focusable element after the cropper.
+  parts:
+    zoomThumb: Handle of the zoom.
+    after: Focusable element after the cropper.
+
+platforms:
+  react:
+    element: div
+    notes: The picture with transform from the area; touch-action none on the frame, a wheel listener that is not passive, pointer events as in Gestures.
+  angular:
+    notes: The same as React with the gestures directive.
+  react-native:
+    notes: PanResponder with two touches, the size from the load event of Image; accessibilityActions for moving.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Image with DragGesture and MagnifyGesture" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Modifier.transformable with graphicsLayer" }
+  figma:
+    componentSetName: ImageCropper
+    stateAxis: [focusVisible, disabled]
+    textProps: [zoomLabel]
+    unsupportedProps: [src, label, ratio, value, defaultValue, maxZoom, failedLabel]
+    notes: A sample picture in the frame; ratio 1.
+
+conformance:
+  - id: starts
+    title: The picture starts with the largest square in the middle.
+    covers: [named-frame, starts-largest, fractions]
+    given: { src: test-image-ok }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: frame, value: group }
+      - { expect: accessibleName, target: frame, value: Crop picture }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoad, times: 1, with: { value: [0.125, 0, 0.75, 1] } }
+      - { expect: event, name: onChange, times: 0 }
+      - { expect: state, name: ready, active: true }
+      - { expect: accessibleName, target: zoomThumb, value: Zoom }
+
+  - id: arrows
+    title: Arrow keys move the area and stop at the edge.
+    covers: [keys-move, always-filled]
+    given: { src: test-image-ok }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: focus, target: frame }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onChange, times: 1, with: { value: [0.1625, 0, 0.75, 1] } }
+      - { expect: event, name: onCommit, times: 1, with: { value: [0.1625, 0, 0.75, 1] } }
+      - { do: keyDown, key: ArrowDown }
+      - { expect: event, name: onChange, times: 1 }
+
+  - id: zoom
+    title: Zooming keeps the middle.
+    covers: [zoom-keeps-center, fractions]
+    given: { src: test-image-ok, maxZoom: 2 }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: focus, target: zoomThumb }
+      - { do: keyDown, key: End }
+      - { expect: event, name: onChange, times: 1, with: { value: [0.3125, 0.25, 0.375, 0.5] } }
+      - { do: keyDown, key: Home }
+      - { expect: event, name: onChange, times: 2, with: { value: [0.125, 0, 0.75, 1] } }
+
+  - id: controlled
+    title: A controlled area changes only from outside.
+    covers: [controlled-from-outside]
+    given: { src: test-image-ok, value: [0, 0, 0.75, 1] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoad, times: 1, with: { value: [0, 0, 0.75, 1] } }
+      - { do: focus, target: frame }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onChange, times: 1, with: { value: [0.0375, 0, 0.75, 1] } }
+      - { do: keyDown, key: ArrowRight }
+      - { expect: event, name: onChange, times: 2, with: { value: [0.0375, 0, 0.75, 1] } }
+
+  - id: drag
+    title: Dragging the picture to the end shows its beginning.
+    covers: [always-filled]
+    given: { src: test-image-ok }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: drag, target: frame, toward: end }
+      - { expect: event, name: onCommit, times: 1, with: { value: [0, 0, 0.75, 1] } }
+
+  - id: failed
+    title: A missing picture is said in words.
+    covers: [failed-said]
+    given: { src: test-image-missing }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onError, times: 1 }
+      - { expect: accessibleName, target: failed, value: The picture could not be loaded }
+
+  - id: disabled
+    title: A disabled cropper is inert.
+    covers: [disabled-inert]
+    given: { src: test-image-ok, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: drag, target: frame, toward: end }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The frame has the radius of a field (applies to Figma too).
+    covers: [frame-look]
+    given: { src: test-image-ok, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: frame, property: radius, value: "{radius.control.md}" }
+      - { expect: style, property: maxWidth, value: "{size.imageCropper.md}" }

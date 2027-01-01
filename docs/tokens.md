@@ -98,7 +98,7 @@ Functions:
 
 ## What is produced
 
-Overview of groups (seed `default`, 554 tokens in each mode):
+Overview of groups (seed `default`, 564 tokens in each mode):
 
 | Group | Tokens |
 |---|---|
@@ -151,6 +151,10 @@ Overview of groups (seed `default`, 554 tokens in each mode):
 | `size.transferList.height / minWidth` | height of a list in TransferList (240 px) and the smallest width of one before the lists stack (200 px) |
 | `size.pricingTable.minWidth` | smallest width of a plan in PricingTable (240 px); the number of columns follows |
 | `size.cartItem.sm / md` | side of the picture in CartItem (64 / 96 px) |
+| `size.colorPicker.width / area` | width of the panel (256 px) and height of the area (160 px) in ColorPicker |
+| `size.glyphPicker.width / height` | width of the panel (320 px) and height of the grid (240 px) in EmojiPicker and IconPicker |
+| `size.signaturePad.sm–lg` | height of the pad in SignaturePad (120 / 160 / 240 px) |
+| `size.imageCropper.sm–lg` | largest width of the frame in ImageCropper (192 / 288 / 384 px) |
 | `motion.distance.sm` | slide distance in a transition (8 px) |
 | `gesture.slop`, `gesture.swipe.distance / velocity` | gesture thresholds (BHV-24) where the platform has no recognizer of its own: movement before a pan starts (8 px), minimum swipe travel (32 px) and speed (0.3 px/ms); native targets use the system values; independent of the seed and of density |
 | `motion.hold.short / normal / long` | how long a transient confirmation holds before it resets (1000, 2000, 4000 ms), the copied state of Clipboard (BHV-22); independent of the seed `motion` and of reduced motion |

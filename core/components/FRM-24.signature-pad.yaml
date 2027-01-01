@@ -1,0 +1,445 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-24
+name: SignaturePad
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A signature drawn with a finger, a pen or a mouse, or typed as a name instead.
+description: >
+  For confirming a delivery, a contract or a consent by a signature. The pad takes strokes of a finger, a pen or a mouse; Undo takes back the last one,
+  Clear all of them. People who cannot or do not want to draw switch to typing their name. The drawing is reported as a small SVG, a vector that
+  keeps its quality in print; the typed name as text. What a signature proves is up to the app: the pad stores no time, no identity and
+  no pressure. A picture of a signature is an ImageUpload (FRM-23).
+rationale: >
+  A signature is a path drawn by a hand, which a keyboard, a switch or a screen reader cannot do. Typing the name has the same meaning for most
+  purposes, so it is offered by default and turning it off is a decision the app has to make.
+
+dependsOn:
+  - FRM-02   # FormField – label, description, error
+  - FRM-06   # TextField – the typed name
+  - ACT-01   # Button – undo, clear, switch
+  - BHV-01   # Interactions – hover
+  - BHV-02   # ControllableState – value, typedName, mode
+  - BHV-12   # LiveAnnouncer – cleared, undone
+  - FND-01   # Color
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-02
+    description: The FormField with the label, the pad or the name, the buttons, the error and the helper text.
+  body:
+    role: container
+    description: A group named by the label with the pad or the name and the buttons below each other.
+  pad:
+    parent: body
+    role: control
+    presentWhen: { mode: draw }
+    description: The drawing area. It takes the whole touch, the page does not scroll under it. Not a tab stop.
+    change: fixed
+    rationale: The pad carries the image role that says whether there is a signature.
+  line:
+    parent: pad
+    role: decoration
+    description: The line to sign on, near the bottom. Not part of the drawing.
+  ink:
+    parent: pad
+    role: decoration
+    description: The strokes. A stored drawing of another size is fitted in whole.
+  typedName:
+    parent: body
+    role: control
+    composes: FRM-06
+    presentWhen: { mode: type }
+    description: TextField named by typedLabel.
+  actions:
+    parent: body
+    role: container
+    description: The buttons in a row, the switch at the end.
+  undo:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { mode: draw }
+    description: Button (ghost, neutral, sm) Undo, disabled without strokes.
+  clear:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { mode: draw }
+    description: Button (ghost, neutral, sm) Clear, disabled without strokes.
+  switchMode:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { allowsTyping: true }
+    description: Button (ghost, neutral, sm) named typeLabel, or drawLabel while typing.
+
+props:
+  label:
+    type: string
+    required: true
+    change: fixed
+  value:
+    type: string
+    nullable: true
+    description: The drawing as an SVG the pad made, null = no signature. Of a foreign SVG only the size and plain paths are taken.
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+  typedName:
+    type: string
+    description: The typed name.
+    controllable: { defaultProp: defaultTypedName, changeEvent: onTypedNameChange }
+  defaultTypedName:
+    type: string
+    default: ""
+  mode:
+    type: enum
+    values: [draw, type]
+    description: What counts as the signature. Switching keeps both, the app reads the one of the current mode.
+    controllable: { defaultProp: defaultMode, changeEvent: onModeChange }
+  defaultMode:
+    type: enum
+    values: [draw, type]
+    default: draw
+  allowsTyping:
+    type: boolean
+    default: true
+    description: Offers typing the name instead. Turn it off only where the law asks for a drawn signature, and then offer another way outside the form.
+  undoLabel:
+    type: string
+    default: Undo
+  clearLabel:
+    type: string
+    default: Clear
+  typeLabel:
+    type: string
+    default: Type your name instead
+  drawLabel:
+    type: string
+    default: Draw instead
+  typedLabel:
+    type: string
+    default: Full name
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    description: Height of the pad. The width is that of the form.
+
+events:
+  onChange:
+    payload: { value: string? }
+    description: The drawing after every finished stroke, undo and clear; null without strokes.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onTypedNameChange:
+    payload: { value: string }
+    suppressedWhen: { disabled: true }
+  onModeChange:
+    payload: { mode: string }
+    description: draw or type.
+    suppressedWhen: { disabled: true }
+
+variants:
+  axes: [size]
+
+states:
+  signed:
+    from: FRM-24
+    priority: 5
+    description: There is at least one stroke.
+  hover:
+    from: BHV-01
+    priority: 10
+  drawing:
+    from: FRM-24
+    priority: 20
+    description: A stroke is being drawn.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, drawing]
+
+behaviors:
+  - id: BHV-02
+    description: value, typedName and mode, each with its default and event.
+  - id: BHV-12
+    description: Announces Signature cleared and Last stroke removed politely.
+
+visual:
+  base:
+    body:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      width: fill
+    pad:
+      height: "{size.signaturePad.$size}"
+      width: fill
+      radius: "{radius.control.md}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.default}"
+      borderWidth: "{border.width.control}"
+      transition: "{motion.transition.fast}"
+    line:
+      height: "{border.width.thin}"
+      background: "{color.border.strong}"
+      width: fill
+    ink:
+      foreground: "{color.fg.default}"
+      borderWidth: "{border.width.thick}"
+    actions:
+      direction: horizontal
+      align: center
+      gap: "{space.2}"
+      wrap: wrap
+  states:
+    hover:
+      pad:
+        borderColor: "{color.border.strong}"
+    drawing:
+      pad:
+        borderColor: "{color.intent.primary.solid.bg}"
+    invalid:
+      pad:
+        borderColor: "{color.intent.danger.solid.bg}"
+    disabled:
+      pad:
+        background: "{color.bg.muted}"
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: disabled
+      value: true
+      target: clear
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The body is a group named by the label. The pad is an image named "Signature, empty" or "Signature, signed"; drawing has no keyboard counterpart, so
+    the way for the keyboard and for screen readers is the button typeLabel, which moves focus to the name. Back in drawing focus stays on the
+    button. After Clear and Undo focus stays on the button even when it is disabled by it.
+
+invariants:
+  - id: named-group
+    rule: The body is a group named by the label and the pad an image that says whether it is signed.
+  - id: stroke-reports
+    rule: A finished stroke is reported once as an SVG with every stroke so far; nothing is reported while drawing.
+  - id: undo-last
+    rule: Undo removes the last stroke and reports the rest, null when none is left.
+  - id: clear-all
+    rule: Clear removes every stroke, reports null and is announced.
+  - id: typing-instead
+    rule: The switch replaces the pad by a field for the name with focus in it, and back; both contents are kept.
+  - id: typing-by-default
+    rule: The switch is missing only with allowsTyping off.
+  - id: controlled-from-outside
+    rule: A controlled pad shows only the drawing from outside.
+  - id: disabled-inert
+    rule: A disabled field takes no strokes and its buttons are disabled.
+  - id: safe-svg
+    rule: From value only the size and the plain paths are read; anything else in it is ignored and never put into the page.
+  - id: pad-look
+    rule: The pad has the frame of a field and the height size.signaturePad.
+  - id: no-scroll
+    rule: A stroke never scrolls the page, and a second finger does not add to it.
+    verifiedBy: review
+
+mustNot:
+  - Insert value into the page as markup.
+  - Draw the line to sign on or the color of the theme into the reported SVG; its strokes use the current color.
+  - Smooth or complete the signature so that it is no longer what the person drew.
+  - Report a picture in points (PNG); the app converts the SVG where it needs one.
+  - Clear the drawing when the window changes its size.
+
+fixture:
+  description: >
+    The field and a focusable element after it. Two strokes in a given value: M10 80L100 40 and M120 80L200 60 in a pad of 320 by 160. nameInput is the
+    input of the typed name.
+  parts:
+    nameInput: Input of the typed name.
+    after: Focusable element after the field.
+
+platforms:
+  react:
+    element: div
+    notes: >
+      An inline svg with one path per stroke, pointer events with capture, getCoalescedEvents, touch-action none on the pad. value is read by a regular
+      expression for viewBox and d with the letters M, L and Q and numbers.
+  angular:
+    notes: The same as React; ControlValueAccessor with the drawing.
+  react-native:
+    notes: react-native-svg with a PanResponder that does not give the touch to the ScrollView around it.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "Canvas with DragGesture(minimumDistance: 0); PencilKit is not used, its drawing is not portable" }
+  compose:
+    implementation:
+      - { library: Compose, api: "Canvas with pointerInput and Path" }
+  figma:
+    componentSetName: SignaturePad
+    stateAxis: [signed, hover, invalid, disabled]
+    textProps: [label, description, errorMessage]
+    unsupportedProps: [value, defaultValue, typedName, defaultTypedName, mode, defaultMode, allowsTyping, undoLabel, clearLabel, typeLabel, drawLabel, typedLabel, required]
+
+conformance:
+  - id: semantics
+    title: The group is named by the label and the pad says it is empty.
+    covers: [named-group]
+    given: { label: Signature }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: body, value: group }
+      - { expect: accessibleName, target: body, value: Signature }
+      - { expect: role, target: pad, value: image }
+      - { expect: accessibleName, target: pad, value: "Signature, empty" }
+      - { expect: attribute, target: undo, name: disabled, value: true }
+      - { expect: attribute, target: clear, name: disabled, value: true }
+
+  - id: stroke
+    title: A stroke is reported once when it ends.
+    covers: [stroke-reports]
+    given: { label: Signature }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: drag, target: pad, toward: end, release: hold }
+      - { expect: state, name: drawing, active: true }
+      - { expect: event, name: onChange, times: 0 }
+      - { do: pointerUp, target: pad }
+      - { expect: event, name: onChange, times: 1 }
+      - { expect: state, name: signed, active: true }
+      - { expect: accessibleName, target: pad, value: "Signature, signed" }
+
+  - id: undo
+    title: Undo takes back one stroke after another.
+    covers: [undo-last]
+    given: { label: Signature, defaultValue: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path d="M10 80L100 40"/><path d="M120 80L200 60"/></svg>' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: state, name: signed, active: true }
+      - { do: press, target: undo }
+      - { expect: event, name: onChange, times: 1 }
+      - { expect: state, name: signed, active: true }
+      - { do: press, target: undo }
+      - { expect: event, name: onChange, times: 2, with: { value: null } }
+      - { expect: state, name: signed, active: false }
+
+  - id: clear
+    title: Clear removes everything and says so.
+    covers: [clear-all]
+    given: { label: Signature, defaultValue: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path d="M10 80L100 40"/><path d="M120 80L200 60"/></svg>' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: clear }
+      - { expect: event, name: onChange, times: 1, with: { value: null } }
+      - { expect: accessibleName, target: pad, value: "Signature, empty" }
+      - { expect: announced, text: Signature cleared, politeness: polite }
+
+  - id: typing
+    title: The name can be typed instead and the drawing is kept.
+    covers: [typing-instead]
+    given: { label: Signature, defaultValue: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path d="M10 80L100 40"/></svg>' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: switchMode, value: Type your name instead }
+      - { do: press, target: switchMode }
+      - { expect: event, name: onModeChange, times: 1, with: { mode: type } }
+      - { expect: present, target: pad, value: false }
+      - { expect: accessibleName, target: nameInput, value: Full name }
+      - { expect: focused, target: nameInput }
+      - { do: type, text: Eva }
+      - { expect: event, name: onTypedNameChange, times: 3, with: { value: Eva } }
+      - { do: press, target: switchMode }
+      - { expect: state, name: signed, active: true }
+
+  - id: drawing-only
+    title: Without allowsTyping there is no switch.
+    covers: [typing-by-default]
+    given: { label: Signature, allowsTyping: false }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: switchMode, value: false }
+
+  - id: foreign-value
+    title: A value without plain paths is an empty pad.
+    covers: [safe-svg]
+    given: { label: Signature, defaultValue: '<svg viewBox="0 0 10 10"><script>alert(1)</script><image href="x"/></svg>' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: state, name: signed, active: false }
+      - { expect: accessibleName, target: pad, value: "Signature, empty" }
+
+  - id: controlled
+    title: A controlled drawing changes only from outside.
+    covers: [controlled-from-outside]
+    given: { label: Signature, value: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path d="M10 80L100 40"/></svg>' }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: clear }
+      - { expect: event, name: onChange, times: 1, with: { value: null } }
+      - { expect: state, name: signed, active: true }
+      - { do: setProps, props: { value: null } }
+      - { expect: state, name: signed, active: false }
+
+  - id: disabled
+    title: A disabled field takes no strokes.
+    covers: [disabled-inert]
+    given: { label: Signature, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: switchMode, name: disabled, value: true }
+      - { do: drag, target: pad, toward: end }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: tokens
+    title: The pad has the frame of a field (applies to Figma too).
+    covers: [pad-look]
+    given: { label: Signature, size: md }
+    steps:
+      - { do: render }
+      - { expect: style, target: pad, property: height, value: "{size.signaturePad.md}" }
+      - { expect: style, target: pad, property: borderColor, value: "{color.border.default}" }
+      - { expect: style, target: pad, property: radius, value: "{radius.control.md}" }

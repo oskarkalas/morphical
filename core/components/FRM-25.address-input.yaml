@@ -1,0 +1,444 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: FRM-25
+name: AddressInput
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A postal address in separate fields whose order, names and obligation follow the country, optionally filled in from suggestions.
+description: >
+  For a delivery or billing address. The country comes first, because the rest depends on it: the Czech Republic has the postal code before the city and no
+  region, the United States a state and a ZIP code after the city. The browser or the phone fills the fields in by itself. With suggestions the
+  street offers addresses that the app finds in a service of its choice; choosing one is reported and the app fills in the values. A name, a
+  company and a phone number are fields of the form next to it. Nothing here checks that the address exists. A list of states or regions
+  and a check of the shape of the postal code come as minor versions.
+rationale: >
+  One form for the whole world asks Czechs for a state and hides it from Americans who need it. And a single field for everything cannot be filled in by the
+  browser, nor printed on a label.
+
+dependsOn:
+  - FRM-05   # Fieldset – legend, group error, helper text
+  - SEL-06   # NativeSelect – country
+  - FRM-06   # TextField – the fields
+  - SEL-09   # Combobox – street with suggestions
+  - BHV-02   # ControllableState – the values
+  - BHV-14   # I18n – country names
+  - FND-03   # Spacing
+
+anatomy:
+  root:
+    role: container
+    composes: FRM-05
+    description: The Fieldset named by the legend.
+  fields:
+    role: container
+    description: The fields below each other in the order of the country; the country is always first.
+  country:
+    parent: fields
+    role: control
+    composes: SEL-06
+    presentWhen: { $state: countryChoice }
+    description: NativeSelect with the names of the countries in the language of the app, sorted by it.
+  line1:
+    parent: fields
+    role: control
+    description: Street and number. A TextField, with suggestions a Combobox with its own text allowed and no filter of its own.
+  line2:
+    parent: fields
+    role: control
+    composes: FRM-06
+    presentWhen: { showLine2: true }
+    description: Apartment, floor, building. Never required.
+  locality:
+    parent: fields
+    role: container
+    description: City, region and postal code in the order of the country, side by side while they fit, otherwise below each other.
+  city:
+    parent: locality
+    role: control
+    composes: FRM-06
+    description: Takes the free width.
+  region:
+    parent: locality
+    role: control
+    composes: FRM-06
+    presentWhen: { $state: regionUsed }
+    description: State, province, prefecture by the country.
+  postalCode:
+    parent: locality
+    role: control
+    composes: FRM-06
+    presentWhen: { $state: postalCodeUsed }
+
+props:
+  legend:
+    type: string
+    required: true
+    change: fixed
+    description: Name of the whole ("Delivery address").
+  countries:
+    type: list
+    items: string
+    required: true
+    description: Codes of the offered countries (ISO 3166-1 alpha-2). With one the choice is not shown.
+  country:
+    type: string
+    controllable: { defaultProp: defaultCountry, changeEvent: onChange }
+  defaultCountry:
+    type: string
+    description: Without it the first of countries.
+  line1:
+    type: string
+    controllable: { defaultProp: defaultLine1, changeEvent: onChange }
+  defaultLine1:
+    type: string
+    default: ""
+  line2:
+    type: string
+    controllable: { defaultProp: defaultLine2, changeEvent: onChange }
+  defaultLine2:
+    type: string
+    default: ""
+  city:
+    type: string
+    controllable: { defaultProp: defaultCity, changeEvent: onChange }
+  defaultCity:
+    type: string
+    default: ""
+  region:
+    type: string
+    controllable: { defaultProp: defaultRegion, changeEvent: onChange }
+  defaultRegion:
+    type: string
+    default: ""
+  postalCode:
+    type: string
+    controllable: { defaultProp: defaultPostalCode, changeEvent: onChange }
+  defaultPostalCode:
+    type: string
+    default: ""
+  suggestions:
+    type: node
+    default: null
+    description: Addresses found by the app, items as in Combobox. null = the street is a plain field; an empty set says noResultsLabel.
+  loading:
+    type: boolean
+    default: false
+    description: The app is looking for suggestions.
+  noResultsLabel:
+    type: string
+    default: No address found. Type it in.
+  showLine2:
+    type: boolean
+    default: true
+  autoComplete:
+    type: enum
+    values: [shipping, billing, plain, none]
+    default: plain
+    description: Which address the browser or the phone fills in. none only for an address of somebody else.
+  countryLabel:
+    type: string
+    default: Country
+  line1Label:
+    type: string
+    default: Street and number
+  line2Label:
+    type: string
+    default: Apartment, floor (optional)
+  cityLabel:
+    type: string
+    default: null
+    description: Without it the English name by the country (City, Town or city).
+  regionLabel:
+    type: string
+    default: null
+    description: Without it the English name by the country (State, Province, County).
+  postalCodeLabel:
+    type: string
+    default: null
+    description: Without it the English name by the country (ZIP code, Postcode, Postal code).
+  locale:
+    type: string
+    default: null
+    description: BCP 47 tag that overrides the nearest LocaleProvider (country names).
+  invalidFields:
+    type: list
+    items: string
+    default: []
+    description: Fields with an error (country, line1, line2, city, region, postalCode).
+  fieldErrorMessage:
+    type: string
+    default: Check this field
+    description: Shown at every field of invalidFields.
+  description:
+    type: string
+    default: null
+  errorMessage:
+    type: string
+    default: null
+    description: Error of the whole address, shown with invalid.
+  invalid:
+    type: boolean
+    default: false
+  required:
+    type: boolean
+    default: false
+    description: The fields that the country needs are required.
+  disabled:
+    type: boolean
+    default: false
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+
+events:
+  onChange:
+    payload: { country: string, line1: string, line2: string, city: string, region: string, postalCode: string, complete: boolean }
+    description: >
+      The whole address after every change. complete = every field the country needs has a text. A field that the country does not use is reported
+      empty, its text comes back with the country.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onSearch:
+    payload: { query: string, country: string }
+    description: The text of the street changed by typing. The app waits for a pause before it asks its service.
+    suppressedWhen: { disabled: true }
+  onSuggestionSelect:
+    payload: { key: key }
+    description: A suggestion was chosen. The app gets its parts from the service and sets the values.
+    suppressedWhen: { disabled: true }
+
+states:
+  countryChoice:
+    from: FRM-25
+    priority: 3
+    description: More than one country is offered.
+  regionUsed:
+    from: FRM-25
+    priority: 4
+    description: Addresses of the country have a region.
+  postalCodeUsed:
+    from: FRM-25
+    priority: 5
+    description: Addresses of the country have a postal code.
+  invalid:
+    when: { invalid: true }
+    priority: 30
+  disabled:
+    when: { disabled: true }
+    priority: 40
+
+behaviors:
+  - id: BHV-02
+    description: The six values, each with its default, and one event for all.
+  - id: BHV-14
+    config: { locale: $locale }
+    description: Names and order of the countries.
+
+visual:
+  base:
+    fields:
+      direction: vertical
+      align: stretch
+      gap: "{space.stack.md}"
+      width: fill
+    locality:
+      direction: horizontal
+      align: start
+      gap: "{space.inline.md}"
+      wrap: wrap
+      width: fill
+    city:
+      width: fill
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [legend]
+  focus:
+    focusable: false
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The fieldset is a group named by the legend, every field has its own visible label, error and required state. The order of focus is the order in which the
+    fields are seen, so it changes with the country; focus stays on the country while the fields below change. Each field carries the purpose for autofill
+    (WCAG 1.3.5).
+
+invariants:
+  - id: named-group
+    rule: The fieldset is a group named by the legend and every field a field with its own label.
+  - id: country-order
+    rule: The fields stand in the order in which addresses of the country are written, city, region and postal code included.
+  - id: country-fields
+    rule: A field that addresses of the country do not use is not shown.
+  - id: country-names
+    rule: The region and the postal code are named as the country calls them, unless the app names them.
+  - id: whole-address
+    rule: Every change reports the whole address once, with complete true only when every field the country needs has a text.
+  - id: country-keeps-texts
+    rule: Changing the country keeps what was typed.
+  - id: single-country
+    rule: With one country its choice is not shown.
+  - id: suggestions
+    rule: With suggestions the street is a comboBox that reports the typed text by onSearch and the choice by onSuggestionSelect, and fills in nothing itself.
+  - id: own-text
+    rule: A street that matches no suggestion stays.
+  - id: field-errors
+    rule: Every field in invalidFields is invalid and shows fieldErrorMessage.
+  - id: required-by-country
+    rule: With required only the fields that the country needs are required.
+  - id: stacked
+    rule: The fields have the gaps of a form.
+  - id: autofill
+    rule: Autofill of the browser or the phone fills every field and reports the whole address.
+    verifiedBy: review
+
+mustNot:
+  - Call an address service or carry a key to one.
+  - Refuse or correct an address; unusual ones exist.
+  - Guess the country from the location or the language without the app asking for it.
+  - Ask for a name, a company or a phone number.
+  - Empty the fields when the country changes.
+
+fixture:
+  description: >
+    The offered countries are mostly CZ and US. *Input are the inputs of the fields, countrySelect the native select. Suggestions: Main Street 12 (main12) and
+    Main Street 120 (main120). Closing waits 1000 ms.
+  parts:
+    found: The two suggestions.
+    optMain12: Suggestion Main Street 12.
+    countrySelect: The select of the country.
+    line1Input: Input of the street.
+    cityInput: Input of the city.
+    regionInput: Input of the region.
+    postalCodeInput: Input of the postal code.
+
+platforms:
+  react:
+    element: fieldset
+    notes: >
+      The formats in a generated module (order, used and needed fields, names of the region and the postal code). autocomplete with the section
+      (shipping street: address-line1, address-level2, address-level1, postal-code, country).
+  angular:
+    notes: The same module; ControlValueAccessor with the whole address as an object.
+  react-native:
+    notes: textContentType and autoComplete of TextInput; the country through NativeSelect.
+  swiftui:
+    implementation:
+      - { library: SwiftUI, api: "TextField with .textContentType(.streetAddressLine1, .addressCity, .postalCode)" }
+  compose:
+    implementation:
+      - { library: Compose, api: "TextField with semantics contentType (ContentType.AddressStreet, PostalCode)" }
+  figma:
+    componentSetName: AddressInput
+    textProps: [legend, description, errorMessage]
+    unsupportedProps: [countries, country, defaultCountry, line1, defaultLine1, line2, defaultLine2, city, defaultCity, region, defaultRegion, postalCode, defaultPostalCode, suggestions, loading, noResultsLabel, showLine2, autoComplete, countryLabel, line1Label, line2Label, cityLabel, regionLabel, postalCodeLabel, locale, invalidFields, fieldErrorMessage, required, disabled]
+    notes: One component with the Czech order put together from the fields.
+
+conformance:
+  - id: czech
+    title: A Czech address has the postal code before the city and no region.
+    covers: [named-group, country-order, country-fields]
+    given: { legend: Delivery address, countries: [CZ, US], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Delivery address }
+      - { expect: accessibleName, target: countrySelect, value: Country }
+      - { expect: accessibleName, target: line1Input, value: Street and number }
+      - { expect: accessibleName, target: postalCodeInput, value: Postal code }
+      - { expect: present, target: region, value: false }
+      - { expect: geometry, target: postalCode, relation: before, of: city }
+
+  - id: american
+    title: An American address has the city, the state and the ZIP code.
+    covers: [country-order, country-fields, country-names]
+    given: { legend: Delivery address, countries: [CZ, US], defaultCountry: US, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: regionInput, value: State }
+      - { expect: accessibleName, target: postalCodeInput, value: ZIP code }
+      - { expect: geometry, target: city, relation: before, of: region }
+      - { expect: geometry, target: region, relation: before, of: postalCode }
+
+  - id: change-country
+    title: Another country keeps the texts and hides what it does not use.
+    covers: [country-keeps-texts, whole-address]
+    given: { legend: Delivery address, countries: [CZ, US], country: US, defaultCity: Springfield, defaultRegion: Illinois, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: region, value: true }
+      - { do: setProps, props: { country: CZ } }
+      - { expect: present, target: region, value: false }
+      - { do: paste, target: line1Input, text: Dlouhá 5 }
+      - { expect: event, name: onChange, times: 1, with: { country: CZ, line1: Dlouhá 5, city: Springfield, region: "", complete: false } }
+
+  - id: complete
+    title: The address is complete once the needed fields have a text.
+    covers: [whole-address]
+    given: { legend: Delivery address, countries: [CZ], defaultLine1: Dlouhá 5, defaultCity: Praha, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: paste, target: postalCodeInput, text: 110 00 }
+      - { expect: event, name: onChange, times: 1, with: { country: CZ, postalCode: 110 00, complete: true } }
+
+  - id: single-country
+    title: One country is not offered as a choice.
+    covers: [single-country]
+    given: { legend: Delivery address, countries: [CZ], locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: country, value: false }
+
+  - id: suggestions
+    title: The street offers what the app found and reports the choice.
+    covers: [suggestions]
+    given: { legend: Delivery address, countries: [US], suggestions: found, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: line1Input, value: comboBox }
+      - { do: focus, target: line1Input }
+      - { do: type, text: Main }
+      - { expect: event, name: onSearch, times: 4, with: { query: Main, country: US } }
+      - { do: press, target: optMain12 }
+      - { expect: event, name: onSuggestionSelect, times: 1, with: { key: main12 } }
+
+  - id: own-street
+    title: A street outside the suggestions stays.
+    covers: [own-text]
+    given: { legend: Delivery address, countries: [US], suggestions: found, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: line1Input }
+      - { do: type, text: Elm 3 }
+      - { do: tab }
+      - { expect: event, name: onChange, times: 5, with: { line1: Elm 3 } }
+
+  - id: errors
+    title: The fields with an error say so.
+    covers: [field-errors, required-by-country]
+    given: { legend: Delivery address, countries: [CZ], invalidFields: [postalCode], required: true, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: postalCodeInput, name: invalid, value: true }
+      - { expect: attribute, target: cityInput, name: invalid, value: false }
+      - { expect: attribute, target: cityInput, name: required, value: true }
+
+  - id: tokens
+    title: The fields have the gaps of a form (applies to Figma too).
+    covers: [stacked]
+    given: { legend: Delivery address, countries: [CZ, US] }
+    steps:
+      - { do: render }
+      - { expect: style, target: fields, property: gap, value: "{space.stack.md}" }
+      - { expect: style, target: locality, property: gap, value: "{space.inline.md}" }

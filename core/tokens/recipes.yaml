@@ -494,6 +494,24 @@ rules:
         fn: grid
         units: { fn: choose, by: $size, values: { sm: 16, md: 24 } }
 
+  # ColorPicker (SEL-20): width of the panel and height of the area. EmojiPicker and IconPicker (SEL-21, SEL-22): width of the panel and height
+  # of the grid. SignaturePad (FRM-24): height of the pad. ImageCropper (MED-11): the largest width of the frame. Independent of density.
+  - type: dimension
+    set:
+      size.colorPicker.width: { fn: grid, units: 64 }
+      size.colorPicker.area: { fn: grid, units: 40 }
+      size.glyphPicker.width: { fn: grid, units: 80 }
+      size.glyphPicker.height: { fn: grid, units: 60 }
+  - type: dimension
+    each: { size: [sm, md, lg] }
+    set:
+      size.signaturePad.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 30, md: 40, lg: 60 } }
+      size.imageCropper.$size:
+        fn: grid
+        units: { fn: choose, by: $size, values: { sm: 48, md: 72, lg: 96 } }
+
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension
     each: { r: [sm, md, lg, xl] }
