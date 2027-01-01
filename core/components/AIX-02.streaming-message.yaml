@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: AIX-02
 name: StreamingMessage
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "2"
 status: draft
 summary: One answer of an AI assistant that appears as it is written, as Markdown with code, and says when it is done, stopped or failed.
@@ -109,6 +109,10 @@ props:
     type: boolean
     default: false
     description: Show pictures from the text (Markdown images). Off, because an address in an answer can carry data out.
+  sources:
+    type: node
+    default: null
+    description: Sources of the answer, passed to Markdown, which turns their marks [^key] into Citations (AIX-04).
   waitingLabel:
     type: string
     default: Thinking
@@ -246,7 +250,7 @@ platforms:
   figma:
     componentSetName: StreamingMessage
     textProps: [waitingLabel, stoppedLabel, errorMessage, retryLabel]
-    unsupportedProps: [content, label, baseLevel, images, startedLabel, completeLabel, actions]
+    unsupportedProps: [content, label, baseLevel, images, sources, startedLabel, completeLabel, actions]
 
 conformance:
   - id: waiting

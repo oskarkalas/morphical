@@ -1,0 +1,371 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-06
+name: ToolCallView
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One action of an assistant, what it did and with what result, and where needed a question whether it may.
+description: >
+  A line in the words of people ("Searching the calendar") with the state, which opens to show what was sent and what came back. Data that are JSON are shown as a tree (JSONViewer, DAT-19), others as a CodeBlock (DAT-17). When an action needs a
+  permission, the input is open and two buttons allow or deny it. Running the action and keeping the permission are up to the app. Thoughts of the assistant are a ReasoningDisclosure (AIX-05).
+rationale: >
+  An assistant that acts has to be seen acting. Most people need one sentence, a few the exact data, and before something that cannot be taken back everyone has to see what exactly will happen.
+
+dependsOn:
+  - DAT-14   # Collapsible
+  - DAT-19   # JSONViewer
+  - DAT-17   # CodeBlock
+  - ACT-01   # Button
+  - TYP-01   # Text
+  - PRI-15   # Icon
+  - FBK-08   # Spinner
+  - BHV-02   # ControllableState
+  - BHV-12   # LiveAnnouncer
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The frame, a group named by the title and the state.
+  disclosure:
+    role: container
+    composes: DAT-14
+    description: Collapsible whose trigger is the line. Without input, output and an error the line is a plain text.
+  icon:
+    parent: disclosure
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { status: { not: running } }
+    description: Icon tool, or the one the app gives.
+  spinner:
+    parent: disclosure
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+    presentWhen: { status: running }
+  title:
+    parent: disclosure
+    role: text
+    composes: TYP-01
+  statusText:
+    parent: disclosure
+    role: text
+    composes: TYP-01
+    description: The state in words at the end of the line.
+    change: fixed
+  name:
+    parent: disclosure
+    role: text
+    composes: TYP-01
+    presentWhen: { name: { not: null } }
+    description: The technical name, inside the region.
+  input:
+    parent: disclosure
+    role: container
+    description: JSONViewer or CodeBlock named inputLabel.
+  output:
+    parent: disclosure
+    role: container
+    description: JSONViewer or CodeBlock named outputLabel.
+  error:
+    role: text
+    composes: TYP-01
+    presentWhen: { status: error, errorMessage: { not: null } }
+    description: errorMessage below the line, without opening anything.
+  approval:
+    role: container
+    presentWhen: { status: needsApproval }
+    description: The question and the two buttons below the input.
+  question:
+    parent: approval
+    role: text
+    composes: TYP-01
+    presentWhen: { status: needsApproval }
+  deny:
+    parent: approval
+    role: control
+    composes: ACT-01
+    presentWhen: { status: needsApproval }
+    description: Outline neutral button.
+  approve:
+    parent: approval
+    role: control
+    composes: ACT-01
+    presentWhen: { status: needsApproval }
+    description: Solid primary button.
+
+props:
+  title:
+    type: string
+    required: true
+    description: What it does, in the words of people ("Create an event in the calendar").
+  name:
+    type: string
+    default: null
+    description: Technical name of the tool, shown in the details.
+  icon:
+    type: icon
+    default: null
+  status:
+    type: enum
+    values: [needsApproval, running, success, error, denied]
+    required: true
+    change: fixed
+  input:
+    type: string
+    default: null
+    description: What is sent, usually JSON.
+  output:
+    type: string
+    default: null
+    description: What came back.
+  errorMessage:
+    type: string
+    default: null
+  question:
+    type: string
+    default: Allow this action?
+    description: Says the consequence where there is one ("Send this e-mail to 12 people?").
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: null
+    description: null = open while the action needs approval, otherwise closed.
+  approveLabel:
+    type: string
+    default: Allow
+  denyLabel:
+    type: string
+    default: Deny
+  inputLabel:
+    type: string
+    default: Input
+  outputLabel:
+    type: string
+    default: Output
+  needsApprovalLabel:
+    type: string
+    default: Needs your approval
+  runningLabel:
+    type: string
+    default: Running
+  successLabel:
+    type: string
+    default: Done
+  errorLabel:
+    type: string
+    default: Failed
+  deniedLabel:
+    type: string
+    default: Denied
+
+events:
+  onApprove:
+    description: Allow was pressed. The app runs the action and changes status.
+    change: fixed
+  onDeny:
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+
+states:
+  open:
+    from: BHV-02
+    priority: 5
+  json:
+    from: AIX-06
+    priority: 6
+    description: On the input or the output, its data are shown by JSONViewer.
+  needsApproval:
+    when: { status: needsApproval }
+    priority: 10
+  error:
+    when: { status: error }
+    priority: 20
+
+behaviors:
+  - id: BHV-02
+    description: open / defaultOpen / onOpenChange.
+  - id: BHV-12
+    config: { politeness: polite }
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      paddingX: "{space.3}"
+      paddingY: "{space.1}"
+      radius: "{radius.md}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      width: fill
+    icon:
+      iconSize: "{size.icon.sm}"
+      foreground: "{color.fg.muted}"
+    title:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.default}"
+      width: fill
+    statusText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    name:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    error:
+      typography: "{typography.body.sm}"
+      foreground: "{color.intent.danger.ghost.fg}"
+    approval:
+      direction: horizontal
+      align: center
+      justify: end
+      wrap: wrap
+      gap: "{space.2}"
+      paddingY: "{space.2}"
+    question:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.default}"
+      width: fill
+  states:
+    needsApproval:
+      root:
+        borderColor: "{color.intent.primary.solid.bg}"
+    error:
+      statusText:
+        foreground: "{color.intent.danger.ghost.fg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [title]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: Opens or closes the details (on the line), presses the focused button.
+  announcements:
+    - { politeness: polite, when: { status: needsApproval }, message: "needsApprovalLabel and title, when the approval is asked for" }
+    - { politeness: polite, when: { status: error }, message: "errorLabel and title, when the action fails" }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The request for a permission is announced and takes no focus, neither button is a default one. After a choice the focus goes to the line, or to the group when the line cannot be opened. Running and success are not announced, an assistant can do many actions in a row.
+
+invariants:
+  - id: named-state
+    rule: The root is a group named by the title, and the state is always written in words on the line.
+  - id: approval-shows-input
+    rule: While an approval is needed the input is visible from the start, with a question and both buttons.
+  - id: approval-reports
+    rule: Allow and Deny each call their event once and change nothing by themselves.
+  - id: no-focus-taken
+    rule: A request for a permission is announced politely and the focus stays where it was.
+  - id: data-by-kind
+    rule: Valid JSON with an object or a list is shown by JSONViewer, anything else by CodeBlock, always as text.
+  - id: error-visible
+    rule: A failure shows errorMessage without opening the details.
+  - id: focus-after-choice
+    rule: When the buttons leave after a choice, the focus goes to the line.
+
+mustNot:
+  - Run the action before onApprove was answered by the app.
+  - Give Allow the focus or let Enter in the chat allow it.
+  - Hide or shorten the input while asking for a permission.
+  - Offer "always allow" by itself; what is remembered is a decision of the app with its own text.
+  - Render the output as Markdown or HTML.
+
+fixture:
+  description: A focusable element before the component.
+  parts:
+    before: Focusable element before the component.
+    trigger: The line that opens the details.
+
+platforms:
+  react:
+    notes: Whether the data are JSON is decided by the parser of behaviors/json.ts, once per text.
+  angular:
+    notes: As React.
+  react-native:
+    notes: As React.
+  swiftui:
+    notes: DisclosureGroup in a GroupBox.
+  compose:
+    notes: Card with AnimatedVisibility.
+  figma:
+    componentSetName: ToolCallView
+    stateAxis: [needsApproval, error]
+    textProps: [title, question, approveLabel, denyLabel]
+    unsupportedProps: [name, icon, status, input, output, errorMessage, open, defaultOpen, inputLabel, outputLabel, needsApprovalLabel, runningLabel, successLabel, errorLabel, deniedLabel]
+
+conformance:
+  - id: success
+    title: A finished action is one line that opens to its data.
+    covers: [named-state, data-by-kind]
+    given: { title: Search the calendar, status: success, input: "{\"day\":\"2026-12-16\"}", output: No events }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Search the calendar }
+      - { expect: accessibleName, target: statusText, value: Done }
+      - { expect: attribute, target: trigger, name: expanded, value: false }
+      - { expect: present, target: input, value: false }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: visible, target: input, value: true }
+      - { expect: state, target: input, name: json, active: true }
+      - { expect: state, target: output, name: json, active: false }
+
+  - id: approval
+    title: A permission shows the input, takes no focus and reports the choice.
+    covers: [approval-shows-input, approval-reports, no-focus-taken, focus-after-choice]
+    given: { title: Create an event, status: running, input: "{\"day\":\"2026-12-16\"}" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: before }
+      - { do: setProps, props: { status: needsApproval } }
+      - { expect: announced, text: "Needs your approval: Create an event", politeness: polite }
+      - { expect: focused, target: before }
+      - { expect: visible, target: input, value: true }
+      - { expect: accessibleName, target: deny, value: Deny }
+      - { do: press, target: approve }
+      - { expect: event, name: onApprove, times: 1 }
+      - { expect: event, name: onDeny, times: 0 }
+      - { expect: accessibleName, target: statusText, value: Needs your approval }
+      - { do: setProps, props: { status: running } }
+      - { expect: present, target: approve, value: false }
+      - { expect: focused, target: trigger }
+
+  - id: failed
+    title: A failure says why without opening.
+    covers: [error-visible, named-state]
+    given: { title: Create an event, status: error, errorMessage: The calendar is read-only., input: "{\"day\":\"2026-12-16\"}" }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: statusText, value: Failed }
+      - { expect: visible, target: error, value: true }
+      - { expect: accessibleName, target: error, value: The calendar is read-only. }
+      - { expect: present, target: input, value: false }
+
+  - id: tokens
+    title: The line is small, the frame thin (also applies to Figma).
+    given: { title: Create an event, status: needsApproval, input: "{\"day\":\"2026-12-16\"}" }
+    steps:
+      - { do: render }
+      - { expect: style, property: borderColor, value: "{color.intent.primary.solid.bg}" }
+      - { expect: style, property: radius, value: "{radius.md}" }
+      - { expect: style, target: title, property: typography, value: "{typography.label.sm}" }

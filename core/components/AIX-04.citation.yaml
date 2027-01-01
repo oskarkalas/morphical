@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-04
+name: Citation
+kind: component
+version: 0.1.0
+phase: "2"
+status: draft
+summary: A small number in an answer that leads to its source and shows on pointing what the source is.
+description: >
+  Stands right after the statement it supports. It is a link to the source, and a HoverCard (OVL-03) shows the title, the site and the quoted passage. In an answer written as Markdown (TYP-17) it comes from
+  a mark [^key] whose key is among the given sources; StreamingMessage (AIX-02) passes them on. The whole list of sources below the answer are SourceCards (AIX-10), which carry the same numbers.
+  The component does not say that the source is right or that it supports the statement.
+rationale: >
+  An answer that cannot be checked has to be believed. The number keeps the text readable, the link lets people check it in one press, and the name says where it leads, which a lone "1" does not.
+
+dependsOn:
+  - OVL-03   # HoverCard – the preview
+  - TYP-05   # Link
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.target.min
+  - FND-05   # Radius
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: control
+    composes: TYP-05
+    description: The number in a small pill, a link to href. Without a safe address a plain text.
+    change: fixed
+  number:
+    parent: root
+    role: text
+    a11yHidden: true
+  card:
+    parent: none
+    role: container
+    composes: OVL-03
+    description: The preview. Nothing in it can be pressed.
+  cardTitle:
+    parent: card
+    role: text
+    composes: TYP-01
+  cardSite:
+    parent: card
+    role: text
+    composes: TYP-01
+    description: site, or the host of the address.
+  cardExcerpt:
+    parent: card
+    role: text
+    composes: TYP-01
+    presentWhen: { excerpt: { not: null } }
+    description: The passage the answer draws on, at most four lines.
+
+props:
+  number:
+    type: integer
+    required: true
+    description: Order of the source in the answer, from 1. The same source has the same number everywhere.
+  title:
+    type: string
+    required: true
+  href:
+    type: string
+    default: null
+    description: Address of the source. Only http and https are followed, like external links of Markdown.
+  site:
+    type: string
+    default: null
+    description: Name of the site or the file.
+  excerpt:
+    type: string
+    default: null
+  sourceLabel:
+    type: string
+    default: "Source {number}: {title}"
+    description: Accessible name.
+
+events:
+  onPress:
+    description: The source was opened. Navigation happens as with Link.
+    payload: { href: string }
+
+states:
+  hover:
+    from: TYP-05
+    priority: 10
+  focusVisible:
+    from: TYP-05
+    priority: 15
+
+visual:
+  base:
+    root:
+      typography: "{typography.label.sm}"
+      paddingX: "{space.1}"
+      radius: "{radius.sm}"
+      background: "{color.intent.neutral.soft.bg}"
+      foreground: "{color.intent.neutral.soft.fg}"
+    cardTitle:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    cardSite:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    cardExcerpt:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.default}"
+  states:
+    hover:
+      root:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+    focusVisible:
+      root:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: link
+  accessibleName:
+    required: true
+    sources: [sourceLabel, title]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter]
+      action: Opens the source.
+    - keys: [Escape]
+      action: Closes the preview.
+  notes: >
+    The name holds the title, so the links in an answer differ from one another in a list of links. The preview is hidden from screen readers as in HoverCard; on touch the press opens the source. The link stands in
+    a sentence, so the smallest target size does not apply to it (WCAG 2.5.8, inline), several ones in a row have a gap.
+
+invariants:
+  - id: named-link
+    rule: The citation is a link named by sourceLabel with the number and the title.
+  - id: safe-address
+    rule: Only an http or https address is a link; otherwise the number is a text with the same name.
+  - id: preview
+    rule: The preview shows the title, the site or the host, and the excerpt, as plain text.
+  - id: line-height-kept
+    rule: The pill does not change the height of the line it stands in.
+    verifiedBy: review
+
+mustNot:
+  - Load a picture or an icon from the address of the source; that tells the site who is reading.
+  - Show the excerpt as HTML or Markdown.
+  - Put a control into the preview.
+  - Present a source as verified.
+
+fixture:
+  description: A source "Opening hours" at https://example.com/hours. Links do not leave the test page. A focusable element follows.
+  parts:
+    after: Focusable element after the citation.
+
+platforms:
+  react:
+    notes: The name is a hidden text beside the number, so it is also in a copied answer only as the number.
+  angular:
+    notes: As React.
+  react-native:
+    notes: A nested Text with the role link; there is no preview on touch.
+  swiftui:
+    notes: Link in a Text through AttributedString.
+  compose:
+    notes: LinkAnnotation in an AnnotatedString.
+  figma:
+    componentSetName: Citation
+    stateAxis: [hover, focusVisible]
+    unsupportedProps: [number, title, href, site, excerpt, sourceLabel]
+
+conformance:
+  - id: link
+    title: The number is a link named by its source.
+    covers: [named-link]
+    given: { number: 2, title: Opening hours, href: "https://example.com/hours" }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: link }
+      - { expect: accessibleName, value: "Source 2: Opening hours (opens in a new window)" }
+      - { do: press }
+      - { expect: event, name: onPress, times: 1, with: { href: "https://example.com/hours" } }
+
+  - id: preview
+    title: The focused citation shows what the source is.
+    covers: [preview]
+    given: { number: 1, title: Opening hours, href: "https://example.com/hours", excerpt: Open from 9 to 17. }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: tab }
+      - { do: wait, ms: 1500 }
+      - { expect: visible, target: cardTitle, value: true }
+      - { expect: visible, target: cardExcerpt, value: true }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: cardTitle, value: false }
+
+  - id: unsafe
+    title: An unsafe address makes no link.
+    covers: [safe-address]
+    given: { number: 1, title: Prize, href: "javascript:alert(1)" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: none }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The citation is a small muted pill (also applies to Figma).
+    given: { number: 1, title: Opening hours, href: "https://example.com/hours" }
+    steps:
+      - { do: render }
+      - { expect: style, property: typography, value: "{typography.label.sm}" }
+      - { expect: style, property: background, value: "{color.intent.neutral.soft.bg}" }
+      - { expect: style, property: radius, value: "{radius.sm}" }

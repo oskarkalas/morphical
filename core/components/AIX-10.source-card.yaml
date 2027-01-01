@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-10
+name: SourceCard
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One source of an answer as a card with its number, title, site and the passage used.
+description: >
+  Stands below an answer, usually several in a List or a Grid under the heading Sources, and carries the same number as the Citations (AIX-04) in the text. The whole card is one link. A document without an address,
+  such as an uploaded file, is a button that the app answers.
+rationale: The number in the text is for checking one statement, the cards are for judging what the whole answer stands on, on touch too, where there is no preview.
+
+dependsOn:
+  - PRI-12   # Pressable
+  - TYP-01   # Text
+  - PRI-15   # Icon – external
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: control
+    composes: PRI-12
+    description: The card, a link with a safe href, otherwise a button.
+  head:
+    parent: root
+    role: container
+  number:
+    parent: head
+    role: text
+    composes: TYP-01
+    a11yHidden: true
+    presentWhen: { number: { not: null } }
+  site:
+    parent: head
+    role: text
+    composes: TYP-01
+    description: site, or the host of the address. One line.
+  externalIcon:
+    parent: head
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { href: { not: null } }
+  title:
+    parent: root
+    role: text
+    composes: TYP-01
+    description: At most two lines.
+  excerpt:
+    parent: root
+    role: text
+    composes: TYP-01
+    presentWhen: { excerpt: { not: null } }
+    description: At most three lines.
+
+props:
+  number:
+    type: integer
+    default: null
+  title:
+    type: string
+    required: true
+  href:
+    type: string
+    default: null
+    description: Only http and https are followed.
+  site:
+    type: string
+    default: null
+  excerpt:
+    type: string
+    default: null
+  sourceLabel:
+    type: string
+    default: "Source {number}: {title}"
+    description: Accessible name of a card with a number, otherwise it is the title.
+
+events:
+  onPress:
+    description: The card was activated. Navigation to a safe href happens as with Link.
+    change: fixed
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      paddingX: "{space.3}"
+      paddingY: "{space.3}"
+      radius: "{radius.md}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      width: fill
+    head:
+      direction: horizontal
+      align: center
+      gap: "{space.2}"
+    number:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+    site:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      width: fill
+    externalIcon:
+      iconSize: "{size.icon.sm}"
+      foreground: "{color.fg.muted}"
+    title:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    excerpt:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+  states:
+    hover:
+      root:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    pressed:
+      root:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focusVisible:
+      root:
+        focusRing: "{focus.ring.default}"
+
+a11y:
+  role: link
+  accessibleName:
+    required: true
+    sources: [sourceLabel, title]
+  focus:
+    focusable: true
+    indicator: "{focus.ring.default}"
+  keyboard:
+    - keys: [Enter]
+      action: Opens the source.
+  minTargetSize: "{size.target.min}"
+  notes: The name is the number and the title, the site and the excerpt are the description. Without a safe address the role is button.
+
+invariants:
+  - id: one-control
+    rule: The whole card is one control, a link with a safe address and a button otherwise, named by sourceLabel or the title.
+  - id: plain-text
+    rule: The title, the site and the excerpt are plain text and nothing is loaded from the address.
+
+mustNot:
+  - Load a preview picture or an icon of the site by itself.
+  - Put another control into the card.
+
+fixture:
+  description: A source "Opening hours" at https://example.com/hours. Links do not leave the test page.
+  parts:
+    after: Focusable element after the card.
+
+platforms:
+  react:
+    notes: a with target _blank and rel noopener noreferrer, or a button.
+  angular:
+    notes: As React.
+  react-native:
+    notes: Linking.openURL for a safe address.
+  swiftui:
+    notes: Link or Button with a card style.
+  compose:
+    notes: Surface(onClick) with LocalUriHandler.
+  figma:
+    componentSetName: SourceCard
+    stateAxis: [hover, pressed, focusVisible]
+    textProps: [title, site, excerpt]
+    unsupportedProps: [number, href, sourceLabel]
+
+conformance:
+  - id: link
+    title: A source with an address is a named link.
+    covers: [one-control, plain-text]
+    given: { number: 1, title: "Opening <b>hours</b>", href: "https://example.com/hours", excerpt: Open from 9 to 17. }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: link }
+      - { expect: accessibleName, value: "Source 1: Opening <b>hours</b> (opens in a new window)" }
+      - { expect: accessibleName, target: site, value: example.com }
+      - { do: press }
+      - { expect: event, name: onPress, times: 1 }
+
+  - id: document
+    title: A source without an address is a button.
+    covers: [one-control]
+    given: { title: Contract.pdf, site: Uploaded file }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: button }
+      - { expect: accessibleName, value: Contract.pdf }
+      - { do: press }
+      - { expect: event, name: onPress, times: 1 }
+
+  - id: tokens
+    title: The card has a thin frame (also applies to Figma).
+    given: { title: Opening hours, site: example.com }
+    steps:
+      - { do: render }
+      - { expect: style, property: borderColor, value: "{color.border.subtle}" }
+      - { expect: style, property: radius, value: "{radius.md}" }
+      - { expect: style, target: title, property: typography, value: "{typography.label.md}" }

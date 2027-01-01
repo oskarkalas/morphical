@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-08
+name: ModelSelector
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: A small button with the name of the model that opens a list saying what each one is good for.
+description: >
+  Made for the actions of PromptInput (AIX-01) or the header of a conversation. The list gives every model a name and one line about it, an optional word such as New, and a reason where it cannot be chosen. Below the list there can be settings that belong to the choice,
+  such as a Switch for a longer thinking. In a form with a label above it a Select (SEL-05) is right.
+rationale: Names of models say nothing to most people. The one line about what it is good for is what they choose by, and the bar of a prompt has no room for a labeled field.
+
+dependsOn:
+  - SEL-05   # Select – its behavior, without the field
+  - SEL-08   # Listbox 0.4.0 – options with a description
+  - OVL-01   # Popover
+  - ACT-01   # Button – the trigger
+  - DAT-03   # Badge
+  - TYP-01   # Text
+  - PRI-15   # Icon
+  - BHV-02   # ControllableState
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.modelSelector.width
+  - FND-06   # Border
+
+anatomy:
+  trigger:
+    parent: none
+    role: control
+    composes: ACT-01
+    description: Ghost neutral button of size sm with the name of the chosen model.
+  chevron:
+    parent: trigger
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+  root:
+    role: container
+    composes: OVL-01
+    presentWhen: { $state: open }
+  list:
+    parent: root
+    role: container
+    composes: SEL-08
+  option:
+    parent: list
+    role: control
+    repeat: true
+    description: Option of the Listbox with its name and description.
+  badge:
+    parent: option
+    role: indicator
+    composes: DAT-03
+    repeat: true
+    description: The optional word, after the name.
+  footer:
+    parent: root
+    role: slot
+    presentWhen: { footer: { not: null } }
+
+props:
+  children:
+    type: node
+    required: true
+    description: "Models in order: key, text, and optionally description, badge and disabled. A model that cannot be chosen says why in its description."
+  label:
+    type: string
+    default: Model
+  selectedKey:
+    type: string
+    controllable: { defaultProp: defaultSelectedKey, changeEvent: onSelectionChange }
+  defaultSelectedKey:
+    type: string
+  footer:
+    type: node
+    default: null
+    description: Settings under the list.
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: false
+  disabled:
+    type: boolean
+    default: false
+
+events:
+  onSelectionChange:
+    payload: { key: key }
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onOpenChange:
+    payload: { open: boolean }
+    suppressedWhen: { disabled: true }
+
+states:
+  open:
+    from: OVL-01
+    priority: 10
+
+behaviors:
+  - id: BHV-02
+    description: The choice and the open state.
+
+visual:
+  base:
+    root:
+      width: "{size.modelSelector.width}"
+    chevron:
+      iconSize: "{size.icon.sm}"
+    footer:
+      paddingX: "{space.3}"
+      paddingY: "{space.3}"
+      borderColor: "{color.border.subtle}"
+
+a11y:
+  role: dialog
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space, ArrowDown]
+      action: On the button opens the list with the focus on the chosen model.
+    - keys: [ArrowDown, ArrowUp, Home, End]
+      action: Move through the models.
+    - keys: [Enter, Space]
+      action: Chooses the model and closes the list.
+    - keys: [Tab]
+      action: To the settings below the list.
+    - keys: [Escape]
+      action: Closes the list, the focus returns to the button.
+  attributes:
+    - name: expanded
+      value: true
+      target: trigger
+      when: { $state: open }
+  notes: >
+    The button is named by the label and the chosen model ("Model: Fast"). The description and the badge describe the option, its name stays short for the typeahead.
+
+invariants:
+  - id: named-trigger
+    rule: The button is named by label and the name of the chosen model.
+  - id: described-options
+    rule: Every model is an option named by its text and described by its badge and description.
+  - id: choose-closes
+    rule: Choosing calls onSelectionChange once, closes the list and returns the focus to the button; choosing the same one only closes it.
+  - id: disabled-explained
+    rule: A model that cannot be chosen stays in the list with its description readable.
+  - id: footer-stays-open
+    rule: Using a setting in the footer does not close the list.
+    verifiedBy: review
+
+mustNot:
+  - Choose a model by moving through the list.
+  - Hide models that cannot be chosen without saying so.
+  - Change the model by itself, for example when a limit is reached; that is up to the app and must be said.
+
+fixture:
+  description: "Models: Fast (key fast, \"Quick answers\"), Deep (deep, \"For hard questions\", badge New) and Max (max, \"Part of the Team plan\", disabled). The footer is a button \"Settings\"."
+  parts:
+    models: The three models.
+    optFast: The option Fast.
+    optDeep: The option Deep.
+    optMax: The option Max.
+    settings: The button Settings.
+
+platforms:
+  react:
+    notes: The list is the Listbox with disallowEmptySelection, the description of options through its descriptions.
+  angular:
+    notes: As React.
+  react-native:
+    notes: On narrow screens the Popover is a sheet as in Select.
+  swiftui:
+    notes: Menu with Picker and subtitles.
+  compose:
+    notes: DropdownMenu with supporting text.
+  figma:
+    componentSetName: ModelSelector
+    stateAxis: [open]
+    unsupportedProps: [children, label, selectedKey, defaultSelectedKey, footer, defaultOpen, disabled]
+
+conformance:
+  - id: names
+    title: The button says what is chosen, the options what they are good for.
+    covers: [named-trigger, described-options, disabled-explained]
+    given: { children: models, defaultSelectedKey: fast }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: trigger, value: button }
+      - { expect: accessibleName, target: trigger, value: "Model: Fast" }
+      - { do: press, target: trigger }
+      - { do: wait, ms: 1000 }
+      - { expect: accessibleName, target: list, value: Model }
+      - { expect: accessibleName, target: optDeep, value: Deep }
+      - { expect: attribute, target: optFast, name: selected, value: true }
+      - { expect: attribute, target: optMax, name: disabled, value: true }
+      - { expect: focused, target: optFast }
+
+  - id: choose
+    title: Choosing reports the key and closes the list.
+    covers: [choose-closes, named-trigger]
+    given: { children: models, defaultSelectedKey: fast }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: trigger }
+      - { do: wait, ms: 1000 }
+      - { do: press, target: optMax }
+      - { expect: event, name: onSelectionChange, times: 0 }
+      - { do: press, target: optDeep }
+      - { expect: event, name: onSelectionChange, times: 1, with: { key: deep } }
+      - { do: wait, ms: 1000 }
+      - { expect: present, target: root, value: false }
+      - { expect: accessibleName, target: trigger, value: "Model: Deep" }
+      - { expect: focused, target: trigger }
+
+  - id: tokens
+    title: The panel has its width (also applies to Figma).
+    given: { children: models, defaultSelectedKey: fast, defaultOpen: true }
+    steps:
+      - { do: render }
+      - { expect: style, target: root, property: width, value: "{size.modelSelector.width}" }

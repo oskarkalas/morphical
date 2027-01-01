@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-05
+name: ReasoningDisclosure
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: What an assistant thought before it answered, closed behind one line that says it is thinking or how long it took.
+description: >
+  Stands above the StreamingMessage (AIX-02) it led to. While the assistant thinks, the line says so and the text can be opened and watched; afterwards it says how long it took. It is closed and stays as the person left it. The text is the
+  one the app was given, often a summary, shown as Markdown (TYP-17). Single actions of the assistant are ToolCallViews (AIX-06), a generation of something other than an answer an AIGeneratingState (AIX-09).
+rationale: >
+  The reasoning helps those who want to check an answer and is in the way of the others. A panel that opens and closes by itself moves the answer under people's eyes.
+
+dependsOn:
+  - DAT-14   # Collapsible
+  - TYP-17   # Markdown
+  - TYP-01   # Text
+  - FBK-08   # Spinner
+  - BHV-02   # ControllableState
+  - BHV-14   # I18n
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    composes: DAT-14
+    description: Collapsible whose trigger is the line.
+  spinner:
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+    presentWhen: { status: thinking }
+    description: In the trigger before the text.
+  title:
+    role: text
+    composes: TYP-01
+    description: thinkingLabel, doneLabel with the time, or stoppedLabel.
+  content:
+    role: container
+    composes: TYP-17
+    description: The reasoning in the region, with a line at its start.
+
+props:
+  content:
+    type: string
+    required: true
+    description: All reasoning received so far as Markdown. Without any the line cannot be opened.
+  status:
+    type: enum
+    values: [thinking, done, stopped]
+    default: done
+    change: fixed
+  duration:
+    type: number
+    default: null
+    description: How long it took in seconds. Without it doneLabelShort is shown.
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+  defaultOpen:
+    type: boolean
+    default: false
+  thinkingLabel:
+    type: string
+    default: Thinking
+  doneLabel:
+    type: string
+    default: "Thought for {duration}"
+  doneLabelShort:
+    type: string
+    default: Reasoning
+  stoppedLabel:
+    type: string
+    default: Thinking stopped
+  locale:
+    type: string
+    default: null
+
+events:
+  onOpenChange:
+    payload: { open: boolean }
+    change: fixed
+
+states:
+  open:
+    from: BHV-02
+    priority: 30
+
+behaviors:
+  - id: BHV-02
+    description: open / defaultOpen / onOpenChange, passed to Collapsible.
+  - id: BHV-14
+    config: { locale: $locale }
+
+visual:
+  base:
+    title:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+    content:
+      paddingX: "{space.3}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: Opens or closes the reasoning.
+  notes: >
+    The line is a button with the expanded state as in Collapsible. Neither the growing text nor the end of the thinking is announced; the StreamingMessage announces when the answer begins.
+
+invariants:
+  - id: closed-and-kept
+    rule: The reasoning is closed unless the app or the person opened it, and a change of the status neither opens nor closes it.
+  - id: line-says-state
+    rule: The line says that the assistant is thinking, how long it took in the units of the locale, or that it was stopped.
+  - id: nothing-to-open
+    rule: Without content the line is a plain text, not a button.
+  - id: silent
+    rule: The reasoning is not a live region.
+    verifiedBy: review
+  - id: untrusted
+    rule: The reasoning goes through Markdown only.
+
+mustNot:
+  - Open or close by itself when the thinking starts or ends.
+  - Invent a duration or count it itself.
+  - Present the reasoning as the answer or as a proof of it.
+
+fixture:
+  description: No scene around the component is needed. The trigger is the line of the Collapsible.
+  parts:
+    trigger: The line that opens the reasoning.
+
+platforms:
+  react:
+    notes: The line at the start of the content is a border-inline-start.
+  angular:
+    notes: As React.
+  react-native:
+    notes: As React, with borderStartWidth.
+  swiftui:
+    notes: DisclosureGroup.
+  compose:
+    notes: AnimatedVisibility below a clickable row.
+  figma:
+    componentSetName: ReasoningDisclosure
+    stateAxis: [open]
+    textProps: [thinkingLabel]
+    unsupportedProps: [content, status, duration, defaultOpen, doneLabel, doneLabelShort, stoppedLabel, locale]
+
+conformance:
+  - id: thinking
+    title: While thinking the line says so, can be opened and stays open at the end.
+    covers: [closed-and-kept, line-says-state]
+    given: { content: First I look at the dates., status: thinking, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, target: trigger, value: button }
+      - { expect: accessibleName, target: trigger, value: Thinking }
+      - { expect: attribute, target: trigger, name: expanded, value: false }
+      - { do: press, target: trigger }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: present, target: content, value: true }
+      - { do: setProps, props: { status: done, duration: 12 } }
+      - { expect: accessibleName, target: trigger, value: Thought for 12 seconds }
+      - { expect: attribute, target: trigger, name: expanded, value: true }
+
+  - id: closed
+    title: Closed reasoning stays closed when the status changes.
+    covers: [closed-and-kept, line-says-state]
+    given: { content: First I look at the dates., status: thinking }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: setProps, props: { status: stopped } }
+      - { expect: accessibleName, target: trigger, value: Thinking stopped }
+      - { expect: present, target: content, value: false }
+      - { expect: event, name: onOpenChange, times: 0 }
+
+  - id: nothing
+    title: Without content there is nothing to open.
+    covers: [nothing-to-open]
+    given: { content: "", status: thinking }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: trigger, value: false }
+      - { expect: accessibleName, target: title, value: Thinking }
+
+  - id: html
+    title: HTML in the reasoning is text.
+    covers: [untrusted]
+    given: { content: "<b>Hm</b>", defaultOpen: true }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: content, value: "<b>Hm</b>" }
+
+  - id: tokens
+    title: The line is small and muted (also applies to Figma).
+    given: { content: First I look at the dates., status: thinking }
+    steps:
+      - { do: render }
+      - { expect: style, target: title, property: typography, value: "{typography.label.sm}" }
+      - { expect: style, target: title, property: foreground, value: "{color.fg.muted}" }

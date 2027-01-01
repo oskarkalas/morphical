@@ -104,7 +104,7 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | TYP-14 | FormattedDate | Localized date/time | BHV-14 | 1 | ☑ |
 | TYP-15 | RelativeTime | "5 minutes ago", auto-updating | TYP-14 | 2 | ☑ |
 | TYP-16 | Abbreviation | Abbreviation with explanation | TYP-01, OVL-02 | 3 | ☑ |
-| TYP-17 | Markdown / MarkdownRenderer | Renders Markdown into library components | TYP-12, DAT-17, TYP-02, TYP-03, TYP-05, TYP-06, TYP-08, TYP-09, DAT-15, PRI-07, PRI-16 | 2 | ☑ |
+| TYP-17 | Markdown / MarkdownRenderer | Renders Markdown into library components | TYP-12, DAT-17, TYP-02, TYP-03, TYP-05, TYP-06, TYP-08, TYP-09, DAT-15, PRI-07, PRI-16, AIX-04 | 2 | ☑ |
 
 ## 4. Actions (ACT)
 
@@ -352,15 +352,15 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 
 | ID | Component | Description | Depends on | Phase | Status |
 |---|---|---|---|---|---|
-| COM-01 | MessageBubble | Chat message (own/other, delivery status, attachments) | DAT-01, TYP-15 | 3 | ☐ |
-| COM-02 | MessageList | Message thread, grouping, day separators, scroll to end | COM-01, BHV-19 | 3 | ☐ |
-| COM-03 | Composer | Message input with attachments, emoji, send | FRM-08, SEL-21, FRM-22 | 3 | ☐ |
+| COM-01 | MessageBubble | One message of a conversation: author, side, state in words, attachments | DAT-01, TYP-14, ACT-01, PRI-15 | 3 | ◐ |
+| COM-02 | MessageList | Messages with groups, days and unread ones, stays at the end only while people are there | COM-01, PRI-11, BHV-12, BHV-21, TYP-14 | 3 | ◐ |
+| COM-03 | Composer | Field for a message to people: emoji, mentions, files, reply and edit | AIX-01, FRM-17, SEL-21, ACT-02 | 3 | ◐ |
 | COM-04 | TypingIndicator | "Typing…" indicator | FND-09 | 3 | ☑ |
-| COM-05 | CommentThread | Comments with replies, editing, resolving | DAT-01, COM-03, FRM-17 | 3 | ☐ |
-| COM-06 | Reactions | Emoji reactions with counts | SEL-21, DAT-03 | 3 | ☐ |
-| COM-07 | PresenceAvatars | Who is currently present | DAT-02, FBK-14 | 3 | ☐ |
+| COM-05 | CommentThread | Comment with replies, editing, deleting, resolving | COM-03, DAT-01, TYP-15, OVL-04, OVL-08 | 3 | ◐ |
+| COM-06 | Reactions | Emoji reactions with counts | PRI-12, SEL-21, ACT-02, OVL-02 | 3 | ◐ |
+| COM-07 | PresenceAvatars | Who is here right now, active or idle | DAT-02, FBK-14 | 3 | ◐ |
 | COM-08 | UserCard / ProfileCard | User card (name, role, actions) | PRI-10, DAT-01, TYP-02, TYP-05, TYP-01, FBK-14 | 2 | ☑ |
-| COM-09 | Inbox / ConversationList | Conversation list with previews and unread | DAT-07, DAT-01, DAT-03 | 3 | ☐ |
+| COM-09 | ConversationList | Conversations with the last message and the number of unread ones | PRI-12, DAT-01, DAT-03, TYP-15, BHV-21 | 3 | ◐ |
 
 ## 16. AI interfaces (AIX)
 
@@ -369,12 +369,13 @@ Each row = one spec (anatomy, props, variants, states, a11y contract, dependenci
 | AIX-01 | PromptInput | Prompt input: attachments, commands, send/stop | FRM-08, FRM-22, ACT-02 | 2 | ☑ |
 | AIX-02 | StreamingMessage | Progressively rendered response (Markdown, code) | TYP-17, DAT-17 | 2 | ☑ |
 | AIX-03 | SuggestionChips | Suggested prompts/actions | SEL-11 | 2 | ☑ |
-| AIX-04 | Citation / SourceCard | Source reference in a response | OVL-03, TYP-05 | 3 | ☐ |
-| AIX-05 | ReasoningDisclosure | Expandable reasoning progress | DAT-14 | 3 | ☐ |
-| AIX-06 | ToolCallView | Tool call and result display | DAT-14, DAT-19 | 3 | ☐ |
+| AIX-04 | Citation | Number in an answer that leads to its source, with a preview | OVL-03, TYP-05 | 2 | ◐ |
+| AIX-05 | ReasoningDisclosure | Reasoning of an assistant behind one line | DAT-14, TYP-17 | 3 | ◐ |
+| AIX-06 | ToolCallView | Action of an assistant, its data and a question for a permission | DAT-14, DAT-19, DAT-17, ACT-01 | 3 | ◐ |
 | AIX-07 | ResponseFeedback | Thumbs up/down, copy, regenerate | ACT-02, ACT-10 | 2 | ☑ |
-| AIX-08 | ModelSelector | Model/mode selection | SEL-05 | 3 | ☐ |
-| AIX-09 | AIGeneratingState | Generation indicator (shimmer, steps) | FBK-09, NAV-08 | 3 | ☐ |
+| AIX-08 | ModelSelector | Choice of a model with a line about each | SEL-05, SEL-08, OVL-01, ACT-01, DAT-03 | 3 | ◐ |
+| AIX-09 | AIGeneratingState | Place of a result being generated, with steps and Stop | FBK-09, NAV-08, FBK-08, ACT-01 | 3 | ◐ |
+| AIX-10 | SourceCard | Source of an answer as a card | PRI-12, TYP-01, PRI-15 | 3 | ◐ |
 
 ## 17. Marketing and commerce (MKT)
 
@@ -458,11 +459,11 @@ of Icon (PRI-15), with the adapters for the whole app in one place (`MorphicalAd
 | Media | MED | 12 | 0 |
 | App layout | LAY | 10 | 0 |
 | Communication | COM | 9 | 0 |
-| AI interfaces | AIX | 9 | 0 |
+| AI interfaces | AIX | 10 | 0 |
 | Marketing and commerce | MKT | 15 | 0 |
 | Infrastructure | SYS | 8 | 1 |
 | Patterns and templates | PAT | 20 | 0 |
-| **Total** | | **324** | **57** |
+| **Total** | | **325** | **57** |
 
 ## Next steps
 

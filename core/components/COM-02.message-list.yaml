@@ -1,0 +1,442 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-02
+name: MessageList
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The messages of a conversation from the oldest to the newest, which stays at the end while people are there and never moves while they read higher up.
+description: >
+  Takes the messages as data, draws them as MessageBubble (COM-01), joins messages of one author within five minutes into a group and puts a separator between the
+  days. It opens at the first unread message, or at the end. When a message arrives and the person is at the end, the list follows; otherwise it stays and a button says how many new ones
+  are below. Older messages are asked for when the start comes near and the place being read does not move. The field for a new message (Composer, COM-03) stands
+  below the list, a TypingIndicator (COM-04) can be in the footer. A conversation with an assistant uses it too: a message can hold a
+  StreamingMessage (AIX-02) in its own place.
+rationale: >
+  A conversation has two readers in one person: who follows it live and who looks something up in it. Jumping to the end helps the first and throws the second out of the
+  sentence, so the list decides by where the person is.
+
+dependsOn:
+  - COM-01   # MessageBubble
+  - PRI-11   # ScrollArea
+  - ACT-01   # Button – to the latest, try again
+  - TYP-14   # FormattedDate – the days
+  - TYP-01   # Text
+  - FBK-08   # Spinner
+  - BHV-12   # LiveAnnouncer
+  - BHV-14   # I18n
+  - BHV-21   # InfiniteLoading – older messages
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: Fills the space it is given and holds the scroller and the button above it.
+  scroller:
+    role: container
+    composes: PRI-11
+    description: The scrolling region named by label.
+  older:
+    parent: scroller
+    role: container
+    presentWhen: { hasOlder: true }
+    description: The place above the oldest message, always equally high.
+  olderSpinner:
+    parent: older
+    role: indicator
+    composes: FBK-08
+    presentWhen: { loadStatus: loading }
+  olderError:
+    parent: older
+    role: text
+    composes: TYP-01
+    presentWhen: { loadStatus: error }
+  olderRetry:
+    parent: older
+    role: control
+    composes: ACT-01
+    presentWhen: { loadStatus: error }
+  list:
+    parent: scroller
+    role: container
+    description: The list of the messages and separators in the order of time.
+  day:
+    parent: list
+    role: text
+    composes: TYP-14
+    repeat: true
+    description: The day above its first message, in the middle. Today and yesterday in words, otherwise the whole date.
+  unreadMark:
+    parent: list
+    role: text
+    composes: TYP-01
+    presentWhen: { firstUnreadKey: { not: null } }
+    description: unreadLabel with a line above the first unread message.
+  message:
+    parent: list
+    role: container
+    composes: COM-01
+    repeat: true
+  empty:
+    parent: scroller
+    role: slot
+    presentWhen: { $state: empty }
+    description: What to show in a conversation without messages.
+  footer:
+    parent: scroller
+    role: slot
+    presentWhen: { footer: { not: null } }
+    description: Below the last message and scrolled with them (a TypingIndicator).
+  latest:
+    role: control
+    composes: ACT-01
+    presentWhen: { $state: away }
+    description: Button of size sm with the icon chevronDown over the bottom of the list, latestLabel, or newLabel with the number when something arrived below.
+    change: fixed
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Messages from the oldest: key, author (key, name and optionally src), own, timestamp (ISO 8601 with an offset or Z), content, and optionally status, edited, attachments, reactions and actions.
+  label:
+    type: string
+    required: true
+    description: Name of the conversation ("Conversation with Eva").
+  firstUnreadKey:
+    type: string
+    default: null
+    description: Key of the first unread message when the conversation opens. The mark stays there until the app takes it away.
+  hasOlder:
+    type: boolean
+    default: false
+    description: Older messages can be loaded.
+  loadStatus:
+    type: enum
+    values: [idle, loading, error]
+    default: idle
+  footer:
+    type: node
+    default: null
+  empty:
+    type: node
+    default: null
+  unreadLabel:
+    type: string
+    default: New messages
+  latestLabel:
+    type: string
+    default: Latest messages
+  newLabel:
+    type: string
+    default: "{count} new"
+  messageLabel:
+    type: string
+    default: "{author}: {text}"
+    description: What is announced when one message of another person arrives.
+  messagesLabel:
+    type: string
+    default: "{count} new messages"
+    description: What is announced when several arrive at once.
+  failedLabel:
+    type: string
+    default: Message not sent
+  errorLabel:
+    type: string
+    default: Could not load older messages.
+  retryLabel:
+    type: string
+    default: Try again
+  now:
+    type: string
+    default: null
+    description: The current instant for the words today and yesterday. null = the device clock.
+  timeZone:
+    type: string
+    default: null
+  locale:
+    type: string
+    default: null
+
+events:
+  onLoadOlder:
+    description: The start comes near. Once per batch.
+    suppressedWhen: { hasOlder: false }
+    change: fixed
+  onLatestVisible:
+    description: The newest message came into view, on opening too. The moment to mark the conversation as read. Once per message.
+    payload: { key: key }
+    change: fixed
+  onRetry:
+    description: Send again was pressed at a failed message.
+    payload: { key: key }
+    change: fixed
+
+states:
+  empty:
+    from: COM-02
+    priority: 5
+    description: There are no messages and no older ones to load.
+  away:
+    from: COM-02
+    priority: 6
+    description: The end of the conversation is out of view.
+  groupEnd:
+    from: COM-02
+    priority: 7
+    description: On a message, the last one of its group or a single one.
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: polite }
+    description: New messages of others and a failure.
+  - id: BHV-14
+    config: { locale: $locale }
+  - id: BHV-21
+    config: { hasMore: $hasOlder, status: $loadStatus }
+    description: Turned around, the near end is the start of the list.
+
+visual:
+  base:
+    root:
+      width: fill
+      height: fill
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      paddingX: "{space.4}"
+      paddingY: "{space.4}"
+      width: fill
+    older:
+      direction: horizontal
+      align: center
+      justify: center
+      gap: "{space.2}"
+      paddingY: "{space.3}"
+    olderError:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    day:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      textAlign: center
+      paddingY: "{space.3}"
+    unreadMark:
+      typography: "{typography.label.sm}"
+      foreground: "{color.intent.primary.ghost.fg}"
+      textAlign: center
+      paddingY: "{space.2}"
+    footer:
+      paddingX: "{space.4}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: To the scrolling region, then through the controls in the messages and to the button for the latest ones.
+    - keys: [PageUp, PageDown, Home, End]
+      action: Scroll the focused region.
+  attributes:
+    - name: busy
+      value: true
+      target: list
+      when: { loadStatus: loading }
+  notes: >
+    The list itself is not a live region: older messages, reactions and states would be read out too. Only new messages of others at the end are announced, wherever the person is
+    reading. The content is announced when it is a text, otherwise only the author. After the button for the latest the focus goes to the region.
+
+invariants:
+  - id: named-region
+    rule: The messages are a list inside a region named by label, from the oldest to the newest.
+  - id: opens-at-unread
+    rule: The list opens with the first unread message in view, without one at the end.
+  - id: follows-at-end
+    rule: While the end is in view, a new message scrolls into view; an own message does so always.
+  - id: stays-while-reading
+    rule: While the end is out of view, a message of another person moves nothing and the button says how many arrived.
+  - id: older-keeps-place
+    rule: Older messages added above leave the message being read where it was on the screen.
+  - id: grouped
+    rule: Messages of one author within five minutes on one day form a group; a day separator and the mark of unread ones end it.
+  - id: days
+    rule: A separator with the day stands above the first message of every day, in the time zone of the component.
+  - id: announced
+    rule: A new message of another person is announced once politely, several at once by their number; own and older ones are silent.
+  - id: latest-reported
+    rule: onLatestVisible is called once for each newest message that came into view, never while the end is out of view.
+
+mustNot:
+  - Scroll while a person reads higher up or selects a text.
+  - Reorder the messages; the app sends them in the order of time.
+  - Mark messages as read by itself.
+  - Make the whole list a live region.
+  - Turn the list around with a style that leaves the order for the keyboard and a screen reader upside down.
+
+fixture:
+  description: >
+    The list is 400 px high, now is 2026-12-16T15:00:00Z. history = twenty messages that do not fit: the first ten of Eva Nováková and the person on 2026-12-15, ten on
+    2026-12-16; the last three are from Eva at 14:00, 14:01 and 14:30. short = two messages: Eva "Hello" (2026-12-15T09:00Z) and Eva "Are you there?" (2026-12-16T09:00Z).
+    withNew = history and the message of Eva "One more thing" (key new). withOwn = history and an own message. withOlder = ten older messages before history. none = no messages.
+    Scrolling waits 1000 ms.
+  parts:
+    history: The twenty messages.
+    short: The two messages.
+    withNew: History and a message of Eva.
+    withOwn: History and an own message.
+    withOlder: Older messages and history.
+    none: No messages.
+    noMessages: The text "Say hello".
+    firstMessage: The first message of history.
+    lastMessage: The last message of history (key last).
+    newMessage: The message in withNew or withOwn.
+    groupSecond: The message of 14:01.
+    dayYesterday: The separator of 2026-12-15.
+    dayToday: The separator of 2026-12-16.
+
+platforms:
+  react:
+    notes: >
+      The position is corrected in a layout effect after older messages were added (overflow-anchor is not in every browser). The end is watched by an IntersectionObserver.
+      Every message is in the document, so the search in the page finds it; an app with a very long history loads it by batches.
+  angular:
+    notes: The messages are the input items; the position is corrected in afterRenderEffect.
+  react-native:
+    notes: A FlatList with maintainVisibleContentPosition, which also leaves far messages out. Not inverted, so the order for a screen reader is right.
+  swiftui:
+    notes: ScrollView with defaultScrollAnchor(.bottom) and scrollPosition(id:).
+  compose:
+    notes: LazyColumn with reverseLayout false and a remembered first visible item.
+  figma:
+    componentSetName: MessageList
+    unsupportedProps: [children, label, firstUnreadKey, hasOlder, loadStatus, footer, empty, unreadLabel, latestLabel, newLabel, messageLabel, messagesLabel, failedLabel, errorLabel, retryLabel, now, timeZone, locale]
+
+conformance:
+  - id: semantics
+    title: A named region with a list and the days in words.
+    covers: [named-region, days]
+    given: { children: short, label: Conversation with Eva, now: "2026-12-16T15:00:00Z", timeZone: UTC, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: scroller, value: region }
+      - { expect: accessibleName, target: scroller, value: Conversation with Eva }
+      - { expect: role, target: list, value: list }
+      - { expect: accessibleName, target: dayYesterday, value: Yesterday }
+      - { expect: accessibleName, target: dayToday, value: Today }
+      - { expect: geometry, target: dayYesterday, relation: above, of: dayToday }
+
+  - id: opens-at-end
+    title: Without unread messages the list opens at the end and reports the newest one.
+    covers: [opens-at-unread, latest-reported, grouped]
+    given: { children: history, label: Conversation with Eva, now: "2026-12-16T15:00:00Z", timeZone: UTC }
+    platforms: { exclude: [figma], reason: Runtime layout. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: lastMessage, relation: inside, of: scroller }
+      - { expect: present, target: latest, value: false }
+      - { expect: event, name: onLatestVisible, times: 1, with: { key: last } }
+      - { expect: state, target: groupSecond, name: groupEnd, active: true }
+
+  - id: follows
+    title: At the end a new message is followed and announced.
+    covers: [follows-at-end, announced, latest-reported]
+    given: { children: history, label: Conversation with Eva }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: setProps, props: { children: withNew } }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: newMessage, relation: inside, of: scroller }
+      - { expect: announced, text: "Eva Nováková: One more thing", politeness: polite }
+      - { expect: event, name: onLatestVisible, times: 2, with: { key: new } }
+
+  - id: reading
+    title: Higher up nothing moves and the button says how many are below.
+    covers: [stays-while-reading, latest-reported]
+    given: { children: history, label: Conversation with Eva }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: scroll, target: firstMessage, to: intoView }
+      - { do: wait, ms: 1000 }
+      - { expect: accessibleName, target: latest, value: Latest messages }
+      - { do: setProps, props: { children: withNew } }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: firstMessage, relation: inside, of: scroller }
+      - { expect: accessibleName, target: latest, value: 1 new }
+      - { expect: event, name: onLatestVisible, times: 1 }
+      - { do: press, target: latest }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: newMessage, relation: inside, of: scroller }
+      - { expect: present, target: latest, value: false }
+
+  - id: own-message
+    title: An own message is shown from anywhere.
+    covers: [follows-at-end, announced]
+    given: { children: history, label: Conversation with Eva }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { do: scroll, target: firstMessage, to: intoView }
+      - { do: wait, ms: 1000 }
+      - { do: setProps, props: { children: withOwn } }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: newMessage, relation: inside, of: scroller }
+
+  - id: older
+    title: Older messages are asked for once and do not move what is being read.
+    covers: [older-keeps-place]
+    given: { children: history, label: Conversation with Eva, hasOlder: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadOlder, times: 0 }
+      - { do: scroll, target: firstMessage, to: intoView }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onLoadOlder, times: 1 }
+      - { do: setProps, props: { children: withOlder, hasOlder: false } }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: firstMessage, relation: inside, of: scroller }
+
+  - id: unread
+    title: The list opens at the first unread message with the mark above it.
+    covers: [opens-at-unread]
+    given: { children: history, label: Conversation with Eva, firstUnreadKey: first }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: geometry, target: unreadMark, relation: inside, of: scroller }
+      - { expect: geometry, target: unreadMark, relation: above, of: firstMessage }
+      - { expect: event, name: onLatestVisible, times: 0 }
+
+  - id: empty
+    title: A conversation without messages shows the given content.
+    given: { children: none, label: Conversation with Eva, empty: noMessages }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: noMessages, value: true }
+
+  - id: tokens
+    title: The separator of a day is muted and in the middle (also applies to Figma).
+    given: { children: short, label: Conversation with Eva }
+    steps:
+      - { do: render }
+      - { expect: style, target: day, property: typography, value: "{typography.label.sm}" }
+      - { expect: style, target: day, property: foreground, value: "{color.fg.muted}" }

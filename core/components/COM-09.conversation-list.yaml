@@ -1,0 +1,409 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-09
+name: ConversationList
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The conversations of a person with the last message, its time and the number of unread ones.
+description: >
+  The left side of a chat or the first screen of it on a phone. Each row leads to one conversation; the one that is open beside the list is marked. The order is the app's, usually by the last message with pinned ones first. A search is a SearchInput (FRM-11)
+  above the list, two panes are a MasterDetail (LAY-05), archiving and muting belong to a ContextMenu (OVL-05) around the list or to the conversation itself. The messages are a MessageList (COM-02), notifications about other things a NotificationCenter (FBK-15).
+rationale: >
+  People look for one thing here, who wrote something they have not read. The name, the bold preview and the number say it at a glance, and the name of the row says it first to those who listen.
+
+dependsOn:
+  - PRI-12   # Pressable – a row
+  - DAT-01   # Avatar
+  - DAT-03   # Badge – unread
+  - TYP-15   # RelativeTime
+  - TYP-01   # Text
+  - PRI-15   # Icon – muted
+  - FBK-08   # Spinner
+  - ACT-01   # Button – try again
+  - BHV-21   # InfiniteLoading
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: The list and what is below it.
+  list:
+    role: container
+    description: List named by label.
+  item:
+    parent: list
+    role: container
+    repeat: true
+  action:
+    parent: item
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: Covers the whole row, a button or with href a link.
+    change: fixed
+  avatar:
+    parent: action
+    role: indicator
+    composes: DAT-01
+    repeat: true
+    a11yHidden: true
+    description: Avatar of the person, square for a group or an organization.
+  texts:
+    parent: action
+    role: container
+    repeat: true
+  top:
+    parent: texts
+    role: container
+    repeat: true
+    description: The name and the time.
+  name:
+    parent: top
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: One line, shortened at the end.
+  time:
+    parent: top
+    role: text
+    composes: TYP-15
+    repeat: true
+    description: The narrow form, so it stays short.
+  bottom:
+    parent: texts
+    role: container
+    repeat: true
+    description: The preview, the sign of a muted one and the number.
+  preview:
+    parent: bottom
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: The last message in one line, or draftLabel and the unfinished text.
+  mutedIcon:
+    parent: bottom
+    role: icon
+    composes: PRI-15
+    repeat: true
+    description: Icon bellOff, in the name as mutedLabel.
+  unread:
+    parent: bottom
+    role: indicator
+    composes: DAT-03
+    repeat: true
+    a11yHidden: true
+    description: Badge with the number (primary, solid; a muted one neutral, soft), at most 99+.
+  spinner:
+    role: indicator
+    composes: FBK-08
+    presentWhen: { loadStatus: loading }
+  errorText:
+    role: text
+    composes: TYP-01
+    presentWhen: { loadStatus: error }
+  retry:
+    role: control
+    composes: ACT-01
+    presentWhen: { loadStatus: error }
+  empty:
+    role: slot
+    presentWhen: { $state: empty }
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Conversations in order: key, name, preview (a plain text, with the author in a group: "Eva: See you"), timestamp (ISO 8601 with an offset or Z), and optionally src, group, unreadCount, muted, draft and href.
+  label:
+    type: string
+    default: Conversations
+  currentKey:
+    type: string
+    default: null
+    description: Key of the conversation that is open beside the list.
+  hasMore:
+    type: boolean
+    default: false
+  loadStatus:
+    type: enum
+    values: [idle, loading, error]
+    default: idle
+  empty:
+    type: node
+    default: null
+    description: What to show without conversations (an EmptyState).
+  unreadLabel:
+    type: string
+    default: "{count} unread"
+  mutedLabel:
+    type: string
+    default: Muted
+  draftLabel:
+    type: string
+    default: "Draft:"
+  errorLabel:
+    type: string
+    default: Could not load more conversations.
+  retryLabel:
+    type: string
+    default: Try again
+  now:
+    type: string
+    default: null
+  locale:
+    type: string
+    default: null
+
+events:
+  onAction:
+    payload: { key: key }
+    description: A conversation was chosen. Navigation to its href happens as with Link.
+    change: fixed
+  onLoadMore:
+    description: The end comes near, once per batch, or Try again was pressed.
+    suppressedWhen: { hasMore: false }
+
+states:
+  empty:
+    from: COM-09
+    priority: 5
+    description: There are no conversations and none are being loaded.
+  unread:
+    from: COM-09
+    priority: 8
+    description: On a row, something is unread.
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  current:
+    from: COM-09
+    priority: 30
+    description: On a row, the conversation is open.
+
+behaviors:
+  - id: BHV-21
+    config: { hasMore: $hasMore, status: $loadStatus }
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      width: fill
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    action:
+      direction: horizontal
+      align: center
+      gap: "{space.3}"
+      paddingX: "{space.3}"
+      paddingY: "{space.3}"
+      radius: "{radius.md}"
+      background: "{color.intent.neutral.ghost.bg}"
+      width: fill
+    texts:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    top:
+      direction: horizontal
+      align: baseline
+      justify: between
+      gap: "{space.2}"
+    name:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+    time:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    bottom:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.2}"
+    preview:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+      width: fill
+    mutedIcon:
+      iconSize: "{size.icon.sm}"
+      foreground: "{color.fg.muted}"
+    errorText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+  states:
+    unread:
+      name:
+        typography: "{typography.label.md}"
+      preview:
+        foreground: "{color.fg.default}"
+    hover:
+      action:
+        background: "{color.intent.neutral.ghost.bgHover}"
+    pressed:
+      action:
+        background: "{color.intent.neutral.ghost.bgPressed}"
+    focusVisible:
+      action:
+        focusRing: "{focus.ring.default}"
+    current:
+      action:
+        background: "{color.intent.primary.soft.bg}"
+
+a11y:
+  role: none
+  accessibleName:
+    required: false
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: Opens the conversation (a link only with Enter).
+    - keys: [Tab]
+      action: Through the conversations.
+  attributes:
+    - name: current
+      value: true
+      target: action
+      when: { $state: current }
+    - name: busy
+      value: true
+      target: list
+      when: { loadStatus: loading }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    A row is named by the name, the number of unread ones and mutedLabel, in this order ("Eva Nováková, 2 unread"); the preview and the time are its description, so going through the list is quick. A new message that
+    moves a conversation up keeps the focus on its row and is not announced.
+
+invariants:
+  - id: named-list
+    rule: The conversations are a list named by label, each row a button, or a link with href.
+  - id: unread-in-name
+    rule: The name of a row holds the name, the number of unread messages and whether it is muted; the preview and the time describe it.
+  - id: reports-key
+    rule: Activating a row calls onAction once with its key and changes neither the number nor the current one.
+  - id: current-marked
+    rule: The row of currentKey is marked as the current one, for assistive technologies too.
+  - id: focus-follows
+    rule: When the order changes, the focus stays on the same conversation.
+  - id: given-order
+    rule: The conversations keep the given order.
+  - id: empty-shown
+    rule: Without conversations the empty content is shown, not while they load.
+
+mustNot:
+  - Mark a conversation as read when it is chosen.
+  - Sort the conversations.
+  - Put buttons into a row; a control inside a control cannot be reached.
+  - Announce every new message from the list.
+
+fixture:
+  description: >
+    conversations = Eva Nováková (key eva, "See you tomorrow.", 5 minutes before now, 2 unread), Design team (team, a group, "Jan: Done", 1 hour before, muted, 120 unread) and Petra Dvořáková (petra, "Thanks!", the day before).
+    moved = the same with Petra first. none = none. now is 2026-12-16T12:00:00Z.
+  parts:
+    conversations: The three conversations.
+    moved: The same in the changed order.
+    none: No conversations.
+    rowEva: The row of Eva.
+    rowTeam: The row of the team.
+    rowPetra: The row of Petra.
+    nothing: The text "No conversations yet".
+
+platforms:
+  react:
+    notes: The preview and the time are linked as the description of the button. Rows are keyed, so the focus moves with them.
+  angular:
+    notes: As React, the rows tracked by key; the focus is restored after the render.
+  react-native:
+    notes: FlatList; accessibilityLabel from the name and the number, accessibilityHint from the rest.
+  swiftui:
+    notes: List with swipeActions of the app.
+  compose:
+    notes: LazyColumn with mergeDescendants rows.
+  figma:
+    componentSetName: ConversationList
+    stateAxis: [hover, pressed, focusVisible, unread, current]
+    unsupportedProps: [children, label, currentKey, hasMore, loadStatus, empty, unreadLabel, mutedLabel, draftLabel, errorLabel, retryLabel, now, locale]
+
+conformance:
+  - id: semantics
+    title: The rows are named by who and how many are unread.
+    covers: [named-list, unread-in-name, given-order]
+    given: { children: conversations, now: "2026-12-16T12:00:00Z", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, target: list, value: list }
+      - { expect: accessibleName, target: list, value: Conversations }
+      - { expect: role, target: rowEva, value: button }
+      - { expect: accessibleName, target: rowEva, value: "Eva Nováková, 2 unread" }
+      - { expect: accessibleName, target: rowTeam, value: "Design team, 120 unread, Muted" }
+      - { expect: accessibleName, target: rowPetra, value: Petra Dvořáková }
+      - { expect: state, target: rowEva, name: unread, active: true }
+      - { expect: geometry, target: rowEva, relation: above, of: rowTeam }
+
+  - id: choose
+    title: A row reports its key, the current one is set by the app.
+    covers: [reports-key, current-marked]
+    given: { children: conversations }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: rowEva }
+      - { expect: event, name: onAction, times: 1, with: { key: eva } }
+      - { expect: state, target: rowEva, name: unread, active: true }
+      - { expect: attribute, target: rowEva, name: current, value: false }
+      - { do: setProps, props: { currentKey: eva } }
+      - { expect: attribute, target: rowEva, name: current, value: true }
+
+  - id: moved
+    title: The focus stays on a conversation that moves.
+    covers: [focus-follows]
+    given: { children: conversations }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: rowPetra }
+      - { do: setProps, props: { children: moved } }
+      - { expect: geometry, target: rowPetra, relation: above, of: rowEva }
+      - { expect: focused, target: rowPetra }
+
+  - id: empty
+    title: The empty content is not shown while loading.
+    covers: [empty-shown]
+    given: { children: none, empty: nothing, loadStatus: loading }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: nothing, value: false }
+      - { expect: present, target: spinner, value: true }
+      - { do: setProps, props: { loadStatus: idle } }
+      - { expect: present, target: nothing, value: true }
+
+  - id: tokens
+    title: The preview is small and the time muted (also applies to Figma).
+    given: { children: conversations }
+    steps:
+      - { do: render }
+      - { expect: style, target: preview, property: typography, value: "{typography.body.sm}" }
+      - { expect: style, target: time, property: foreground, value: "{color.fg.muted}" }
+      - { expect: style, target: action, property: radius, value: "{radius.md}" }

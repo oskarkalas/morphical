@@ -56,6 +56,12 @@ commit. Commit hashes mentioned in the entries below refer to that private histo
 - The role `menuBar`, the icon `bell` and the tokens `size.megaMenu`, `size.tour`, `size.notificationCenter`, `size.propertyPanel`, `size.orgChart` and
   `size.comparisonTable`.
 - The nine items of F5, Menu 0.2.0 and TreeView 0.3.0 on React, Angular and React Native and in the Figma library (groups 55 to 57).
+- Specs of thirteen items (F6): MessageBubble (COM-01), MessageList (COM-02), Composer (COM-03), CommentThread (COM-05), Reactions (COM-06), PresenceAvatars
+  (COM-07), ConversationList (COM-09), Citation (AIX-04), ReasoningDisclosure (AIX-05), ToolCallView (AIX-06), ModelSelector (AIX-08), AIGeneratingState
+  (AIX-09) and SourceCard (AIX-10), split off from Citation as an item of its own.
+- Markdown (TYP-17) and StreamingMessage (AIX-02) 0.2.0 specs: `sources` turn marks `[^key]` in the text into Citations. Citation moves to phase 2 with them.
+- AvatarGroup (DAT-02) 0.2.0 spec: a state of a person, as a dot and in words. Listbox (SEL-08) 0.4.0 spec: an item shows its description.
+- Icons `bellOff`, `smile` and `tool`; tokens `size.messageBubble` and `size.modelSelector`.
 - Figma builders can leave out combinations of a set with `exclude`.
 - Gestures (BHV-24) recognize a pinch with two fingers, on the web also the wheel with Ctrl.
 - Angular: a test of typing into controlled fields (`test/typing.test.ts`).

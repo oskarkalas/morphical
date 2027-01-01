@@ -1,0 +1,392 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-01
+name: MessageBubble
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One message of a conversation between people, with its author, time and what became of it, on the side of the one who wrote it.
+description: >
+  The content is the app's: plain text, a Markdown (TYP-17) or a file. Messages of others stand at the start with an avatar and a name, the person's own at the
+  end in another color. Several messages of one author in a row are drawn as one group by position: the name only at the first, the avatar at the last. The time is
+  the time of day, the day is said by the separators of MessageList (COM-02), which also sets position by itself. An own message can say whether it is being sent, was
+  delivered, was read or failed. An answer of an AI assistant is a StreamingMessage (AIX-02), a comment on a document is a CommentThread (COM-05).
+rationale: >
+  The side and the color say who wrote it only to those who see them, so the author is always in the name of the message. A message that failed looks the same as a sent one in
+  many chats; here it says so in words and can be sent again in place.
+
+dependsOn:
+  - DAT-01   # Avatar
+  - TYP-14   # FormattedDate – the time of day
+  - TYP-01   # Text
+  - ACT-01   # Button – send again
+  - PRI-15   # Icon – the failure
+  - BHV-14   # I18n
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing – size.messageBubble.maxWidth
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: container
+    description: The row of the message, an article named by the author and the time.
+    change: fixed
+    rationale: People go through a conversation message by message; each has to say whose it is.
+  avatar:
+    role: indicator
+    composes: DAT-01
+    a11yHidden: true
+    presentWhen: { own: false, position: { in: [single, last] } }
+    description: Decorative Avatar of size sm at the bottom of the group. Its space is kept beside the other messages of the group.
+  column:
+    role: container
+    description: The name, the bubble and what belongs to it below each other.
+  authorName:
+    parent: column
+    role: text
+    composes: TYP-01
+    presentWhen: { own: false, position: { in: [single, first] } }
+  bubble:
+    parent: column
+    role: container
+    description: The colored shape, as wide as its content up to the largest width.
+  content:
+    parent: bubble
+    role: slot
+    description: The children. Long words and addresses break, they never widen the conversation.
+  attachments:
+    parent: bubble
+    role: slot
+    presentWhen: { attachments: { not: null } }
+    description: Pictures or files below the text.
+  reactions:
+    parent: column
+    role: slot
+    presentWhen: { reactions: { not: null } }
+    description: Reactions (COM-06) below the bubble.
+  meta:
+    parent: column
+    role: container
+    description: The time, the mark of a change and the state, below the bubble. Within a group only at the last message and at one that is being sent or has failed.
+  time:
+    parent: meta
+    role: text
+    composes: TYP-14
+  editedText:
+    parent: meta
+    role: text
+    composes: TYP-01
+    presentWhen: { edited: true }
+  statusText:
+    parent: meta
+    role: text
+    composes: TYP-01
+    presentWhen: { status: { not: none } }
+    description: The state in words, after a failure with the icon error before it.
+    change: fixed
+    rationale: One and two check marks are a code that has to be learned and that says nothing to a screen reader.
+  failedIcon:
+    parent: meta
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { status: failed }
+  retry:
+    parent: meta
+    role: control
+    composes: ACT-01
+    presentWhen: { status: failed }
+    description: Ghost button of size sm.
+  actions:
+    role: slot
+    presentWhen: { actions: { not: null } }
+    description: Small buttons beside the bubble (react, reply, more). Drawn while the pointer is over the message or the focus is in it, where there is no pointer always. Their space is kept.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The content of the message. A string is shown as plain text with its line breaks.
+  author:
+    type: string
+    required: true
+    description: Name of the one who wrote it, also for own messages.
+  src:
+    type: string
+    default: null
+    description: Picture for the avatar.
+  own:
+    type: boolean
+    default: false
+    description: Written by the person who is reading.
+  ownLabel:
+    type: string
+    default: You
+    description: Stands for the author in the name of an own message.
+  timestamp:
+    type: string
+    required: true
+    description: ISO 8601 instant with an offset or Z.
+  status:
+    type: enum
+    values: [none, sending, sent, delivered, read, failed]
+    default: none
+    description: What became of an own message. In a conversation usually only the last own message and a failed one carry it.
+    change: fixed
+  position:
+    type: enum
+    values: [single, first, middle, last]
+    default: single
+    description: Place in a group of messages of the same author. MessageList sets it.
+  edited:
+    type: boolean
+    default: false
+  attachments:
+    type: node
+    default: null
+  reactions:
+    type: node
+    default: null
+  actions:
+    type: node
+    default: null
+  sendingLabel:
+    type: string
+    default: Sending
+  sentLabel:
+    type: string
+    default: Sent
+  deliveredLabel:
+    type: string
+    default: Delivered
+  readLabel:
+    type: string
+    default: Read
+  failedLabel:
+    type: string
+    default: Not sent
+  retryLabel:
+    type: string
+    default: Send again
+  editedLabel:
+    type: string
+    default: Edited
+  timeZone:
+    type: string
+    default: null
+  locale:
+    type: string
+    default: null
+
+events:
+  onRetry:
+    description: Send again was pressed. The app sends the message and changes status.
+    change: fixed
+
+variants:
+  axes: [own, position]
+
+states:
+  own:
+    when: { own: true }
+    priority: 5
+  failed:
+    when: { status: failed }
+    priority: 20
+
+behaviors:
+  - id: BHV-14
+    config: { locale: $locale }
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      align: end
+      justify: start
+      gap: "{space.2}"
+      width: fill
+    column:
+      direction: vertical
+      align: start
+      gap: "{space.1}"
+      maxWidth: "{size.messageBubble.maxWidth}"
+    authorName:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+    bubble:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      paddingX: "{space.3}"
+      paddingY: "{space.2}"
+      radius: "{radius.lg}"
+      background: "{color.intent.neutral.soft.bg}"
+      foreground: "{color.fg.default}"
+      width: hug
+    content:
+      typography: "{typography.body.md}"
+    meta:
+      direction: horizontal
+      align: center
+      wrap: wrap
+      gap: "{space.2}"
+    time:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    editedText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    statusText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    failedIcon:
+      iconSize: "{size.icon.sm}"
+      foreground: "{color.intent.danger.ghost.fg}"
+  variants:
+    - when: { own: true }
+      parts:
+        root:
+          justify: end
+        column:
+          align: end
+        bubble:
+          background: "{color.intent.primary.soft.bg}"
+  states:
+    failed:
+      statusText:
+        foreground: "{color.intent.danger.ghost.fg}"
+
+a11y:
+  role: article
+  accessibleName:
+    required: true
+    sources: [author]
+  focus:
+    focusable: false
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The name is the author (ownLabel for an own message) and the time, so a person jumping from message to message hears whose each one is. The visible name and the avatar are
+    hidden, they would only repeat it. The state is a plain text; MessageList announces a failure.
+
+invariants:
+  - id: author-in-name
+    rule: The message is an article named by the author, or ownLabel, and the time of day, at every position.
+  - id: group-look
+    rule: Only the first message of a group of another person shows the name and only the last one the avatar; an own message shows neither.
+  - id: status-in-words
+    rule: The state is always written in words, never only by an icon or a color.
+  - id: retry-on-failure
+    rule: Only a failed message has the button, which calls onRetry once and changes nothing by itself.
+  - id: sides
+    rule: Messages of others stand at the start and own ones at the end, by the direction of the text.
+    verifiedBy: review
+  - id: content-stays-inside
+    rule: The bubble is never wider than its largest width or than the conversation, long words break.
+    verifiedBy: review
+  - id: actions-reachable
+    rule: The actions are reachable with Tab and visible while focused, and always visible where there is no hovering pointer.
+    verifiedBy: review
+
+mustNot:
+  - Say who wrote the message only by the side or the color.
+  - Turn a string into HTML or links by itself; formatted text is a Markdown.
+  - Show the state as check marks alone.
+  - Make the whole bubble pressable.
+  - Move the messages when the actions appear.
+
+fixture:
+  description: The content is the text "Looks good to me." (key text), the attachment a text "offer.pdf". A focusable element follows.
+  parts:
+    text: The text of the message.
+    file: The attachment.
+    after: Focusable element after the message.
+
+platforms:
+  react:
+    element: article
+    notes: The actions are hidden by opacity, not display, and only under (hover hover); focus-within shows them.
+  angular:
+    notes: The host is the article; attachments, reactions and actions are named contents.
+  react-native:
+    notes: View with the role article where there is one and accessibilityLabel on a header text; the actions are always visible.
+  swiftui:
+    notes: HStack with accessibilityElement(children contain) and a label.
+  compose:
+    notes: Row with semantics isTraversalGroup and a pane title.
+  figma:
+    componentSetName: MessageBubble
+    stateAxis: [failed]
+    booleanProps: [edited]
+    textProps: [author]
+    unsupportedProps: [children, src, ownLabel, timestamp, status, attachments, reactions, actions, sendingLabel, sentLabel, deliveredLabel, readLabel, failedLabel, retryLabel, editedLabel, timeZone, locale]
+
+conformance:
+  - id: name
+    title: The message is an article named by its author and time.
+    covers: [author-in-name, group-look]
+    given: { children: text, author: Eva Nováková, timestamp: "2026-12-16T14:05:00Z", timeZone: UTC, locale: en-GB }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: article }
+      - { expect: accessibleName, value: "Eva Nováková, 14:05" }
+      - { expect: present, target: avatar, value: true }
+      - { expect: visible, target: authorName, value: true }
+      - { expect: present, target: statusText, value: false }
+
+  - id: own
+    title: An own message is named by ownLabel and shows neither a name nor an avatar.
+    covers: [author-in-name, group-look, status-in-words]
+    given: { children: text, author: Jan Malý, own: true, status: read, timestamp: "2026-12-16T14:05:00Z", timeZone: UTC, locale: en-GB }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, value: "You, 14:05" }
+      - { expect: present, target: avatar, value: false }
+      - { expect: present, target: authorName, value: false }
+      - { expect: accessibleName, target: statusText, value: Read }
+
+  - id: group
+    title: In a group the name is at the first message and the avatar at the last, the accessible name at all.
+    covers: [group-look, author-in-name]
+    given: { children: text, author: Eva Nováková, position: first, timestamp: "2026-12-16T14:05:00Z", timeZone: UTC, locale: en-GB }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: authorName, value: true }
+      - { expect: present, target: avatar, value: false }
+      - { do: setProps, props: { position: middle } }
+      - { expect: present, target: authorName, value: false }
+      - { expect: present, target: avatar, value: false }
+      - { expect: accessibleName, value: "Eva Nováková, 14:05" }
+      - { do: setProps, props: { position: last } }
+      - { expect: present, target: avatar, value: true }
+
+  - id: failed
+    title: A failed message says so and can be sent again.
+    covers: [status-in-words, retry-on-failure]
+    given: { children: text, author: Jan Malý, own: true, status: sending, timestamp: "2026-12-16T14:05:00Z" }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: statusText, value: Sending }
+      - { expect: present, target: retry, value: false }
+      - { do: setProps, props: { status: failed } }
+      - { expect: accessibleName, target: statusText, value: Not sent }
+      - { expect: accessibleName, target: retry, value: Send again }
+      - { do: press, target: retry }
+      - { expect: event, name: onRetry, times: 1 }
+      - { expect: accessibleName, target: statusText, value: Not sent }
+
+  - id: tokens
+    title: The bubble has the soft color of its side (also applies to Figma).
+    given: { children: text, author: Jan Malý, own: true, timestamp: "2026-12-16T14:05:00Z" }
+    steps:
+      - { do: render }
+      - { expect: style, target: bubble, property: background, value: "{color.intent.primary.soft.bg}" }
+      - { expect: style, target: bubble, property: radius, value: "{radius.lg}" }
+      - { expect: style, target: time, property: foreground, value: "{color.fg.muted}" }

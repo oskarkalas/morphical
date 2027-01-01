@@ -94,7 +94,7 @@ translates it to the web, iOS or Android.
   | Compose (Android), paused | Robolectric on the JVM | 39, 169 full, 15 partial, 2 N/A |
   | Figma | visual scenario checks | 211 components (all with a look of their own), 231/234, 3 skipped |
 
-- The full catalog (324 items in phases MVP to 3) is in [`CATALOG.md`](CATALOG.md).
+- The full catalog (325 items in phases MVP to 3) is in [`CATALOG.md`](CATALOG.md).
 - The reference implementations in `packages/` prove the context is sufficient. They are not published as packages.
 - Version `0.x`: specs are in `draft` state and may change without notice.
 

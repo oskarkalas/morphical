@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: TYP-17
 name: Markdown
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "2"
 status: draft
 summary: Renders a Markdown string as Morphical components, safely, also while the text is still arriving.
@@ -30,6 +30,7 @@ dependsOn:
   - DAT-15   # Table
   - PRI-07   # Divider
   - PRI-16   # Image
+  - AIX-04   # Citation – marks of sources
 
 anatomy:
   root:
@@ -83,6 +84,13 @@ anatomy:
     composes: TYP-06
     repeat: true
     description: Code inside a sentence, anywhere in inline text.
+  citation:
+    parent: paragraph
+    role: control
+    composes: AIX-04
+    repeat: true
+    presentWhen: { sources: { not: null } }
+    description: A mark [^key] whose key is among the sources, anywhere in inline text except in code.
   image:
     parent: paragraph
     role: slot
@@ -111,6 +119,11 @@ props:
     description: Load pictures. Turn on only for content whose author the app trusts.
     change: fixed
     rationale: Loading a picture sends its address to a server the author of the content chose.
+  sources:
+    type: node
+    default: null
+    description: >
+      Sources of the content in the order of their numbers: key, title, and optionally href, site and excerpt (Citation, AIX-04). The number is the place in this list.
   measure:
     type: boolean
     default: true
@@ -150,6 +163,8 @@ a11y:
     (StreamingMessage, AIX-02).
 
 invariants:
+  - id: citations
+    rule: With sources a mark [^key] of a known source is a Citation with its number; an unknown mark, one in code and every mark without sources stay as written.
   - id: components
     rule: Every Markdown block and inline element is drawn by the matching component, never by an element of its own with a copied look.
   - id: html-as-text
@@ -180,6 +195,7 @@ mustNot:
 fixture:
   description: Links do not leave the test page and pictures use the test sources of PRI-16. No scene around the component is needed.
   parts:
+    hours: "One source, Opening hours (key hours) at https://example.com/hours."
     after: Focusable element after the content.
 
 platforms:
@@ -267,6 +283,19 @@ conformance:
       - { do: render }
       - { expect: present, target: link, value: false }
       - { expect: accessibleName, target: paragraph, value: Win a prize }
+
+  - id: citation
+    title: A mark of a known source is a citation, an unknown one is text.
+    covers: [citations]
+    given: { content: "We open at nine.[^hours]", sources: hours }
+    platforms: { exclude: [figma], reason: Runtime rendering. }
+    steps:
+      - { do: render }
+      - { expect: role, target: citation, value: link }
+      - { expect: accessibleName, target: citation, value: "Source 1: Opening hours (opens in a new window)" }
+      - { do: setProps, props: { content: "We open at nine.[^other]" } }
+      - { expect: present, target: citation, value: false }
+      - { expect: accessibleName, target: paragraph, value: "We open at nine.[^other]" }
 
   - id: images-off
     title: Pictures are not loaded by default, their text alternative is shown.

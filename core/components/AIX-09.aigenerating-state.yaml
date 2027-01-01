@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: AIX-09
+name: AIGeneratingState
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The place of a picture or a document that an AI is making, with the steps it goes through and a way to stop.
+description: >
+  Stands where the result will be and has its shape, so nothing jumps when it comes. It says what is being made, which step is on and offers Stop. Steps are shown only when the app knows them. When it fails, the place says so and offers another try. An
+  answer in a chat is a StreamingMessage (AIX-02), a task with a known share done a ProgressBar (FBK-05).
+rationale: >
+  Generating takes long and nobody knows how long. Real steps and a Stop are honest; a bar that creeps to 90 percent is not.
+
+dependsOn:
+  - FBK-09   # Skeleton
+  - NAV-08   # Stepper
+  - FBK-08   # Spinner
+  - TYP-01   # Text
+  - ACT-01   # Button
+  - PRI-15   # Icon
+  - BHV-12   # LiveAnnouncer
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: container
+    description: A group named by label.
+  placeholder:
+    role: decoration
+    a11yHidden: true
+    presentWhen: { shape: { not: none }, status: generating }
+    description: Skeletons in the shape of the result, one block for an image, a heading and lines for a document.
+  head:
+    role: container
+    description: The label with the spinner and the button, below the placeholder.
+  spinner:
+    parent: head
+    role: indicator
+    composes: FBK-08
+    a11yHidden: true
+    presentWhen: { status: generating }
+  errorIcon:
+    parent: head
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { status: error }
+  text:
+    parent: head
+    role: text
+    composes: TYP-01
+    description: label, after a failure errorMessage.
+  stop:
+    parent: head
+    role: control
+    composes: ACT-01
+    presentWhen: { stoppable: true, status: generating }
+  retry:
+    parent: head
+    role: control
+    composes: ACT-01
+    presentWhen: { status: error }
+  steps:
+    role: container
+    composes: NAV-08
+    presentWhen: { steps: { not: null } }
+    description: Vertical Stepper, the step that failed is marked.
+
+props:
+  label:
+    type: string
+    required: true
+    description: What is being made ("Creating the picture").
+  status:
+    type: enum
+    values: [generating, error]
+    default: generating
+  shape:
+    type: enum
+    values: [image, document, none]
+    default: image
+  aspectRatio:
+    type: number
+    default: 1
+    description: Width to height of the picture.
+  steps:
+    type: node
+    default: null
+    description: Known steps in order, each with a key and a label.
+  currentStep:
+    type: string
+    default: null
+  stoppable:
+    type: boolean
+    default: true
+  stopLabel:
+    type: string
+    default: Stop
+  errorMessage:
+    type: string
+    default: This could not be created.
+  retryLabel:
+    type: string
+    default: Try again
+
+events:
+  onStop:
+    description: Stop was pressed. The app takes the component away or shows what there is.
+    change: fixed
+  onRetry:
+    change: fixed
+
+variants:
+  axes: [shape]
+
+states:
+  error:
+    when: { status: error }
+    priority: 10
+
+behaviors:
+  - id: BHV-12
+    config: { politeness: polite }
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.3}"
+      width: fill
+    placeholder:
+      direction: vertical
+      align: stretch
+      gap: "{space.2}"
+      radius: "{radius.md}"
+      width: fill
+    head:
+      direction: horizontal
+      align: center
+      gap: "{space.2}"
+    errorIcon:
+      iconSize: "{size.icon.md}"
+      foreground: "{color.intent.danger.ghost.fg}"
+    text:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+      width: fill
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  attributes:
+    - name: busy
+      value: true
+      when: { status: generating }
+  announcements:
+    - { politeness: polite, when: { status: generating }, message: "label at the start, then the label of each new step" }
+    - { politeness: polite, when: { status: error }, message: errorMessage }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The finished result is announced by the app, which puts it in this place and moves the focus there when it was on Stop. After a failure the focus of Stop goes to Try again.
+
+invariants:
+  - id: named-busy
+    rule: The root is a group named by label and busy while generating.
+  - id: steps-announced
+    rule: The label and every new current step are announced once, politely.
+  - id: stop
+    rule: Stop calls onStop once and changes nothing by itself.
+  - id: failure
+    rule: A failure shows and announces errorMessage instead of the placeholder and offers Try again, which calls onRetry.
+  - id: no-made-up-progress
+    rule: No percentage or remaining time is shown.
+    verifiedBy: review
+  - id: keeps-shape
+    rule: The placeholder has the aspect ratio of the result.
+    verifiedBy: review
+
+mustNot:
+  - Show a percentage or a time the app does not know.
+  - Move through the steps by a timer.
+  - Cover the page; people can go on with something else.
+
+fixture:
+  description: The steps are Sketch (key sketch), Color (color) and Details (details).
+  parts:
+    threeSteps: The three steps.
+
+platforms:
+  react:
+    notes: The placeholder uses aspect-ratio; the pulse is the one of Skeleton and stops with reduced motion.
+  angular:
+    notes: As React.
+  react-native:
+    notes: As React.
+  swiftui:
+    notes: redacted(reason placeholder) for a document, a rectangle for an image.
+  compose:
+    notes: Box with Modifier.aspectRatio.
+  figma:
+    componentSetName: AIGeneratingState
+    stateAxis: [error]
+    booleanProps: [stoppable]
+    textProps: [label, stopLabel, errorMessage, retryLabel]
+    unsupportedProps: [status, aspectRatio, steps, currentStep]
+
+conformance:
+  - id: generating
+    title: The place is named, busy and can be stopped.
+    covers: [named-busy, stop, steps-announced]
+    given: { label: Creating the picture }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Creating the picture }
+      - { expect: attribute, name: busy, value: true }
+      - { expect: announced, text: Creating the picture, politeness: polite }
+      - { do: press, target: stop }
+      - { expect: event, name: onStop, times: 1 }
+      - { expect: present, target: placeholder, value: true }
+
+  - id: steps
+    title: A new step is announced.
+    covers: [steps-announced]
+    given: { label: Creating the picture, steps: threeSteps, currentStep: sketch }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: steps, value: true }
+      - { do: setProps, props: { currentStep: color } }
+      - { expect: announced, text: Color, politeness: polite }
+
+  - id: failed
+    title: A failure says so and can be tried again.
+    covers: [failure, named-busy]
+    given: { label: Creating the picture }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: stop }
+      - { do: setProps, props: { status: error } }
+      - { expect: attribute, name: busy, value: false }
+      - { expect: present, target: placeholder, value: false }
+      - { expect: accessibleName, target: text, value: This could not be created. }
+      - { expect: announced, text: This could not be created., politeness: polite }
+      - { expect: focused, target: retry }
+      - { do: press, target: retry }
+      - { expect: event, name: onRetry, times: 1 }
+
+  - id: tokens
+    title: The placeholder is rounded (also applies to Figma).
+    given: { label: Creating the picture }
+    steps:
+      - { do: render }
+      - { expect: style, target: placeholder, property: radius, value: "{radius.md}" }
+      - { expect: style, target: text, property: typography, value: "{typography.body.md}" }

@@ -1,0 +1,335 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-03
+name: Composer
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The field for a message to other people, with emoji, files and mentions, that also shows what is being answered or edited.
+description: >
+  Grows with the text like PromptInput (AIX-01), from which it takes the frame, the sending and the files, and adds what people need among themselves: an EmojiPicker (SEL-21), people offered after @ as in
+  MentionInput (FRM-17), and a row above the text that says which message is being answered or edited. A sent message leaves the field at once; whether it arrived is said by the message itself (MessageBubble, COM-01), so
+  people can go on writing. Used below a MessageList (COM-02) and inside a CommentThread (COM-05). Writing to an AI assistant is a PromptInput.
+rationale: >
+  Waiting for the server before the field is free makes a conversation slow, and a lost text is worse than a slow one. The field therefore gives the text away at once and the failure stays with the message.
+
+dependsOn:
+  - AIX-01   # PromptInput – the frame, sending, files
+  - FRM-17   # MentionInput – people after @
+  - SEL-21   # EmojiPicker
+  - ACT-02   # IconButton – emoji, leave the context
+  - TYP-01   # Text – the context
+  - BHV-02   # ControllableState – the text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-05   # Radius
+
+anatomy:
+  root:
+    role: container
+    composes: AIX-01
+    description: The PromptInput without Stop, a group named by label. Its parts (frame, input, attach, send, error) keep their contract.
+    change: fixed
+  context:
+    role: container
+    presentWhen: { contextLabel: { not: null } }
+    description: Row above the text, inside the frame.
+  contextText:
+    parent: context
+    role: text
+    composes: TYP-01
+    description: contextLabel ("Replying to Eva Nováková") and below it contextText in one line.
+  contextClear:
+    parent: context
+    role: control
+    composes: ACT-02
+    description: IconButton close at the end of the row.
+  emojiButton:
+    role: control
+    composes: ACT-02
+    presentWhen: { emoji: true }
+    description: IconButton smile in the bar, the trigger of the picker.
+  emojiPicker:
+    parent: none
+    role: container
+    composes: SEL-21
+    presentWhen: { $state: pickingEmoji }
+    description: Stays open after a choice, so more emoji can be inserted.
+
+props:
+  label:
+    type: string
+    required: true
+    description: Accessible name of the field ("Message to Eva"). Not shown.
+    change: fixed
+  value:
+    type: string
+    description: The text. With people the mentions are written as in MentionInput, @[name](key).
+    controllable: { defaultProp: defaultValue, changeEvent: onChange }
+  defaultValue:
+    type: string
+    default: ""
+  placeholder:
+    type: string
+    default: null
+  people:
+    type: node
+    default: null
+    description: Who can be mentioned, items as in MentionInput. Without it @ is a plain character.
+  contextLabel:
+    type: string
+    default: null
+    description: What the message belongs to ("Replying to Eva Nováková", "Editing your message").
+  contextText:
+    type: string
+    default: null
+    description: The beginning of the message it belongs to.
+  contextClearLabel:
+    type: string
+    default: Cancel
+  emoji:
+    type: boolean
+    default: true
+  recentEmoji:
+    type: list
+    items: string
+    default: []
+  emojiLabel:
+    type: string
+    default: Emoji
+  attachable:
+    type: boolean
+    default: false
+  accept:
+    type: list
+    items: string
+    default: null
+  maxSize:
+    type: number
+    default: null
+  attachments:
+    type: node
+    default: null
+  maxRows:
+    type: integer
+    default: 6
+  submitKey:
+    type: enum
+    values: [enter, modEnter]
+    default: enter
+    description: As in PromptInput. On a touch keyboard Enter always adds a line.
+  errorMessage:
+    type: string
+    default: null
+    description: Something that stops the sending before it starts (a file that is too large). A message that did not arrive says so itself.
+  sendLabel:
+    type: string
+    default: Send
+  attachLabel:
+    type: string
+    default: Attach files
+  disabled:
+    type: boolean
+    default: false
+
+events:
+  onChange:
+    payload: { value: string }
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onSubmit:
+    payload: { value: string, text: string, mentions: value }
+    description: The message without white space around it, the same as plain text and the keys of the mentioned people. Afterwards the field is emptied as in PromptInput.
+    suppressedWhen: { disabled: true }
+    change: fixed
+  onFilesAdd:
+    payload: { files: files }
+    suppressedWhen: { attachable: false }
+  onFilesReject:
+    payload: { files: files, reason: string }
+    suppressedWhen: { attachable: false }
+  onContextClear:
+    description: The reply or the edit was left with the button or Escape. The app takes contextLabel away, and after an edit the text.
+    change: fixed
+  onEmojiSelect:
+    payload: { emoji: string }
+    description: An emoji was inserted. For the list of recent ones.
+
+states:
+  pickingEmoji:
+    from: SEL-21
+    priority: 5
+    description: The picker is open.
+
+behaviors:
+  - id: BHV-02
+    description: value / defaultValue / onChange.
+
+visual:
+  base:
+    root:
+      width: fill
+    context:
+      direction: horizontal
+      align: center
+      justify: between
+      gap: "{space.2}"
+      paddingX: "{space.3}"
+      paddingY: "{space.2}"
+      radius: "{radius.sm}"
+      background: "{color.bg.muted}"
+      width: fill
+    contextText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter]
+      action: Sends or adds a line, as in PromptInput. While people are offered it chooses the person.
+      when: { disabled: false }
+    - keys: [Escape]
+      action: Closes the offered people or the picker, otherwise leaves the reply or the edit.
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The text is described by contextLabel, so a person who comes to the field knows it is a reply. When the context appears, the app moves the focus to the field; after it is left the focus stays in the text.
+
+invariants:
+  - id: named-field
+    rule: The root is a group and the text a text field, both named by label.
+  - id: sends-and-empties
+    rule: Sending calls onSubmit once and empties an uncontrolled field at once, without waiting for an answer; the focus stays in the text.
+  - id: emoji-at-caret
+    rule: A chosen emoji is inserted at the place of the caret as one change and the picker stays open; after closing it the focus is in the text.
+  - id: mentions-reported
+    rule: With people a chosen person is a mention in value and the keys are in the payload of onSubmit.
+  - id: enter-chooses-first
+    rule: While people are offered, Enter chooses a person and sends nothing.
+  - id: context
+    rule: contextLabel is shown above the text and describes it; its button and Escape call onContextClear and change neither the text nor the context by themselves.
+  - id: disabled-inert
+    rule: When disabled nothing can be written, attached or sent.
+
+mustNot:
+  - Block the field until the server answers.
+  - Empty the text when the reply is left; an edit is cleared by the app.
+  - Repeat the code of PromptInput or MentionInput instead of composing their parts.
+  - Turn character sequences such as colon and bracket into emoji while typing.
+
+fixture:
+  description: The field is named "Message to Eva". people = Eva Nováková (key eva) and Jan Malý (jan). A focusable element follows.
+  parts:
+    field: The text field.
+    people: The two people.
+    grinning: The emoji "grinning face" in the picker.
+    after: Focusable element after the field.
+
+platforms:
+  react:
+    notes: The frame is the internal part of PromptInput and the text the internal field of MentionInput, both extracted so that the contracts of the two components stay as they are.
+  angular:
+    notes: As React, internal parts with fixed selectors.
+  react-native:
+    notes: The emoji keyboard of the system is there too; the button can be turned off with emoji false.
+  swiftui:
+    notes: As PromptInput; the system emoji keyboard instead of the picker.
+  compose:
+    notes: As PromptInput.
+  figma:
+    componentSetName: Composer
+    textProps: [placeholder, contextLabel, contextText]
+    booleanProps: [emoji, attachable]
+    unsupportedProps: [label, value, defaultValue, people, contextClearLabel, recentEmoji, emojiLabel, accept, maxSize, attachments, maxRows, submitKey, errorMessage, sendLabel, attachLabel, disabled]
+
+conformance:
+  - id: send
+    title: Enter sends the message and the field is free at once.
+    covers: [named-field, sends-and-empties]
+    given: { label: Message to Eva }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, target: field, value: Message to Eva }
+      - { do: focus, target: field }
+      - { do: type, text: Hello }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 1, with: { value: Hello, text: Hello } }
+      - { expect: event, name: onChange, times: 6, with: { value: "" } }
+      - { expect: focused, target: field }
+
+  - id: emoji
+    title: An emoji goes into the text and the picker stays open.
+    covers: [emoji-at-caret]
+    given: { label: Message to Eva, recentEmoji: ["😀"] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: type, text: Hi }
+      - { do: press, target: emojiButton }
+      - { do: wait, ms: 1000 }
+      - { do: press, target: grinning }
+      - { expect: event, name: onChange, times: 3, with: { value: Hi😀 } }
+      - { expect: event, name: onEmojiSelect, times: 1, with: { emoji: "😀" } }
+      - { expect: present, target: emojiPicker, value: true }
+      - { do: keyDown, key: Escape }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: field }
+
+  - id: mention
+    title: Enter chooses the offered person, the next one sends.
+    covers: [mentions-reported, enter-chooses-first]
+    given: { label: Message to Eva, people: people }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: field }
+      - { do: type, text: "@Ev" }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 0 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onSubmit, times: 1, with: { value: "@[Eva Nováková](eva)", mentions: [eva] } }
+
+  - id: context
+    title: A reply shows what it answers and can be left.
+    covers: [context]
+    given: { label: Message to Eva, defaultValue: Sure, contextLabel: Replying to Eva Nováková, contextText: Can you come? }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: visible, target: context, value: true }
+      - { expect: accessibleName, target: contextClear, value: Cancel }
+      - { do: press, target: contextClear }
+      - { expect: event, name: onContextClear, times: 1 }
+      - { do: focus, target: field }
+      - { do: keyDown, key: Escape }
+      - { expect: event, name: onContextClear, times: 2 }
+      - { expect: event, name: onChange, times: 0 }
+
+  - id: disabled
+    title: A disabled field is skipped.
+    covers: [disabled-inert]
+    given: { label: Message to Eva, defaultValue: Hello, attachable: true, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: attribute, target: field, name: disabled, value: true }
+      - { do: tab }
+      - { expect: focused, target: after }
+
+  - id: tokens
+    title: The context is a muted row (also applies to Figma).
+    given: { label: Message to Eva, contextLabel: Replying to Eva Nováková, contextText: Can you come? }
+    steps:
+      - { do: render }
+      - { expect: style, target: context, property: background, value: "{color.bg.muted}" }
+      - { expect: style, target: contextText, property: typography, value: "{typography.body.sm}" }

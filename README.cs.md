@@ -95,7 +95,7 @@ platformy.
   | Compose (Android), pozastaveno | Robolectric na JVM | 39, 169 plně, 15 částečně, 2 N/A |
   | Figma | kontrola scénářů vzhledu | 211 komponent (všechny s vlastním vzhledem), 231/234, 3 přeskočené |
 
-- Celý katalog (324 položek ve fázích MVP až 3) je v [`CATALOG.md`](CATALOG.md).
+- Celý katalog (325 položek ve fázích MVP až 3) je v [`CATALOG.md`](CATALOG.md).
 - Referenční implementace v `packages/` dokazují, že kontext stačí. Nevydávají se.
 
 ## Struktura repozitáře

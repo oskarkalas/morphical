@@ -193,3 +193,15 @@ bell:
   meaning: Notifications.
   source: bell
   usedBy: [FBK-15]
+bellOff:
+  meaning: Notifications are turned off.
+  source: bell-off
+  usedBy: [COM-09]
+smile:
+  meaning: Emoji.
+  source: face-slightly-smiling
+  usedBy: [COM-03, COM-06]
+tool:
+  meaning: An action of an assistant.
+  source: wrench
+  usedBy: [AIX-06]

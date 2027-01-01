@@ -98,7 +98,7 @@ Functions:
 
 ## What is produced
 
-Overview of groups (seed `default`, 564 tokens in each mode):
+Overview of groups (seed `default`, 573 tokens in each mode):
 
 | Group | Tokens |
 |---|---|
@@ -161,6 +161,8 @@ Overview of groups (seed `default`, 564 tokens in each mode):
 | `size.propertyPanel.label` | column of names in a PropertyPanel (96 px) |
 | `size.orgChart.card` | width of a card in an OrgChart (224 px) |
 | `size.comparisonTable.column` | smallest width of a column in a ComparisonTable (144 px) |
+| `size.messageBubble.maxWidth` | largest width of a message in a conversation (480 px) |
+| `size.modelSelector.width` | width of the panel of a ModelSelector (288 px) |
 | `motion.distance.sm` | slide distance in a transition (8 px) |
 | `gesture.slop`, `gesture.swipe.distance / velocity` | gesture thresholds (BHV-24) where the platform has no recognizer of its own: movement before a pan starts (8 px), minimum swipe travel (32 px) and speed (0.3 px/ms); native targets use the system values; independent of the seed and of density |
 | `motion.hold.short / normal / long` | how long a transient confirmation holds before it resets (1000, 2000, 4000 ms), the copied state of Clipboard (BHV-22); independent of the seed `motion` and of reduced motion |

@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: SEL-08
 name: Listbox
 kind: component
-version: 0.3.0
+version: 0.4.0
 phase: MVP
 status: draft
 summary: List of selectable items with single or multiple selection, arrow key navigation and typeahead.
@@ -38,6 +38,10 @@ anatomy:
     parent: option
     role: text
     description: Item text.
+  optionDescription:
+    parent: option
+    role: text
+    description: Second line below the text of an item that has a description, describes the option.
   checkIndicator:
     parent: option
     role: indicator
@@ -126,13 +130,17 @@ visual:
       paddingY: "{space.1}"
       width: fill
     option:
-      height: "{size.control.$size.height}"
+      minHeight: "{size.control.$size.height}"
+      paddingY: "{space.1}"
       paddingX: "{space.control.$size.paddingX}"
       gap: "{space.control.$size.gap}"
       radius: "{radius.sm}"
       typography: "{typography.body.$size}"
       foreground: "{color.fg.default}"
       width: fill
+    optionDescription:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
     checkIndicator:
       iconSize: "{size.icon.$size}"
       foreground: "{color.intent.primary.ghost.fg}"
@@ -190,6 +198,8 @@ a11y:
     single mode with automatic selection, not Listbox).
 
 invariants:
+  - id: description
+    rule: An item with a description shows it below its text; the name of the option stays the text alone.
   - id: listbox-with-options
     rule: The list has the listBox role named by label, and every item has the option role.
   - id: focus-does-not-select
@@ -216,6 +226,7 @@ fixture:
     optBanana: Item Banana, disabled.
     optLemon: Item Lemon.
     optDate: Item Date.
+    described: "One item Apple (key apple) with the description \"Sweet and crisp\"."
 
 platforms:
   react:
@@ -242,6 +253,16 @@ conformance:
       - { expect: role, value: listBox }
       - { expect: accessibleName, value: Fruit }
       - { expect: role, target: optApple, value: option }
+
+  - id: described-option
+    title: A description is shown and is not in the name.
+    covers: [description]
+    given: { children: described, label: Fruit }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: optApple, value: Apple }
+      - { expect: visible, target: optionDescription, value: true }
 
   - id: arrows-skip-disabled
     title: An arrow key skips the disabled item and the selection does not change.
@@ -321,5 +342,5 @@ conformance:
     given: { children: items, label: Fruit, size: md }
     steps:
       - { do: render }
-      - { expect: style, target: option, property: height, value: "{size.control.md.height}" }
+      - { expect: style, target: option, property: minHeight, value: "{size.control.md.height}" }
       - { expect: style, target: option, property: typography, value: "{typography.body.md}" }

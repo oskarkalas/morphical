@@ -3,7 +3,7 @@ specVersion: "0.3"
 id: DAT-02
 name: AvatarGroup
 kind: component
-version: 0.1.0
+version: 0.2.0
 phase: "2"
 status: draft
 summary: Overlapping avatars of several people in one row, with the rest behind a "+N" button that lists them.
@@ -68,7 +68,9 @@ props:
   children:
     type: node
     required: true
-    description: The people in order; each has a key, a name and optionally src.
+    description: >
+      The people in order; each has a key, a name and optionally src, status (as in Avatar) and statusLabel, the state in words. A person with statusLabel
+      is named with it ("Eva Nováková, Active"), in the row and in the panel.
   label:
     type: string
     required: true
@@ -172,6 +174,8 @@ a11y:
     says little; the panel is named like the group.
 
 invariants:
+  - id: status-in-words
+    rule: A person with a status shows its dot and is named with statusLabel, in the row and in the panel.
   - id: named-group
     rule: The row is a group named by label and every visible person an image named by their name.
   - id: nobody-lost
@@ -207,6 +211,7 @@ fixture:
     avatarMei: The avatar of Mei Lin in the row.
     rowAli: The row of Ali Khan in the panel.
     rowMei: The row of Mei Lin in the panel.
+    present: "Eva Nováková and Jan Malý, both with the status success and the statusLabel Active."
     after: Focusable element after the group.
 
 platforms:
@@ -245,6 +250,16 @@ conformance:
       - { do: focus, target: before }
       - { do: tab }
       - { expect: focused, target: after }
+
+  - id: status
+    title: A state is part of the name of a person.
+    covers: [status-in-words]
+    given: { children: present, label: Project members }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: accessibleName, target: avatarEva, value: "Eva Nováková, Active" }
 
   - id: max
     title: With max the rest is behind a button named by the count.

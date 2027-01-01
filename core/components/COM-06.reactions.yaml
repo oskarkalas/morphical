@@ -1,0 +1,329 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-06
+name: Reactions
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The emoji people reacted with and how many, each a button to join or leave, and a button for another one.
+description: >
+  Below a message, a comment or a post. Each emoji is a button that stays on while the person is among those who chose it; a tooltip says who they are. The last button opens an EmojiPicker (SEL-21) for an
+  emoji that is not there yet. The numbers are the app's: a press only reports the wish, and the app sends the new counts, usually at once and corrected by the server later. A judgment of an answer
+  of an assistant is a ResponseFeedback (AIX-07), a rating by stars a Rating (SEL-15).
+rationale: >
+  An emoji with a number says nothing to a screen reader about what it is, whether I am in it and who the others are. The name of the emoji, the number and the pressed state say all three.
+
+dependsOn:
+  - PRI-12   # Pressable
+  - SEL-21   # EmojiPicker, also the names of the emoji
+  - ACT-02   # IconButton – add
+  - OVL-02   # Tooltip – who
+  - TYP-01   # Text
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+  - FND-08   # Opacity
+  - FND-09   # Motion
+  - FND-16   # Focus ring
+
+anatomy:
+  root:
+    role: container
+    description: Wrapping row, a group named by label. Without reactions and without adding nothing is rendered.
+  reaction:
+    role: control
+    composes: PRI-12
+    repeat: true
+    description: The emoji and its number in a pill, a toggle button.
+    change: fixed
+  emoji:
+    parent: reaction
+    role: text
+    repeat: true
+    a11yHidden: true
+  count:
+    parent: reaction
+    role: text
+    composes: TYP-01
+    repeat: true
+    a11yHidden: true
+    description: The number, in the format of the locale with digits of equal width.
+  tooltip:
+    parent: none
+    role: container
+    composes: OVL-02
+    repeat: true
+    description: The names of the people, when the app gives them.
+  add:
+    role: control
+    composes: ACT-02
+    presentWhen: { addable: true }
+    description: IconButton smile at the end, the trigger of the picker.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Reactions in order: emoji, count, selected (the person is among them), optionally names (a list of people, at most as many as should be read) and label, a name in the language of the app. Without label the name from the emoji data is used.
+  label:
+    type: string
+    default: Reactions
+  countLabel:
+    type: string
+    default: "{emoji}, {count}"
+    description: Name of one reaction.
+  othersLabel:
+    type: string
+    default: "{names} and {count} more"
+    description: Text of the tooltip when names has fewer people than count.
+  addable:
+    type: boolean
+    default: true
+    description: Another emoji can be added.
+  addLabel:
+    type: string
+    default: Add a reaction
+  recentEmoji:
+    type: list
+    items: string
+    default: []
+    description: Offered first in the picker.
+  disabled:
+    type: boolean
+    default: false
+    description: The reactions can be seen, not changed.
+  locale:
+    type: string
+    default: null
+
+events:
+  onToggle:
+    payload: { emoji: string, selected: boolean }
+    description: The person wants to join (true) or leave (false). From the picker always true, also for an emoji that is there already; one the person has chosen is not reported again.
+    suppressedWhen: { disabled: true }
+    change: fixed
+
+states:
+  hover:
+    from: PRI-12
+    priority: 10
+  focusVisible:
+    from: PRI-12
+    priority: 15
+  pressed:
+    from: PRI-12
+    priority: 20
+  selected:
+    from: COM-06
+    priority: 30
+    description: On a reaction, the person is among those who chose it.
+  disabled:
+    when: { disabled: true }
+    priority: 40
+    suppresses: [hover, pressed]
+
+visual:
+  base:
+    root:
+      direction: horizontal
+      wrap: wrap
+      align: center
+      gap: "{space.1}"
+    reaction:
+      direction: horizontal
+      align: center
+      gap: "{space.1}"
+      height: "{size.control.sm.height}"
+      paddingX: "{space.2}"
+      radius: "{radius.full}"
+      background: "{color.intent.neutral.soft.bg}"
+      foreground: "{color.intent.neutral.soft.fg}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      transition: "{motion.transition.fast}"
+    emoji:
+      typography: "{typography.body.md}"
+    count:
+      typography: "{typography.label.sm}"
+  states:
+    hover:
+      reaction:
+        background: "{color.intent.neutral.soft.bgHover}"
+    pressed:
+      reaction:
+        background: "{color.intent.neutral.soft.bgPressed}"
+    focusVisible:
+      reaction:
+        focusRing: "{focus.ring.default}"
+    selected:
+      reaction:
+        background: "{color.intent.primary.soft.bg}"
+        foreground: "{color.intent.primary.soft.fg}"
+        borderColor: "{color.intent.primary.solid.bg}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Enter, Space]
+      action: Joins or leaves the reaction.
+      when: { disabled: false }
+    - keys: [Tab]
+      action: Through the reactions to the button that adds one.
+  attributes:
+    - name: pressed
+      value: true
+      target: reaction
+      when: { $state: selected }
+    - name: disabled
+      value: true
+      target: reaction
+      when: { disabled: true }
+  minTargetSize: "{size.target.min}"
+  notes: >
+    The name is the emoji in words and the number ("thumbs up, 3"); the people are its description, so they are reachable without hovering. Disabled reactions stay focusable, because who reacted is still worth reading.
+    When a reaction disappears under the focus (the last person left), the focus goes to the next one, then to the button that adds one.
+
+invariants:
+  - id: named-toggles
+    rule: Each reaction is a toggle button named by the emoji in words and the number, pressed when the person is among them.
+  - id: reports-wish
+    rule: A press calls onToggle once with the emoji and the wanted state; the number and the pressed state change only with new data.
+  - id: picker-adds
+    rule: An emoji from the picker is reported with selected true, one the person has already chosen is not reported.
+  - id: who
+    rule: The names of the people are in the tooltip and in the description of the button.
+  - id: order-kept
+    rule: The reactions keep the given order; a press does not move them.
+  - id: disabled-readable
+    rule: When disabled the reactions stay focusable and report nothing, and the button that adds one is not there.
+  - id: nothing-empty
+    rule: Without reactions and with addable false nothing is rendered.
+
+mustNot:
+  - Change the number by itself.
+  - Sort the reactions by their number while people look at them.
+  - Show an emoji without a name for assistive technologies.
+  - Animate the emoji over the content.
+
+fixture:
+  description: >
+    reactions = thumbs up 👍 (3, Eva, Jan and the person, selected, names Eva Nováková and Jan Malý) and party popper 🎉 (1, names Petra). none = no reactions. A focusable element follows.
+  parts:
+    reactions: The two reactions.
+    none: No reactions.
+    thumbs: The reaction thumbs up.
+    party: The reaction party popper.
+    emojiParty: The party popper in the open picker.
+    after: Focusable element after the reactions.
+
+platforms:
+  react:
+    notes: The names come from the same module as in EmojiPicker, loaded with the first reaction; the adapter emojiNames applies too.
+  angular:
+    notes: The reactions are the input items.
+  react-native:
+    notes: No tooltip on touch; the people are the accessibilityHint and the app shows them in its own sheet.
+  swiftui:
+    notes: Toggle with a button style; .help for the people.
+  compose:
+    notes: FilterChip semantics with toggleableState.
+  figma:
+    componentSetName: Reactions
+    stateAxis: [hover, pressed, focusVisible, selected]
+    booleanProps: [addable]
+    unsupportedProps: [children, label, countLabel, othersLabel, addLabel, recentEmoji, disabled, locale]
+
+conformance:
+  - id: semantics
+    title: The reactions are toggle buttons named in words.
+    covers: [named-toggles, order-kept]
+    given: { children: reactions, locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { do: wait, ms: 1000 }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Reactions }
+      - { expect: role, target: thumbs, value: button }
+      - { expect: accessibleName, target: thumbs, value: "thumbs up, 3" }
+      - { expect: attribute, target: thumbs, name: pressed, value: true }
+      - { expect: attribute, target: party, name: pressed, value: false }
+      - { expect: geometry, target: thumbs, relation: before, of: party }
+
+  - id: toggle
+    title: A press reports the wish and changes nothing itself.
+    covers: [reports-wish]
+    given: { children: reactions }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: party }
+      - { expect: event, name: onToggle, times: 1, with: { emoji: "🎉", selected: true } }
+      - { expect: attribute, target: party, name: pressed, value: false }
+      - { do: press, target: thumbs }
+      - { expect: event, name: onToggle, times: 2, with: { emoji: "👍", selected: false } }
+
+  - id: add
+    title: An emoji from the picker is added.
+    covers: [picker-adds]
+    given: { children: none, recentEmoji: ["🎉"] }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: accessibleName, target: add, value: Add a reaction }
+      - { do: press, target: add }
+      - { do: wait, ms: 1000 }
+      - { do: press, target: emojiParty }
+      - { expect: event, name: onToggle, times: 1, with: { emoji: "🎉", selected: true } }
+
+  - id: who
+    title: The tooltip says who reacted.
+    covers: [who]
+    given: { children: reactions }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: party }
+      - { do: wait, ms: 1000 }
+      - { expect: accessibleName, target: tooltip, value: Petra }
+
+  - id: disabled
+    title: Disabled reactions can be read, not changed.
+    covers: [disabled-readable]
+    given: { children: reactions, disabled: true }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: add, value: false }
+      - { do: tab }
+      - { expect: focused, target: thumbs }
+      - { do: press, target: thumbs }
+      - { expect: event, name: onToggle, times: 0 }
+
+  - id: nothing
+    title: Without reactions and adding there is nothing.
+    covers: [nothing-empty]
+    given: { children: none, addable: false }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: false }
+
+  - id: tokens
+    title: A reaction is a small pill (also applies to Figma).
+    given: { children: reactions }
+    steps:
+      - { do: render }
+      - { expect: style, target: reaction, property: radius, value: "{radius.full}" }
+      - { expect: style, target: reaction, property: height, value: "{size.control.sm.height}" }
+      - { expect: style, target: count, property: typography, value: "{typography.label.sm}" }

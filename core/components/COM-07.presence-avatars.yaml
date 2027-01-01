@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-07
+name: PresenceAvatars
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: The people who are here right now, as avatars that say who is active and who is idle.
+description: >
+  For the header of a shared document, a board or a call. An AvatarGroup (DAT-02) whose people carry their presence: a dot and a word for active or idle, in the row, in the panel with the rest and for screen readers. The person
+  who is reading is not in the list. Who came and who left is decided by the app, which also waits a moment before it takes away somebody whose connection dropped. People come at the end, so nobody moves. The fixed members of a project are an AvatarGroup, one person's state
+  an Avatar (DAT-01) with a status.
+rationale: >
+  Presence changes all the time. The component therefore keeps still: no announcements, no sorting by activity, no jumping.
+
+dependsOn:
+  - DAT-02   # AvatarGroup 0.2.0 – status of a person
+  - FBK-14   # StatusIndicator – the dots
+  - FND-08   # Opacity
+
+anatomy:
+  root:
+    role: container
+    composes: DAT-02
+    description: The AvatarGroup named by label. Nothing is rendered while nobody else is here.
+    change: fixed
+  person:
+    role: indicator
+    composes: DAT-02
+    repeat: true
+    description: The avatar of one person with the dot; an idle one is paler.
+
+props:
+  children:
+    type: node
+    required: true
+    description: The other people in the order they came; each has a key, a name, optionally src and idle.
+  label:
+    type: string
+    default: "Here now: {count}"
+    description: Accessible name of the group, {count} is the number of people.
+  max:
+    type: integer
+    default: null
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: sm
+  activeLabel:
+    type: string
+    default: Active
+  idleLabel:
+    type: string
+    default: Idle
+  moreLabel:
+    type: string
+    default: Show {count} more
+
+variants:
+  axes: [size]
+
+states:
+  idle:
+    from: COM-07
+    priority: 10
+    description: On a person, here but without activity.
+
+visual:
+  base:
+    root:
+      width: fill
+  states:
+    idle:
+      person:
+        opacity: "{opacity.disabled}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: false
+    sources: [label]
+  focus:
+    focusable: false
+  notes: >
+    Each avatar is an image named by the person and the presence ("Eva Nováková, Active"). The rest is behind the button of AvatarGroup. Nothing is announced when people come and go; an event worth
+    an interruption is a Toast (FBK-03) of the app.
+
+invariants:
+  - id: presence-in-words
+    rule: Every person is named with activeLabel or idleLabel, in the row and in the panel.
+  - id: nobody-nothing
+    rule: Without people nothing is rendered.
+  - id: silent
+    rule: People coming and going are not announced.
+  - id: order-kept
+    rule: The people keep the given order; becoming idle moves nobody.
+  - id: count-in-name
+    rule: The name of the group holds the number of all people, also of the hidden ones.
+
+mustNot:
+  - Say the presence only by the color of the dot or by paleness.
+  - Sort people by activity.
+  - Show who is invisible by choice; the app leaves such people out.
+  - Rebuild the row of AvatarGroup.
+
+fixture:
+  description: here = Eva Nováková (key eva, active), Jan Malý (jan, idle) and Petra Dvořáková (petra, active). moreHere = the same and Ali Khan (ali). nobody = an empty list.
+  parts:
+    here: The three people.
+    moreHere: The four people.
+    nobody: No people.
+    avatarEva: The avatar of Eva Nováková.
+    avatarJan: The avatar of Jan Malý.
+    avatarAli: The avatar of Ali Khan.
+
+platforms:
+  react:
+    notes: AvatarGroup with its part classes; the paleness is on the picture, not on the dot and the ring.
+  angular:
+    notes: As React, over the input items.
+  react-native:
+    notes: As React.
+  swiftui:
+    notes: As AvatarGroup.
+  compose:
+    notes: As AvatarGroup.
+  figma:
+    componentSetName: PresenceAvatars
+    unsupportedProps: [children, label, max, activeLabel, idleLabel, moreLabel]
+
+conformance:
+  - id: names
+    title: People are named with their presence.
+    covers: [presence-in-words, count-in-name, order-kept]
+    given: { children: here }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: "Here now: 3" }
+      - { expect: accessibleName, target: avatarEva, value: "Eva Nováková, Active" }
+      - { expect: accessibleName, target: avatarJan, value: "Jan Malý, Idle" }
+      - { expect: state, target: avatarJan, name: idle, active: true }
+      - { expect: geometry, target: avatarEva, relation: before, of: avatarJan }
+
+  - id: comes
+    title: A person who comes is added at the end without an announcement.
+    covers: [silent, count-in-name]
+    given: { children: here }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: resize, width: wide }
+      - { do: render }
+      - { do: setProps, props: { children: moreHere } }
+      - { expect: accessibleName, value: "Here now: 4" }
+      - { expect: geometry, target: avatarJan, relation: before, of: avatarAli }
+      - { expect: announced, text: Ali Khan, politeness: polite, value: false }
+
+  - id: nobody
+    title: Nothing is shown while nobody else is here.
+    covers: [nobody-nothing]
+    given: { children: nobody }
+    platforms: { exclude: [figma], reason: Runtime structure. }
+    steps:
+      - { do: render }
+      - { expect: present, target: root, value: false }
+
+  - id: tokens
+    title: An idle person is paler (also applies to Figma).
+    given: { children: here }
+    steps:
+      - { do: render }
+      - { expect: style, target: avatarJan, property: opacity, value: "{opacity.disabled}" }

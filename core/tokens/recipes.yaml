@@ -524,6 +524,12 @@ rules:
       size.orgChart.card: { fn: grid, units: 56 }
       size.comparisonTable.column: { fn: grid, units: 36 }
 
+  # MessageBubble (COM-01): the largest width of a message. ModelSelector (AIX-08): width of the panel. Independent of density.
+  - type: dimension
+    set:
+      size.messageBubble.maxWidth: { fn: grid, units: 120 }
+      size.modelSelector.width: { fn: grid, units: 72 }
+
   # ── Radius ─────────────────────────────────────────────────────
   - type: dimension
     each: { r: [sm, md, lg, xl] }

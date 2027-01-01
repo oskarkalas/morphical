@@ -1,0 +1,553 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+specVersion: "0.3"
+id: COM-05
+name: CommentThread
+kind: component
+version: 0.1.0
+phase: "3"
+status: draft
+summary: One comment with its replies, where people answer, edit and delete their own and mark the matter as resolved.
+description: >
+  For a remark on a document, a task or a design. The replies stand one below the other on a single level under the first comment. People write with a Composer (COM-03), mention each other and change or delete
+  what they wrote where the app allows it. A resolved thread shrinks to one row that says so and can be opened and reopened. To what place in the document the thread belongs, and
+  in what order the threads stand, is up to the app. A conversation in time is a MessageList (COM-02), a history of what happened a Feed (DAT-10).
+rationale: >
+  A comment is there to be settled. Resolving is therefore one press away and hides the thread without losing it. Deeper nesting of replies is left out: in a narrow panel it takes the width away and nobody finds the last word.
+
+dependsOn:
+  - COM-03   # Composer
+  - DAT-01   # Avatar
+  - TYP-15   # RelativeTime
+  - TYP-01   # Text
+  - OVL-04   # Menu – edit, delete
+  - OVL-08   # AlertDialog – before deleting
+  - ACT-01   # Button
+  - ACT-02   # IconButton – more actions
+  - PRI-15   # Icon
+  - BHV-02   # ControllableState – open
+  - BHV-12   # LiveAnnouncer
+  - FND-01   # Color
+  - FND-02   # Typography
+  - FND-03   # Spacing
+  - FND-04   # Sizing
+  - FND-05   # Radius
+  - FND-06   # Border
+
+anatomy:
+  root:
+    role: container
+    description: The thread, a group named by label.
+  resolvedRow:
+    role: container
+    presentWhen: { resolved: true }
+    description: The only row of a resolved thread, above the comments when it is open.
+  resolvedIcon:
+    parent: resolvedRow
+    role: icon
+    composes: PRI-15
+    a11yHidden: true
+    presentWhen: { resolved: true }
+    description: Icon success.
+  resolvedText:
+    parent: resolvedRow
+    role: text
+    composes: TYP-01
+    presentWhen: { resolved: true }
+    description: resolvedLabel.
+  toggle:
+    parent: resolvedRow
+    role: control
+    composes: ACT-01
+    presentWhen: { resolved: true }
+    description: Ghost button of size sm, showLabel or hideLabel, carries the expanded state.
+  reopen:
+    parent: resolvedRow
+    role: control
+    composes: ACT-01
+    presentWhen: { resolved: true, resolvable: true }
+  list:
+    role: container
+    presentWhen: { $state: shown }
+    description: List of the comments, the first one and its replies.
+  comment:
+    parent: list
+    role: container
+    repeat: true
+    description: One comment, a list item. Replies are shifted by the width of the avatar.
+  avatar:
+    parent: comment
+    role: indicator
+    composes: DAT-01
+    repeat: true
+    a11yHidden: true
+  body:
+    parent: comment
+    role: container
+    repeat: true
+  head:
+    parent: body
+    role: container
+    repeat: true
+    description: The name, the time, the mark of a change and the menu.
+  authorName:
+    parent: head
+    role: text
+    composes: TYP-01
+    repeat: true
+  time:
+    parent: head
+    role: text
+    composes: TYP-15
+    repeat: true
+  editedText:
+    parent: head
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: editedLabel, when the comment was changed.
+  menuButton:
+    parent: head
+    role: control
+    composes: ACT-02
+    repeat: true
+    description: IconButton more with a Menu (Edit, Delete). Absent when the person may do neither. Named by moreLabel with the author.
+  text:
+    parent: body
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: Plain text with its line breaks; mentions are stressed. A deleted comment shows deletedLabel.
+  editor:
+    parent: body
+    role: control
+    composes: COM-03
+    presentWhen: { $state: editing }
+    description: Composer with the text of the comment in the place of the text.
+  more:
+    parent: list
+    role: control
+    composes: ACT-01
+    presentWhen: { $state: folded }
+    description: Ghost button between the first comment and the last replies, showing the hidden ones.
+  failure:
+    parent: body
+    role: text
+    composes: TYP-01
+    repeat: true
+    description: failedLabel below a comment that was not saved, with the button retry.
+  retry:
+    parent: body
+    role: control
+    composes: ACT-01
+    repeat: true
+  reply:
+    role: control
+    composes: COM-03
+    presentWhen: { $state: replying }
+    description: Composer below the comments.
+  actions:
+    role: container
+    presentWhen: { resolved: false }
+  resolve:
+    parent: actions
+    role: control
+    composes: ACT-01
+    presentWhen: { resolvable: true, resolved: false }
+    description: Ghost button of size sm with the icon check.
+  deleteDialog:
+    parent: none
+    role: container
+    composes: OVL-08
+    presentWhen: { $state: deleting }
+    description: AlertDialog (danger) that asks before a comment is deleted.
+
+props:
+  children:
+    type: node
+    required: true
+    description: >
+      Comments from the oldest, the first one starts the thread: key, author (name and optionally src), timestamp (ISO 8601 with an offset or Z), text (mentions as in MentionInput, @[name](key)),
+      and optionally edited, editable, deletable, deleted and status (sending, failed).
+  label:
+    type: string
+    required: true
+    description: Name of the thread ("Comments on the title").
+  people:
+    type: node
+    default: null
+    description: Who can be mentioned (Composer).
+  resolved:
+    type: boolean
+    default: false
+    description: The matter is settled. Set by the app after onResolvedChange.
+    change: fixed
+  resolvable:
+    type: boolean
+    default: true
+    description: The person may resolve and reopen.
+  canReply:
+    type: boolean
+    default: true
+  open:
+    type: boolean
+    controllable: { defaultProp: defaultOpen, changeEvent: onOpenChange }
+    description: Whether the comments of a resolved thread are shown. Without effect on an unresolved one.
+  defaultOpen:
+    type: boolean
+    default: false
+  replyLabel:
+    type: string
+    default: Reply
+    description: Name and placeholder of the field.
+  resolveLabel:
+    type: string
+    default: Resolve
+  resolvedLabel:
+    type: string
+    default: Resolved
+  reopenLabel:
+    type: string
+    default: Reopen
+  showLabel:
+    type: string
+    default: Show comments
+  hideLabel:
+    type: string
+    default: Hide comments
+  foldedLabel:
+    type: string
+    default: "Show {count} more replies"
+  moreLabel:
+    type: string
+    default: "Actions for the comment by {author}"
+  editLabel:
+    type: string
+    default: Edit
+  deleteLabel:
+    type: string
+    default: Delete
+  deleteTitle:
+    type: string
+    default: Delete this comment?
+  deleteText:
+    type: string
+    default: This cannot be undone.
+  editedLabel:
+    type: string
+    default: Edited
+  deletedLabel:
+    type: string
+    default: Comment deleted
+  failedLabel:
+    type: string
+    default: Not saved
+  retryLabel:
+    type: string
+    default: Try again
+  now:
+    type: string
+    default: null
+  locale:
+    type: string
+    default: null
+
+events:
+  onReply:
+    payload: { value: string, text: string, mentions: value }
+    description: A reply was sent (onSubmit of Composer). The app adds it to the comments.
+    change: fixed
+  onEdit:
+    payload: { key: key, value: string, text: string, mentions: value }
+    description: A changed comment was sent. The editor closes at once.
+    change: fixed
+  onDelete:
+    payload: { key: key }
+    description: Deleting was confirmed in the dialog. A first comment with replies is usually sent back as deleted, not taken out.
+    change: fixed
+  onResolvedChange:
+    payload: { resolved: boolean }
+    change: fixed
+  onRetry:
+    payload: { key: key }
+  onOpenChange:
+    payload: { open: boolean }
+
+states:
+  shown:
+    from: COM-05
+    priority: 5
+    description: The thread is not resolved, or it is open.
+  folded:
+    from: COM-05
+    priority: 6
+    description: There are more than four replies and the middle ones are hidden.
+  editing:
+    from: COM-05
+    priority: 7
+    description: A comment is being edited, at most one at a time.
+  deleting:
+    from: COM-05
+    priority: 8
+  replying:
+    from: COM-05
+    priority: 9
+    description: The comments are shown, the thread is not resolved and canReply is true.
+
+behaviors:
+  - id: BHV-02
+    description: open / defaultOpen / onOpenChange.
+  - id: BHV-12
+    config: { politeness: polite }
+    description: resolvedLabel after the thread was resolved.
+
+visual:
+  base:
+    root:
+      direction: vertical
+      align: stretch
+      gap: "{space.3}"
+      paddingX: "{space.4}"
+      paddingY: "{space.4}"
+      radius: "{radius.md}"
+      background: "{color.bg.default}"
+      borderColor: "{color.border.subtle}"
+      borderWidth: "{border.width.thin}"
+      width: fill
+    resolvedRow:
+      direction: horizontal
+      align: center
+      wrap: wrap
+      gap: "{space.2}"
+    resolvedIcon:
+      iconSize: "{size.icon.sm}"
+      foreground: "{color.intent.success.ghost.fg}"
+    resolvedText:
+      typography: "{typography.label.sm}"
+      foreground: "{color.fg.muted}"
+      width: fill
+    list:
+      direction: vertical
+      align: stretch
+      gap: "{space.4}"
+    comment:
+      direction: horizontal
+      align: start
+      gap: "{space.3}"
+      width: fill
+    body:
+      direction: vertical
+      align: stretch
+      gap: "{space.1}"
+      width: fill
+    head:
+      direction: horizontal
+      align: center
+      gap: "{space.2}"
+    authorName:
+      typography: "{typography.label.md}"
+      foreground: "{color.fg.default}"
+    time:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    editedText:
+      typography: "{typography.body.sm}"
+      foreground: "{color.fg.muted}"
+    text:
+      typography: "{typography.body.md}"
+      foreground: "{color.fg.default}"
+    failure:
+      typography: "{typography.body.sm}"
+      foreground: "{color.intent.danger.ghost.fg}"
+    actions:
+      direction: horizontal
+      justify: end
+      gap: "{space.2}"
+
+a11y:
+  role: group
+  accessibleName:
+    required: true
+    sources: [label]
+  focus:
+    focusable: false
+  keyboard:
+    - keys: [Tab]
+      action: Through the menus of the comments, the field and the button.
+    - keys: [Escape]
+      action: In the editor leaves the change and returns focus to the menu button of the comment.
+  attributes:
+    - name: expanded
+      value: true
+      target: toggle
+      when: { $state: shown }
+  notes: >
+    The focus is never lost: after saving or leaving an edit it is on the menu button of the comment, after deleting on the next comment's menu button or else on the thread, after resolving on the
+    button that shows the comments, after reopening in the field. A new comment of somebody else is not announced.
+
+invariants:
+  - id: named-group
+    rule: The thread is a group named by label with a list of the comments from the oldest.
+  - id: one-level
+    rule: Replies are on one level below the first comment.
+  - id: rights
+    rule: Edit and Delete are offered only at comments that are editable or deletable; a comment with neither has no menu.
+  - id: edit-in-place
+    rule: Editing replaces the text by a Composer with it, sending calls onEdit once and closes it, Escape changes nothing and returns focus.
+  - id: delete-asks
+    rule: onDelete is called only after the confirmation in the dialog.
+  - id: resolve-reports
+    rule: Resolve and Reopen only report; the thread shrinks or opens when the app changes resolved.
+  - id: resolved-folds
+    rule: A resolved thread shows one row with its comments hidden until they are opened, without a field for a reply.
+  - id: folds-middle
+    rule: With more than four replies the first comment and the last two replies are shown and a button shows the rest.
+  - id: app-owns-data
+    rule: The component adds, changes and removes no comment by itself.
+
+mustNot:
+  - Nest replies to replies.
+  - Delete without asking.
+  - Show Edit and Delete turned off at the comments of others; they are left out.
+  - Render the text of a comment as HTML.
+  - Lose a text being written when other comments arrive.
+
+fixture:
+  description: >
+    thread = Eva Nováková "Is this right?" (key question, 2 hours before now) and the person's own "I will check." (answer, 1 hour before, editable and deletable). long = the first comment and seven replies.
+    now is 2026-12-16T12:00:00Z.
+  parts:
+    thread: The two comments.
+    long: The comment with seven replies.
+    itemQuestion: The first comment.
+    itemAnswer: The own reply.
+    menuAnswer: The menu button of the own reply.
+    menuQuestion: The menu button of the first comment.
+    itemEdit: The item Edit in the open menu.
+    itemDelete: The item Delete in the open menu.
+    confirmDelete: The confirming button of the dialog.
+    replyField: The text field for a reply.
+    editField: The text field of the editor.
+    replyThird: The third reply of long.
+
+platforms:
+  react:
+    notes: The comments are data, the text is drawn from parseMentions of behaviors/mentions.ts.
+  angular:
+    notes: The comments are the input items.
+  react-native:
+    notes: The editor and the field move above the keyboard with the screen of the app.
+  swiftui:
+    notes: VStack with accessibilityElement(children contain); .confirmationDialog before deleting.
+  compose:
+    notes: Column with semantics isTraversalGroup.
+  figma:
+    componentSetName: CommentThread
+    booleanProps: [resolved]
+    unsupportedProps: [children, label, people, resolvable, canReply, open, defaultOpen, replyLabel, resolveLabel, resolvedLabel, reopenLabel, showLabel, hideLabel, foldedLabel, moreLabel, editLabel, deleteLabel, deleteTitle, deleteText, editedLabel, deletedLabel, failedLabel, retryLabel, now, locale]
+
+conformance:
+  - id: semantics
+    title: A named group with the comments and a menu only at the own one.
+    covers: [named-group, rights, one-level]
+    given: { children: thread, label: Comments on the title, now: "2026-12-16T12:00:00Z", locale: en-US }
+    platforms: { exclude: [figma], reason: Runtime semantics. }
+    steps:
+      - { do: render }
+      - { expect: role, value: group }
+      - { expect: accessibleName, value: Comments on the title }
+      - { expect: role, target: list, value: list }
+      - { expect: present, target: menuQuestion, value: false }
+      - { expect: accessibleName, target: menuAnswer, value: Actions for the comment by Jan Malý }
+      - { expect: geometry, target: itemQuestion, relation: above, of: itemAnswer }
+
+  - id: reply
+    title: A reply is reported and the app adds it.
+    covers: [app-owns-data]
+    given: { children: thread, label: Comments on the title }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: focus, target: replyField }
+      - { do: type, text: Done }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onReply, times: 1, with: { value: Done } }
+
+  - id: edit
+    title: The own comment is edited in its place.
+    covers: [edit-in-place]
+    given: { children: thread, label: Comments on the title }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: menuAnswer }
+      - { do: press, target: itemEdit }
+      - { do: wait, ms: 1000 }
+      - { expect: focused, target: editField }
+      - { do: keyDown, key: Escape }
+      - { expect: present, target: editor, value: false }
+      - { expect: event, name: onEdit, times: 0 }
+      - { expect: focused, target: menuAnswer }
+      - { do: press, target: menuAnswer }
+      - { do: press, target: itemEdit }
+      - { do: wait, ms: 1000 }
+      - { do: keyDown, key: Enter }
+      - { expect: event, name: onEdit, times: 1, with: { key: answer, value: I will check. } }
+      - { expect: present, target: editor, value: false }
+
+  - id: delete
+    title: Deleting asks first.
+    covers: [delete-asks, app-owns-data]
+    given: { children: thread, label: Comments on the title }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: menuAnswer }
+      - { do: press, target: itemDelete }
+      - { do: wait, ms: 1000 }
+      - { expect: event, name: onDelete, times: 0 }
+      - { expect: role, target: deleteDialog, value: alertDialog }
+      - { do: press, target: confirmDelete }
+      - { expect: event, name: onDelete, times: 1, with: { key: answer } }
+      - { expect: present, target: itemAnswer, value: true }
+
+  - id: resolve
+    title: Resolving is reported, a resolved thread is one row that opens.
+    covers: [resolve-reports, resolved-folds]
+    given: { children: thread, label: Comments on the title }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { do: press, target: resolve }
+      - { expect: event, name: onResolvedChange, times: 1, with: { resolved: true } }
+      - { expect: present, target: list, value: true }
+      - { do: setProps, props: { resolved: true } }
+      - { expect: present, target: list, value: false }
+      - { expect: present, target: reply, value: false }
+      - { expect: focused, target: toggle }
+      - { expect: attribute, target: toggle, name: expanded, value: false }
+      - { do: press, target: toggle }
+      - { expect: event, name: onOpenChange, times: 1, with: { open: true } }
+      - { expect: present, target: list, value: true }
+      - { do: press, target: reopen }
+      - { expect: event, name: onResolvedChange, times: 2, with: { resolved: false } }
+
+  - id: folded
+    title: The middle of a long thread is hidden behind a button.
+    covers: [folds-middle]
+    given: { children: long, label: Comments on the title }
+    platforms: { exclude: [figma], reason: Runtime behavior. }
+    steps:
+      - { do: render }
+      - { expect: present, target: replyThird, value: false }
+      - { expect: accessibleName, target: more, value: Show 5 more replies }
+      - { do: press, target: more }
+      - { expect: present, target: replyThird, value: true }
+      - { expect: present, target: more, value: false }
+
+  - id: tokens
+    title: The thread has a thin frame and a muted time (also applies to Figma).
+    given: { children: thread, label: Comments on the title }
+    steps:
+      - { do: render }
+      - { expect: style, property: borderColor, value: "{color.border.subtle}" }
+      - { expect: style, target: time, property: foreground, value: "{color.fg.muted}" }
